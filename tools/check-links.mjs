@@ -32,8 +32,15 @@ async function check(url) {
   } finally { clearTimeout(t); }
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const results = [];
-for (const u of [...urls].sort()) results.push(await check(u));
+for (const u of [...urls].sort()) {
+  let r = await check(u);
+  /* 429 = trang có nhưng máy chủ giới hạn tốc độ: chờ rồi thử lại, tối đa 3 lần */
+  for (let i = 1; i <= 3 && r.status === 429; i++) { await sleep(15000 * i); r = await check(u); }
+  results.push(r);
+  await sleep(500);
+}
 const day = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10); // ngày theo giờ VN
 for (const r of results) {
   console.log(`${r.ok ? 'OK  ' : 'LỖI '} ${r.status} ${r.url}${r.finalUrl && r.finalUrl !== r.url ? ' → ' + r.finalUrl : ''} | ${r.title || r.error || ''}`);

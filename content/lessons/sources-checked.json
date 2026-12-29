@@ -1,0 +1,149 @@
+{
+ "note": "Kết quả workflow Liên kết nguồn (GitHub Actions). date = ngày kiểm tra theo giờ VN; build-lessons dùng làm ngày truy cập. Chỉ nguồn ok mới được dùng.",
+ "checked": {
+  "https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Web_mechanics/What_is_a_web_server": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "What is a web server? - Learn web development | MDN"
+  },
+  "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "What is JavaScript? - Learn web development | MDN"
+  },
+  "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "What is a web server? - Learn web development | MDN"
+  },
+  "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "Overview of HTTP - HTTP | MDN"
+  },
+  "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "Overview of HTTP - HTTP | MDN"
+  },
+  "https://github.com/Introduction-to-Autonomous-Robots/Introduction-to-Autonomous-Robots": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "GitHub - Introduction-to-Autonomous-Robots/Introduction-to-Autonomous-Robots: Introduction to Autonomous Robots · GitHub"
+  },
+  "https://openstax.org/details/books/business-ethics": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://openstax.org/details/books/college-success": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://openstax.org/details/books/entrepreneurship": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://openstax.org/details/books/introduction-philosophy": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://openstax.org/details/books/introductory-statistics-2e": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://openstax.org/details/books/organizational-behavior": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://openstax.org/details/books/prealgebra-2e": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://openstax.org/details/books/principles-economics-3e": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://openstax.org/details/books/principles-finance": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://openstax.org/details/books/principles-management": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://openstax.org/details/books/psychology-2e": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://platform.claude.com/docs/en/build-with-claude/context-windows": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "Context windows - Claude Platform Docs"
+  },
+  "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "Prompt engineering overview - Claude Platform Docs"
+  },
+  "https://plato.stanford.edu/entries/fallacies/": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "Fallacies (Stanford Encyclopedia of Philosophy)"
+  },
+  "https://plato.stanford.edu/entries/logic-informal/": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "Informal Logic (Stanford Encyclopedia of Philosophy)"
+  },
+  "https://www.energy.gov/cmei/systems/how-does-solar-energy-work": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "How Does Solar Energy Work? | Department of Energy"
+  },
+  "https://www.energy.gov/eere/solar/how-does-solar-work": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "How Does Solar Energy Work? | Department of Energy"
+  },
+  "https://www.nist.gov/itl/ai-risk-management-framework": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "SI Risk Management Framework | NIST"
+  }
+ }
+}

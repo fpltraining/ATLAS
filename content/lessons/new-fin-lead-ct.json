@@ -1,153 +1,924 @@
 [
  {
-  "id": "fin-f1-01", "academy": "finance", "branch": "fin-personal", "outcomes": ["fin.f1"], "minutes": 18,
+  "id": "fin-f1-01",
+  "academy": "finance",
+  "branch": "fin-personal",
+  "outcomes": [
+   "fin.f1"
+  ],
+  "minutes": 18,
   "title": "Ngân sách tháng và quỹ dự phòng",
   "summary": "Quyết định trước mỗi đồng tiền sẽ đi đâu, và chuẩn bị cho biến cố.",
   "why": "Không có kế hoạch, tiền thường hết trước khi tháng hết, và một biến cố nhỏ như ốm đau hay hỏng xe cũng có thể buộc bạn đi vay. Ngân sách giúp bạn chủ động; quỹ dự phòng giúp bạn không phải ra quyết định tài chính trong lúc hoảng.",
-  "objectives": ["Lập được ngân sách tháng từ thu nhập và chi tiêu thực tế, tách chi phí thiết yếu và không thiết yếu.", "Tính được quỹ dự phòng mục tiêu và thời gian cần để đạt mốc đó."],
-  "prereq": ["Biết cộng trừ nhân chia; có số liệu thu chi gần đúng của bản thân (sổ ghi chép hoặc sao kê ngân hàng)."],
+  "objectives": [
+   "Lập được ngân sách tháng từ thu nhập và chi tiêu thực tế, tách chi phí thiết yếu và không thiết yếu.",
+   "Tính được quỹ dự phòng mục tiêu và thời gian cần để đạt mốc đó."
+  ],
+  "prereq": [
+   "Biết cộng trừ nhân chia; có số liệu thu chi gần đúng của bản thân (sổ ghi chép hoặc sao kê ngân hàng)."
+  ],
   "explain": [
-   {"title": "Trực giác: kế hoạch cho tiền trước khi tiêu", "body": ["Ngân sách không phải là cấm tiêu tiền. Đó là việc quyết định trước mỗi đồng tiền sẽ đi đâu, thay vì cuối tháng mới hỏi \"tiền đi đâu hết rồi?\".", "Bước đầu tiên là nhìn sự thật: ghi lại chi tiêu thực tế ít nhất vài tuần. Ngân sách lập theo ước đoán thường thấp hơn nhiều so với thực tế, nhất là các khoản nhỏ lặp lại."]},
-   {"title": "Bản chất: thứ tự dòng tiền và quỹ dự phòng", "body": ["Bắt đầu từ thu nhập ròng (số tiền thật nhận về sau thuế và bảo hiểm). Chuyển phần tiết kiệm đi ngay khi nhận tiền, rồi mới chi. Chi phí thiết yếu là những khoản phải trả để sống và làm việc: nhà ở, ăn uống cơ bản, điện nước, đi lại, bảo hiểm, khoản trả nợ tối thiểu. Phần còn lại là không thiết yếu: có thể cắt khi cần.", "Các khoản chi theo năm như học phí, bảo hiểm năm, bảo dưỡng xe nên chia đều ra từng tháng để không bị bất ngờ. Khung 50/30/20 (thiết yếu, mong muốn, tiết kiệm) là một điểm xuất phát tham khảo, không phải quy định.", "Quỹ dự phòng là tiền để riêng, chỉ dùng cho biến cố như mất thu nhập, ốm đau hay sửa chữa gấp. Nhiều tài liệu giáo dục tài chính dùng mốc tham khảo 3 đến 6 tháng chi phí thiết yếu; thu nhập càng bấp bênh thì càng nên nghiêng về mức cao. Vì mục đích là sẵn sàng khi cần, quỹ nên ở nơi an toàn và rút ra nhanh được, không nên ở tài sản có giá biến động mạnh."]}
+   {
+    "title": "Trực giác: kế hoạch cho tiền trước khi tiêu",
+    "body": [
+     "Ngân sách không phải là cấm tiêu tiền. Đó là việc quyết định trước mỗi đồng tiền sẽ đi đâu, thay vì cuối tháng mới hỏi \"tiền đi đâu hết rồi?\".",
+     "Bước đầu tiên là nhìn sự thật: ghi lại chi tiêu thực tế ít nhất vài tuần. Ngân sách lập theo ước đoán thường thấp hơn nhiều so với thực tế, nhất là các khoản nhỏ lặp lại."
+    ]
+   },
+   {
+    "title": "Bản chất: thứ tự dòng tiền và quỹ dự phòng",
+    "body": [
+     "Bắt đầu từ thu nhập ròng (số tiền thật nhận về sau thuế và bảo hiểm). Chuyển phần tiết kiệm đi ngay khi nhận tiền, rồi mới chi. Chi phí thiết yếu là những khoản phải trả để sống và làm việc: nhà ở, ăn uống cơ bản, điện nước, đi lại, bảo hiểm, khoản trả nợ tối thiểu. Phần còn lại là không thiết yếu: có thể cắt khi cần.",
+     "Các khoản chi theo năm như học phí, bảo hiểm năm, bảo dưỡng xe nên chia đều ra từng tháng để không bị bất ngờ. Khung 50/30/20 (thiết yếu, mong muốn, tiết kiệm) là một điểm xuất phát tham khảo, không phải quy định.",
+     "Quỹ dự phòng là tiền để riêng, chỉ dùng cho biến cố như mất thu nhập, ốm đau hay sửa chữa gấp. Nhiều tài liệu giáo dục tài chính dùng mốc tham khảo 3 đến 6 tháng chi phí thiết yếu; thu nhập càng bấp bênh thì càng nên nghiêng về mức cao. Vì mục đích là sẵn sàng khi cần, quỹ nên ở nơi an toàn và rút ra nhanh được, không nên ở tài sản có giá biến động mạnh."
+    ]
+   }
   ],
   "simple": "Tiết kiệm trước, chi sau; tách khoản phải chi và khoản muốn chi; để riêng một quỹ chỉ dùng cho biến cố.",
-  "example": {"intro": "Lan có thu nhập ròng 15.000.000đ mỗi tháng. Các con số dưới đây là ví dụ minh hoạ.", "steps": ["Ghi chép 1 tháng: thuê nhà 4.000.000đ, ăn uống 3.500.000đ, đi lại 800.000đ, điện nước và internet 700.000đ, bảo hiểm 500.000đ. Cộng chi phí thiết yếu: 9.500.000đ.", "Chi không thiết yếu (cà phê, mua sắm, giải trí): 3.000.000đ. Phần còn lại: 15.000.000 − 9.500.000 − 3.000.000 = 2.500.000đ.", "Tiết kiệm trước: đặt lệnh chuyển 2.500.000đ sang tài khoản riêng ngay ngày nhận lương.", "Quỹ dự phòng mục tiêu tối thiểu: 9.500.000đ × 3 = 28.500.000đ. Với 2.500.000đ mỗi tháng, cần khoảng 12 tháng (28.500.000 ÷ 2.500.000 = 11,4).", "Điều chỉnh: giảm 1.000.000đ chi không thiết yếu, tiết kiệm 3.500.000đ mỗi tháng, đạt mốc sau khoảng 9 tháng (8,1 tháng)."]},
-  "diagram": {"type": "flow", "title": "Thứ tự của dòng tiền mỗi tháng", "items": ["Thu nhập ròng", "Tiết kiệm trước: quỹ dự phòng", "Chi phí thiết yếu", "Chi không thiết yếu trong hạn mức", "Cuối tháng: so kế hoạch với thực tế"], "caption": "Mốc tham khảo cho quỹ dự phòng: 3 đến 6 tháng chi phí thiết yếu."},
-  "mistakes": ["Lập ngân sách theo ước đoán, không dựa trên chi tiêu thật.", "Chỉ tiết kiệm phần còn lại cuối tháng, thường là không còn gì.", "Dùng quỹ dự phòng cho mua sắm, hoặc để quỹ ở tài sản có giá biến động mạnh.", "Quên các khoản chi theo năm như học phí, bảo hiểm năm, sửa xe."],
-  "practice": [{"id": "p1", "prompt": "Minh làm nghề tự do, thu nhập không đều, chi phí thiết yếu 8.000.000đ mỗi tháng. Quỹ dự phòng của Minh nên khoảng bao nhiêu, vì sao? Nếu tiết kiệm được 2.000.000đ mỗi tháng thì bao lâu đạt mốc tối thiểu?", "answer": "Thu nhập bấp bênh nên nghiêng về mức cao, ví dụ 6 tháng: 8.000.000 × 6 = 48.000.000đ. Mốc tối thiểu 3 tháng là 24.000.000đ, đạt sau 12 tháng; mốc 6 tháng đạt sau 24 tháng."}],
+  "example": {
+   "intro": "Lan có thu nhập ròng 15.000.000đ mỗi tháng. Các con số dưới đây là ví dụ minh hoạ.",
+   "steps": [
+    "Ghi chép 1 tháng: thuê nhà 4.000.000đ, ăn uống 3.500.000đ, đi lại 800.000đ, điện nước và internet 700.000đ, bảo hiểm 500.000đ. Cộng chi phí thiết yếu: 9.500.000đ.",
+    "Chi không thiết yếu (cà phê, mua sắm, giải trí): 3.000.000đ. Phần còn lại: 15.000.000 − 9.500.000 − 3.000.000 = 2.500.000đ.",
+    "Tiết kiệm trước: đặt lệnh chuyển 2.500.000đ sang tài khoản riêng ngay ngày nhận lương.",
+    "Quỹ dự phòng mục tiêu tối thiểu: 9.500.000đ × 3 = 28.500.000đ. Với 2.500.000đ mỗi tháng, cần khoảng 12 tháng (28.500.000 ÷ 2.500.000 = 11,4).",
+    "Điều chỉnh: giảm 1.000.000đ chi không thiết yếu, tiết kiệm 3.500.000đ mỗi tháng, đạt mốc sau khoảng 9 tháng (8,1 tháng)."
+   ]
+  },
+  "diagram": {
+   "type": "flow",
+   "title": "Thứ tự của dòng tiền mỗi tháng",
+   "items": [
+    "Thu nhập ròng",
+    "Tiết kiệm trước: quỹ dự phòng",
+    "Chi phí thiết yếu",
+    "Chi không thiết yếu trong hạn mức",
+    "Cuối tháng: so kế hoạch với thực tế"
+   ],
+   "caption": "Mốc tham khảo cho quỹ dự phòng: 3 đến 6 tháng chi phí thiết yếu."
+  },
+  "mistakes": [
+   "Lập ngân sách theo ước đoán, không dựa trên chi tiêu thật.",
+   "Chỉ tiết kiệm phần còn lại cuối tháng, thường là không còn gì.",
+   "Dùng quỹ dự phòng cho mua sắm, hoặc để quỹ ở tài sản có giá biến động mạnh.",
+   "Quên các khoản chi theo năm như học phí, bảo hiểm năm, sửa xe."
+  ],
+  "practice": [
+   {
+    "id": "p1",
+    "prompt": "Minh làm nghề tự do, thu nhập không đều, chi phí thiết yếu 8.000.000đ mỗi tháng. Quỹ dự phòng của Minh nên khoảng bao nhiêu, vì sao? Nếu tiết kiệm được 2.000.000đ mỗi tháng thì bao lâu đạt mốc tối thiểu?",
+    "answer": "Thu nhập bấp bênh nên nghiêng về mức cao, ví dụ 6 tháng: 8.000.000 × 6 = 48.000.000đ. Mốc tối thiểu 3 tháng là 24.000.000đ, đạt sau 12 tháng; mốc 6 tháng đạt sau 24 tháng."
+   }
+  ],
   "quiz": [
-   {"id": "q1", "kind": "recall", "outcome": "fin.f1", "q": "Khoản nào là chi phí thiết yếu?", "options": ["Tiền thuê nhà và điện nước", "Gói xem phim trực tuyến", "Bữa ăn nhà hàng cuối tuần"], "correct": 0, "explain": "Thiết yếu là khoản phải trả để sống và làm việc; hai khoản còn lại có thể cắt khi cần."},
-   {"id": "q2", "kind": "apply", "outcome": "fin.f1", "q": "Chi phí thiết yếu của bạn là 10.000.000đ mỗi tháng. Theo mốc tham khảo 3 đến 6 tháng, quỹ dự phòng nên trong khoảng nào?", "options": ["10 đến 20 triệu đồng", "30 đến 60 triệu đồng", "100 đến 200 triệu đồng"], "correct": 1, "explain": "10 triệu × 3 = 30 triệu; 10 triệu × 6 = 60 triệu."},
-   {"id": "q3", "kind": "apply", "outcome": "fin.f1", "q": "Nơi để quỹ dự phòng phù hợp nhất với mục đích của nó là gì?", "options": ["Nơi an toàn và rút ra nhanh được khi cần", "Tài sản có giá biến động mạnh để tiền tăng nhanh", "Cho bạn bè vay để có lãi"], "correct": 0, "explain": "Quỹ dự phòng phải sẵn sàng đúng lúc có biến cố; giá trị của nó không nên giảm đúng lúc bạn cần dùng."}
+   {
+    "id": "q1",
+    "kind": "recall",
+    "outcome": "fin.f1",
+    "q": "Khoản nào là chi phí thiết yếu?",
+    "options": [
+     "Tiền thuê nhà và điện nước",
+     "Gói xem phim trực tuyến",
+     "Bữa ăn nhà hàng cuối tuần"
+    ],
+    "correct": 0,
+    "explain": "Thiết yếu là khoản phải trả để sống và làm việc; hai khoản còn lại có thể cắt khi cần."
+   },
+   {
+    "id": "q2",
+    "kind": "apply",
+    "outcome": "fin.f1",
+    "q": "Chi phí thiết yếu của bạn là 10.000.000đ mỗi tháng. Theo mốc tham khảo 3 đến 6 tháng, quỹ dự phòng nên trong khoảng nào?",
+    "options": [
+     "10 đến 20 triệu đồng",
+     "30 đến 60 triệu đồng",
+     "100 đến 200 triệu đồng"
+    ],
+    "correct": 1,
+    "explain": "10 triệu × 3 = 30 triệu; 10 triệu × 6 = 60 triệu."
+   },
+   {
+    "id": "q3",
+    "kind": "apply",
+    "outcome": "fin.f1",
+    "q": "Nơi để quỹ dự phòng phù hợp nhất với mục đích của nó là gì?",
+    "options": [
+     "Nơi an toàn và rút ra nhanh được khi cần",
+     "Tài sản có giá biến động mạnh để tiền tăng nhanh",
+     "Cho bạn bè vay để có lãi"
+    ],
+    "correct": 0,
+    "explain": "Quỹ dự phòng phải sẵn sàng đúng lúc có biến cố; giá trị của nó không nên giảm đúng lúc bạn cần dùng."
+   }
   ],
-  "explainCheck": {"prompt": "Giải thích cho một người mới đi làm: vì sao nên tiết kiệm trước rồi mới chi, và quỹ dự phòng khác tiền để dành mua sắm thế nào.", "rubric": ["Giải thích được thứ tự tiết kiệm trước và lý do.", "Phân biệt quỹ dự phòng (chỉ cho biến cố, rút nhanh được) với tiền để dành cho mục tiêu.", "Có ví dụ tính quỹ dự phòng từ chi phí thiết yếu."]},
-  "apply": {"prompt": "Ghi chép chi tiêu thật của bạn trong 2 tuần, hoặc dùng sao kê tháng trước. Chia thành thiết yếu và không thiết yếu, lập ngân sách cho tháng tới, tính quỹ dự phòng mục tiêu và số tháng cần để đạt. Nếu không muốn ghi số thật, có thể ghi theo tỉ lệ phần trăm của thu nhập.", "rubric": ["Có số liệu chi tiêu thực tế (hoặc tỉ lệ) chia đúng hai nhóm.", "Ngân sách có khoản tiết kiệm trước và hạn mức chi không thiết yếu.", "Tính đúng quỹ dự phòng mục tiêu và thời gian đạt, có lý do chọn mốc 3 hay 6 tháng."]},
+  "explainCheck": {
+   "prompt": "Giải thích cho một người mới đi làm: vì sao nên tiết kiệm trước rồi mới chi, và quỹ dự phòng khác tiền để dành mua sắm thế nào.",
+   "rubric": [
+    "Giải thích được thứ tự tiết kiệm trước và lý do.",
+    "Phân biệt quỹ dự phòng (chỉ cho biến cố, rút nhanh được) với tiền để dành cho mục tiêu.",
+    "Có ví dụ tính quỹ dự phòng từ chi phí thiết yếu."
+   ]
+  },
+  "apply": {
+   "prompt": "Ghi chép chi tiêu thật của bạn trong 2 tuần, hoặc dùng sao kê tháng trước. Chia thành thiết yếu và không thiết yếu, lập ngân sách cho tháng tới, tính quỹ dự phòng mục tiêu và số tháng cần để đạt. Nếu không muốn ghi số thật, có thể ghi theo tỉ lệ phần trăm của thu nhập.",
+   "rubric": [
+    "Có số liệu chi tiêu thực tế (hoặc tỉ lệ) chia đúng hai nhóm.",
+    "Ngân sách có khoản tiết kiệm trước và hạn mức chi không thiết yếu.",
+    "Tính đúng quỹ dự phòng mục tiêu và thời gian đạt, có lý do chọn mốc 3 hay 6 tháng."
+   ]
+  },
   "sources": [
-   {"title": "College Success", "org": "OpenStax, Rice University", "url": "https://openstax.org/details/books/college-success", "type": "secondary", "note": "Đọc thêm: có chương về hiểu biết tài chính cá nhân và lập ngân sách; bài không trích dẫn trực tiếp."},
-   {"title": "Financial education", "org": "OECD", "url": "https://www.oecd.org/en/topics/sub-issues/financial-education.html", "type": "secondary", "note": "Đọc thêm: chủ đề giáo dục tài chính của OECD."}
+   {
+    "title": "College Success",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/details/books/college-success",
+    "type": "secondary",
+    "note": "Đọc thêm: có chương về hiểu biết tài chính cá nhân và lập ngân sách; bài không trích dẫn trực tiếp."
+   }
   ],
-  "recap": ["Ngân sách bắt đầu từ chi tiêu thật, không từ ước đoán.", "Tiết kiệm trước, tách chi phí thiết yếu và không thiết yếu, chia đều các khoản chi theo năm.", "Quỹ dự phòng: mốc tham khảo 3 đến 6 tháng chi phí thiết yếu, để ở nơi an toàn, rút nhanh được."],
-  "cards": [{"q": "Thứ tự dòng tiền khi nhận lương?", "a": "Tiết kiệm trước, rồi chi thiết yếu, rồi chi không thiết yếu trong hạn mức."}, {"q": "Mốc tham khảo cho quỹ dự phòng?", "a": "3 đến 6 tháng chi phí thiết yếu; thu nhập càng bấp bênh càng nên nghiêng về mức cao."}, {"q": "Quỹ dự phòng nên để ở đâu?", "a": "Nơi an toàn và rút nhanh được; không để ở tài sản có giá biến động mạnh."}],
-  "terms": [{"term": "Thu nhập ròng", "def": "Số tiền thật nhận về sau khi trừ thuế và bảo hiểm."}, {"term": "Chi phí thiết yếu", "def": "Khoản phải trả để sống và làm việc: nhà ở, ăn uống cơ bản, điện nước, đi lại, bảo hiểm, nợ tối thiểu."}, {"term": "Quỹ dự phòng", "def": "Khoản tiền để riêng, chỉ dùng khi có biến cố."}]
+  "recap": [
+   "Ngân sách bắt đầu từ chi tiêu thật, không từ ước đoán.",
+   "Tiết kiệm trước, tách chi phí thiết yếu và không thiết yếu, chia đều các khoản chi theo năm.",
+   "Quỹ dự phòng: mốc tham khảo 3 đến 6 tháng chi phí thiết yếu, để ở nơi an toàn, rút nhanh được."
+  ],
+  "cards": [
+   {
+    "q": "Thứ tự dòng tiền khi nhận lương?",
+    "a": "Tiết kiệm trước, rồi chi thiết yếu, rồi chi không thiết yếu trong hạn mức."
+   },
+   {
+    "q": "Mốc tham khảo cho quỹ dự phòng?",
+    "a": "3 đến 6 tháng chi phí thiết yếu; thu nhập càng bấp bênh càng nên nghiêng về mức cao."
+   },
+   {
+    "q": "Quỹ dự phòng nên để ở đâu?",
+    "a": "Nơi an toàn và rút nhanh được; không để ở tài sản có giá biến động mạnh."
+   }
+  ],
+  "terms": [
+   {
+    "term": "Thu nhập ròng",
+    "def": "Số tiền thật nhận về sau khi trừ thuế và bảo hiểm."
+   },
+   {
+    "term": "Chi phí thiết yếu",
+    "def": "Khoản phải trả để sống và làm việc: nhà ở, ăn uống cơ bản, điện nước, đi lại, bảo hiểm, nợ tối thiểu."
+   },
+   {
+    "term": "Quỹ dự phòng",
+    "def": "Khoản tiền để riêng, chỉ dùng khi có biến cố."
+   }
+  ]
  },
  {
-  "id": "fin-f1-02", "academy": "finance", "branch": "fin-time-value", "outcomes": ["fin.f2"], "minutes": 20, "prereqLessons": ["sci-f1-01"],
+  "id": "fin-f1-02",
+  "academy": "finance",
+  "branch": "fin-time-value",
+  "outcomes": [
+   "fin.f2"
+  ],
+  "minutes": 20,
+  "prereqLessons": [
+   "sci-f1-01"
+  ],
   "title": "Lãi kép và giá trị thời gian của tiền",
   "summary": "Vì sao bắt đầu sớm quan trọng, và lạm phát lấy đi bao nhiêu sức mua.",
   "why": "Lãi kép là lý do một khoản tiết kiệm có thể lớn lên đáng kể sau nhiều năm, và cũng là lý do khoản nợ lãi cao để lâu phình to rất nhanh. Hiểu giá trị thời gian của tiền giúp bạn so sánh đúng các lựa chọn như nhận tiền hôm nay hay sau này, trả ngay hay trả góp.",
-  "objectives": ["Tính được giá trị tương lai của một khoản tiền với lãi kép theo năm.", "Giải thích được vì sao 1 triệu đồng hôm nay khác 1 triệu đồng sau 10 năm, gồm cả tác động của lạm phát."],
-  "prereq": ["Nên học trước bài \"Tỉ lệ, phần trăm và ước lượng nhanh\".", "Cần máy tính bỏ túi hoặc bảng tính có phép luỹ thừa."],
+  "objectives": [
+   "Tính được giá trị tương lai của một khoản tiền với lãi kép theo năm.",
+   "Giải thích được vì sao 1 triệu đồng hôm nay khác 1 triệu đồng sau 10 năm, gồm cả tác động của lạm phát."
+  ],
+  "prereq": [
+   "Nên học trước bài \"Tỉ lệ, phần trăm và ước lượng nhanh\".",
+   "Cần máy tính bỏ túi hoặc bảng tính có phép luỹ thừa."
+  ],
   "explain": [
-   {"title": "Trực giác: quả cầu tuyết", "body": ["Với lãi đơn, chỉ tiền gốc sinh lãi. Với lãi kép, tiền lãi được nhập vào gốc, và kỳ sau chính tiền lãi đó cũng sinh lãi, giống quả cầu tuyết càng lăn càng to nhanh.", "Gửi 10 triệu đồng với lãi suất giả định 6% mỗi năm: sau 10 năm, lãi đơn cho 16 triệu đồng, còn lãi kép cho khoảng 17,9 triệu đồng. Khoảng cách này càng lớn khi thời gian càng dài."]},
-   {"title": "Bản chất: công thức, chiết khấu và lạm phát", "body": ["Giá trị tương lai: FV = PV × (1 + r)ⁿ, trong đó PV là số tiền hôm nay, r là lãi suất mỗi kỳ (viết dạng thập phân, 6% = 0,06), n là số kỳ. Đảo lại, PV = FV ÷ (1 + r)ⁿ cho biết một khoản tiền trong tương lai đáng giá bao nhiêu hôm nay; phép tính này gọi là chiết khấu.", "Quy tắc 72 giúp ước lượng nhanh: số năm để tiền gấp đôi xấp xỉ 72 chia cho lãi suất tính theo phần trăm. Với 6%, khoảng 12 năm; tính chính xác là 11,9 năm.", "Lạm phát làm giảm sức mua. Lãi suất thực xấp xỉ bằng lãi suất danh nghĩa trừ lạm phát: lãi 5% mà lạm phát 4% thì sức mua chỉ tăng khoảng 1% mỗi năm. Vì vậy khi so sánh, hãy hỏi số tiền đó mua được bao nhiêu, không chỉ là bao nhiêu tiền."]}
+   {
+    "title": "Trực giác: quả cầu tuyết",
+    "body": [
+     "Với lãi đơn, chỉ tiền gốc sinh lãi. Với lãi kép, tiền lãi được nhập vào gốc, và kỳ sau chính tiền lãi đó cũng sinh lãi, giống quả cầu tuyết càng lăn càng to nhanh.",
+     "Gửi 10 triệu đồng với lãi suất giả định 6% mỗi năm: sau 10 năm, lãi đơn cho 16 triệu đồng, còn lãi kép cho khoảng 17,9 triệu đồng. Khoảng cách này càng lớn khi thời gian càng dài."
+    ]
+   },
+   {
+    "title": "Bản chất: công thức, chiết khấu và lạm phát",
+    "body": [
+     "Giá trị tương lai: FV = PV × (1 + r)ⁿ, trong đó PV là số tiền hôm nay, r là lãi suất mỗi kỳ (viết dạng thập phân, 6% = 0,06), n là số kỳ. Đảo lại, PV = FV ÷ (1 + r)ⁿ cho biết một khoản tiền trong tương lai đáng giá bao nhiêu hôm nay; phép tính này gọi là chiết khấu.",
+     "Quy tắc 72 giúp ước lượng nhanh: số năm để tiền gấp đôi xấp xỉ 72 chia cho lãi suất tính theo phần trăm. Với 6%, khoảng 12 năm; tính chính xác là 11,9 năm.",
+     "Lạm phát làm giảm sức mua. Lãi suất thực xấp xỉ bằng lãi suất danh nghĩa trừ lạm phát: lãi 5% mà lạm phát 4% thì sức mua chỉ tăng khoảng 1% mỗi năm. Vì vậy khi so sánh, hãy hỏi số tiền đó mua được bao nhiêu, không chỉ là bao nhiêu tiền."
+    ]
+   }
   ],
   "simple": "Lãi kép là lãi sinh ra lãi, thời gian càng dài hiệu ứng càng mạnh. Một đồng hôm nay đáng giá hơn một đồng ngày mai vì nó có thể sinh lãi, và vì lạm phát làm giảm sức mua.",
-  "example": {"intro": "An gửi 50 triệu đồng một lần ở tuổi 25, Bình gửi 50 triệu đồng ở tuổi 35. Giả định lãi kép 6% mỗi năm, không rút, tính đến tuổi 55. Đây là con số minh hoạ, không phải dự báo hay cam kết lợi nhuận.", "steps": ["Dùng công thức FV = PV × (1 + r)ⁿ với r = 0,06.", "An gửi 30 năm: 50 × 1,06³⁰ ≈ 50 × 5,74 ≈ 287 triệu đồng.", "Bình gửi 20 năm: 50 × 1,06²⁰ ≈ 50 × 3,21 ≈ 160 triệu đồng. Bắt đầu muộn 10 năm, kết quả chỉ còn khoảng 56%.", "Tính lạm phát giả định 4% mỗi năm: sức mua của 287 triệu đồng sau 30 năm ≈ 287 ÷ 1,04³⁰ ≈ 287 ÷ 3,24 ≈ 88,5 triệu đồng theo giá hôm nay.", "Kiểm tra bằng quy tắc 72: 6% thì gấp đôi khoảng 12 năm; 30 năm là khoảng 2,5 lần gấp đôi, tức 2^2,5 ≈ 5,7 lần, khớp với 5,74."]},
-  "diagram": {"type": "formula", "title": "Giá trị tương lai với lãi kép", "expr": "FV = PV × (1 + r)ⁿ", "parts": ["PV: số tiền hôm nay (giá trị hiện tại)", "r: lãi suất mỗi kỳ, dạng thập phân (6% = 0,06)", "n: số kỳ tính lãi", "Chiết khấu: PV = FV ÷ (1 + r)ⁿ"], "caption": "Quy tắc 72: số năm để tiền gấp đôi ≈ 72 ÷ lãi suất (%)."},
-  "mistakes": ["Đưa 6 thay vì 0,06 vào công thức.", "Tính theo lãi đơn khi tiền lãi thực tế được nhập vào gốc, hoặc ngược lại.", "Chỉ nhìn số tiền danh nghĩa, quên lạm phát làm giảm sức mua.", "Coi lãi suất giả định trong ví dụ là lợi nhuận được đảm bảo."],
-  "practice": [{"id": "p1", "prompt": "Bạn có 20 triệu đồng, giả định lãi kép 5% mỗi năm. Tính số tiền sau 10 năm. Dùng quy tắc 72 ước lượng sau bao lâu thì số tiền gấp đôi.", "answer": "20 × 1,05¹⁰ ≈ 20 × 1,629 ≈ 32,6 triệu đồng. Quy tắc 72: 72 ÷ 5 ≈ 14,4 năm; tính chính xác khoảng 14,2 năm."}],
-  "quiz": [
-   {"id": "q1", "kind": "recall", "outcome": "fin.f2", "q": "Lãi kép khác lãi đơn ở điểm nào?", "options": ["Lãi kép tính lãi cả trên phần lãi đã nhập vào gốc", "Lãi kép luôn có lãi suất cao hơn", "Lãi kép chỉ áp dụng cho khoản vay"], "correct": 0, "explain": "Với lãi kép, tiền lãi nhập vào gốc và tiếp tục sinh lãi ở các kỳ sau."},
-   {"id": "q2", "kind": "apply", "outcome": "fin.f2", "q": "Gửi 10 triệu đồng, lãi kép 6% mỗi năm. Sau 10 năm khoảng bao nhiêu?", "options": ["16 triệu đồng", "Khoảng 17,9 triệu đồng", "60 triệu đồng"], "correct": 1, "explain": "10 × 1,06¹⁰ ≈ 17,9 triệu đồng. Con số 16 triệu là kết quả nếu tính lãi đơn."},
-   {"id": "q3", "kind": "apply", "outcome": "fin.f2", "q": "Lãi tiết kiệm 5% mỗi năm, lạm phát 4% mỗi năm. Sức mua của khoản tiết kiệm thay đổi thế nào?", "options": ["Tăng khoảng 5% mỗi năm", "Tăng khoảng 1% mỗi năm", "Giảm 4% mỗi năm"], "correct": 1, "explain": "Lãi suất thực xấp xỉ bằng lãi suất danh nghĩa trừ lạm phát: 5% − 4% ≈ 1%."}
+  "example": {
+   "intro": "An gửi 50 triệu đồng một lần ở tuổi 25, Bình gửi 50 triệu đồng ở tuổi 35. Giả định lãi kép 6% mỗi năm, không rút, tính đến tuổi 55. Đây là con số minh hoạ, không phải dự báo hay cam kết lợi nhuận.",
+   "steps": [
+    "Dùng công thức FV = PV × (1 + r)ⁿ với r = 0,06.",
+    "An gửi 30 năm: 50 × 1,06³⁰ ≈ 50 × 5,74 ≈ 287 triệu đồng.",
+    "Bình gửi 20 năm: 50 × 1,06²⁰ ≈ 50 × 3,21 ≈ 160 triệu đồng. Bắt đầu muộn 10 năm, kết quả chỉ còn khoảng 56%.",
+    "Tính lạm phát giả định 4% mỗi năm: sức mua của 287 triệu đồng sau 30 năm ≈ 287 ÷ 1,04³⁰ ≈ 287 ÷ 3,24 ≈ 88,5 triệu đồng theo giá hôm nay.",
+    "Kiểm tra bằng quy tắc 72: 6% thì gấp đôi khoảng 12 năm; 30 năm là khoảng 2,5 lần gấp đôi, tức 2^2,5 ≈ 5,7 lần, khớp với 5,74."
+   ]
+  },
+  "diagram": {
+   "type": "formula",
+   "title": "Giá trị tương lai với lãi kép",
+   "expr": "FV = PV × (1 + r)ⁿ",
+   "parts": [
+    "PV: số tiền hôm nay (giá trị hiện tại)",
+    "r: lãi suất mỗi kỳ, dạng thập phân (6% = 0,06)",
+    "n: số kỳ tính lãi",
+    "Chiết khấu: PV = FV ÷ (1 + r)ⁿ"
+   ],
+   "caption": "Quy tắc 72: số năm để tiền gấp đôi ≈ 72 ÷ lãi suất (%)."
+  },
+  "mistakes": [
+   "Đưa 6 thay vì 0,06 vào công thức.",
+   "Tính theo lãi đơn khi tiền lãi thực tế được nhập vào gốc, hoặc ngược lại.",
+   "Chỉ nhìn số tiền danh nghĩa, quên lạm phát làm giảm sức mua.",
+   "Coi lãi suất giả định trong ví dụ là lợi nhuận được đảm bảo."
   ],
-  "explainCheck": {"prompt": "Giải thích lãi kép, giá trị thời gian của tiền và tác động của lạm phát bằng một ví dụ do bạn tự tính.", "rubric": ["Giải thích đúng lãi kép khác lãi đơn thế nào.", "Có ví dụ tự tính bằng công thức FV = PV × (1 + r)ⁿ, kết quả đúng.", "Nêu được tác động của lạm phát lên sức mua (lãi suất thực)."]},
-  "apply": {"prompt": "Chọn một mục tiêu tài chính của bạn (quỹ học tập, mua nhà, nghỉ hưu…). Tự đặt giả định lãi suất và lạm phát, ghi rõ nguồn tham khảo kèm ngày (ví dụ lãi suất tiết kiệm niêm yết của một ngân hàng), rồi tính giá trị tương lai và sức mua tương ứng sau 5, 10 và 20 năm. Đây là bài tập tính toán, không phải lời khuyên đầu tư.", "rubric": ["Ghi rõ mọi giả định (lãi suất, lạm phát, số năm) kèm nguồn và ngày.", "Tính đúng giá trị tương lai và giá trị theo sức mua hôm nay.", "Nhận xét được tác động của thời gian và lạm phát lên kết quả."]},
-  "sources": [{"title": "Principles of Finance", "org": "OpenStax, Rice University", "url": "https://openstax.org/details/books/principles-finance", "type": "secondary", "note": "Đọc thêm: có chương về giá trị thời gian của tiền; bài không trích dẫn trực tiếp."}],
-  "recap": ["Lãi kép: lãi nhập vào gốc và tiếp tục sinh lãi; thời gian là yếu tố mạnh nhất.", "FV = PV × (1 + r)ⁿ; quy tắc 72 ước lượng thời gian gấp đôi.", "Lãi suất thực ≈ lãi suất danh nghĩa − lạm phát; hãy so sức mua, không chỉ số tiền."],
-  "cards": [{"q": "Công thức giá trị tương lai với lãi kép?", "a": "FV = PV × (1 + r)ⁿ."}, {"q": "Quy tắc 72 dùng để làm gì?", "a": "Ước lượng số năm để tiền gấp đôi: 72 ÷ lãi suất (%)."}, {"q": "Lãi suất thực xấp xỉ bằng gì?", "a": "Lãi suất danh nghĩa trừ lạm phát."}],
-  "terms": [{"term": "Lãi kép", "def": "Cách tính lãi trong đó tiền lãi được nhập vào gốc và tiếp tục sinh lãi."}, {"term": "Giá trị hiện tại (PV)", "def": "Giá trị hôm nay của một khoản tiền nhận trong tương lai."}, {"term": "Lãi suất thực", "def": "Lãi suất sau khi trừ tác động của lạm phát."}]
+  "practice": [
+   {
+    "id": "p1",
+    "prompt": "Bạn có 20 triệu đồng, giả định lãi kép 5% mỗi năm. Tính số tiền sau 10 năm. Dùng quy tắc 72 ước lượng sau bao lâu thì số tiền gấp đôi.",
+    "answer": "20 × 1,05¹⁰ ≈ 20 × 1,629 ≈ 32,6 triệu đồng. Quy tắc 72: 72 ÷ 5 ≈ 14,4 năm; tính chính xác khoảng 14,2 năm."
+   }
+  ],
+  "quiz": [
+   {
+    "id": "q1",
+    "kind": "recall",
+    "outcome": "fin.f2",
+    "q": "Lãi kép khác lãi đơn ở điểm nào?",
+    "options": [
+     "Lãi kép tính lãi cả trên phần lãi đã nhập vào gốc",
+     "Lãi kép luôn có lãi suất cao hơn",
+     "Lãi kép chỉ áp dụng cho khoản vay"
+    ],
+    "correct": 0,
+    "explain": "Với lãi kép, tiền lãi nhập vào gốc và tiếp tục sinh lãi ở các kỳ sau."
+   },
+   {
+    "id": "q2",
+    "kind": "apply",
+    "outcome": "fin.f2",
+    "q": "Gửi 10 triệu đồng, lãi kép 6% mỗi năm. Sau 10 năm khoảng bao nhiêu?",
+    "options": [
+     "16 triệu đồng",
+     "Khoảng 17,9 triệu đồng",
+     "60 triệu đồng"
+    ],
+    "correct": 1,
+    "explain": "10 × 1,06¹⁰ ≈ 17,9 triệu đồng. Con số 16 triệu là kết quả nếu tính lãi đơn."
+   },
+   {
+    "id": "q3",
+    "kind": "apply",
+    "outcome": "fin.f2",
+    "q": "Lãi tiết kiệm 5% mỗi năm, lạm phát 4% mỗi năm. Sức mua của khoản tiết kiệm thay đổi thế nào?",
+    "options": [
+     "Tăng khoảng 5% mỗi năm",
+     "Tăng khoảng 1% mỗi năm",
+     "Giảm 4% mỗi năm"
+    ],
+    "correct": 1,
+    "explain": "Lãi suất thực xấp xỉ bằng lãi suất danh nghĩa trừ lạm phát: 5% − 4% ≈ 1%."
+   }
+  ],
+  "explainCheck": {
+   "prompt": "Giải thích lãi kép, giá trị thời gian của tiền và tác động của lạm phát bằng một ví dụ do bạn tự tính.",
+   "rubric": [
+    "Giải thích đúng lãi kép khác lãi đơn thế nào.",
+    "Có ví dụ tự tính bằng công thức FV = PV × (1 + r)ⁿ, kết quả đúng.",
+    "Nêu được tác động của lạm phát lên sức mua (lãi suất thực)."
+   ]
+  },
+  "apply": {
+   "prompt": "Chọn một mục tiêu tài chính của bạn (quỹ học tập, mua nhà, nghỉ hưu…). Tự đặt giả định lãi suất và lạm phát, ghi rõ nguồn tham khảo kèm ngày (ví dụ lãi suất tiết kiệm niêm yết của một ngân hàng), rồi tính giá trị tương lai và sức mua tương ứng sau 5, 10 và 20 năm. Đây là bài tập tính toán, không phải lời khuyên đầu tư.",
+   "rubric": [
+    "Ghi rõ mọi giả định (lãi suất, lạm phát, số năm) kèm nguồn và ngày.",
+    "Tính đúng giá trị tương lai và giá trị theo sức mua hôm nay.",
+    "Nhận xét được tác động của thời gian và lạm phát lên kết quả."
+   ]
+  },
+  "sources": [
+   {
+    "title": "Principles of Finance",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/details/books/principles-finance",
+    "type": "secondary",
+    "note": "Đọc thêm: có chương về giá trị thời gian của tiền; bài không trích dẫn trực tiếp."
+   }
+  ],
+  "recap": [
+   "Lãi kép: lãi nhập vào gốc và tiếp tục sinh lãi; thời gian là yếu tố mạnh nhất.",
+   "FV = PV × (1 + r)ⁿ; quy tắc 72 ước lượng thời gian gấp đôi.",
+   "Lãi suất thực ≈ lãi suất danh nghĩa − lạm phát; hãy so sức mua, không chỉ số tiền."
+  ],
+  "cards": [
+   {
+    "q": "Công thức giá trị tương lai với lãi kép?",
+    "a": "FV = PV × (1 + r)ⁿ."
+   },
+   {
+    "q": "Quy tắc 72 dùng để làm gì?",
+    "a": "Ước lượng số năm để tiền gấp đôi: 72 ÷ lãi suất (%)."
+   },
+   {
+    "q": "Lãi suất thực xấp xỉ bằng gì?",
+    "a": "Lãi suất danh nghĩa trừ lạm phát."
+   }
+  ],
+  "terms": [
+   {
+    "term": "Lãi kép",
+    "def": "Cách tính lãi trong đó tiền lãi được nhập vào gốc và tiếp tục sinh lãi."
+   },
+   {
+    "term": "Giá trị hiện tại (PV)",
+    "def": "Giá trị hôm nay của một khoản tiền nhận trong tương lai."
+   },
+   {
+    "term": "Lãi suất thực",
+    "def": "Lãi suất sau khi trừ tác động của lạm phát."
+   }
+  ]
  },
  {
-  "id": "lead-f1-01", "academy": "leadership", "branch": "lead-goals", "outcomes": ["lead.f2"], "minutes": 15, "prereqLessons": ["life-1"],
+  "id": "lead-f1-01",
+  "academy": "leadership",
+  "branch": "lead-goals",
+  "outcomes": [
+   "lead.f2"
+  ],
+  "minutes": 15,
+  "prereqLessons": [
+   "life-1"
+  ],
   "title": "Viết mục tiêu đo được",
   "summary": "Từ mong muốn mơ hồ tới việc cụ thể cho tuần này.",
   "why": "Mục tiêu mơ hồ khó bắt đầu và không biết khi nào xong. Mục tiêu đo được cho bạn biết hôm nay cần làm gì, tuần này tiến tới đâu và lúc nào nên điều chỉnh. Đây là nền tảng để tự quản lý bản thân, và sau này để giao việc rõ ràng cho người khác.",
-  "objectives": ["Viết lại một mục tiêu mơ hồ thành mục tiêu có kết quả đo được, hạn chót và tiêu chí hoàn thành.", "Chia mục tiêu thành việc cụ thể làm được trong tuần này và đặt lịch xem lại."],
-  "prereq": ["Nên học trước bài \"Thành công có ý nghĩa gì?\" để mục tiêu gắn với điều bạn coi trọng."],
+  "objectives": [
+   "Viết lại một mục tiêu mơ hồ thành mục tiêu có kết quả đo được, hạn chót và tiêu chí hoàn thành.",
+   "Chia mục tiêu thành việc cụ thể làm được trong tuần này và đặt lịch xem lại."
+  ],
+  "prereq": [
+   "Nên học trước bài \"Thành công có ý nghĩa gì?\" để mục tiêu gắn với điều bạn coi trọng."
+  ],
   "explain": [
-   {"title": "Trực giác: từ \"muốn khoẻ hơn\" tới \"chạy được 5 km\"", "body": ["\"Muốn khoẻ hơn\" là một mong muốn. \"Chạy liên tục được 5 km trong 10 tuần tới, tập 3 buổi mỗi tuần\" là một mục tiêu: có con số, có hạn, và bạn biết chính xác lúc nào đã đạt.", "Một mục tiêu tốt trả lời được bốn câu hỏi: đạt được gì, đo bằng gì, đến khi nào, và việc đầu tiên là gì."]},
-   {"title": "Bản chất: kết quả, hành động và vòng xem lại", "body": ["Mục tiêu kết quả (chạy được 5 km) phụ thuộc cả những yếu tố ngoài tầm tay. Mục tiêu hành động (tập 3 buổi mỗi tuần) thì bạn tự quyết. Kết hợp cả hai: kết quả cho biết đích đến, hành động cho biết việc hôm nay.", "Khung SMART (cụ thể, đo được, khả thi, liên quan, có thời hạn) là một danh sách kiểm tra phổ biến. Chia nhỏ theo tầng: mục tiêu, mốc theo tháng, việc tuần này; việc đầu tiên nên đủ nhỏ để làm ngay trong hôm nay.", "Xem lại mỗi tuần: so tiến độ thật với mốc, tìm nguyên nhân khi chậm và điều chỉnh kế hoạch, thay vì bỏ mục tiêu sau một tuần không đạt. Giữ số mục tiêu ít, khoảng 1 đến 3 cùng lúc, để không dàn trải sức."]}
+   {
+    "title": "Trực giác: từ \"muốn khoẻ hơn\" tới \"chạy được 5 km\"",
+    "body": [
+     "\"Muốn khoẻ hơn\" là một mong muốn. \"Chạy liên tục được 5 km trong 10 tuần tới, tập 3 buổi mỗi tuần\" là một mục tiêu: có con số, có hạn, và bạn biết chính xác lúc nào đã đạt.",
+     "Một mục tiêu tốt trả lời được bốn câu hỏi: đạt được gì, đo bằng gì, đến khi nào, và việc đầu tiên là gì."
+    ]
+   },
+   {
+    "title": "Bản chất: kết quả, hành động và vòng xem lại",
+    "body": [
+     "Mục tiêu kết quả (chạy được 5 km) phụ thuộc cả những yếu tố ngoài tầm tay. Mục tiêu hành động (tập 3 buổi mỗi tuần) thì bạn tự quyết. Kết hợp cả hai: kết quả cho biết đích đến, hành động cho biết việc hôm nay.",
+     "Khung SMART (cụ thể, đo được, khả thi, liên quan, có thời hạn) là một danh sách kiểm tra phổ biến. Chia nhỏ theo tầng: mục tiêu, mốc theo tháng, việc tuần này; việc đầu tiên nên đủ nhỏ để làm ngay trong hôm nay.",
+     "Xem lại mỗi tuần: so tiến độ thật với mốc, tìm nguyên nhân khi chậm và điều chỉnh kế hoạch, thay vì bỏ mục tiêu sau một tuần không đạt. Giữ số mục tiêu ít, khoảng 1 đến 3 cùng lúc, để không dàn trải sức."
+    ]
+   }
   ],
   "simple": "Mục tiêu tốt có con số, có hạn và có việc cụ thể cho tuần này; mỗi tuần nhìn lại một lần để chỉnh kế hoạch.",
-  "example": {"intro": "Mong muốn ban đầu: \"Có thêm thu nhập.\"", "steps": ["Làm rõ kết quả: kiếm thêm 3.000.000đ mỗi tháng từ nhận thiết kế ảnh cho cửa hàng nhỏ.", "Đặt hạn và tiêu chí hoàn thành: trong 3 tháng tới, có 2 tháng liên tiếp nhận được từ 3.000.000đ trở lên.", "Thêm mục tiêu hành động: mỗi tuần gửi lời giới thiệu dịch vụ tới 5 cửa hàng và làm thêm 1 mẫu thiết kế cho hồ sơ.", "Việc tuần này: thứ Hai lập danh sách 15 cửa hàng, thứ Tư làm 1 mẫu thiết kế, thứ Sáu gửi 5 lời giới thiệu.", "Xem lại cuối tuần: đã gửi 5 lời giới thiệu, chưa ai trả lời. Tuần sau sửa lời giới thiệu, thêm mẫu thiết kế đúng ngành của cửa hàng; giữ nguyên mục tiêu."]},
-  "diagram": {"type": "cycle", "title": "Vòng thực hiện mục tiêu mỗi tuần", "items": ["Viết mục tiêu đo được", "Chia thành việc tuần này", "Làm và ghi lại", "Xem lại cuối tuần", "Điều chỉnh kế hoạch"], "caption": "Giữ mục tiêu, thay đổi cách làm khi bằng chứng cho thấy cách cũ chưa hiệu quả."},
-  "mistakes": ["Đặt mục tiêu không có con số hoặc không có hạn, nên không biết khi nào xong.", "Đặt quá nhiều mục tiêu cùng lúc.", "Chỉ có mục tiêu kết quả, không có việc cụ thể cho tuần này.", "Bỏ mục tiêu sau một tuần không đạt thay vì điều chỉnh kế hoạch."],
-  "practice": [{"id": "p1", "prompt": "Viết lại mong muốn \"Đọc sách nhiều hơn\" thành mục tiêu đo được, có hạn, có tiêu chí hoàn thành, kèm 3 việc cho tuần này.", "answer": "Mẫu: \"Đọc xong 6 cuốn sách về tài chính cá nhân và kinh doanh trong 6 tháng tới; mỗi cuốn viết 5 ý chính.\" Việc tuần này: chọn danh sách 6 cuốn; đọc 20 trang vào tối thứ Hai, thứ Tư, thứ Sáu; viết 5 ý chính sau khi đọc xong 50 trang đầu."}],
-  "quiz": [
-   {"id": "q1", "kind": "recall", "outcome": "lead.f2", "q": "Mục tiêu nào đo được và có hạn?", "options": ["Sống lành mạnh hơn", "Đi bộ 8.000 bước mỗi ngày, ít nhất 5 ngày mỗi tuần, trong 8 tuần tới", "Cố gắng tập thể dục khi rảnh"], "correct": 1, "explain": "Chỉ phương án này có con số, tần suất và thời hạn rõ ràng."},
-   {"id": "q2", "kind": "apply", "outcome": "lead.f2", "q": "Sau 2 tuần, bạn chỉ làm được một nửa số việc đã định. Cách phản ứng nào tốt nhất?", "options": ["Bỏ mục tiêu vì không hợp với mình", "Xem lại nguyên nhân, điều chỉnh khối lượng hoặc cách làm, giữ mục tiêu nếu nó vẫn quan trọng", "Tăng gấp đôi khối lượng tuần sau để bù"], "correct": 1, "explain": "Vòng xem lại dùng bằng chứng để chỉnh kế hoạch; tăng gấp đôi thường dẫn tới hụt tiếp."},
-   {"id": "q3", "kind": "recall", "outcome": "lead.f2", "q": "Vì sao nên có mục tiêu hành động bên cạnh mục tiêu kết quả?", "options": ["Vì kết quả còn phụ thuộc yếu tố ngoài tầm kiểm soát, còn hành động thì bạn tự quyết", "Vì mục tiêu kết quả không quan trọng", "Vì hành động luôn dễ hơn kết quả"], "correct": 0, "explain": "Mục tiêu hành động cho bạn việc cụ thể mỗi ngày, kể cả khi kết quả chưa tới."}
+  "example": {
+   "intro": "Mong muốn ban đầu: \"Có thêm thu nhập.\"",
+   "steps": [
+    "Làm rõ kết quả: kiếm thêm 3.000.000đ mỗi tháng từ nhận thiết kế ảnh cho cửa hàng nhỏ.",
+    "Đặt hạn và tiêu chí hoàn thành: trong 3 tháng tới, có 2 tháng liên tiếp nhận được từ 3.000.000đ trở lên.",
+    "Thêm mục tiêu hành động: mỗi tuần gửi lời giới thiệu dịch vụ tới 5 cửa hàng và làm thêm 1 mẫu thiết kế cho hồ sơ.",
+    "Việc tuần này: thứ Hai lập danh sách 15 cửa hàng, thứ Tư làm 1 mẫu thiết kế, thứ Sáu gửi 5 lời giới thiệu.",
+    "Xem lại cuối tuần: đã gửi 5 lời giới thiệu, chưa ai trả lời. Tuần sau sửa lời giới thiệu, thêm mẫu thiết kế đúng ngành của cửa hàng; giữ nguyên mục tiêu."
+   ]
+  },
+  "diagram": {
+   "type": "cycle",
+   "title": "Vòng thực hiện mục tiêu mỗi tuần",
+   "items": [
+    "Viết mục tiêu đo được",
+    "Chia thành việc tuần này",
+    "Làm và ghi lại",
+    "Xem lại cuối tuần",
+    "Điều chỉnh kế hoạch"
+   ],
+   "caption": "Giữ mục tiêu, thay đổi cách làm khi bằng chứng cho thấy cách cũ chưa hiệu quả."
+  },
+  "mistakes": [
+   "Đặt mục tiêu không có con số hoặc không có hạn, nên không biết khi nào xong.",
+   "Đặt quá nhiều mục tiêu cùng lúc.",
+   "Chỉ có mục tiêu kết quả, không có việc cụ thể cho tuần này.",
+   "Bỏ mục tiêu sau một tuần không đạt thay vì điều chỉnh kế hoạch."
   ],
-  "explainCheck": {"prompt": "Giải thích sự khác nhau giữa mong muốn, mục tiêu kết quả và mục tiêu hành động, kèm một ví dụ của chính bạn.", "rubric": ["Phân biệt đúng ba khái niệm.", "Ví dụ có con số, hạn chót và tiêu chí hoàn thành.", "Nêu được vai trò của việc xem lại mỗi tuần."]},
-  "apply": {"prompt": "Chọn một mục tiêu thật trong 3 tháng tới. Viết mục tiêu đo được, hạn chót và tiêu chí hoàn thành; liệt kê việc tuần này kèm ngày làm và đặt lịch xem lại cuối tuần. Sau 1 tuần, ghi lại đã làm được gì và điều chỉnh gì.", "rubric": ["Mục tiêu có con số, hạn chót và tiêu chí hoàn thành rõ ràng.", "Có ít nhất 3 việc cụ thể cho tuần này, mỗi việc có ngày làm.", "Có ghi chép xem lại sau 1 tuần và một điều chỉnh có lý do."]},
-  "sources": [{"title": "Organizational Behavior", "org": "OpenStax, Rice University", "url": "https://openstax.org/details/books/organizational-behavior", "type": "secondary", "note": "Đọc thêm: có phần về động lực làm việc và đặt mục tiêu; bài không trích dẫn trực tiếp."}],
-  "recap": ["Mục tiêu tốt có con số, hạn chót, tiêu chí hoàn thành và việc đầu tiên.", "Kết hợp mục tiêu kết quả (đích đến) với mục tiêu hành động (việc bạn tự quyết).", "Xem lại mỗi tuần: chỉnh kế hoạch theo bằng chứng, giữ ít mục tiêu cùng lúc."],
-  "cards": [{"q": "Bốn câu hỏi một mục tiêu tốt phải trả lời?", "a": "Đạt được gì, đo bằng gì, đến khi nào, việc đầu tiên là gì."}, {"q": "Mục tiêu kết quả khác mục tiêu hành động thế nào?", "a": "Kết quả là đích đến, còn phụ thuộc yếu tố bên ngoài; hành động là việc bạn tự quyết làm."}, {"q": "Làm gì khi một tuần không đạt kế hoạch?", "a": "Xem lại nguyên nhân và điều chỉnh cách làm, không bỏ mục tiêu ngay."}],
-  "terms": [{"term": "Tiêu chí hoàn thành", "def": "Điều kiện cụ thể cho biết mục tiêu đã đạt."}, {"term": "Mục tiêu hành động", "def": "Việc làm đều đặn bạn tự kiểm soát, giúp tiến tới kết quả."}, {"term": "SMART", "def": "Danh sách kiểm tra mục tiêu: cụ thể, đo được, khả thi, liên quan, có thời hạn."}]
+  "practice": [
+   {
+    "id": "p1",
+    "prompt": "Viết lại mong muốn \"Đọc sách nhiều hơn\" thành mục tiêu đo được, có hạn, có tiêu chí hoàn thành, kèm 3 việc cho tuần này.",
+    "answer": "Mẫu: \"Đọc xong 6 cuốn sách về tài chính cá nhân và kinh doanh trong 6 tháng tới; mỗi cuốn viết 5 ý chính.\" Việc tuần này: chọn danh sách 6 cuốn; đọc 20 trang vào tối thứ Hai, thứ Tư, thứ Sáu; viết 5 ý chính sau khi đọc xong 50 trang đầu."
+   }
+  ],
+  "quiz": [
+   {
+    "id": "q1",
+    "kind": "recall",
+    "outcome": "lead.f2",
+    "q": "Mục tiêu nào đo được và có hạn?",
+    "options": [
+     "Sống lành mạnh hơn",
+     "Đi bộ 8.000 bước mỗi ngày, ít nhất 5 ngày mỗi tuần, trong 8 tuần tới",
+     "Cố gắng tập thể dục khi rảnh"
+    ],
+    "correct": 1,
+    "explain": "Chỉ phương án này có con số, tần suất và thời hạn rõ ràng."
+   },
+   {
+    "id": "q2",
+    "kind": "apply",
+    "outcome": "lead.f2",
+    "q": "Sau 2 tuần, bạn chỉ làm được một nửa số việc đã định. Cách phản ứng nào tốt nhất?",
+    "options": [
+     "Bỏ mục tiêu vì không hợp với mình",
+     "Xem lại nguyên nhân, điều chỉnh khối lượng hoặc cách làm, giữ mục tiêu nếu nó vẫn quan trọng",
+     "Tăng gấp đôi khối lượng tuần sau để bù"
+    ],
+    "correct": 1,
+    "explain": "Vòng xem lại dùng bằng chứng để chỉnh kế hoạch; tăng gấp đôi thường dẫn tới hụt tiếp."
+   },
+   {
+    "id": "q3",
+    "kind": "recall",
+    "outcome": "lead.f2",
+    "q": "Vì sao nên có mục tiêu hành động bên cạnh mục tiêu kết quả?",
+    "options": [
+     "Vì kết quả còn phụ thuộc yếu tố ngoài tầm kiểm soát, còn hành động thì bạn tự quyết",
+     "Vì mục tiêu kết quả không quan trọng",
+     "Vì hành động luôn dễ hơn kết quả"
+    ],
+    "correct": 0,
+    "explain": "Mục tiêu hành động cho bạn việc cụ thể mỗi ngày, kể cả khi kết quả chưa tới."
+   }
+  ],
+  "explainCheck": {
+   "prompt": "Giải thích sự khác nhau giữa mong muốn, mục tiêu kết quả và mục tiêu hành động, kèm một ví dụ của chính bạn.",
+   "rubric": [
+    "Phân biệt đúng ba khái niệm.",
+    "Ví dụ có con số, hạn chót và tiêu chí hoàn thành.",
+    "Nêu được vai trò của việc xem lại mỗi tuần."
+   ]
+  },
+  "apply": {
+   "prompt": "Chọn một mục tiêu thật trong 3 tháng tới. Viết mục tiêu đo được, hạn chót và tiêu chí hoàn thành; liệt kê việc tuần này kèm ngày làm và đặt lịch xem lại cuối tuần. Sau 1 tuần, ghi lại đã làm được gì và điều chỉnh gì.",
+   "rubric": [
+    "Mục tiêu có con số, hạn chót và tiêu chí hoàn thành rõ ràng.",
+    "Có ít nhất 3 việc cụ thể cho tuần này, mỗi việc có ngày làm.",
+    "Có ghi chép xem lại sau 1 tuần và một điều chỉnh có lý do."
+   ]
+  },
+  "sources": [
+   {
+    "title": "Organizational Behavior",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/details/books/organizational-behavior",
+    "type": "secondary",
+    "note": "Đọc thêm: có phần về động lực làm việc và đặt mục tiêu; bài không trích dẫn trực tiếp."
+   }
+  ],
+  "recap": [
+   "Mục tiêu tốt có con số, hạn chót, tiêu chí hoàn thành và việc đầu tiên.",
+   "Kết hợp mục tiêu kết quả (đích đến) với mục tiêu hành động (việc bạn tự quyết).",
+   "Xem lại mỗi tuần: chỉnh kế hoạch theo bằng chứng, giữ ít mục tiêu cùng lúc."
+  ],
+  "cards": [
+   {
+    "q": "Bốn câu hỏi một mục tiêu tốt phải trả lời?",
+    "a": "Đạt được gì, đo bằng gì, đến khi nào, việc đầu tiên là gì."
+   },
+   {
+    "q": "Mục tiêu kết quả khác mục tiêu hành động thế nào?",
+    "a": "Kết quả là đích đến, còn phụ thuộc yếu tố bên ngoài; hành động là việc bạn tự quyết làm."
+   },
+   {
+    "q": "Làm gì khi một tuần không đạt kế hoạch?",
+    "a": "Xem lại nguyên nhân và điều chỉnh cách làm, không bỏ mục tiêu ngay."
+   }
+  ],
+  "terms": [
+   {
+    "term": "Tiêu chí hoàn thành",
+    "def": "Điều kiện cụ thể cho biết mục tiêu đã đạt."
+   },
+   {
+    "term": "Mục tiêu hành động",
+    "def": "Việc làm đều đặn bạn tự kiểm soát, giúp tiến tới kết quả."
+   },
+   {
+    "term": "SMART",
+    "def": "Danh sách kiểm tra mục tiêu: cụ thể, đo được, khả thi, liên quan, có thời hạn."
+   }
+  ]
  },
  {
-  "id": "ct-f2-01", "academy": "critical-thinking", "branch": "ct-logic", "outcomes": ["ct.f1"], "minutes": 18, "prereqLessons": ["thinking-1"],
+  "id": "ct-f2-01",
+  "academy": "critical-thinking",
+  "branch": "ct-logic",
+  "outcomes": [
+   "ct.f1"
+  ],
+  "minutes": 18,
+  "prereqLessons": [
+   "thinking-1"
+  ],
   "title": "Tiền đề, kết luận và giả định ngầm",
   "summary": "Tách một lập luận thành từng phần để xem nó có đứng vững không.",
   "why": "Mỗi ngày bạn gặp rất nhiều lập luận: quảng cáo, bài đăng, cuộc họp, lời khuyên của người quen. Tách được lập luận thành tiền đề và kết luận giúp bạn thấy chính xác mình đang được yêu cầu tin điều gì, dựa trên cơ sở nào, và chỗ nào còn thiếu.",
-  "objectives": ["Xác định tiền đề và kết luận của một lập luận, kể cả khi chúng không theo thứ tự.", "Chỉ ra giả định ngầm mà lập luận cần để đúng.", "Phân biệt lập luận chặt về cấu trúc với lập luận có tiền đề đúng."],
-  "prereq": ["Nên học trước bài \"Biết mình chưa biết gì\"."],
+  "objectives": [
+   "Xác định tiền đề và kết luận của một lập luận, kể cả khi chúng không theo thứ tự.",
+   "Chỉ ra giả định ngầm mà lập luận cần để đúng.",
+   "Phân biệt lập luận chặt về cấu trúc với lập luận có tiền đề đúng."
+  ],
+  "prereq": [
+   "Nên học trước bài \"Biết mình chưa biết gì\"."
+  ],
   "explain": [
-   {"title": "Trực giác: kết luận cộng với lý do", "body": ["Một lập luận gồm kết luận (điều người nói muốn bạn tin hoặc làm) và tiền đề (lý do đưa ra để ủng hộ kết luận). Từ thường đứng trước kết luận: \"vì vậy\", \"do đó\", \"nên\"; từ thường đứng trước tiền đề: \"vì\", \"bởi\", \"do\", \"cho thấy\".", "Kết luận không phải lúc nào cũng ở cuối. Câu \"Bạn nên mua bảo hiểm sức khoẻ, vì chi phí nằm viện rất cao\" đặt kết luận lên đầu và tiền đề ở sau."]},
-   {"title": "Bản chất: giả định ngầm, cấu trúc và tiền đề đúng", "body": ["Giữa tiền đề và kết luận thường có một khoảng trống được lấp bằng giả định ngầm: điều người nói không viết ra nhưng phải đúng thì kết luận mới đứng được. \"Quán này đông khách, vậy đồ ăn chắc ngon\" ngầm giả định rằng khách đông là vì đồ ăn ngon, không phải vì giá rẻ hay vị trí thuận tiện.", "Kiểm tra lập luận bằng hai câu hỏi tách biệt. Một: nếu các tiền đề đều đúng, kết luận có nhất thiết hoặc rất có khả năng đúng không (cấu trúc)? Hai: các tiền đề có thật sự đúng không (bằng chứng)? Một lập luận có thể chặt về cấu trúc mà tiền đề sai, hoặc tiền đề đúng mà kết luận không theo sau.", "Cách tìm giả định ngầm: viết thêm câu còn thiếu để đi được từ tiền đề tới kết luận, rồi hỏi câu đó có đúng không."]}
+   {
+    "title": "Trực giác: kết luận cộng với lý do",
+    "body": [
+     "Một lập luận gồm kết luận (điều người nói muốn bạn tin hoặc làm) và tiền đề (lý do đưa ra để ủng hộ kết luận). Từ thường đứng trước kết luận: \"vì vậy\", \"do đó\", \"nên\"; từ thường đứng trước tiền đề: \"vì\", \"bởi\", \"do\", \"cho thấy\".",
+     "Kết luận không phải lúc nào cũng ở cuối. Câu \"Bạn nên mua bảo hiểm sức khoẻ, vì chi phí nằm viện rất cao\" đặt kết luận lên đầu và tiền đề ở sau."
+    ]
+   },
+   {
+    "title": "Bản chất: giả định ngầm, cấu trúc và tiền đề đúng",
+    "body": [
+     "Giữa tiền đề và kết luận thường có một khoảng trống được lấp bằng giả định ngầm: điều người nói không viết ra nhưng phải đúng thì kết luận mới đứng được. \"Quán này đông khách, vậy đồ ăn chắc ngon\" ngầm giả định rằng khách đông là vì đồ ăn ngon, không phải vì giá rẻ hay vị trí thuận tiện.",
+     "Kiểm tra lập luận bằng hai câu hỏi tách biệt. Một: nếu các tiền đề đều đúng, kết luận có nhất thiết hoặc rất có khả năng đúng không (cấu trúc)? Hai: các tiền đề có thật sự đúng không (bằng chứng)? Một lập luận có thể chặt về cấu trúc mà tiền đề sai, hoặc tiền đề đúng mà kết luận không theo sau.",
+     "Cách tìm giả định ngầm: viết thêm câu còn thiếu để đi được từ tiền đề tới kết luận, rồi hỏi câu đó có đúng không."
+    ]
+   }
   ],
   "simple": "Tìm điều người ta muốn bạn tin (kết luận), lý do họ đưa ra (tiền đề), rồi viết ra câu họ chưa nói nhưng cần đúng (giả định ngầm).",
-  "example": {"intro": "Lập luận: \"Doanh số tháng này giảm 20%. Đội bán hàng mới vào làm từ đầu tháng. Vậy đội mới làm việc kém.\"", "steps": ["Kết luận: đội bán hàng mới làm việc kém.", "Tiền đề: (1) doanh số tháng này giảm 20%; (2) đội mới vào làm từ đầu tháng.", "Giả định ngầm: doanh số giảm là do đội bán hàng, không do mùa vụ, giá bán, đối thủ hay hàng hết kho.", "Kiểm tra: tiền đề có thể đúng, nhưng giả định ngầm chưa được chứng minh. Cần so với cùng kỳ năm trước, xét các yếu tố khác và xem chỉ số riêng của đội như số khách được liên hệ, tỉ lệ chốt đơn.", "Viết lại thận trọng: \"Doanh số giảm 20% trong tháng đội mới vào làm; cần kiểm tra các nguyên nhân khác trước khi kết luận về hiệu quả của đội.\""]},
-  "diagram": {"type": "stack", "title": "Cấu trúc một lập luận", "items": ["Tiền đề 1: lý do hoặc dữ kiện", "Tiền đề 2: lý do hoặc dữ kiện", "Giả định ngầm: câu không nói ra nhưng phải đúng", "Kết luận: điều muốn bạn tin hoặc làm"], "caption": "Kiểm tra hai việc: tiền đề có đúng không, và kết luận có thật sự theo sau không."},
-  "mistakes": ["Nhầm một tiền đề nổi bật với kết luận.", "Bác bỏ cả lập luận chỉ vì không thích kết luận, không chỉ ra tiền đề hay giả định nào yếu.", "Không viết giả định ngầm ra, nên không thấy chỗ yếu nằm ngay ở đó.", "Cho rằng tiền đề đúng thì kết luận chắc chắn đúng."],
-  "practice": [{"id": "p1", "prompt": "Phân tích: \"Học sinh ngày nay dùng điện thoại nhiều hơn trước. Điểm đọc hiểu năm nay thấp hơn năm ngoái. Vì vậy điện thoại làm học sinh đọc kém đi.\" Chỉ ra kết luận, tiền đề và ít nhất 2 giả định ngầm.", "answer": "Kết luận: điện thoại làm học sinh đọc kém đi. Tiền đề: học sinh dùng điện thoại nhiều hơn; điểm đọc hiểu năm nay thấp hơn. Giả định ngầm: (1) những học sinh có điểm thấp hơn chính là những người dùng điện thoại nhiều hơn; (2) bài kiểm tra hai năm có độ khó tương đương; (3) không có nguyên nhân nào khác như thay đổi chương trình hay thời gian nghỉ học giải thích việc giảm điểm."}],
+  "example": {
+   "intro": "Lập luận: \"Doanh số tháng này giảm 20%. Đội bán hàng mới vào làm từ đầu tháng. Vậy đội mới làm việc kém.\"",
+   "steps": [
+    "Kết luận: đội bán hàng mới làm việc kém.",
+    "Tiền đề: (1) doanh số tháng này giảm 20%; (2) đội mới vào làm từ đầu tháng.",
+    "Giả định ngầm: doanh số giảm là do đội bán hàng, không do mùa vụ, giá bán, đối thủ hay hàng hết kho.",
+    "Kiểm tra: tiền đề có thể đúng, nhưng giả định ngầm chưa được chứng minh. Cần so với cùng kỳ năm trước, xét các yếu tố khác và xem chỉ số riêng của đội như số khách được liên hệ, tỉ lệ chốt đơn.",
+    "Viết lại thận trọng: \"Doanh số giảm 20% trong tháng đội mới vào làm; cần kiểm tra các nguyên nhân khác trước khi kết luận về hiệu quả của đội.\""
+   ]
+  },
+  "diagram": {
+   "type": "stack",
+   "title": "Cấu trúc một lập luận",
+   "items": [
+    "Tiền đề 1: lý do hoặc dữ kiện",
+    "Tiền đề 2: lý do hoặc dữ kiện",
+    "Giả định ngầm: câu không nói ra nhưng phải đúng",
+    "Kết luận: điều muốn bạn tin hoặc làm"
+   ],
+   "caption": "Kiểm tra hai việc: tiền đề có đúng không, và kết luận có thật sự theo sau không."
+  },
+  "mistakes": [
+   "Nhầm một tiền đề nổi bật với kết luận.",
+   "Bác bỏ cả lập luận chỉ vì không thích kết luận, không chỉ ra tiền đề hay giả định nào yếu.",
+   "Không viết giả định ngầm ra, nên không thấy chỗ yếu nằm ngay ở đó.",
+   "Cho rằng tiền đề đúng thì kết luận chắc chắn đúng."
+  ],
+  "practice": [
+   {
+    "id": "p1",
+    "prompt": "Phân tích: \"Học sinh ngày nay dùng điện thoại nhiều hơn trước. Điểm đọc hiểu năm nay thấp hơn năm ngoái. Vì vậy điện thoại làm học sinh đọc kém đi.\" Chỉ ra kết luận, tiền đề và ít nhất 2 giả định ngầm.",
+    "answer": "Kết luận: điện thoại làm học sinh đọc kém đi. Tiền đề: học sinh dùng điện thoại nhiều hơn; điểm đọc hiểu năm nay thấp hơn. Giả định ngầm: (1) những học sinh có điểm thấp hơn chính là những người dùng điện thoại nhiều hơn; (2) bài kiểm tra hai năm có độ khó tương đương; (3) không có nguyên nhân nào khác như thay đổi chương trình hay thời gian nghỉ học giải thích việc giảm điểm."
+   }
+  ],
   "quiz": [
-   {"id": "q1", "kind": "recall", "outcome": "ct.f1", "q": "Trong câu \"Bạn nên ngủ trước 11 giờ, vì ngủ đủ giúp tập trung tốt hơn\", kết luận là gì?", "options": ["Ngủ đủ giúp tập trung tốt hơn", "Bạn nên ngủ trước 11 giờ", "Tập trung tốt là quan trọng"], "correct": 1, "explain": "Từ \"vì\" đứng trước tiền đề; kết luận là điều được khuyên: ngủ trước 11 giờ."},
-   {"id": "q2", "kind": "apply", "outcome": "ct.f1", "q": "\"Sản phẩm này được nhiều người nổi tiếng dùng, nên chắc chắn chất lượng tốt.\" Giả định ngầm là gì?", "options": ["Người nổi tiếng chọn sản phẩm vì chất lượng, không vì được trả tiền quảng cáo", "Sản phẩm có giá cao", "Người nổi tiếng có nhiều người theo dõi"], "correct": 0, "explain": "Kết luận chỉ đứng được nếu việc người nổi tiếng dùng phản ánh chất lượng; điều này chưa được chứng minh."},
-   {"id": "q3", "kind": "apply", "outcome": "ct.f1", "q": "\"Mọi loài chim đều biết bay. Chim cánh cụt là chim. Vậy chim cánh cụt biết bay.\" Nhận xét nào đúng?", "options": ["Cấu trúc chặt nhưng tiền đề thứ nhất sai, nên kết luận sai", "Cấu trúc sai nhưng các tiền đề đều đúng", "Lập luận hoàn toàn đúng"], "correct": 0, "explain": "Nếu cả hai tiền đề đúng thì kết luận phải đúng, nên cấu trúc chặt. Nhưng không phải loài chim nào cũng biết bay, nên tiền đề thứ nhất sai."}
+   {
+    "id": "q1",
+    "kind": "recall",
+    "outcome": "ct.f1",
+    "q": "Trong câu \"Bạn nên ngủ trước 11 giờ, vì ngủ đủ giúp tập trung tốt hơn\", kết luận là gì?",
+    "options": [
+     "Ngủ đủ giúp tập trung tốt hơn",
+     "Bạn nên ngủ trước 11 giờ",
+     "Tập trung tốt là quan trọng"
+    ],
+    "correct": 1,
+    "explain": "Từ \"vì\" đứng trước tiền đề; kết luận là điều được khuyên: ngủ trước 11 giờ."
+   },
+   {
+    "id": "q2",
+    "kind": "apply",
+    "outcome": "ct.f1",
+    "q": "\"Sản phẩm này được nhiều người nổi tiếng dùng, nên chắc chắn chất lượng tốt.\" Giả định ngầm là gì?",
+    "options": [
+     "Người nổi tiếng chọn sản phẩm vì chất lượng, không vì được trả tiền quảng cáo",
+     "Sản phẩm có giá cao",
+     "Người nổi tiếng có nhiều người theo dõi"
+    ],
+    "correct": 0,
+    "explain": "Kết luận chỉ đứng được nếu việc người nổi tiếng dùng phản ánh chất lượng; điều này chưa được chứng minh."
+   },
+   {
+    "id": "q3",
+    "kind": "apply",
+    "outcome": "ct.f1",
+    "q": "\"Mọi loài chim đều biết bay. Chim cánh cụt là chim. Vậy chim cánh cụt biết bay.\" Nhận xét nào đúng?",
+    "options": [
+     "Cấu trúc chặt nhưng tiền đề thứ nhất sai, nên kết luận sai",
+     "Cấu trúc sai nhưng các tiền đề đều đúng",
+     "Lập luận hoàn toàn đúng"
+    ],
+    "correct": 0,
+    "explain": "Nếu cả hai tiền đề đúng thì kết luận phải đúng, nên cấu trúc chặt. Nhưng không phải loài chim nào cũng biết bay, nên tiền đề thứ nhất sai."
+   }
   ],
-  "explainCheck": {"prompt": "Giải thích cách bạn tách một lập luận thành tiền đề, kết luận và giả định ngầm, và vì sao phải kiểm tra riêng cấu trúc và tính đúng của tiền đề.", "rubric": ["Định nghĩa đúng tiền đề, kết luận và giả định ngầm.", "Phân biệt được kiểm tra cấu trúc với kiểm tra tiền đề.", "Có ví dụ của riêng bạn, chỉ ra được một giả định ngầm."]},
-  "apply": {"prompt": "Chọn một bài báo ý kiến, một bài đăng hoặc một đề xuất trong công việc của bạn. Viết lại lập luận chính thành các tiền đề đánh số, giả định ngầm và kết luận. Đánh giá tiền đề nào có bằng chứng, giả định nào yếu nhất, rồi viết một phiên bản kết luận thận trọng hơn.", "rubric": ["Có nguồn thật (tên, ngày) và lập luận được viết lại đúng cấu trúc.", "Chỉ ra ít nhất 2 giả định ngầm và giả định yếu nhất.", "Kết luận viết lại tương xứng với bằng chứng."]},
+  "explainCheck": {
+   "prompt": "Giải thích cách bạn tách một lập luận thành tiền đề, kết luận và giả định ngầm, và vì sao phải kiểm tra riêng cấu trúc và tính đúng của tiền đề.",
+   "rubric": [
+    "Định nghĩa đúng tiền đề, kết luận và giả định ngầm.",
+    "Phân biệt được kiểm tra cấu trúc với kiểm tra tiền đề.",
+    "Có ví dụ của riêng bạn, chỉ ra được một giả định ngầm."
+   ]
+  },
+  "apply": {
+   "prompt": "Chọn một bài báo ý kiến, một bài đăng hoặc một đề xuất trong công việc của bạn. Viết lại lập luận chính thành các tiền đề đánh số, giả định ngầm và kết luận. Đánh giá tiền đề nào có bằng chứng, giả định nào yếu nhất, rồi viết một phiên bản kết luận thận trọng hơn.",
+   "rubric": [
+    "Có nguồn thật (tên, ngày) và lập luận được viết lại đúng cấu trúc.",
+    "Chỉ ra ít nhất 2 giả định ngầm và giả định yếu nhất.",
+    "Kết luận viết lại tương xứng với bằng chứng."
+   ]
+  },
   "sources": [
-   {"title": "Informal Logic", "org": "Stanford Encyclopedia of Philosophy", "url": "https://plato.stanford.edu/entries/logic-informal/", "type": "secondary", "note": "Đọc thêm: tổng quan học thuật về logic phi hình thức và phân tích lập luận; bài không trích dẫn trực tiếp."},
-   {"title": "Introduction to Philosophy", "org": "OpenStax, Rice University", "url": "https://openstax.org/details/books/introduction-philosophy", "type": "secondary", "note": "Đọc thêm: có chương về logic và lập luận; bài không trích dẫn trực tiếp."}
+   {
+    "title": "Informal Logic",
+    "org": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/logic-informal/",
+    "type": "secondary",
+    "note": "Đọc thêm: tổng quan học thuật về logic phi hình thức và phân tích lập luận; bài không trích dẫn trực tiếp."
+   },
+   {
+    "title": "Introduction to Philosophy",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/details/books/introduction-philosophy",
+    "type": "secondary",
+    "note": "Đọc thêm: có chương về logic và lập luận; bài không trích dẫn trực tiếp."
+   }
   ],
-  "recap": ["Lập luận = kết luận + tiền đề; kết luận không nhất thiết ở cuối.", "Giả định ngầm là câu không nói ra nhưng phải đúng; hãy viết nó ra để kiểm tra.", "Kiểm tra riêng hai việc: cấu trúc có chặt không, tiền đề có đúng không."],
-  "cards": [{"q": "Một lập luận gồm những phần nào?", "a": "Tiền đề (lý do), kết luận (điều muốn bạn tin) và thường có giả định ngầm."}, {"q": "Cách tìm giả định ngầm?", "a": "Viết câu còn thiếu để đi từ tiền đề tới kết luận, rồi hỏi câu đó có đúng không."}, {"q": "Hai câu hỏi để kiểm tra một lập luận?", "a": "Nếu tiền đề đúng thì kết luận có theo sau không? Các tiền đề có thật sự đúng không?"}],
-  "terms": [{"term": "Tiền đề", "def": "Lý do hoặc dữ kiện đưa ra để ủng hộ kết luận."}, {"term": "Kết luận", "def": "Điều lập luận muốn người nghe tin hoặc làm."}, {"term": "Giả định ngầm", "def": "Điều không được nói ra nhưng phải đúng để kết luận đứng vững."}]
+  "recap": [
+   "Lập luận = kết luận + tiền đề; kết luận không nhất thiết ở cuối.",
+   "Giả định ngầm là câu không nói ra nhưng phải đúng; hãy viết nó ra để kiểm tra.",
+   "Kiểm tra riêng hai việc: cấu trúc có chặt không, tiền đề có đúng không."
+  ],
+  "cards": [
+   {
+    "q": "Một lập luận gồm những phần nào?",
+    "a": "Tiền đề (lý do), kết luận (điều muốn bạn tin) và thường có giả định ngầm."
+   },
+   {
+    "q": "Cách tìm giả định ngầm?",
+    "a": "Viết câu còn thiếu để đi từ tiền đề tới kết luận, rồi hỏi câu đó có đúng không."
+   },
+   {
+    "q": "Hai câu hỏi để kiểm tra một lập luận?",
+    "a": "Nếu tiền đề đúng thì kết luận có theo sau không? Các tiền đề có thật sự đúng không?"
+   }
+  ],
+  "terms": [
+   {
+    "term": "Tiền đề",
+    "def": "Lý do hoặc dữ kiện đưa ra để ủng hộ kết luận."
+   },
+   {
+    "term": "Kết luận",
+    "def": "Điều lập luận muốn người nghe tin hoặc làm."
+   },
+   {
+    "term": "Giả định ngầm",
+    "def": "Điều không được nói ra nhưng phải đúng để kết luận đứng vững."
+   }
+  ]
  },
  {
-  "id": "ct-f2-02", "academy": "critical-thinking", "branch": "ct-fallacies", "outcomes": ["ct.f2"], "minutes": 20, "prereqLessons": ["ct-f2-01"],
+  "id": "ct-f2-02",
+  "academy": "critical-thinking",
+  "branch": "ct-fallacies",
+  "outcomes": [
+   "ct.f2"
+  ],
+  "minutes": 20,
+  "prereqLessons": [
+   "ct-f2-01"
+  ],
   "title": "Mười ngụy biện thường gặp",
   "summary": "Gọi tên những lý do nghe hợp lý nhưng không thật sự ủng hộ kết luận.",
   "why": "Ngụy biện xuất hiện trong quảng cáo, tranh luận trên mạng, cuộc họp và cả trong suy nghĩ của chính bạn. Nhận ra chúng giúp bạn không bị dẫn dắt bởi cảm xúc hay đám đông, và giúp bạn tự sửa lập luận của mình trước khi thuyết phục người khác.",
-  "objectives": ["Nhận diện và gọi tên 10 ngụy biện phổ biến trong ví dụ đời thường.", "Đưa cuộc trao đổi trở lại câu hỏi về bằng chứng sau khi nhận ra ngụy biện."],
-  "prereq": ["Nên học trước bài \"Tiền đề, kết luận và giả định ngầm\"."],
+  "objectives": [
+   "Nhận diện và gọi tên 10 ngụy biện phổ biến trong ví dụ đời thường.",
+   "Đưa cuộc trao đổi trở lại câu hỏi về bằng chứng sau khi nhận ra ngụy biện."
+  ],
+  "prereq": [
+   "Nên học trước bài \"Tiền đề, kết luận và giả định ngầm\"."
+  ],
   "explain": [
-   {"title": "Trực giác: lối tắt nghe có vẻ thuyết phục", "body": ["Ngụy biện là lỗi lập luận làm kết luận có vẻ được ủng hộ, trong khi lý do đưa ra không thật sự ủng hộ nó. Nhiều ngụy biện hiệu quả vì đánh vào cảm xúc, niềm tin vào số đông hoặc sự vội vàng.", "Gọi tên được ngụy biện giúp bạn bình tĩnh tách phần lý do có giá trị khỏi phần chỉ gây ấn tượng. Nhưng một lập luận có ngụy biện chưa chắc có kết luận sai; nó chỉ cho thấy lý do đó chưa đủ."]},
-   {"title": "Nhóm 1: nhắm sai chỗ", "body": ["Công kích cá nhân: bác bỏ ý kiến bằng cách chê người nói thay vì xét lý lẽ. Người rơm: bóp méo ý của người khác thành một phiên bản dễ bác bỏ rồi bác bỏ phiên bản đó. Đánh lạc hướng: đưa ra một chuyện khác để tránh trả lời câu hỏi chính.", "Theo số đông: cho rằng điều nhiều người tin hoặc làm thì đúng. Dựa vào uy tín không phù hợp: viện dẫn người nổi tiếng, hoặc chuyên gia ở một lĩnh vực khác, làm bằng chứng."]},
-   {"title": "Nhóm 2: suy luận đi quá xa", "body": ["Hai lựa chọn giả: chỉ đưa ra hai khả năng trong khi còn nhiều khả năng khác. Dốc trượt: khẳng định một bước nhỏ chắc chắn kéo theo chuỗi hậu quả tồi tệ mà không chứng minh từng bước.", "Khái quát vội vàng: rút ra kết luận chung từ vài trường hợp. Sau nó nên vì nó: cho rằng A xảy ra trước B thì A gây ra B. Lập luận vòng quanh: dùng chính kết luận, diễn đạt theo cách khác, làm tiền đề."]}
+   {
+    "title": "Trực giác: lối tắt nghe có vẻ thuyết phục",
+    "body": [
+     "Ngụy biện là lỗi lập luận làm kết luận có vẻ được ủng hộ, trong khi lý do đưa ra không thật sự ủng hộ nó. Nhiều ngụy biện hiệu quả vì đánh vào cảm xúc, niềm tin vào số đông hoặc sự vội vàng.",
+     "Gọi tên được ngụy biện giúp bạn bình tĩnh tách phần lý do có giá trị khỏi phần chỉ gây ấn tượng. Nhưng một lập luận có ngụy biện chưa chắc có kết luận sai; nó chỉ cho thấy lý do đó chưa đủ."
+    ]
+   },
+   {
+    "title": "Nhóm 1: nhắm sai chỗ",
+    "body": [
+     "Công kích cá nhân: bác bỏ ý kiến bằng cách chê người nói thay vì xét lý lẽ. Người rơm: bóp méo ý của người khác thành một phiên bản dễ bác bỏ rồi bác bỏ phiên bản đó. Đánh lạc hướng: đưa ra một chuyện khác để tránh trả lời câu hỏi chính.",
+     "Theo số đông: cho rằng điều nhiều người tin hoặc làm thì đúng. Dựa vào uy tín không phù hợp: viện dẫn người nổi tiếng, hoặc chuyên gia ở một lĩnh vực khác, làm bằng chứng."
+    ]
+   },
+   {
+    "title": "Nhóm 2: suy luận đi quá xa",
+    "body": [
+     "Hai lựa chọn giả: chỉ đưa ra hai khả năng trong khi còn nhiều khả năng khác. Dốc trượt: khẳng định một bước nhỏ chắc chắn kéo theo chuỗi hậu quả tồi tệ mà không chứng minh từng bước.",
+     "Khái quát vội vàng: rút ra kết luận chung từ vài trường hợp. Sau nó nên vì nó: cho rằng A xảy ra trước B thì A gây ra B. Lập luận vòng quanh: dùng chính kết luận, diễn đạt theo cách khác, làm tiền đề."
+    ]
+   }
   ],
   "simple": "Ngụy biện là lý do nghe hợp lý nhưng không thật sự ủng hộ kết luận. Gọi tên nó, rồi hỏi: bằng chứng thật cho kết luận là gì?",
-  "example": {"intro": "Một cuộc tranh luận trên mạng về việc làm làn đường riêng cho xe đạp trong thành phố.", "steps": ["A: \"Nên có làn xe đạp riêng để giảm tai nạn cho người đi xe đạp.\"", "B: \"Vậy là bạn muốn cấm hết ô tô à?\" Đây là người rơm: A không hề đề xuất cấm ô tô.", "C: \"Người đề xuất còn chẳng có ô tô, biết gì mà nói.\" Đây là công kích cá nhân: lý do về tai nạn không được xem xét.", "D: \"Hoặc làm làn xe đạp, hoặc thành phố mãi tắc đường.\" Đây là hai lựa chọn giả: còn nhiều giải pháp khác và có thể kết hợp.", "Câu hỏi đưa cuộc trao đổi về bằng chứng: số vụ tai nạn của người đi xe đạp hiện nay là bao nhiêu, và ở những nơi đã làm làn riêng, con số đó thay đổi thế nào?"]},
-  "diagram": {"type": "compare", "title": "Hai nhóm ngụy biện", "left": {"title": "Nhắm sai chỗ", "points": ["Công kích cá nhân", "Người rơm", "Đánh lạc hướng", "Theo số đông", "Dựa vào uy tín không phù hợp"]}, "right": {"title": "Suy luận đi quá xa", "points": ["Hai lựa chọn giả", "Dốc trượt", "Khái quát vội vàng", "Sau nó nên vì nó", "Lập luận vòng quanh"]}, "caption": "Gọi tên xong, hỏi tiếp: bằng chứng thật cho kết luận là gì?"},
-  "mistakes": ["Thấy ngụy biện rồi kết luận ngay rằng kết luận của người kia sai; đây cũng là một lỗi lập luận.", "Gọi mọi bất đồng là ngụy biện để khỏi phải xét lý lẽ.", "Chỉ soi ngụy biện của người khác, không kiểm tra lập luận của chính mình.", "Nhầm việc dẫn ý kiến chuyên gia đúng lĩnh vực với dựa vào uy tín không phù hợp."],
-  "practice": [{"id": "p1", "prompt": "Gọi tên ngụy biện trong mỗi câu: (a) \"Ai cũng đang dùng ứng dụng này, bạn không dùng là lạc hậu.\" (b) \"Từ khi đổi huấn luyện viên, đội thua 2 trận; huấn luyện viên mới là nguyên nhân.\" (c) \"Nếu cho nhân viên làm việc từ xa 1 ngày, họ sẽ đòi làm từ xa cả tuần, rồi công ty sẽ sụp đổ.\"", "answer": "(a) Theo số đông. (b) Sau nó nên vì nó; kết luận từ chỉ 2 trận cũng là khái quát vội vàng. (c) Dốc trượt."}],
+  "example": {
+   "intro": "Một cuộc tranh luận trên mạng về việc làm làn đường riêng cho xe đạp trong thành phố.",
+   "steps": [
+    "A: \"Nên có làn xe đạp riêng để giảm tai nạn cho người đi xe đạp.\"",
+    "B: \"Vậy là bạn muốn cấm hết ô tô à?\" Đây là người rơm: A không hề đề xuất cấm ô tô.",
+    "C: \"Người đề xuất còn chẳng có ô tô, biết gì mà nói.\" Đây là công kích cá nhân: lý do về tai nạn không được xem xét.",
+    "D: \"Hoặc làm làn xe đạp, hoặc thành phố mãi tắc đường.\" Đây là hai lựa chọn giả: còn nhiều giải pháp khác và có thể kết hợp.",
+    "Câu hỏi đưa cuộc trao đổi về bằng chứng: số vụ tai nạn của người đi xe đạp hiện nay là bao nhiêu, và ở những nơi đã làm làn riêng, con số đó thay đổi thế nào?"
+   ]
+  },
+  "diagram": {
+   "type": "compare",
+   "title": "Hai nhóm ngụy biện",
+   "left": {
+    "title": "Nhắm sai chỗ",
+    "points": [
+     "Công kích cá nhân",
+     "Người rơm",
+     "Đánh lạc hướng",
+     "Theo số đông",
+     "Dựa vào uy tín không phù hợp"
+    ]
+   },
+   "right": {
+    "title": "Suy luận đi quá xa",
+    "points": [
+     "Hai lựa chọn giả",
+     "Dốc trượt",
+     "Khái quát vội vàng",
+     "Sau nó nên vì nó",
+     "Lập luận vòng quanh"
+    ]
+   },
+   "caption": "Gọi tên xong, hỏi tiếp: bằng chứng thật cho kết luận là gì?"
+  },
+  "mistakes": [
+   "Thấy ngụy biện rồi kết luận ngay rằng kết luận của người kia sai; đây cũng là một lỗi lập luận.",
+   "Gọi mọi bất đồng là ngụy biện để khỏi phải xét lý lẽ.",
+   "Chỉ soi ngụy biện của người khác, không kiểm tra lập luận của chính mình.",
+   "Nhầm việc dẫn ý kiến chuyên gia đúng lĩnh vực với dựa vào uy tín không phù hợp."
+  ],
+  "practice": [
+   {
+    "id": "p1",
+    "prompt": "Gọi tên ngụy biện trong mỗi câu: (a) \"Ai cũng đang dùng ứng dụng này, bạn không dùng là lạc hậu.\" (b) \"Từ khi đổi huấn luyện viên, đội thua 2 trận; huấn luyện viên mới là nguyên nhân.\" (c) \"Nếu cho nhân viên làm việc từ xa 1 ngày, họ sẽ đòi làm từ xa cả tuần, rồi công ty sẽ sụp đổ.\"",
+    "answer": "(a) Theo số đông. (b) Sau nó nên vì nó; kết luận từ chỉ 2 trận cũng là khái quát vội vàng. (c) Dốc trượt."
+   }
+  ],
   "quiz": [
-   {"id": "q1", "kind": "recall", "outcome": "ct.f2", "q": "\"Bạn muốn giảm giờ làm thêm à? Vậy là bạn không muốn công ty phát triển.\" Đây là ngụy biện gì?", "options": ["Người rơm", "Lập luận vòng quanh", "Dựa vào uy tín không phù hợp"], "correct": 0, "explain": "Đề xuất giảm giờ làm thêm bị bóp méo thành \"không muốn công ty phát triển\" để dễ bác bỏ."},
-   {"id": "q2", "kind": "recall", "outcome": "ct.f2", "q": "\"Thuốc này hiệu quả vì nó có tác dụng chữa bệnh.\" Đây là ngụy biện gì?", "options": ["Lập luận vòng quanh", "Dốc trượt", "Theo số đông"], "correct": 0, "explain": "\"Có tác dụng chữa bệnh\" chỉ là cách nói khác của \"hiệu quả\": kết luận được dùng làm tiền đề."},
-   {"id": "q3", "kind": "apply", "outcome": "ct.f2", "q": "Một ca sĩ nổi tiếng khuyên mọi người dùng một loại thuốc bổ để chữa bệnh tim. Cách phản hồi tốt nhất là gì?", "options": ["Tin theo vì ca sĩ rất nổi tiếng", "Nhận ra đây là dựa vào uy tín không phù hợp, rồi tìm bằng chứng y khoa từ nguồn chuyên môn", "Bác bỏ ngay vì ca sĩ không thể nói đúng"], "correct": 1, "explain": "Ca sĩ không phải chuyên gia y khoa, nhưng bác bỏ chỉ vì người nói cũng là lỗi; hãy tìm bằng chứng."},
-   {"id": "q4", "kind": "apply", "outcome": "ct.f2", "q": "\"Tôi gặp 3 tài xế xe công nghệ chạy ẩu, vậy tài xế xe công nghệ đều chạy ẩu.\" Đây là ngụy biện gì?", "options": ["Khái quát vội vàng", "Đánh lạc hướng", "Hai lựa chọn giả"], "correct": 0, "explain": "Kết luận về cả một nhóm rất lớn được rút ra từ 3 trường hợp."}
+   {
+    "id": "q1",
+    "kind": "recall",
+    "outcome": "ct.f2",
+    "q": "\"Bạn muốn giảm giờ làm thêm à? Vậy là bạn không muốn công ty phát triển.\" Đây là ngụy biện gì?",
+    "options": [
+     "Người rơm",
+     "Lập luận vòng quanh",
+     "Dựa vào uy tín không phù hợp"
+    ],
+    "correct": 0,
+    "explain": "Đề xuất giảm giờ làm thêm bị bóp méo thành \"không muốn công ty phát triển\" để dễ bác bỏ."
+   },
+   {
+    "id": "q2",
+    "kind": "recall",
+    "outcome": "ct.f2",
+    "q": "\"Thuốc này hiệu quả vì nó có tác dụng chữa bệnh.\" Đây là ngụy biện gì?",
+    "options": [
+     "Lập luận vòng quanh",
+     "Dốc trượt",
+     "Theo số đông"
+    ],
+    "correct": 0,
+    "explain": "\"Có tác dụng chữa bệnh\" chỉ là cách nói khác của \"hiệu quả\": kết luận được dùng làm tiền đề."
+   },
+   {
+    "id": "q3",
+    "kind": "apply",
+    "outcome": "ct.f2",
+    "q": "Một ca sĩ nổi tiếng khuyên mọi người dùng một loại thuốc bổ để chữa bệnh tim. Cách phản hồi tốt nhất là gì?",
+    "options": [
+     "Tin theo vì ca sĩ rất nổi tiếng",
+     "Nhận ra đây là dựa vào uy tín không phù hợp, rồi tìm bằng chứng y khoa từ nguồn chuyên môn",
+     "Bác bỏ ngay vì ca sĩ không thể nói đúng"
+    ],
+    "correct": 1,
+    "explain": "Ca sĩ không phải chuyên gia y khoa, nhưng bác bỏ chỉ vì người nói cũng là lỗi; hãy tìm bằng chứng."
+   },
+   {
+    "id": "q4",
+    "kind": "apply",
+    "outcome": "ct.f2",
+    "q": "\"Tôi gặp 3 tài xế xe công nghệ chạy ẩu, vậy tài xế xe công nghệ đều chạy ẩu.\" Đây là ngụy biện gì?",
+    "options": [
+     "Khái quát vội vàng",
+     "Đánh lạc hướng",
+     "Hai lựa chọn giả"
+    ],
+    "correct": 0,
+    "explain": "Kết luận về cả một nhóm rất lớn được rút ra từ 3 trường hợp."
+   }
   ],
-  "explainCheck": {"prompt": "Chọn 3 ngụy biện trong bài, giải thích mỗi cái bằng lời của bạn kèm một ví dụ mới, và nói vì sao một lập luận có ngụy biện chưa chắc có kết luận sai.", "rubric": ["Giải thích đúng 3 ngụy biện, mỗi cái có ví dụ mới phù hợp.", "Nêu được: ngụy biện làm lý do không đủ, nhưng không chứng minh kết luận sai.", "Đề xuất được câu hỏi đưa cuộc trao đổi về bằng chứng."]},
-  "apply": {"prompt": "Trong 1 tuần, sưu tầm 5 ví dụ ngụy biện thật từ quảng cáo, bình luận, tin nhắn nhóm hoặc cuộc họp, ẩn tên người nói. Với mỗi ví dụ: trích nguyên văn, gọi tên ngụy biện, giải thích vì sao, và viết lại thành một lập luận dựa trên bằng chứng.", "rubric": ["Có 5 ví dụ thật, ghi bối cảnh và ngày, đã ẩn danh.", "Gọi tên và giải thích đúng ít nhất 4 trong 5 ví dụ.", "Mỗi ví dụ có phiên bản viết lại dựa trên bằng chứng."]},
+  "explainCheck": {
+   "prompt": "Chọn 3 ngụy biện trong bài, giải thích mỗi cái bằng lời của bạn kèm một ví dụ mới, và nói vì sao một lập luận có ngụy biện chưa chắc có kết luận sai.",
+   "rubric": [
+    "Giải thích đúng 3 ngụy biện, mỗi cái có ví dụ mới phù hợp.",
+    "Nêu được: ngụy biện làm lý do không đủ, nhưng không chứng minh kết luận sai.",
+    "Đề xuất được câu hỏi đưa cuộc trao đổi về bằng chứng."
+   ]
+  },
+  "apply": {
+   "prompt": "Trong 1 tuần, sưu tầm 5 ví dụ ngụy biện thật từ quảng cáo, bình luận, tin nhắn nhóm hoặc cuộc họp, ẩn tên người nói. Với mỗi ví dụ: trích nguyên văn, gọi tên ngụy biện, giải thích vì sao, và viết lại thành một lập luận dựa trên bằng chứng.",
+   "rubric": [
+    "Có 5 ví dụ thật, ghi bối cảnh và ngày, đã ẩn danh.",
+    "Gọi tên và giải thích đúng ít nhất 4 trong 5 ví dụ.",
+    "Mỗi ví dụ có phiên bản viết lại dựa trên bằng chứng."
+   ]
+  },
   "sources": [
-   {"title": "Fallacies", "org": "Stanford Encyclopedia of Philosophy", "url": "https://plato.stanford.edu/entries/fallacies/", "type": "secondary", "note": "Đọc thêm: tổng quan học thuật về lịch sử và cách phân loại ngụy biện; bài không trích dẫn trực tiếp."},
-   {"title": "Introduction to Philosophy", "org": "OpenStax, Rice University", "url": "https://openstax.org/details/books/introduction-philosophy", "type": "secondary", "note": "Đọc thêm: có chương về logic, lập luận và ngụy biện; bài không trích dẫn trực tiếp."}
+   {
+    "title": "Fallacies",
+    "org": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/fallacies/",
+    "type": "secondary",
+    "note": "Đọc thêm: tổng quan học thuật về lịch sử và cách phân loại ngụy biện; bài không trích dẫn trực tiếp."
+   },
+   {
+    "title": "Introduction to Philosophy",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/details/books/introduction-philosophy",
+    "type": "secondary",
+    "note": "Đọc thêm: có chương về logic, lập luận và ngụy biện; bài không trích dẫn trực tiếp."
+   }
   ],
-  "recap": ["Ngụy biện: lý do nghe hợp lý nhưng không thật sự ủng hộ kết luận.", "Nhóm nhắm sai chỗ: công kích cá nhân, người rơm, đánh lạc hướng, theo số đông, uy tín không phù hợp.", "Nhóm suy luận quá xa: hai lựa chọn giả, dốc trượt, khái quát vội vàng, sau nó nên vì nó, lập luận vòng quanh."],
-  "cards": [{"q": "Người rơm là gì?", "a": "Bóp méo ý của người khác thành phiên bản dễ bác bỏ rồi bác bỏ phiên bản đó."}, {"q": "Dốc trượt là gì?", "a": "Khẳng định một bước nhỏ chắc chắn dẫn tới chuỗi hậu quả tồi tệ mà không chứng minh từng bước."}, {"q": "Sau nó nên vì nó là gì?", "a": "Cho rằng A xảy ra trước B thì A gây ra B."}, {"q": "Lập luận vòng quanh là gì?", "a": "Dùng chính kết luận, diễn đạt khác đi, làm tiền đề."}, {"q": "Lập luận có ngụy biện thì kết luận có chắc chắn sai không?", "a": "Không. Ngụy biện chỉ cho thấy lý do chưa đủ; cần tìm bằng chứng thật."}],
-  "terms": [{"term": "Ngụy biện", "def": "Lỗi lập luận làm kết luận có vẻ được ủng hộ trong khi lý do không đủ."}, {"term": "Người rơm", "def": "Bóp méo lập luận của người khác để dễ bác bỏ."}, {"term": "Hai lựa chọn giả", "def": "Trình bày như thể chỉ có hai khả năng trong khi còn khả năng khác."}]
+  "recap": [
+   "Ngụy biện: lý do nghe hợp lý nhưng không thật sự ủng hộ kết luận.",
+   "Nhóm nhắm sai chỗ: công kích cá nhân, người rơm, đánh lạc hướng, theo số đông, uy tín không phù hợp.",
+   "Nhóm suy luận quá xa: hai lựa chọn giả, dốc trượt, khái quát vội vàng, sau nó nên vì nó, lập luận vòng quanh."
+  ],
+  "cards": [
+   {
+    "q": "Người rơm là gì?",
+    "a": "Bóp méo ý của người khác thành phiên bản dễ bác bỏ rồi bác bỏ phiên bản đó."
+   },
+   {
+    "q": "Dốc trượt là gì?",
+    "a": "Khẳng định một bước nhỏ chắc chắn dẫn tới chuỗi hậu quả tồi tệ mà không chứng minh từng bước."
+   },
+   {
+    "q": "Sau nó nên vì nó là gì?",
+    "a": "Cho rằng A xảy ra trước B thì A gây ra B."
+   },
+   {
+    "q": "Lập luận vòng quanh là gì?",
+    "a": "Dùng chính kết luận, diễn đạt khác đi, làm tiền đề."
+   },
+   {
+    "q": "Lập luận có ngụy biện thì kết luận có chắc chắn sai không?",
+    "a": "Không. Ngụy biện chỉ cho thấy lý do chưa đủ; cần tìm bằng chứng thật."
+   }
+  ],
+  "terms": [
+   {
+    "term": "Ngụy biện",
+    "def": "Lỗi lập luận làm kết luận có vẻ được ủng hộ trong khi lý do không đủ."
+   },
+   {
+    "term": "Người rơm",
+    "def": "Bóp méo lập luận của người khác để dễ bác bỏ."
+   },
+   {
+    "term": "Hai lựa chọn giả",
+    "def": "Trình bày như thể chỉ có hai khả năng trong khi còn khả năng khác."
+   }
+  ]
  }
 ]
