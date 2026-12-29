@@ -1,0 +1,793 @@
+{
+ "note": "Trích từ ATLAS cũ (index.html, commit 938b8a0). Chỉ phần tiếng Việt; \"anh\" đã đổi thành \"bạn\". Sinh bởi tools/extract-legacy-lessons.mjs, không sửa tay.",
+ "lessons": {
+  "money-1": {
+   "title": "Tiền đến từ đâu?",
+   "summary": "Bắt đầu với giá trị và sự trao đổi.",
+   "paragraphs": [
+    "Trong một giao dịch, người mua thường trả tiền để nhận một lợi ích: tiết kiệm thời gian, giải quyết một vấn đề hoặc có một trải nghiệm họ muốn.",
+    "Tạo giá trị là làm điều hữu ích cho ai đó. Để có doanh thu, người đó còn cần biết đến giải pháp, có khả năng chi trả và quyết định mua. Hữu ích không tự động đồng nghĩa với có lợi nhuận.",
+    "Bước đầu của người làm kinh doanh là quan sát: ai đang gặp khó khăn, họ đang giải quyết ra sao, và mình có thể giúp tốt hơn ở điểm nào?"
+   ],
+   "simple": "Bạn giúp ai đó giải quyết một việc họ cần. Nếu họ đồng ý trả tiền, sự trao đổi tạo ra doanh thu cho bạn.",
+   "example": "Ví dụ giả định: một người bận trả 50.000đ để được giao đồ ăn. Họ mua cả món ăn lẫn thời gian tiết kiệm. Người bán vẫn phải trừ nguyên liệu, giao hàng và các chi phí khác.",
+   "task": "Viết một vấn đề bạn thấy quanh mình, người gặp vấn đề đó và cách họ đang xử lý.",
+   "question": "Điều gì nên được kiểm chứng đầu tiên khi có ý tưởng kinh doanh?",
+   "options": [
+    "Logo có đủ đẹp không?",
+    "Có ai gặp vấn đề này và muốn giải quyết không?",
+    "Có thể thuê bao nhiêu nhân viên?"
+   ],
+   "correct": 1,
+   "explanation": "Nhu cầu thật là điểm bắt đầu. Logo và nhân sự chưa chứng minh được ai cần giải pháp.",
+   "review": {
+    "question": "Một quán mất 2 giờ mỗi ngày để tổng hợp đơn. Trước khi làm phần mềm, bạn cần biết gì?",
+    "options": [
+     "Quán có muốn trả tiền để giảm công việc này không",
+     "Tên nào nghe giống một công ty lớn",
+     "Làm thế nào để có nhiều tính năng nhất"
+    ],
+    "correct": 0,
+    "explanation": "Giá trị bắt đầu từ một vấn đề đáng giải quyết cho một người cụ thể. Cần kiểm tra nhu cầu và cách họ đang xử lý trước."
+   },
+   "sourceNote": null
+  },
+  "money-2": {
+   "title": "Doanh thu chưa phải lợi nhuận",
+   "summary": "Phân biệt ba con số cơ bản.",
+   "paragraphs": [
+    "Doanh thu là tổng tiền bán hàng ghi nhận trong kỳ. Chi phí là nguồn lực đã dùng cho hoạt động đó. Lợi nhuận được tính bằng doanh thu trừ các chi phí tương ứng.",
+    "Dòng tiền là tiền thực sự vào và ra. Khách mua nhưng chưa thanh toán có thể tạo doanh thu trong sổ sách trong khi tài khoản chưa nhận tiền.",
+    "Để hiểu một hoạt động kinh doanh, hãy xem cả lợi nhuận và dòng tiền. Ghi rõ kỳ thời gian và những khoản chi đã tính."
+   ],
+   "simple": "Bán được nhiều tiền chưa có nghĩa còn lại nhiều tiền. Hãy trừ đủ chi phí và kiểm tra tiền đã về chưa.",
+   "example": "Ví dụ: bán 100 phần giá 30.000đ được 3.000.000đ. Nếu tổng chi phí của kỳ là 2.400.000đ, lợi nhuận là 600.000đ. Đây là ví dụ đơn giản, giả sử đã tính đủ chi phí.",
+   "task": "Chọn một sản phẩm giả định. Ghi giá bán, số lượng và tất cả chi phí bạn nghĩ ra.",
+   "question": "Doanh thu 5 triệu, tổng chi phí 4 triệu. Lợi nhuận là bao nhiêu?",
+   "options": [
+    "5 triệu",
+    "4 triệu",
+    "1 triệu"
+   ],
+   "correct": 2,
+   "explanation": "5 triệu trừ 4 triệu bằng 1 triệu. Doanh thu là phần đầu vào của phép tính.",
+   "review": {
+    "question": "Một cửa hàng bán được 12 triệu đồng, tổng chi phí kỳ này là 10 triệu. Lợi nhuận kỳ này là bao nhiêu?",
+    "options": [
+     "12 triệu đồng",
+     "2 triệu đồng",
+     "22 triệu đồng"
+    ],
+    "correct": 1,
+    "explanation": "Với các khoản đã nêu, lợi nhuận = doanh thu 12 triệu − tổng chi phí 10 triệu = 2 triệu. Đây là ví dụ đơn giản, chưa nói về thời điểm thu tiền."
+   },
+   "sourceNote": null
+  },
+  "money-3": {
+   "title": "Tài sản ròng là gì?",
+   "summary": "Một bức ảnh về tình hình tài chính.",
+   "paragraphs": [
+    "Tài sản ròng bằng tổng giá trị tài sản trừ tổng nợ phải trả tại một thời điểm. Hãy dùng cùng một đơn vị tiền tệ khi cộng.",
+    "Giá trị tài sản có thể là ước tính. Tiền mặt dễ dùng ngay hơn một căn nhà hoặc phần sở hữu doanh nghiệp chưa có người mua.",
+    "Theo dõi tài sản ròng giúp thấy vị trí hiện tại. Khả năng trả các khoản đến hạn còn phụ thuộc dòng tiền và mức độ dễ chuyển tài sản thành tiền."
+   ],
+   "simple": "Liệt kê những gì bạn sở hữu, trừ những gì bạn đang nợ. Con số còn lại là tài sản ròng ước tính.",
+   "example": "Ví dụ: tiền gửi 50 triệu, tài sản khác 150 triệu, nợ 80 triệu. Tài sản ròng ước tính là 120 triệu; không có nghĩa bạn có ngay 120 triệu tiền mặt.",
+   "task": "Vào mục Tài sản, ghi khoản đầu tiên bạn muốn theo dõi. Có thể dùng một ví dụ giả định để tập.",
+   "question": "Tài sản 200 triệu và nợ 80 triệu thì tài sản ròng là?",
+   "options": [
+    "120 triệu",
+    "200 triệu",
+    "280 triệu"
+   ],
+   "correct": 0,
+   "explanation": "Tài sản ròng = 200 − 80 = 120 triệu.",
+   "review": {
+    "question": "Bạn có tài sản 80 triệu đồng và còn nợ 30 triệu. Tài sản ròng ước tính là bao nhiêu?",
+    "options": [
+     "110 triệu đồng",
+     "80 triệu đồng",
+     "50 triệu đồng"
+    ],
+    "correct": 2,
+    "explanation": "Tài sản ròng bằng tổng tài sản trừ tổng nợ: 80 − 30 = 50 triệu. Con số này không có nghĩa bạn có ngay 50 triệu tiền mặt."
+   },
+   "sourceNote": null
+  },
+  "thinking-1": {
+   "title": "Biết mình chưa biết gì",
+   "summary": "Tách điều biết khỏi điều đang đoán.",
+   "paragraphs": [
+    "Một câu nói có thể chứa dữ kiện, suy luận và ý kiến. Dữ kiện cần có cách kiểm tra. Suy luận cần nêu rõ các giả định. Ý kiến thể hiện đánh giá hoặc sở thích.",
+    "Khi chưa biết, hãy biến sự mơ hồ thành câu hỏi cụ thể: mình cần hiểu từ nào, thiếu dữ liệu nào, ai có thể giúp kiểm chứng?",
+    "Hiểu sâu bắt đầu bằng việc nhận ra giới hạn của hiểu biết hiện tại."
+   ],
+   "simple": "Tạo hai cột: điều đã kiểm tra và điều còn đang đoán. Đừng để hai cột lẫn vào nhau.",
+   "example": "\"Ba người bạn thích ý tưởng\" là quan sát nhỏ. \"Cả thị trường sẽ mua\" là suy luận chưa được kiểm chứng.",
+   "task": "Ghi một điều bạn đang tin về việc kiếm tiền. Chỉ ra phần nào là dữ kiện và phần nào là giả định.",
+   "question": "Ba người thích sản phẩm chứng minh điều gì?",
+   "options": [
+    "Toàn bộ thị trường sẽ mua",
+    "Ba người đó đã bày tỏ sự thích thú",
+    "Sản phẩm chắc chắn có lãi"
+   ],
+   "correct": 1,
+   "explanation": "Mẫu quan sát nhỏ chỉ hỗ trợ kết luận giới hạn tương ứng.",
+   "review": {
+    "question": "Bạn đọc một bài viết rất thuyết phục về ngành mình chưa hiểu. Bước đầu hợp lý là gì?",
+    "options": [
+     "Tách điều đã có bằng chứng khỏi điều mình còn chưa biết",
+     "Tin vì tác giả viết tự tin",
+     "Bỏ qua mọi ý kiến khác để giữ tập trung"
+    ],
+    "correct": 0,
+    "explanation": "Biết giới hạn hiểu biết giúp xác định câu hỏi cần kiểm tra. Cách diễn đạt tự tin không thay thế dữ liệu."
+   },
+   "sourceNote": null
+  },
+  "thinking-2": {
+   "title": "Học để có thể giải thích",
+   "summary": "Tự diễn đạt là cách phát hiện chỗ chưa hiểu.",
+   "paragraphs": [
+    "Đọc một đoạn nhiều lần có thể khiến nó trở nên quen thuộc. Để kiểm tra hiểu biết, hãy đóng tài liệu và thử giải thích bằng lời của mình.",
+    "Nếu mắc ở đâu, quay lại phần đó. Sau đó làm một ví dụ khác, thay các con số hoặc bối cảnh.",
+    "Ôn lại sau một khoảng thời gian và nhận phản hồi giúp quá trình học có thêm cơ hội sửa sai."
+   ],
+   "simple": "Học xong, thử kể lại cho một người mới bắt đầu. Chỗ nào bạn chưa giải thích được là chỗ cần học thêm.",
+   "example": "Sau bài lợi nhuận, tự đặt một tình huống bán hàng mới rồi tính. Đừng chỉ nhớ đáp án của ví dụ cũ.",
+   "task": "Giải thích \"lợi nhuận\" trong hai câu như đang nói với một người chưa từng kinh doanh.",
+   "question": "Cách nào kiểm tra khả năng áp dụng tốt hơn?",
+   "options": [
+    "Đọc lại đáp án quen thuộc",
+    "Tự giải một ví dụ mới rồi đối chiếu",
+    "Chỉ đánh dấu đã đọc"
+   ],
+   "correct": 1,
+   "explanation": "Một ví dụ mới đòi hỏi bạn áp dụng ý tưởng, đồng thời giúp phát hiện chỗ hiểu sai.",
+   "review": {
+    "question": "Bạn đọc xong một khái niệm và thấy rất quen. Cách nào kiểm tra mình hiểu tốt hơn?",
+    "options": [
+     "Đọc thêm tiêu đề",
+     "Đóng tài liệu, giải thích bằng lời mình và đưa một ví dụ",
+     "Đánh dấu mọi câu trong bài"
+    ],
+    "correct": 1,
+    "explanation": "Tự giải thích khi không nhìn tài liệu làm lộ chỗ chưa hiểu. Khi mắc, quay lại đúng phần đó và thử lại bằng ví dụ khác."
+   },
+   "sourceNote": null
+  },
+  "thinking-3": {
+   "title": "Tìm bằng chứng trái chiều",
+   "summary": "Thử làm người phản biện chính mình.",
+   "paragraphs": [
+    "Khi thích một ý tưởng, ta có thể chú ý nhiều đến thông tin ủng hộ và bỏ qua dấu hiệu bất lợi.",
+    "Hãy chủ động hỏi: trường hợp nào ý tưởng thất bại, ai đã thử mà không thành công, dữ liệu nào sẽ khiến mình thay đổi?",
+    "Ghi tiêu chí đổi ý trước khi biết kết quả giúp việc đánh giá rõ ràng hơn."
+   ],
+   "simple": "Với mỗi lý do nói \"nên làm\", tìm một lý do đáng tin nói \"cần xem lại\".",
+   "example": "Nếu tin khách thích giá rẻ, hãy hỏi cả những người chọn dịch vụ đắt hơn. Có thể họ ưu tiên độ tin cậy.",
+   "task": "Chọn một ý tưởng. Viết bằng chứng nào sẽ khiến bạn dừng thử nó.",
+   "question": "Phản hồi tiêu cực đáng tin nên được xử lý ra sao?",
+   "options": [
+    "Bỏ qua để giữ động lực",
+    "Kiểm tra xem nó thay đổi giả định nào",
+    "Kết luận mọi việc đều thất bại"
+   ],
+   "correct": 1,
+   "explanation": "Phản hồi là dữ liệu để xem lại giả định, không tự động phủ định toàn bộ dự án.",
+   "review": {
+    "question": "Bạn bè đều khen ý tưởng của bạn. Thông tin nào giúp kiểm chứng thêm?",
+    "options": [
+     "Thêm lời khen của những người tương tự",
+     "Số lần mình nghĩ về ý tưởng",
+     "Lý do một khách hàng phù hợp vẫn từ chối dùng thử"
+    ],
+    "correct": 2,
+    "explanation": "Phản hồi trái chiều giúp phát hiện giả định sai. Hãy tìm hiểu nguyên nhân cụ thể, không tự động coi một lời từ chối là bằng chứng ý tưởng thất bại."
+   },
+   "sourceNote": null
+  },
+  "world-1": {
+   "title": "Cung, cầu và giá cả",
+   "summary": "Hiểu một cơ chế cơ bản của thị trường.",
+   "paragraphs": [
+    "Cầu mô tả lượng người mua muốn và có khả năng mua ở các mức giá. Cung mô tả lượng người bán sẵn sàng cung cấp ở các mức giá.",
+    "Khi nhu cầu tăng còn các điều kiện khác giữ nguyên, giá cân bằng có xu hướng tăng. Thực tế còn chịu ảnh hưởng bởi tồn kho, cạnh tranh, thời gian và quy định.",
+    "Một mô hình giúp nhìn cơ chế. Khi áp dụng, cần kiểm tra những điều kiện mà mô hình đang giả sử."
+   ],
+   "simple": "Nhiều người muốn mua hơn trong khi hàng chưa tăng thường tạo áp lực tăng giá.",
+   "example": "Ví dụ giả định: nhu cầu phòng tăng trong dịp lễ, nhưng số phòng không đổi ngay. Giá có thể tăng; mức tăng phụ thuộc cạnh tranh và lựa chọn thay thế.",
+   "task": "Chọn một món hàng quen thuộc. Ghi hai điều có thể làm nhu cầu mua nó thay đổi.",
+   "question": "Nếu cầu tăng và các điều kiện khác giữ nguyên, giá có xu hướng?",
+   "options": [
+    "Tăng",
+    "Luôn bằng 0",
+    "Chắc chắn giảm"
+   ],
+   "correct": 0,
+   "explanation": "Trong mô hình cung cầu cơ bản, cầu tăng tạo áp lực tăng giá cân bằng.",
+   "review": {
+    "question": "Một đợt mưa làm nguồn rau giảm, nhu cầu và các yếu tố khác tạm giữ nguyên. Giá có xu hướng nào?",
+    "options": [
+     "Chịu áp lực tăng",
+     "Chắc chắn về 0",
+     "Không thể bị ảnh hưởng bởi nguồn cung"
+    ],
+    "correct": 0,
+    "explanation": "Nguồn cung giảm trong khi nhu cầu giữ nguyên có thể đẩy giá lên. Kết quả thực tế còn phụ thuộc hàng thay thế, tồn kho và các yếu tố khác."
+   },
+   "sourceNote": null
+  },
+  "world-2": {
+   "title": "Lạm phát và sức mua",
+   "summary": "Cùng một số tiền có thể mua được ít hơn.",
+   "paragraphs": [
+    "Lạm phát là sự tăng của mức giá chung theo thời gian. Giá một mặt hàng tăng riêng lẻ chưa đủ để kết luận về lạm phát chung.",
+    "Sức mua là lượng hàng hóa và dịch vụ mà tiền có thể mua. Nếu thu nhập tăng chậm hơn giá của những thứ bạn mua, sức mua có thể giảm.",
+    "Khi đọc một số liệu, hãy xem quốc gia, kỳ thời gian, cách đo và nguồn công bố."
+   ],
+   "simple": "Nếu giỏ hàng quen thuộc đắt lên mà tiền bạn có không tăng tương ứng, bạn mua được ít hơn.",
+   "example": "Ví dụ giả định: giỏ hàng từ 100.000đ lên 105.000đ. Giá giỏ đó tăng 5%; một giỏ cá nhân không đại diện toàn bộ nền kinh tế.",
+   "task": "Ghi ba khoản chi thường gặp. Bạn sẽ cần dữ liệu nào để so sánh chúng theo thời gian?",
+   "question": "Một món ăn tăng giá có đủ chứng minh mức lạm phát quốc gia không?",
+   "options": [
+    "Có",
+    "Không, cần chỉ số giá có phạm vi phù hợp",
+    "Có nếu món đó phổ biến"
+   ],
+   "correct": 1,
+   "explanation": "Lạm phát chung được đo trên một phạm vi hàng hóa và dịch vụ, không từ một món riêng lẻ.",
+   "review": {
+    "question": "Thu nhập của bạn giữ nguyên nhưng cùng một giỏ hàng trở nên đắt hơn. Điều gì xảy ra?",
+    "options": [
+     "Sức mua chắc chắn tăng",
+     "Số tiền đó mua được ít hàng hơn",
+     "Thu nhập danh nghĩa tự tăng theo giá"
+    ],
+    "correct": 1,
+    "explanation": "Khi giá của cùng giỏ hàng tăng, cùng số tiền mua được ít hơn. Cần phân biệt con số thu nhập và sức mua của nó."
+   },
+   "sourceNote": null
+  },
+  "world-3": {
+   "title": "Nhìn một chuỗi giá trị",
+   "summary": "Tìm những mắt xích phía sau sản phẩm.",
+   "paragraphs": [
+    "Một sản phẩm thường đi qua nhiều hoạt động: nguyên liệu, sản xuất, vận chuyển, phân phối và dịch vụ sau bán.",
+    "Ở mỗi mắt xích, hãy hỏi ai là khách hàng, chi phí lớn ở đâu, điều gì đang bị chậm hoặc lãng phí.",
+    "Một cơ hội có thể nằm ở việc giúp một mắt xích hoạt động tốt hơn. Quy mô ngành lớn chưa đủ chứng minh cơ hội đó phù hợp với bạn."
+   ],
+   "simple": "Theo dấu một sản phẩm từ đầu đến tay người dùng. Tìm đoạn nào đang gặp khó khăn.",
+   "example": "Một món hàng có thể bán chậm vì giao trễ hoặc mô tả khó hiểu. Hai vấn đề đó cần những giải pháp khác nhau.",
+   "task": "Vẽ bằng chữ năm bước đưa một sản phẩm quen thuộc đến khách hàng. Chọn một bước cần tìm hiểu thêm.",
+   "question": "Biết một ngành rất lớn đã đủ để quyết định tham gia chưa?",
+   "options": [
+    "Đủ rồi",
+    "Chưa, cần hiểu nhu cầu và khả năng tiếp cận cụ thể",
+    "Chỉ cần có logo"
+   ],
+   "correct": 1,
+   "explanation": "Thị trường lớn là thông tin nền. Khách hàng, cạnh tranh và năng lực thực hiện vẫn phải được kiểm chứng.",
+   "review": {
+    "question": "Một sản phẩm bán chậm dù nhà máy sản xuất rất nhanh. Khi nhìn chuỗi giá trị, bạn nên kiểm tra đâu?",
+    "options": [
+     "Chỉ tốc độ nhà máy",
+     "Chỉ màu logo",
+     "Cả khâu phân phối, khả năng tiếp cận và nhu cầu của khách"
+    ],
+    "correct": 2,
+    "explanation": "Giá trị đến tay khách qua nhiều khâu. Tối ưu một khâu không bảo đảm cải thiện toàn bộ hệ thống nếu điểm nghẽn nằm ở nơi khác."
+   },
+   "sourceNote": null
+  },
+  "technology-1": {
+   "title": "Công nghệ tạo giá trị thế nào?",
+   "summary": "Bắt đầu từ công việc cần hoàn thành.",
+   "paragraphs": [
+    "Công nghệ là công cụ hoặc phương pháp giúp thực hiện một việc. Lợi ích có thể là giảm thời gian, giảm lỗi hoặc làm được việc trước đây khó làm.",
+    "Đánh giá công cụ bằng kết quả trước và sau khi dùng, bao gồm cả chi phí triển khai và thời gian học.",
+    "Một công cụ mới chỉ có ý nghĩa với mục tiêu của bạn khi nó giải quyết một nhu cầu cụ thể."
+   ],
+   "simple": "Hỏi \"việc nào sẽ tốt hơn?\" rồi đo thử, trước khi quyết định dùng rộng rãi.",
+   "example": "Ví dụ: một mẫu biểu giảm thời gian ghi đơn từ 4 phút xuống 2 phút. Cần kiểm tra thêm lỗi và công sức bảo trì.",
+   "task": "Chọn một việc lặp lại. Ghi thời gian hiện tại và cách bạn sẽ đo một cải tiến.",
+   "question": "Thước đo hữu ích nhất cho công cụ ghi đơn là?",
+   "options": [
+    "Tên nghe hiện đại",
+    "Thời gian, lỗi và chi phí trước/sau",
+    "Số hiệu ứng đẹp"
+   ],
+   "correct": 1,
+   "explanation": "Đo kết quả giúp đánh giá lợi ích thực tế của công cụ.",
+   "review": {
+    "question": "Một công cụ giảm 30 phút làm việc nhưng tạo thêm 45 phút sửa lỗi mỗi ngày. Bạn nên đánh giá thế nào?",
+    "options": [
+     "Tính cả thời gian tiết kiệm và chi phí sửa lỗi",
+     "Chỉ tính 30 phút tiết kiệm",
+     "Dùng ngay vì công nghệ mới luôn hiệu quả hơn"
+    ],
+    "correct": 0,
+    "explanation": "Hiệu quả phải tính trên toàn bộ quy trình. Trong ví dụ này tổng thời gian tăng 15 phút, chưa tính các chi phí khác."
+   },
+   "sourceNote": null
+  },
+  "technology-2": {
+   "title": "AI có thể sai ở đâu?",
+   "summary": "Dùng AI cùng khả năng kiểm chứng.",
+   "paragraphs": [
+    "AI tạo sinh có thể viết câu trả lời trôi chảy nhưng chứa thông tin sai hoặc nguồn không tồn tại. Cách diễn đạt tự tin không chứng minh độ đúng.",
+    "Với thông tin quan trọng, hãy mở nguồn gốc, kiểm tra ngày và đối chiếu bằng chứng độc lập. Tránh đưa dữ liệu nhạy cảm vào dịch vụ chưa hiểu rõ.",
+    "Những quyết định có hậu quả lớn cần quy trình xem xét phù hợp và người có chuyên môn."
+   ],
+   "simple": "Xem AI như người hỗ trợ soạn và phân tích. Kiểm tra điều quan trọng trước khi hành động.",
+   "example": "Nếu AI nêu một quy định, hãy tìm văn bản chính thức còn hiệu lực. Không dùng một câu trả lời làm bằng chứng duy nhất.",
+   "task": "Viết một việc bạn muốn AI hỗ trợ và một bước kiểm tra kết quả trước khi dùng.",
+   "question": "AI trả lời rất tự tin có nghĩa là?",
+   "options": [
+    "Chắc chắn đúng",
+    "Vẫn cần kiểm chứng thông tin quan trọng",
+    "Không bao giờ cần nguồn"
+   ],
+   "correct": 1,
+   "explanation": "Sự trôi chảy và tự tin không bảo đảm tính chính xác.",
+   "review": {
+    "question": "AI đưa một số liệu rất cụ thể nhưng không kèm nguồn kiểm tra được. Bạn nên làm gì trước khi dùng?",
+    "options": [
+     "Coi độ cụ thể là bằng chứng đúng",
+     "Tìm nguồn gốc, ngày và cách đo; giữ trạng thái chưa xác minh",
+     "Hỏi lại đến khi nhận con số mình thích"
+    ],
+    "correct": 1,
+    "explanation": "Câu trả lời có vẻ hợp lý vẫn có thể sai. Hãy kiểm tra nguồn độc lập phù hợp với đúng nhận định và thời điểm."
+   },
+   "sourceNote": null
+  },
+  "technology-3": {
+   "title": "Thử nghiệm một giả thuyết",
+   "summary": "Đặt câu hỏi có thể kiểm tra được.",
+   "paragraphs": [
+    "Giả thuyết là một nhận định có thể đem đối chiếu với quan sát. Hãy viết điều dự đoán và cách đo trước khi thử.",
+    "Khi so sánh hai phương án, cố gắng giữ những điều kiện liên quan tương đương. Nếu thay quá nhiều thứ, khó biết nguyên nhân của kết quả.",
+    "Một thử nghiệm nhỏ mang lại bằng chứng giới hạn. Ghi cả cỡ mẫu, thời gian và yếu tố gây nhiễu."
+   ],
+   "simple": "Viết \"nếu làm X, chỉ số Y sẽ thay đổi thế nào\", rồi đo thử.",
+   "example": "So hai cách giới thiệu sản phẩm cùng mức giá và nhóm khách tương tự sẽ dễ diễn giải hơn việc đổi cả giá, sản phẩm và kênh cùng lúc.",
+   "task": "Viết một thử nghiệm nhỏ gồm giả thuyết, chỉ số và thời điểm xem lại.",
+   "question": "Thay nhiều yếu tố cùng lúc gây khó khăn gì?",
+   "options": [
+    "Khó biết yếu tố nào tạo kết quả",
+    "Luôn làm thử nghiệm tốt hơn",
+    "Không ảnh hưởng gì"
+   ],
+   "correct": 0,
+   "explanation": "Các yếu tố thay đổi cùng lúc có thể làm kết luận về nguyên nhân thiếu chắc chắn.",
+   "review": {
+    "question": "Bạn đổi cả giá, quảng cáo và giao diện rồi doanh số tăng. Có thể kết luận gì?",
+    "options": [
+     "Chắc chắn do giao diện",
+     "Chắc chắn do quảng cáo",
+     "Chưa tách được tác động của từng thay đổi"
+    ],
+    "correct": 2,
+    "explanation": "Nhiều biến đổi cùng lúc làm khó việc xác định nguyên nhân. Một thử nghiệm có thiết kế rõ giúp phân biệt các giải thích cạnh tranh."
+   },
+   "sourceNote": null
+  },
+  "business-1": {
+   "title": "Bắt đầu từ một vấn đề",
+   "summary": "Gặp người có nhu cầu trước khi xây giải pháp.",
+   "paragraphs": [
+    "Mô tả khách hàng bằng bối cảnh cụ thể: họ đang làm gì, gặp khó khăn lúc nào và hậu quả ra sao.",
+    "Hỏi về lần gần nhất họ gặp vấn đề và cách họ đã xử lý. Câu chuyện thực tế thường hữu ích hơn câu hỏi \"bạn có thích ý tưởng không?\".",
+    "Ghi lại nguyên văn phản hồi với sự đồng ý của người tham gia. Tách lời họ nói khỏi suy diễn của mình."
+   ],
+   "simple": "Tìm hiểu một người đang cần gì, trước khi đoán họ sẽ mua gì.",
+   "example": "\"Lần gần nhất bạn chờ giao hàng quá lâu là khi nào?\" cụ thể hơn \"Bạn có muốn giao hàng tốt hơn không?\".",
+   "task": "Viết ba câu hỏi để hiểu vấn đề của một nhóm khách hàng bạn muốn phục vụ.",
+   "question": "Câu hỏi nào giúp thu thập trải nghiệm thật?",
+   "options": [
+    "Bạn thấy ý tưởng của tôi tuyệt không?",
+    "Lần gần nhất gặp vấn đề đó, bạn làm gì?",
+    "Bạn có thể khen sản phẩm không?"
+   ],
+   "correct": 1,
+   "explanation": "Hỏi về hành vi đã xảy ra giúp giảm việc chỉ nhận những lời đồng tình.",
+   "review": {
+    "question": "Bạn muốn tìm vấn đề thật khi nói chuyện với khách. Câu nào hữu ích nhất?",
+    "options": [
+     "Lần gần nhất điều này xảy ra, anh/chị đã xử lý ra sao?",
+     "Anh/chị thấy ý tưởng của tôi tuyệt không?",
+     "Nếu mọi thứ hoàn hảo, anh/chị có mua không?"
+    ],
+    "correct": 0,
+    "explanation": "Hành vi đã xảy ra và cách xử lý hiện tại thường cho thông tin cụ thể hơn một lời hứa giả định. Vẫn cần kiểm tra thêm mức độ phổ biến."
+   },
+   "sourceNote": null
+  },
+  "business-2": {
+   "title": "Giải pháp nhỏ nhất để thử",
+   "summary": "Chọn một giả định cần kiểm chứng.",
+   "paragraphs": [
+    "Một bản thử nghiệm nên đủ để trả lời một câu hỏi quan trọng. Có thể là bản mẫu, dịch vụ làm thủ công hoặc buổi dùng thử.",
+    "Thống nhất trước thế nào là tín hiệu hữu ích: dùng lại, đặt mua hoặc tiết kiệm được một khoảng thời gian.",
+    "Hãy nói rõ đây là thử nghiệm và cam kết đúng những gì mình có thể thực hiện."
+   ],
+   "simple": "Làm phiên bản nhỏ giúp bạn biết có nên làm tiếp không.",
+   "example": "Trước khi xây hệ thống đặt lịch phức tạp, có thể thử phục vụ vài khách bằng một quy trình đơn giản rồi đo thời gian và phản hồi.",
+   "task": "Trong Xưởng dự án, tạo một dự án và viết thử nghiệm đầu tiên có thể làm được.",
+   "question": "Mục tiêu chính của bản thử nghiệm là gì?",
+   "options": [
+    "Có mọi tính năng",
+    "Kiểm chứng một giả định quan trọng",
+    "Trông giống công ty lớn"
+   ],
+   "correct": 1,
+   "explanation": "Bản thử nghiệm giúp giảm điều chưa biết bằng phản hồi thật.",
+   "review": {
+    "question": "Bạn chưa biết khách có cần dịch vụ sắp xếp tài liệu. Bước thử nhỏ nào hợp lý?",
+    "options": [
+     "Thuê đội ngũ lớn ngay",
+     "Thử phục vụ thủ công vài khách phù hợp và đo phản hồi",
+     "Xây mọi tính năng trước khi gặp khách"
+    ],
+    "correct": 1,
+    "explanation": "Một cách làm thủ công có thể kiểm tra nhu cầu ban đầu với chi phí thấp hơn. Cần xác định trước điều muốn học và giới hạn thử nghiệm."
+   },
+   "sourceNote": null
+  },
+  "business-3": {
+   "title": "Khi nào nên mở rộng?",
+   "summary": "Đọc bằng chứng trước khi tăng quy mô.",
+   "paragraphs": [
+    "Khách quay lại, lợi nhuận trên đơn và khả năng giao hàng ổn định là những dữ liệu đáng xem khi cân nhắc mở rộng.",
+    "Tăng số lượng có thể làm lộ ra giới hạn về tiền, nhân sự và chất lượng. Lập phương án cho cả tình huống nhu cầu thấp hơn dự kiến.",
+    "Quy mô tăng không tự động làm mô hình tốt hơn. Hãy xác định điều kiện cần có và điểm dừng trước khi cam kết thêm nguồn lực."
+   ],
+   "simple": "Biết một việc vận hành ổn rồi mới thử làm nó lớn hơn, từng bước có kiểm tra.",
+   "example": "Nếu mỗi đơn còn lỗ, bán thêm có thể làm tổng lỗ tăng. Cần hiểu nguyên nhân và cơ chế cải thiện trước khi mở rộng.",
+   "task": "Ghi ba dấu hiệu cần đạt trước khi dự án của bạn được phép mở rộng.",
+   "question": "Thêm khách vào một mô hình đang lỗ trên từng đơn có thể làm gì?",
+   "options": [
+    "Chắc chắn hết lỗ",
+    "Có thể tăng tổng lỗ",
+    "Tự động có lợi nhuận"
+   ],
+   "correct": 1,
+   "explanation": "Nếu phần lỗ trên mỗi đơn không thay đổi, nhiều đơn hơn làm lỗ tăng.",
+   "review": {
+    "question": "Bạn có một khách hài lòng. Trước khi mở rộng mạnh, nên kiểm tra điều gì?",
+    "options": [
+     "Logo đã đủ lớn chưa",
+     "Có thể gọi vốn thật nhanh không",
+     "Nhu cầu lặp lại, chi phí phục vụ và khả năng giữ chất lượng"
+    ],
+    "correct": 2,
+    "explanation": "Một khách hàng là tín hiệu ban đầu. Mở rộng cần thêm bằng chứng rằng cách tạo và phân phối giá trị có thể lặp lại với nguồn lực phù hợp."
+   },
+   "sourceNote": null
+  },
+  "leadership-1": {
+   "title": "Lắng nghe để hiểu",
+   "summary": "Kiểm tra xem mình nghe đúng chưa.",
+   "paragraphs": [
+    "Lắng nghe gồm chú ý đến nội dung, hỏi làm rõ và kiểm tra cách mình hiểu. Tránh vội đoán động cơ của người khác.",
+    "Tóm tắt bằng một câu rồi hỏi \"tôi hiểu như vậy có đúng không?\". Phân biệt nhu cầu của họ với giải pháp họ đang đề nghị.",
+    "Giữ những cam kết nhỏ là một phần xây sự tin cậy qua thời gian."
+   ],
+   "simple": "Nghe xong, kể lại ý chính và để người kia sửa nếu bạn hiểu sai.",
+   "example": "\"Tôi hiểu là bạn cần lịch làm việc sớm hơn để sắp xếp gia đình, đúng không?\" giúp làm rõ nhu cầu cụ thể.",
+   "task": "Nhớ lại một cuộc trao đổi khó. Viết một câu hỏi làm rõ bạn có thể dùng.",
+   "question": "Khi chưa rõ ý người khác, nên làm gì?",
+   "options": [
+    "Đoán động cơ",
+    "Hỏi làm rõ và xác nhận lại",
+    "Ngắt lời để đưa kết luận"
+   ],
+   "correct": 1,
+   "explanation": "Xác nhận giúp giảm hiểu nhầm trước khi quyết định.",
+   "review": {
+    "question": "Một đồng đội nói công việc đang quá tải. Phản hồi mở đầu nào giúp hiểu hơn?",
+    "options": [
+     "Hỏi phần nào đang chiếm thời gian và nhắc lại điều mình nghe",
+     "Khẳng định họ quản lý thời gian kém",
+     "Đưa giải pháp trước khi họ nói xong"
+    ],
+    "correct": 0,
+    "explanation": "Hỏi cụ thể và kiểm tra lại cách hiểu giúp tránh giải quyết nhầm vấn đề. Sau đó mới cùng xác định ưu tiên và phương án."
+   },
+   "sourceNote": null
+  },
+  "leadership-2": {
+   "title": "Giao việc rõ ràng",
+   "summary": "Thống nhất kết quả, quyền hạn và mốc kiểm tra.",
+   "paragraphs": [
+    "Một việc được giao cần có người phụ trách, kết quả mong muốn, thời hạn và tiêu chuẩn hoàn thành.",
+    "Nói rõ người thực hiện được tự quyết điều gì và khi nào cần trao đổi. Kiểm tra tiến độ ở những mốc phù hợp.",
+    "Phản hồi nên dựa vào hành vi và kết quả cụ thể, đồng thời lắng nghe những trở ngại của người thực hiện."
+   ],
+   "simple": "Nói rõ cần ra kết quả gì, khi nào và người nhận có quyền quyết đến đâu.",
+   "example": "\"Tìm ba nhà cung cấp, so giá và thời gian giao trước thứ Sáu; chưa đặt hàng\" rõ hơn \"lo giúp phần nguồn hàng\".",
+   "task": "Viết lại một việc cần giao bằng bốn phần: người phụ trách, kết quả, thời hạn, quyền quyết định.",
+   "question": "Giao việc tốt cần làm rõ gì?",
+   "options": [
+    "Chỉ tên công việc",
+    "Kết quả, thời hạn và quyền hạn",
+    "Chỉ nói làm nhanh lên"
+   ],
+   "correct": 1,
+   "explanation": "Các thông tin đó giúp người nhận biết mục tiêu và phạm vi hành động.",
+   "review": {
+    "question": "Cách giao việc nào rõ hơn?",
+    "options": [
+     "Làm cho tốt nhé",
+     "Trước thứ Sáu, gửi bản tổng hợp 5 phản hồi khách, có nguồn và 3 vấn đề chính",
+     "Làm giống một người chuyên nghiệp"
+    ],
+    "correct": 1,
+    "explanation": "Kết quả mong đợi, thời hạn và tiêu chí kiểm tra rõ giúp người thực hiện chủ động. Cũng cần thống nhất nguồn lực và quyền quyết định."
+   },
+   "sourceNote": null
+  },
+  "leadership-3": {
+   "title": "Cơ chế khuyến khích",
+   "summary": "Điều được thưởng có thể định hướng hành vi.",
+   "paragraphs": [
+    "Chỉ số và phần thưởng tạo tín hiệu về điều tổ chức coi trọng. Nếu chỉ thưởng số lượng, chất lượng có thể bị bỏ quên.",
+    "Khi thiết kế cách đánh giá, hãy xem người tham gia có thể tối ưu chỉ số mà không đạt mục tiêu thật bằng cách nào.",
+    "Kết hợp phản hồi, kết quả và tác động dài hạn; giải thích tiêu chí minh bạch với người liên quan."
+   ],
+   "simple": "Hỏi: nếu ai cũng cố đạt chỉ số này, khách hàng và đội ngũ có thực sự tốt hơn không?",
+   "example": "Chỉ thưởng số cuộc gọi có thể dẫn tới nhiều cuộc gọi không hữu ích. Cần xem thêm chất lượng và kết quả phù hợp.",
+   "task": "Chọn một chỉ số thưởng giả định. Ghi một hành vi ngoài ý muốn nó có thể tạo ra.",
+   "question": "Vì sao không nên chỉ nhìn số lượng?",
+   "options": [
+    "Vì chất lượng và hệ quả có thể bị bỏ sót",
+    "Vì mọi chỉ số đều vô ích",
+    "Vì không cần đo kết quả"
+   ],
+   "correct": 0,
+   "explanation": "Một chỉ số đơn lẻ có thể không phản ánh đầy đủ mục tiêu.",
+   "review": {
+    "question": "Đội hỗ trợ chỉ được thưởng vì đóng nhiều yêu cầu. Rủi ro nào cần kiểm tra?",
+    "options": [
+     "Ai cũng chắc chắn hài lòng hơn",
+     "Không có rủi ro vì chỉ số rõ",
+     "Có thể đóng nhanh khi vấn đề của khách chưa được xử lý"
+    ],
+    "correct": 2,
+    "explanation": "Cơ chế thưởng có thể khiến người làm tối ưu chỉ số thay vì mục tiêu. Nên đối chiếu cả chất lượng xử lý và phản hồi của khách."
+   },
+   "sourceNote": null
+  },
+  "decisions-1": {
+   "title": "Chi phí cơ hội",
+   "summary": "Mỗi lựa chọn dùng nguồn lực hữu hạn.",
+   "paragraphs": [
+    "Chi phí cơ hội là giá trị của phương án tốt nhất bị bỏ qua khi chọn một phương án khác.",
+    "Thời gian, tiền và sự chú ý đều có giới hạn. So sánh các lựa chọn theo cùng mục tiêu và khoảng thời gian.",
+    "Thông tin đã có và nguồn lực đã mất không tự động là lý do để tiếp tục. Hãy xem lợi ích và chi phí còn ở phía trước."
+   ],
+   "simple": "Dành một giờ cho việc này nghĩa là bạn không thể dùng đúng giờ đó cho việc khác.",
+   "example": "Chọn một buổi họp không cần thiết có thể làm mất thời gian hoàn thành một việc quan trọng hơn.",
+   "task": "Ghi một việc bạn định làm tuần này và phương án tốt nhất bạn sẽ phải bỏ qua.",
+   "question": "Chi phí cơ hội liên quan đến điều gì?",
+   "options": [
+    "Chỉ tiền đã chi",
+    "Phương án tốt nhất bị bỏ qua",
+    "Mọi lựa chọn không liên quan"
+   ],
+   "correct": 1,
+   "explanation": "Nguồn lực dùng cho một lựa chọn không còn sẵn cho phương án khác.",
+   "review": {
+    "question": "Bạn có 2 giờ rảnh và chọn xem phim thay vì hoàn thành bản thử nghiệm. Chi phí cơ hội là gì?",
+    "options": [
+     "Giá trị của lựa chọn tốt nhất bạn đã bỏ qua",
+     "Mọi lựa chọn có thể tưởng tượng cộng lại",
+     "Luôn bằng giá vé xem phim"
+    ],
+    "correct": 0,
+    "explanation": "Chi phí cơ hội là giá trị của phương án thay thế tốt nhất bị bỏ qua. Nghỉ ngơi vẫn có thể là lựa chọn phù hợp tùy mục tiêu và trạng thái của bạn."
+   },
+   "sourceNote": null
+  },
+  "decisions-2": {
+   "title": "Nghĩ bằng nhiều kịch bản",
+   "summary": "Chuẩn bị cho điều chưa chắc chắn.",
+   "paragraphs": [
+    "Dự đoán tương lai có sai số. Hãy mô tả ít nhất ba kịch bản: thuận lợi, cơ sở và bất lợi, cùng các giả định tạo ra chúng.",
+    "Xem mỗi kịch bản ảnh hưởng thế nào đến tiền, thời gian và người liên quan. Đừng coi một tỷ lệ tự đặt là xác suất đã được chứng minh.",
+    "Xác định tín hiệu cần theo dõi và bước có thể điều chỉnh khi thông tin mới xuất hiện."
+   ],
+   "simple": "Hỏi cả \"nếu tốt thì sao?\" và \"nếu không như mong đợi thì mình làm gì?\".",
+   "example": "Khi thử sản phẩm, tính phương án bán ít hơn dự kiến rồi xem mình có đủ tiền duy trì thử nghiệm không.",
+   "task": "Viết ba kịch bản cho một quyết định và một tín hiệu khiến bạn cần xem lại.",
+   "question": "Một con số dự báo tự đặt nên được gọi là?",
+   "options": [
+    "Kết quả chắc chắn",
+    "Giả định cần kiểm chứng",
+    "Dữ kiện đã xảy ra"
+   ],
+   "correct": 1,
+   "explanation": "Đặt tên đúng cho giả định giúp bạn không nhầm nó với bằng chứng.",
+   "review": {
+    "question": "Một kế hoạch chỉ có lãi nếu doanh số tăng rất mạnh. Bạn cần xem thêm gì?",
+    "options": [
+     "Chỉ kịch bản lạc quan hơn",
+     "Kịch bản thấp, trung bình, cao và điều kiện khiến mỗi kịch bản xảy ra",
+     "Một con số chắc chắn đúng trong tương lai"
+    ],
+    "correct": 1,
+    "explanation": "Nhiều kịch bản cho thấy mức phụ thuộc vào giả định và khả năng chịu đựng kết quả xấu. Các kịch bản không tự trở thành dự báo."
+   },
+   "sourceNote": null
+  },
+  "decisions-3": {
+   "title": "Nhật ký quyết định",
+   "summary": "Học từ cả quá trình lẫn kết quả.",
+   "paragraphs": [
+    "Trước khi hành động, lưu lựa chọn, bằng chứng, giả định và ngày xem lại. Viết cả điều có thể khiến mình đổi ý.",
+    "Sau đó so kết quả với kỳ vọng ban đầu. Một kết quả tốt có thể chịu ảnh hưởng của may mắn; một kết quả xấu chưa đủ chứng minh mọi bước suy nghĩ đều sai.",
+    "Tìm điều cụ thể có thể cải thiện: nguồn dữ liệu, câu hỏi, cách thử hoặc cách theo dõi."
+   ],
+   "simple": "Ghi lại mình nghĩ gì trước khi biết kết quả để sau này học trung thực hơn.",
+   "example": "Ghi \"tôi dự đoán khách dùng lại vì lý do X; sẽ kiểm tra sau hai tuần\" giúp cuộc đánh giá có điểm tựa.",
+   "task": "Tạo một ghi chép trong Sổ tư duy: quyết định, lý do, điều còn chưa chắc và ngày xem lại.",
+   "question": "Khi nào nên ghi lý do của quyết định?",
+   "options": [
+    "Sau khi biết kết quả để viết cho hay",
+    "Trước khi biết kết quả",
+    "Không cần ghi"
+   ],
+   "correct": 1,
+   "explanation": "Ghi trước giúp tránh sửa ký ức để khớp với điều đã xảy ra.",
+   "review": {
+    "question": "Một quyết định may mắn cho kết quả tốt. Để học từ nó, bạn nên xem lại gì?",
+    "options": [
+     "Chỉ số tiền thu được",
+     "Chỉ cảm xúc chiến thắng",
+     "Thông tin và lý do có tại thời điểm ra quyết định, rồi đối chiếu kết quả"
+    ],
+    "correct": 2,
+    "explanation": "Kết quả còn chịu ảnh hưởng của ngẫu nhiên. Nhật ký có thời điểm giúp phân biệt một quy trình hợp lý với may mắn hoặc hồi tưởng có chọn lọc."
+   },
+   "sourceNote": null
+  },
+  "life-1": {
+   "title": "Thành công có ý nghĩa gì?",
+   "summary": "Tự xác định điều mình coi trọng.",
+   "paragraphs": [
+    "Các mục tiêu có thể gồm tài sản, sức khỏe, gia đình, tự do và đóng góp. Mức ưu tiên của mỗi người có thể khác nhau.",
+    "Biến một giá trị trừu tượng thành hành vi quan sát được: dành thời gian cho người thân, giữ lời hoặc chọn một dự án có ích.",
+    "Xem lại mục tiêu khi hoàn cảnh thay đổi. Câu trả lời của bạn có thể trưởng thành cùng kinh nghiệm."
+   ],
+   "simple": "Viết điều bạn muốn có và cách bạn muốn sống khi đạt điều đó.",
+   "example": "Nếu coi trọng gia đình, có thể đặt một khoảng thời gian hiện diện cùng người thân vào lịch của mình.",
+   "task": "Viết ba điều bạn muốn giữ gìn trên hành trình phát triển tài sản.",
+   "question": "Giá trị cá nhân trở nên thực tế hơn khi nào?",
+   "options": [
+    "Khi gắn với hành vi cụ thể",
+    "Khi chỉ là khẩu hiệu",
+    "Khi người khác chọn hộ"
+   ],
+   "correct": 0,
+   "explanation": "Hành vi giúp bạn thấy giá trị đó có thực sự xuất hiện trong cuộc sống không.",
+   "review": {
+    "question": "Một cơ hội tăng thu nhập đòi bỏ hết thời gian dành cho gia đình trong nhiều năm. Bạn cần làm rõ gì?",
+    "options": [
+     "Mục tiêu, giá trị và cái giá mình sẵn sàng chấp nhận",
+     "Chỉ mức thu nhập cao nhất",
+     "Người khác sẽ ngưỡng mộ mình ra sao"
+    ],
+    "correct": 0,
+    "explanation": "Lựa chọn phù hợp phụ thuộc điều bạn muốn tạo dựng và gìn giữ. Cần nhìn cả lợi ích lẫn những đánh đổi quan trọng đối với mình."
+   },
+   "sourceNote": null
+  },
+  "life-2": {
+   "title": "Thiết kế một nhịp sống bền",
+   "summary": "Chọn việc nhỏ có thể duy trì.",
+   "paragraphs": [
+    "Một mục tiêu lớn cần được chia thành hành động có chỗ trong đời sống thực. Chọn một bước nhỏ, thời điểm làm và cách xem lại.",
+    "Quan sát mức năng lượng, khối lượng công việc và thời gian nghỉ. Điều chỉnh nhịp thay vì tự đánh giá bản thân chỉ qua số việc đã làm.",
+    "Khi bỏ lỡ một ngày, xác định trở ngại và chọn bước tiếp theo phù hợp."
+   ],
+   "simple": "Tạo một lịch vừa sức rồi cải thiện qua trải nghiệm.",
+   "example": "Đọc một bài, viết hai câu áp dụng và thử một việc là một buổi học có kết quả rõ ràng.",
+   "task": "Chọn một khoảng thời gian bạn có thể dành cho học tập và ghi hành động nhỏ sẽ làm.",
+   "question": "Khi lịch học quá nặng và liên tục bị bỏ lỡ, nên?",
+   "options": [
+    "Tăng gấp đôi ngay",
+    "Xem trở ngại và điều chỉnh mức vừa sức",
+    "Kết luận mình không thể học"
+   ],
+   "correct": 1,
+   "explanation": "Một nhịp phù hợp với hoàn cảnh giúp bạn có cơ hội duy trì và học từ thực tế.",
+   "review": {
+    "question": "Bạn liên tục bỏ lỡ kế hoạch học 3 giờ mỗi tối. Bước điều chỉnh thực tế là gì?",
+    "options": [
+     "Tăng lên 5 giờ để bù",
+     "Chọn một khung ngắn vừa sức, thực hiện rồi điều chỉnh",
+     "Kết luận mình không thể học"
+    ],
+    "correct": 1,
+    "explanation": "Một nhịp nhỏ có thể thực hiện và đánh giá giúp xây sự đều đặn. Kế hoạch nên phù hợp điều kiện thực, thay vì chỉ đẹp trên giấy."
+   },
+   "sourceNote": null
+  },
+  "life-3": {
+   "title": "Tài sản và trách nhiệm",
+   "summary": "Xem ai chịu tác động từ quyết định.",
+   "paragraphs": [
+    "Quyết định kinh doanh và tài chính có thể ảnh hưởng đến khách hàng, nhân viên, gia đình và cộng đồng.",
+    "Khi cân nhắc lợi ích, ghi cả những người chịu chi phí hoặc rủi ro. Xem quyền lợi, lời hứa và cách phản hồi của họ.",
+    "Di sản có thể được xây từ cách bạn làm việc mỗi ngày: những năng lực truyền lại, cơ hội tạo ra và tổ chức bạn giúp phát triển."
+   ],
+   "simple": "Hỏi: điều này có ích cho ai, có thể làm khó ai và mình cần chịu trách nhiệm ra sao?",
+   "example": "Chọn nhà cung cấp rẻ hơn cần xem cả chất lượng, điều kiện lao động và cam kết với khách hàng.",
+   "task": "Chọn một ý tưởng kinh doanh. Ghi ba nhóm người bị ảnh hưởng và một điều bạn cần tìm hiểu từ họ.",
+   "question": "Đánh giá một quyết định có trách nhiệm cần xem?",
+   "options": [
+    "Chỉ lợi ích của mình",
+    "Lợi ích, chi phí và người chịu tác động",
+    "Chỉ hình ảnh bên ngoài"
+   ],
+   "correct": 1,
+   "explanation": "Xem những người chịu tác động giúp quyết định đầy đủ và có trách nhiệm hơn.",
+   "review": {
+    "question": "Một sản phẩm có thể tạo lợi nhuận nhưng gây thiệt hại cho khách khó nhận biết. Điều gì cần xét?",
+    "options": [
+     "Chỉ lợi nhuận quý này",
+     "Chỉ khả năng bán nhiều hơn",
+     "Tác động tới khách, trách nhiệm và cách sửa mô hình"
+    ],
+    "correct": 2,
+    "explanation": "Tạo giá trị bền lâu cần nhìn cả người chịu tác động và những chi phí bị chuyển sang họ. Lợi nhuận không tự chứng minh một việc đáng làm."
+   },
+   "sourceNote": null
+  },
+  "case-amazon": {
+   "title": "Nghiên cứu tình huống: Amazon",
+   "summary": "Từ một hiệu sách trực tuyến đến nhiều mảng kinh doanh khác nhau.",
+   "paragraphs": [
+    "Amazon được Jeff Bezos thành lập năm 1994, ban đầu là một hiệu sách trực tuyến. Đây là sự kiện được ghi nhận rộng rãi, không phải suy đoán.",
+    "Theo thời gian, Amazon mở rộng sang nhiều lĩnh vực bán lẻ khác và sau đó xây dựng Amazon Web Services (AWS) — mảng kinh doanh dịch vụ điện toán đám mây. Đây cũng là các sự kiện đã được công bố rộng rãi.",
+    "Bài học không đi vào số liệu tài chính cụ thể của Amazon vì chưa được kiểm chứng trong tài liệu này. Phần thực hành dưới đây dùng số liệu giả định để bạn tập phân tích, không phải số liệu thật của công ty."
+   ],
+   "simple": "Amazon bắt đầu nhỏ (bán sách), rồi mở rộng dần sang những lĩnh vực khác khi đã có nền tảng khách hàng và hạ tầng.",
+   "example": "Bài tập mô phỏng (số liệu giả định): giả sử một cửa hàng online có 1.000 khách/tháng, mở rộng thêm một ngành hàng mới. Bạn thử ước tính chi phí và rủi ro của việc mở rộng này.",
+   "task": "Viết một ví dụ (thật hoặc giả định) về một doanh nghiệp bắt đầu nhỏ rồi mở rộng dần. Chỉ ra bước mở rộng nào đã tận dụng được nền tảng có sẵn.",
+   "question": "Việc Amazon mở rộng từ bán sách sang nhiều lĩnh vực khác cho thấy điều gì về cách mở rộng kinh doanh?",
+   "options": [
+    "Chỉ cần đổi tên công ty là mở rộng được",
+    "Mở rộng có thể tận dụng nền tảng khách hàng/hạ tầng đã có",
+    "Mọi công ty nên mở rộng ngay từ ngày đầu"
+   ],
+   "correct": 1,
+   "explanation": "Mở rộng thường hiệu quả hơn khi tận dụng được nền tảng (khách hàng, hạ tầng, uy tín) đã xây dựng, thay vì bắt đầu lại từ số 0 ở mỗi lĩnh vực mới.",
+   "review": null,
+   "sourceNote": "Thông tin công khai, được biết đến rộng rãi về lịch sử thành lập và mở rộng của Amazon. Bản port này chưa trích dẫn tài liệu nguồn cụ thể (10-K, báo chí) — bạn nên tự kiểm chứng thêm nếu cần độ chính xác cao. Phần ví dụ/bài tập dùng số liệu giả định, không phải số liệu tài chính thật."
+  },
+  "case-berkshire": {
+   "title": "Nghiên cứu tình huống: Berkshire Hathaway",
+   "summary": "Đầu tư theo triết lý giá trị, nhìn dài hạn.",
+   "paragraphs": [
+    "Berkshire Hathaway là một công ty holding (nắm giữ cổ phần nhiều công ty khác), được điều hành lâu năm bởi Warren Buffett cùng Charlie Munger. Đây là thông tin được biết đến rộng rãi.",
+    "Triết lý đầu tư giá trị (value investing) thường nhấn mạnh việc hiểu rõ một doanh nghiệp, mua khi giá thấp hơn giá trị thực ước tính, và giữ dài hạn — thay vì giao dịch ngắn hạn theo biến động giá.",
+    "Bài học này không đưa số liệu tài chính cụ thể của Berkshire (giá cổ phiếu, lợi nhuận…) vì chưa được kiểm chứng trong tài liệu này. Phần thực hành dùng ví dụ giả định."
+   ],
+   "simple": "Hiểu kỹ một doanh nghiệp trước khi đầu tư, và sẵn sàng giữ lâu dài nếu vẫn tin vào giá trị của nó.",
+   "example": "Bài tập mô phỏng (giả định): một công ty có lợi nhuận ổn định nhưng giá cổ phiếu đang giảm vì tâm lý thị trường ngắn hạn. Bạn thử liệt kê thông tin cần kiểm tra trước khi kết luận đây có phải cơ hội tốt hay không.",
+   "task": "Chọn một doanh nghiệp bạn biết. Viết một điều bạn sẽ tìm hiểu kỹ trước khi coi đó là một khoản đầu tư tốt, theo tinh thần đầu tư giá trị.",
+   "question": "Đầu tư giá trị (value investing) nhấn mạnh điều gì?",
+   "options": [
+    "Mua bán liên tục theo tin tức ngắn hạn",
+    "Hiểu rõ doanh nghiệp và giữ dài hạn khi còn tin vào giá trị của nó",
+    "Chỉ cần mua cổ phiếu có giá đang tăng nhanh"
+   ],
+   "correct": 1,
+   "explanation": "Value investing thường ưu tiên hiểu sâu một doanh nghiệp và kiên nhẫn giữ dài hạn, thay vì phản ứng theo biến động giá ngắn hạn.",
+   "review": null,
+   "sourceNote": "Thông tin công khai, được biết đến rộng rãi về Berkshire Hathaway và triết lý đầu tư giá trị. Không có số liệu tài chính cụ thể của công ty trong bài này — đây là bài học khái niệm, không phải phân tích tài chính đã kiểm chứng."
+  }
+ }
+}

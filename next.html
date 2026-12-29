@@ -2008,7 +2008,8 @@ var ATLAS_CONFIG = {
 
   /* ================= năng lực theo bằng chứng ================= */
   /* 6 bậc: [tiếp xúc, nhớ, giải thích, áp dụng, tạo ra, làm chủ]. Một bậc đạt khi bằng chứng gần nhất loại đó đạt ≥ 0,7.
-     Làm chủ: đạt nhớ + giải thích + áp dụng (+ tạo ra nếu chuẩn đầu ra đòi sản phẩm), có bằng chứng đạt ở ít nhất 2 ngày cách nhau ≥ 7 ngày. */
+     Làm chủ: đạt nhớ + giải thích + áp dụng (+ tạo ra nếu chuẩn đầu ra đòi sản phẩm hoặc thuộc cấp Trung cấp trở lên),
+     có bằng chứng đạt ở ít nhất 2 ngày cách nhau ≥ 7 ngày. */
   A.PASS = 0.7;
   A.outcomeLevels = function (state, ix, outcomeId) {
     var ev = state.learning.evidence, latest = {}, passDays = [], i, e, t;
@@ -2022,7 +2023,8 @@ var ATLAS_CONFIG = {
     var exposure = keys(latest).length > 0, lessonsOf = ix.outcomeLessons[outcomeId] || [];
     for (i = 0; i < lessonsOf.length && !exposure; i++) if (state.learning.reads[lessonsOf[i]]) exposure = true;
     function ok(kind) { return !!latest[kind] && latest[kind].score >= A.PASS; }
-    var needBuild = !!(ix.outcomes[outcomeId] && ix.outcomes[outcomeId].evidence === 'build');
+    /* Từ cấp Trung cấp trở lên, Làm chủ luôn cần bằng chứng từ sản phẩm thật (dự án), không chỉ từ bài học */
+    var om = ix.outcomes[outcomeId], needBuild = !!(om && (om.evidence === 'build' || A.LEVEL_IDS.indexOf(om.level) >= 2));
     passDays.sort(function (a, b) { return a - b; });
     var spread = passDays.length >= 2 && (passDays[passDays.length - 1] - passDays[0]) >= 7 * DAY;
     var mastery = ok('recall') && ok('explain') && ok('apply') && (!needBuild || ok('build')) && spread;
@@ -2076,7 +2078,7 @@ var ATLAS_CONFIG = {
       items.push({ key: 'learn', kind: 'learn', title: 'Học: ' + L.title, detail: A.LEVEL_VI[L.level] + ' · khoảng ' + L.minutes + ' phút', minutes: L.minutes,
         route: 'lesson/' + L.id, done: doneToday || !!(read && sameDay(read.lastAt, day)) });
       items.push({ key: 'practice', kind: 'practice', title: 'Làm bài tập và câu hỏi của bài', detail: arr(L.quiz).length + ' câu kiểm tra hiểu, ' + arr(L.practice).length + ' bài tự làm',
-        minutes: 5, route: 'lesson/' + L.id + '?at=s9', done: quizToday > 0 || doneToday });
+        minutes: 5, route: 'lesson/' + L.id + '?at=s8', done: quizToday > 0 || doneToday });
       items.push({ key: 'explain', kind: 'explain', title: 'Giải thích lại bằng lời của bạn', detail: 'Viết 3–5 câu, tự chấm theo tiêu chí.', minutes: 5,
         route: 'lesson/' + L.id + '?at=s10', done: !!(a.explain && sameDay(a.explain.at, day)) });
       if (budget >= 20) items.push({ key: 'apply', kind: 'apply', title: 'Áp dụng vào một tình huống thật', detail: 'Một việc nhỏ làm được ngay.', minutes: Math.max(5, Math.round(budget * 0.2)),

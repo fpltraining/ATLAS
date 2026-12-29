@@ -195,3 +195,19 @@ test('thời gian học theo ngày giờ VN', () => {
 test('fold bỏ dấu tiếng Việt để tìm kiếm', () => {
   assert.equal(A.fold('  Tư  duy Phản biện Đúng '), 'tu duy phan bien dung');
 });
+
+test('chuẩn đầu ra từ cấp Trung cấp trở lên: Làm chủ cần bằng chứng từ dự án', () => {
+  const doc = JSON.parse(JSON.stringify(DOC));
+  doc.modules.push({ id: 'lead-f3', academy: 'leadership', level: 'foundation', no: 3, title: 'Quyết định', summary: 'x', lessons: ['decisions-2'] });
+  doc.lessons.push(lesson('decisions-2', 'leadership', 'foundation', 'lead-decisions', ['lead.i3'], { module: 'lead-f3' }));
+  const ix2 = A.indexLessons(content, doc);
+  const s = fresh();
+  const [q1, q2] = doc.lessons.at(-1).quiz;
+  A.answerQuestion(s, ix2, 'decisions-2', q1, q1.correct, NOW, 'lesson');
+  A.answerQuestion(s, ix2, 'decisions-2', q2, q2.correct, NOW, 'lesson');
+  A.saveWritten(s, ix2, 'decisions-2', 'explain', 'Tôi viết ba kịch bản tốt, cơ sở, xấu cho quyết định đổi việc và tín hiệu cần theo dõi.', [true, true, true], NOW);
+  A.answerQuestion(s, ix2, 'decisions-2', q1, q1.correct, NOW + 8 * DAY, 'review');
+  assert.deepEqual(plain(A.outcomeLevels(s, ix2, 'lead.i3')), [true, true, true, true, false, false]);
+  A.addEvidence(s, { kind: 'build', outcomeId: 'lead.i3', academy: 'leadership', level: 'intermediate', score: 1, grader: 'self', ref: 'proj-1' }, NOW + 9 * DAY);
+  assert.equal(plain(A.outcomeLevels(s, ix2, 'lead.i3'))[5], true);
+});
