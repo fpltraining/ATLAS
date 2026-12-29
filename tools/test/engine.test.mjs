@@ -17,7 +17,7 @@ function lesson(id, academy, level, branch, outcomes, extra = {}) {
       { id: 'q2', kind: 'apply', outcome: outcomes[0], q: 'Câu 2?', options: ['A', 'B', 'C'], correct: 0, explain: 'Vì A' },
     ],
     explainCheck: { prompt: 'Giải thích', rubric: ['Ý 1', 'Ý 2', 'Ý 3'] }, apply: { prompt: 'Áp dụng', rubric: ['Ý 1', 'Ý 2'] },
-    sources: [{ title: 'Nguồn', accessed: '2026-11-25', type: 'secondary' }], summary: ['Tóm tắt'],
+    sources: [{ title: 'Nguồn', accessed: '2026-11-25', type: 'secondary' }], recap: ['Tóm tắt'],
     cards: [{ q: 'Thẻ ' + id + ' 1?', a: 'Đáp' }, { q: 'Thẻ ' + id + ' 2?', a: 'Đáp' }], ...extra,
   };
 }
@@ -41,6 +41,11 @@ test('chỉ mục: thứ tự lộ trình theo học viện, bài ↔ chuẩn đ
   assert.deepEqual(plain(ix.outcomeLessons['fin.f3']), ['money-3']);
   assert.equal(ix.lessonAcademy['money-1'], 'business');
   assert.deepEqual(plain(A.neighbors(ix, 'l1')), { prev: null, next: 'money-3' });
+});
+
+test('checkLessons: bài mẫu hợp lệ không có lỗi nào ngoài việc thiếu bài cũ', () => {
+  const rest = plain(A.checkLessons(content, DOC)).filter((p) => !/^Thiếu bài cũ /.test(p));
+  assert.deepEqual(rest, []);
 });
 
 test('checkLessons báo thiếu bài cũ, sai chuẩn đầu ra, thiếu mục của khung 13 mục', () => {

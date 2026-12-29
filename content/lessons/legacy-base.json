@@ -1,7 +1,42 @@
 {
  "note": "Trích từ ATLAS cũ (index.html, commit 938b8a0). Chỉ phần tiếng Việt; \"anh\" đã đổi thành \"bạn\". Sinh bởi tools/extract-legacy-lessons.mjs, không sửa tay.",
+ "domainSources": {
+  "money": {
+   "url": "https://www.oecd.org/en/topics/sub-issues/financial-education.html",
+   "name": "OECD · Giáo dục tài chính"
+  },
+  "thinking": {
+   "url": "https://openstax.org/details/books/psychology-2e",
+   "name": "OpenStax · Psychology 2e"
+  },
+  "world": {
+   "url": "https://openstax.org/details/books/principles-economics-3e",
+   "name": "OpenStax · Principles of Economics 3e"
+  },
+  "technology": {
+   "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+   "name": "NIST · AI Risk Management Framework"
+  },
+  "business": {
+   "url": "https://openstax.org/details/books/entrepreneurship",
+   "name": "OpenStax · Entrepreneurship"
+  },
+  "leadership": {
+   "url": "https://openstax.org/details/books/principles-management",
+   "name": "OpenStax · Principles of Management"
+  },
+  "decisions": {
+   "url": "https://openstax.org/details/books/principles-management",
+   "name": "OpenStax · Principles of Management"
+  },
+  "life": {
+   "url": "https://openstax.org/details/books/introduction-philosophy",
+   "name": "OpenStax · Introduction to Philosophy"
+  }
+ },
  "lessons": {
   "money-1": {
+   "domain": "money",
    "title": "Tiền đến từ đâu?",
    "summary": "Bắt đầu với giá trị và sự trao đổi.",
    "paragraphs": [
@@ -33,6 +68,7 @@
    "sourceNote": null
   },
   "money-2": {
+   "domain": "money",
    "title": "Doanh thu chưa phải lợi nhuận",
    "summary": "Phân biệt ba con số cơ bản.",
    "paragraphs": [
@@ -64,6 +100,7 @@
    "sourceNote": null
   },
   "money-3": {
+   "domain": "money",
    "title": "Tài sản ròng là gì?",
    "summary": "Một bức ảnh về tình hình tài chính.",
    "paragraphs": [
@@ -95,6 +132,7 @@
    "sourceNote": null
   },
   "thinking-1": {
+   "domain": "thinking",
    "title": "Biết mình chưa biết gì",
    "summary": "Tách điều biết khỏi điều đang đoán.",
    "paragraphs": [
@@ -126,6 +164,7 @@
    "sourceNote": null
   },
   "thinking-2": {
+   "domain": "thinking",
    "title": "Học để có thể giải thích",
    "summary": "Tự diễn đạt là cách phát hiện chỗ chưa hiểu.",
    "paragraphs": [
@@ -157,6 +196,7 @@
    "sourceNote": null
   },
   "thinking-3": {
+   "domain": "thinking",
    "title": "Tìm bằng chứng trái chiều",
    "summary": "Thử làm người phản biện chính mình.",
    "paragraphs": [
@@ -188,6 +228,7 @@
    "sourceNote": null
   },
   "world-1": {
+   "domain": "world",
    "title": "Cung, cầu và giá cả",
    "summary": "Hiểu một cơ chế cơ bản của thị trường.",
    "paragraphs": [
@@ -219,6 +260,7 @@
    "sourceNote": null
   },
   "world-2": {
+   "domain": "world",
    "title": "Lạm phát và sức mua",
    "summary": "Cùng một số tiền có thể mua được ít hơn.",
    "paragraphs": [
@@ -250,6 +292,7 @@
    "sourceNote": null
   },
   "world-3": {
+   "domain": "world",
    "title": "Nhìn một chuỗi giá trị",
    "summary": "Tìm những mắt xích phía sau sản phẩm.",
    "paragraphs": [
@@ -281,6 +324,7 @@
    "sourceNote": null
   },
   "technology-1": {
+   "domain": "technology",
    "title": "Công nghệ tạo giá trị thế nào?",
    "summary": "Bắt đầu từ công việc cần hoàn thành.",
    "paragraphs": [
@@ -312,6 +356,7 @@
    "sourceNote": null
   },
   "technology-2": {
+   "domain": "technology",
    "title": "AI có thể sai ở đâu?",
    "summary": "Dùng AI cùng khả năng kiểm chứng.",
    "paragraphs": [
@@ -343,6 +388,7 @@
    "sourceNote": null
   },
   "technology-3": {
+   "domain": "technology",
    "title": "Thử nghiệm một giả thuyết",
    "summary": "Đặt câu hỏi có thể kiểm tra được.",
    "paragraphs": [
@@ -374,6 +420,7 @@
    "sourceNote": null
   },
   "business-1": {
+   "domain": "business",
    "title": "Bắt đầu từ một vấn đề",
    "summary": "Gặp người có nhu cầu trước khi xây giải pháp.",
    "paragraphs": [
@@ -405,6 +452,7 @@
    "sourceNote": null
   },
   "business-2": {
+   "domain": "business",
    "title": "Giải pháp nhỏ nhất để thử",
    "summary": "Chọn một giả định cần kiểm chứng.",
    "paragraphs": [
@@ -436,6 +484,7 @@
    "sourceNote": null
   },
   "business-3": {
+   "domain": "business",
    "title": "Khi nào nên mở rộng?",
    "summary": "Đọc bằng chứng trước khi tăng quy mô.",
    "paragraphs": [
@@ -467,6 +516,7 @@
    "sourceNote": null
   },
   "leadership-1": {
+   "domain": "leadership",
    "title": "Lắng nghe để hiểu",
    "summary": "Kiểm tra xem mình nghe đúng chưa.",
    "paragraphs": [
@@ -498,6 +548,7 @@
    "sourceNote": null
   },
   "leadership-2": {
+   "domain": "leadership",
    "title": "Giao việc rõ ràng",
    "summary": "Thống nhất kết quả, quyền hạn và mốc kiểm tra.",
    "paragraphs": [
@@ -529,6 +580,7 @@
    "sourceNote": null
   },
   "leadership-3": {
+   "domain": "leadership",
    "title": "Cơ chế khuyến khích",
    "summary": "Điều được thưởng có thể định hướng hành vi.",
    "paragraphs": [
@@ -560,6 +612,7 @@
    "sourceNote": null
   },
   "decisions-1": {
+   "domain": "decisions",
    "title": "Chi phí cơ hội",
    "summary": "Mỗi lựa chọn dùng nguồn lực hữu hạn.",
    "paragraphs": [
@@ -591,6 +644,7 @@
    "sourceNote": null
   },
   "decisions-2": {
+   "domain": "decisions",
    "title": "Nghĩ bằng nhiều kịch bản",
    "summary": "Chuẩn bị cho điều chưa chắc chắn.",
    "paragraphs": [
@@ -622,6 +676,7 @@
    "sourceNote": null
   },
   "decisions-3": {
+   "domain": "decisions",
    "title": "Nhật ký quyết định",
    "summary": "Học từ cả quá trình lẫn kết quả.",
    "paragraphs": [
@@ -653,6 +708,7 @@
    "sourceNote": null
   },
   "life-1": {
+   "domain": "life",
    "title": "Thành công có ý nghĩa gì?",
    "summary": "Tự xác định điều mình coi trọng.",
    "paragraphs": [
@@ -684,6 +740,7 @@
    "sourceNote": null
   },
   "life-2": {
+   "domain": "life",
    "title": "Thiết kế một nhịp sống bền",
    "summary": "Chọn việc nhỏ có thể duy trì.",
    "paragraphs": [
@@ -715,6 +772,7 @@
    "sourceNote": null
   },
   "life-3": {
+   "domain": "life",
    "title": "Tài sản và trách nhiệm",
    "summary": "Xem ai chịu tác động từ quyết định.",
    "paragraphs": [
@@ -746,6 +804,7 @@
    "sourceNote": null
   },
   "case-amazon": {
+   "domain": "business",
    "title": "Nghiên cứu tình huống: Amazon",
    "summary": "Từ một hiệu sách trực tuyến đến nhiều mảng kinh doanh khác nhau.",
    "paragraphs": [
@@ -768,6 +827,7 @@
    "sourceNote": "Thông tin công khai, được biết đến rộng rãi về lịch sử thành lập và mở rộng của Amazon. Bản port này chưa trích dẫn tài liệu nguồn cụ thể (10-K, báo chí) — bạn nên tự kiểm chứng thêm nếu cần độ chính xác cao. Phần ví dụ/bài tập dùng số liệu giả định, không phải số liệu tài chính thật."
   },
   "case-berkshire": {
+   "domain": "business",
    "title": "Nghiên cứu tình huống: Berkshire Hathaway",
    "summary": "Đầu tư theo triết lý giá trị, nhìn dài hạn.",
    "paragraphs": [

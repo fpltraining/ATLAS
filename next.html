@@ -1744,7 +1744,7 @@ var ATLAS_CONFIG = {
       if (!arr(l.outcomes).length) bad(who + ': chưa gắn chuẩn đầu ra.');
       for (j = 0; j < arr(l.outcomes).length; j++) { if (!ix.outcomes[l.outcomes[j]] || ix.outcomes[l.outcomes[j]].academy !== l.academy) bad(who + ': chuẩn đầu ra lạ ' + l.outcomes[j]); }
       var need = [['why', 'string'], ['objectives', 'array'], ['prereq', 'array'], ['explain', 'array'], ['simple', 'string'], ['example', 'object'], ['diagram', 'object'], ['mistakes', 'array'],
-        ['practice', 'array'], ['quiz', 'array'], ['explainCheck', 'object'], ['apply', 'object'], ['sources', 'array'], ['summary', 'array'], ['cards', 'array']];
+        ['practice', 'array'], ['quiz', 'array'], ['explainCheck', 'object'], ['apply', 'object'], ['sources', 'array'], ['recap', 'array'], ['cards', 'array']];
       for (j = 0; j < need.length; j++) {
         var v = l[need[j][0]], ok = need[j][1] === 'array' ? (U.isArr(v) && v.length > 0) : (need[j][1] === 'object' ? isObj(v) : str(v).length > 0);
         if (!ok) bad(who + ': thiếu mục ' + need[j][0] + '.');

@@ -16,12 +16,13 @@ function grab(start, end) {
   return src.slice(a, b);
 }
 const code = [
+  grab('const domains = [', '\n];') + '\n];',
   grab('const make=(id,domain', '/* ---------------- Bản dịch tiếng Anh'),
   grab('const caseStudies=[', 'const allLessons='),
   grab('const reviewQuestions={', '\n};') + '\n};',
 ].join('\n').replace(/^const /gm, 'var ');
 const ctx = vm.createContext({});
-vm.runInContext(code + '\n;this.out={lessons:lessons,caseStudies:caseStudies,reviewQuestions:reviewQuestions};', ctx);
+vm.runInContext(code + '\n;this.out={domains:domains,lessons:lessons,caseStudies:caseStudies,reviewQuestions:reviewQuestions};', ctx);
 
 /* "anh" (ngôi thứ hai, chỉ người học) → "bạn"; không đụng "anh/chị" và các từ có chứa "anh" (nhanh, doanh, tranh…) */
 const pron = (t) => String(t)
@@ -33,7 +34,7 @@ const out = {};
 for (const l of [...ctx.out.lessons, ...ctx.out.caseStudies]) {
   const r = ctx.out.reviewQuestions[l.id];
   out[l.id] = deep({
-    title: l.title, summary: l.summary, paragraphs: l.paragraphs, simple: l.simple, example: l.example, task: l.task,
+    domain: l.domain, title: l.title, summary: l.summary, paragraphs: l.paragraphs, simple: l.simple, example: l.example, task: l.task,
     question: l.question, options: l.options, correct: l.correct, explanation: l.explanation,
     review: r ? { question: r.question, options: r.options, correct: r.correct, explanation: r.explanation } : null,
     sourceNote: l.sourceNote || null,
@@ -41,6 +42,9 @@ for (const l of [...ctx.out.lessons, ...ctx.out.caseStudies]) {
 }
 const dest = path.join(ROOT, 'content/lessons/legacy-base.json');
 fs.mkdirSync(path.dirname(dest), { recursive: true });
-fs.writeFileSync(dest, JSON.stringify({ note: 'Trích từ ATLAS cũ (index.html, commit 938b8a0). Chỉ phần tiếng Việt; "anh" đã đổi thành "bạn". Sinh bởi tools/extract-legacy-lessons.mjs, không sửa tay.', lessons: out }, null, 1) + '\n');
+/* Nguồn tham khảo theo lĩnh vực của bản cũ (trang "Đọc thêm" của mỗi bài) */
+const domainSources = {};
+for (const d of ctx.out.domains) domainSources[d.id] = { url: d.source, name: d.sourceName };
+fs.writeFileSync(dest, JSON.stringify({ note: 'Trích từ ATLAS cũ (index.html, commit 938b8a0). Chỉ phần tiếng Việt; "anh" đã đổi thành "bạn". Sinh bởi tools/extract-legacy-lessons.mjs, không sửa tay.', domainSources, lessons: out }, null, 1) + '\n');
 const left = JSON.stringify(out).match(/(?<![\p{L}/])[Aa]nh(?![\p{L}/])/gu);
 console.log(`✓ ${Object.keys(out).length} bài → content/lessons/legacy-base.json · còn "anh" đứng riêng: ${left ? left.length : 0}`);

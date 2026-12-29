@@ -1,0 +1,26 @@
+# Kiểm tra liên kết nguồn tham khảo của bài học. Không chặn việc đẩy code; kết quả xem ở phần tóm tắt của lần chạy.
+name: Liên kết nguồn
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'content/lessons/**'
+      - 'tools/check-links.mjs'
+      - '.github/workflows/links.yml'
+  schedule:
+    - cron: '23 1 * * 1' # thứ Hai, 08:23 giờ VN
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Kiểm tra liên kết
+        run: node tools/check-links.mjs --out link-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: link-report
+          path: link-report.json
