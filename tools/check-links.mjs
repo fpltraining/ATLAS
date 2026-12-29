@@ -13,13 +13,20 @@ const outFile = args.includes('--out') ? args[args.indexOf('--out') + 1] : null;
 const strict = args.includes('--strict');
 
 const urls = new Set();
-for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.json'))) {
+/* legacy-base.json bỏ qua: nguồn dự phòng trong đó chỉ được dùng khi build thấy nó đã kiểm tra */
+for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.json') && x !== 'legacy-base.json')) {
   const text = fs.readFileSync(path.join(DIR, f), 'utf8');
   for (const m of text.matchAll(/"(https:\/\/[^"\s]+)"/g)) urls.add(m[1]);
 }
 
-const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15';
+/* Định danh rõ (Wikimedia yêu cầu); một số trang chỉ trả lời trình duyệt nên thử lại kiểu trình duyệt khi bị 403 */
+const UA_BOT = 'ATLAS-link-check/1.0 (+https://github.com/fpltraining/atlas)';
+const UA_BROWSER = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15';
 async function check(url) {
+  const r = await get(url, UA_BOT);
+  return r.status === 403 ? get(url, UA_BROWSER) : r;
+}
+async function get(url, UA) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 25000);
   try {
