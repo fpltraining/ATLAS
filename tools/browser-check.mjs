@@ -104,6 +104,53 @@ try {
       check(errors.length === 0, `${l2}: không lỗi console${errors.length ? ' → ' + errors.join(' | ') : ''}`);
       await ctx.close();
     }
+
+    /* Học thật: chuyển dữ liệu cũ → thiết lập → tổng quan → bài học → hoàn thành → ôn tập */
+    {
+      const { ctx, page, errors } = await open(browser, opts, scheme, { legacy: true });
+      const l2 = `${label} · học`;
+      await page.goto(`${BASE}/next.html`);
+      await page.waitForSelector('h1');
+      check((await facts(page)).h1 === 'Chào mừng tới ATLAS', `${l2}: chưa có dữ liệu mới thì vào trang chào mừng`);
+      check((await facts(page)).keys.indexOf(NEW_KEY) === -1, `${l2}: chưa ghi gì trước khi người dùng chọn`);
+      await page.getByRole('button', { name: 'Chuyển dữ liệu sang ATLAS mới' }).click();
+      await page.waitForFunction(() => (document.querySelector('h1') || {}).textContent === 'Thiết lập lộ trình');
+      await page.getByRole('button', { name: 'Bắt đầu học' }).click();
+      await page.waitForSelector('a.door');
+      let f = await facts(page);
+      check(/bài tiếp theo|học tiếp/i.test(f.text) && /nhiệm vụ hôm nay/i.test(f.text), `${l2}: tổng quan có bài tiếp theo và nhiệm vụ`);
+      check(await page.locator('a.door').count() === 7, `${l2}: đủ 7 học viện`);
+      check(f.overflow <= 0, `${l2}: tổng quan không tràn ngang (${f.overflow}px)`);
+      if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `home-${name}.png`) });
+      await page.goto(`${BASE}/next.html#/academy/finance`);
+      await page.waitForSelector('h1');
+      f = await facts(page);
+      check(f.h1 === 'Học viện Tài chính' && f.text.includes('không cam kết lợi nhuận'), `${l2}: trang học viện có cảnh báo tài chính`);
+      check(f.overflow <= 0, `${l2}: trang học viện không tràn ngang (${f.overflow}px)`);
+      await page.goto(`${BASE}/next.html#/lesson/fin-f1-02`);
+      await page.waitForSelector('#s13');
+      check(await page.locator('section.lblock').count() === 13, `${l2}: bài học đủ 13 mục`);
+      const qn = await page.locator('#s9 .card').count();
+      for (let i = 0; i < qn; i++) await page.locator('#s9 .card').nth(i).locator('button.opt').first().click();
+      await page.locator('#s10 textarea').fill('Lãi kép: tiền lãi được nhập vào gốc nên kỳ sau tính lãi trên số lớn hơn.');
+      await page.locator('#s10 input[type=checkbox]').first().check();
+      await page.locator('#s10').getByRole('button', { name: 'Lưu và tự chấm' }).click();
+      await page.getByRole('button', { name: 'Hoàn thành bài', exact: true }).click();
+      f = await facts(page);
+      check(f.text.includes('Đã hoàn thành lúc'), `${l2}: hoàn thành bài sau khi trả lời đủ câu hỏi`);
+      check(f.overflow <= 0, `${l2}: bài học không tràn ngang (${f.overflow}px)`);
+      if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `lesson-${name}.png`) });
+      const saved = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)).state.learning, NEW_KEY);
+      check(saved.completions.some((c) => c.lessonId === 'fin-f1-02' && /\+07:00$/.test(c.completedAt)), `${l2}: lưu hoàn thành, giờ VN +07:00`);
+      check(saved.evidence.some((e) => e.kind === 'explain' && e.grader === 'self'), `${l2}: bài giải thích lưu làm bằng chứng tự chấm`);
+      await page.goto(`${BASE}/next.html#/review`);
+      await page.waitForSelector('h1');
+      check((await facts(page)).h1 === 'Ôn tập', `${l2}: mở được trang ôn tập`);
+      check(await page.evaluate((k) => localStorage.getItem(k), LEGACY_KEY) === fixture, `${l2}: khoá cũ giữ nguyên từng byte`);
+      check(JSON.stringify((await facts(page)).keys) === JSON.stringify([LEGACY_KEY, NEW_KEY, 'sb9'].sort()), `${l2}: chỉ thêm khoá ${NEW_KEY}`);
+      check(errors.length === 0, `${l2}: không lỗi console${errors.length ? ' → ' + errors.join(' | ') : ''}`);
+      await ctx.close();
+    }
   }
 } finally {
   await browser.close();

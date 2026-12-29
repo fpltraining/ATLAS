@@ -53,5 +53,8 @@ GitHub Actions chạy y hệt mỗi lần đẩy code. Soát bằng trình duy�
 - Phase 0, audit: xong 25/11/2026.
 - Phase 1, bản đồ sản phẩm và kiến trúc: xong. `next.html` là trang kiểm tra chỉ đọc (dữ liệu cũ, thử chuyển, khung 7 học viện, trạng thái tính năng); lõi chuyển dữ liệu có test; SQL Supabase viết sẵn, chưa chạy.
 - Phase 2, bộ nhận diện và design system: xong, chờ anh Han duyệt (`next.html#/design`, `docs/DESIGN_SYSTEM.md`). Hình học logo/icon chỉ sửa trong `tools/build-brand.mjs`.
-- Phase 3, tiếp theo: tổng quan, 7 trang học viện, lộ trình, trình đọc bài, Daily Mission, chuyển dữ liệu thật (có hỏi trước).
+- Phase 3a (nội dung): xong. 40 bài / 16 module ở khối `atlas-lessons`, sinh bằng `node tools/build-lessons.mjs` từ `content/lessons/*.json` (sửa nội dung ở đó, không sửa tay khối này). Liên kết nguồn soát bằng workflow "Liên kết nguồn".
+- Phase 3b (giao diện học): xong ở `next.html`, chờ anh Han duyệt. Có: chào mừng + chuyển dữ liệu cũ (hỏi trước, khoá cũ chỉ đọc), thiết lập lộ trình, Tổng quan, 7 trang học viện, trình đọc bài 13 mục (câu hỏi, tự giải thích, áp dụng, hoàn thành), Nhiệm vụ hôm nay, Ôn tập cơ bản, Hồ sơ & dữ liệu (sao lưu/khôi phục).
+- Còn của Phase 3: đổi `index.html` → `legacy.html` và `next.html` → `index.html` (chờ anh Han đồng ý); đăng nhập và đồng bộ Supabase.
+- Phase 4 tiếp theo: Sổ lỗi, đánh giá đầu vào, trang Tiến độ.
 - Sau mỗi phase báo: đã kiểm tra gì, tệp nào đổi, tính năng nào chạy thật, test nào đã chạy và kết quả, việc còn lại. Còn lỗi nghiêm trọng thì không sang phase sau.

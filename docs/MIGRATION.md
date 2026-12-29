@@ -50,7 +50,7 @@ ATLAS cũ tính `vnNow() = Date.now() + 7 giờ` rồi gọi `toISOString()`. V�
 
 1. Chép `index.html` thành `legacy.html`. Bản cũ vẫn mở được và vẫn thấy dữ liệu cũ, vì khoá cũ không bị đụng.
 2. Đổi `next.html` thành `index.html`.
-3. Lần đầu mở bản mới: chưa có khoá mới mà có khoá cũ thì hiện màn hình hỏi chuyển dữ liệu, có nút tải sao lưu trước, rồi mới gọi `commitMigration`.
+3. Lần đầu mở bản mới: chưa có khoá mới mà có khoá cũ thì hiện màn hình hỏi chuyển dữ liệu, có nút tải sao lưu trước, rồi mới gọi `commitMigration`. **Đã làm** (trang `#/welcome` của `next.html`; `tools/browser-check.mjs` kiểm khoá cũ giữ nguyên từng byte). Người dùng cũng có thể bắt đầu mới mà không chuyển.
 4. Bật đăng nhập và đồng bộ Supabase để dữ liệu không còn chỉ nằm trong một trình duyệt.
 
 ## Quay lại bản cũ

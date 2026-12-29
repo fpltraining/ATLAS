@@ -19,7 +19,13 @@ next.html                  ATLAS mới đang xây
   <script id="atlas-core">    logic thuần ES5 (window.ATLAS), không đụng DOM
   <script id="atlas-ui-kit">  component, khung app, router, lưu dữ liệu (window.UI)
   <script id="atlas-ui-illo"> minh hoạ SVG/HTML vẽ từ dữ liệu
-  <script id="atlas-ui-*">    các trang
+  <script id="atlas-lessons"> JSON bài học (sinh bằng tools/build-lessons.mjs, không sửa tay)
+  <script id="atlas-engine">  lộ trình, ôn tập, sổ lỗi, năng lực, nhiệm vụ ngày (logic thuần, có test)
+  <script id="atlas-ui-design">   bộ nhận diện, dữ liệu ATLAS cũ (chỉ đọc)
+  <script id="atlas-ui-learn">    chào mừng, thiết lập, tổng quan, học viện, nhiệm vụ hôm nay
+  <script id="atlas-ui-lesson">   trình đọc bài 13 mục
+  <script id="atlas-ui-review">   ôn tập; trang "chưa triển khai" của Project Lab, Vault, Mentor, Tiến độ
+  <script id="atlas-ui-settings"> hồ sơ học, giao diện, sao lưu / khôi phục
   <script id="atlas-ui-boot"> khởi động
 brand/                     logo, icon (SVG + PNG) — xem docs/DESIGN_SYSTEM.md
 tools/build-brand.mjs      nguồn hình học duy nhất của logo và icon
