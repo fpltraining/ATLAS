@@ -1,0 +1,197 @@
+/* Engine: lộ trình, câu hỏi, sổ lỗi, ôn ngắt quãng, năng lực theo bằng chứng, nhiệm vụ ngày.
+   Dùng một bộ bài học mẫu nhỏ để test độc lập với nội dung thật. */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadCore, plain, NOW } from './helpers.mjs';
+
+const { A, content } = loadCore();
+const DAY = 86400000;
+
+function lesson(id, academy, level, branch, outcomes, extra = {}) {
+  return {
+    id, version: 1, academy, level, module: extra.module, branch, title: 'Bài ' + id, summary: 'Tóm tắt ' + id, minutes: 10, outcomes,
+    why: 'Vì sao', objectives: ['Mục tiêu'], prereq: ['Không'], explain: [{ title: 'Trực giác', body: ['Đoạn 1'] }], simple: 'Đơn giản',
+    example: { steps: ['B1', 'B2'] }, diagram: { type: 'flow', items: ['a', 'b'] }, mistakes: ['Sai'], practice: [{ id: 'p1', prompt: 'Làm', answer: 'Gợi ý' }],
+    quiz: [
+      { id: 'q1', kind: 'recall', outcome: outcomes[0], q: 'Câu 1?', options: ['A', 'B', 'C'], correct: 1, explain: 'Vì B' },
+      { id: 'q2', kind: 'apply', outcome: outcomes[0], q: 'Câu 2?', options: ['A', 'B', 'C'], correct: 0, explain: 'Vì A' },
+    ],
+    explainCheck: { prompt: 'Giải thích', rubric: ['Ý 1', 'Ý 2', 'Ý 3'] }, apply: { prompt: 'Áp dụng', rubric: ['Ý 1', 'Ý 2'] },
+    sources: [{ title: 'Nguồn', accessed: '2026-11-25', type: 'secondary' }], summary: ['Tóm tắt'],
+    cards: [{ q: 'Thẻ ' + id + ' 1?', a: 'Đáp' }, { q: 'Thẻ ' + id + ' 2?', a: 'Đáp' }], ...extra,
+  };
+}
+const DOC = {
+  schema: 'atlas-lessons', version: 1, updated: '2026-12-29',
+  modules: [
+    { id: 'fin-f1', academy: 'finance', level: 'foundation', no: 1, title: 'Tiền của bạn', summary: 'x', lessons: ['l1', 'money-3'] },
+    { id: 'biz-f1', academy: 'business', level: 'foundation', no: 1, title: 'Giá trị', summary: 'x', lessons: ['money-1'] },
+  ],
+  lessons: [
+    lesson('l1', 'finance', 'foundation', 'fin-personal', ['fin.f1'], { module: 'fin-f1' }),
+    lesson('money-3', 'finance', 'foundation', 'fin-personal', ['fin.f3'], { module: 'fin-f1' }),
+    lesson('money-1', 'business', 'foundation', 'biz-models', ['biz.f1'], { module: 'biz-f1' }),
+  ],
+};
+const ix = A.indexLessons(content, DOC);
+const fresh = () => { const s = A.emptyState(NOW); s.profile.priorities = ['finance']; return s; };
+
+test('chỉ mục: thứ tự lộ trình theo học viện, bài ↔ chuẩn đầu ra', () => {
+  assert.deepEqual(plain(ix.academyOrder.finance), ['l1', 'money-3']);
+  assert.deepEqual(plain(ix.outcomeLessons['fin.f3']), ['money-3']);
+  assert.equal(ix.lessonAcademy['money-1'], 'business');
+  assert.deepEqual(plain(A.neighbors(ix, 'l1')), { prev: null, next: 'money-3' });
+});
+
+test('checkLessons báo thiếu bài cũ, sai chuẩn đầu ra, thiếu mục của khung 13 mục', () => {
+  const problems = plain(A.checkLessons(content, DOC)).join('\n');
+  assert.match(problems, /Thiếu bài cũ money-2/);
+  const bad = JSON.parse(JSON.stringify(DOC));
+  bad.lessons[0].outcomes = ['biz.f1'];
+  delete bad.lessons[1].mistakes;
+  bad.lessons[2].quiz[0].correct = 7;
+  const p2 = plain(A.checkLessons(content, bad)).join('\n');
+  assert.match(p2, /chuẩn đầu ra lạ biz\.f1/);
+  assert.match(p2, /money-3: thiếu mục mistakes/);
+  assert.match(p2, /q1: câu hỏi chưa đủ/);
+});
+
+test('bài tiếp theo theo học viện ưu tiên; đang đọc dở thì học tiếp bài đó', () => {
+  const s = fresh();
+  assert.equal(A.nextLesson(s, ix), 'l1');
+  A.markRead(s, 'money-1', NOW);
+  assert.equal(A.continueLesson(s, ix), 'money-1');
+  assert.equal(A.lessonStatus(s, 'money-1', NOW), 'reading');
+  assert.equal(A.lessonStatus(s, 'l1', NOW), 'new');
+});
+
+test('trả lời sai vào Sổ lỗi, ôn đúng thì lỗi được sửa; bằng chứng ghi đúng loại', () => {
+  const s = fresh();
+  const q1 = DOC.lessons[0].quiz[0];
+  const r = A.answerQuestion(s, ix, 'l1', q1, 0, NOW, 'lesson');
+  assert.equal(r.correct, false);
+  assert.equal(s.learning.mistakes.length, 1);
+  assert.equal(s.learning.mistakes[0].given, 'A');
+  assert.equal(s.learning.mistakes[0].correctText, 'B');
+  assert.equal(s.learning.mistakes[0].retestDue, A.vnIso(NOW + DAY));
+  A.answerQuestion(s, ix, 'l1', q1, 0, NOW + 1000, 'lesson');
+  assert.equal(s.learning.mistakes.length, 1, 'sai lại cùng câu không tạo lỗi mới');
+  assert.equal(A.dueRetests(s, NOW + DAY).length, 0, 'sai lần hai dời hạn làm lại');
+  assert.equal(A.dueRetests(s, NOW + 2 * DAY).length, 1);
+  A.answerQuestion(s, ix, 'l1', q1, 1, NOW + 2 * DAY, 'retest');
+  assert.equal(s.learning.mistakes[0].status, 'fixed');
+  assert.deepEqual(plain(s.learning.evidence.map((e) => [e.kind, e.score, e.grader])), [['recall', 0, 'auto'], ['recall', 0, 'auto'], ['recall', 1, 'auto']]);
+  A.answerQuestion(s, ix, 'l1', DOC.lessons[0].quiz[1], 0, NOW, 'lesson');
+  assert.equal(s.learning.evidence.at(-1).kind, 'apply');
+});
+
+test('bài đánh giá đầu vào không tạo lỗi và không tính năng lực', () => {
+  const s = fresh();
+  A.answerQuestion(s, ix, 'l1', DOC.lessons[0].quiz[0], 2, NOW, 'assessment');
+  assert.equal(s.learning.mistakes.length, 0);
+  assert.equal(s.learning.evidence.length, 0);
+  assert.equal(s.learning.attempts.length, 1);
+});
+
+test('hoàn thành bài cần trả lời hết câu hỏi; tạo lịch ôn và thẻ ôn không trùng', () => {
+  const s = fresh();
+  assert.equal(A.canComplete(s, ix, 'l1'), false);
+  for (const q of DOC.lessons[0].quiz) A.answerQuestion(s, ix, 'l1', q, q.correct, NOW, 'lesson');
+  assert.equal(A.canComplete(s, ix, 'l1'), true);
+  const r = A.completeLesson(s, ix, 'l1', NOW, 'Ghi chú');
+  assert.equal(r.added, 2);
+  assert.equal(s.learning.reviews[0].due, A.vnIso(NOW + DAY));
+  assert.equal(A.completeLesson(s, ix, 'l1', NOW).already, true);
+  assert.equal(A.addLessonCards(s, DOC.lessons[0], NOW), 0, 'thêm lại không tạo thẻ trùng');
+  assert.equal(A.lessonStatus(s, 'l1', NOW), 'done');
+  assert.equal(A.lessonStatus(s, 'l1', NOW + DAY), 'due');
+  assert.equal(A.academyProgress(s, ix, 'finance').done, 1);
+});
+
+test('ôn bài: đúng giãn 1→3→7…, sai quay về 1 ngày; câu ôn xoay vòng', () => {
+  const s = fresh();
+  for (const q of DOC.lessons[0].quiz) A.answerQuestion(s, ix, 'l1', q, q.correct, NOW, 'lesson');
+  A.completeLesson(s, ix, 'l1', NOW);
+  const rv = A.reviewOf(s, 'l1');
+  assert.equal(A.reviewQuestion(ix, rv).id, 'q1');
+  A.reviewLesson(s, 'l1', true, NOW + DAY);
+  assert.equal(rv.step, 1);
+  assert.equal(rv.due, A.vnIso(NOW + 4 * DAY));
+  assert.equal(A.reviewQuestion(ix, rv).id, 'q2');
+  A.reviewLesson(s, 'l1', false, NOW + 4 * DAY);
+  assert.deepEqual([rv.step, rv.due], [0, A.vnIso(NOW + 5 * DAY)]);
+});
+
+test('thẻ ghi nhớ kiểu SM-2: Quên/Khó/Nhớ/Dễ, tối đa 180 ngày', () => {
+  let c = { interval: 0, ease: 2.5, reps: 0, lapses: 0 };
+  c = { ...c, ...plain(A.srsNext(c, 'good', NOW)) };
+  assert.equal(c.interval, 1);
+  c = { ...c, ...plain(A.srsNext(c, 'good', NOW)) };
+  assert.equal(c.interval, 3);
+  c = { ...c, ...plain(A.srsNext(c, 'good', NOW)) };
+  assert.equal(c.interval, 8);
+  const easy = plain(A.srsNext(c, 'easy', NOW));
+  assert.ok(easy.interval > 8 && easy.ease === 2.65);
+  const again = plain(A.srsNext(c, 'again', NOW));
+  assert.deepEqual([again.interval, again.reps, again.lapses, again.ease], [1, 0, 1, 2.3]);
+  assert.equal(plain(A.srsNext({ interval: 170, ease: 3 }, 'easy', NOW)).interval, 180);
+});
+
+test('năng lực: mở bài chỉ là tiếp xúc; làm chủ cần nhớ + giải thích + áp dụng và bằng chứng cách nhau ≥ 7 ngày', () => {
+  const s = fresh();
+  A.markRead(s, 'l1', NOW);
+  assert.deepEqual(plain(A.outcomeLevels(s, ix, 'fin.f1')), [true, false, false, false, false, false]);
+  const [q1, q2] = DOC.lessons[0].quiz;
+  A.answerQuestion(s, ix, 'l1', q1, q1.correct, NOW, 'lesson');
+  A.answerQuestion(s, ix, 'l1', q2, q2.correct, NOW, 'lesson');
+  A.saveWritten(s, ix, 'l1', 'explain', 'Tôi giải thích bằng lời của mình khá dài để được tính bằng chứng.', [true, true, true], NOW);
+  assert.deepEqual(plain(A.outcomeLevels(s, ix, 'fin.f1')), [true, true, true, true, false, false]);
+  A.answerQuestion(s, ix, 'l1', q1, q1.correct, NOW + 8 * DAY, 'review');
+  assert.equal(plain(A.outcomeLevels(s, ix, 'fin.f1'))[5], true);
+  A.answerQuestion(s, ix, 'l1', q1, 0, NOW + 9 * DAY, 'review');
+  assert.deepEqual(plain(A.outcomeLevels(s, ix, 'fin.f1')).slice(1, 6), [false, true, true, false, false], 'trả lời sai gần nhất làm mất bậc nhớ');
+  const m = plain(A.academyMastery(s, ix, content, 'finance'));
+  assert.equal(m.outcomes, 15);
+  assert.equal(m.withLessons, 2);
+  assert.equal(m.counts[0], 1);
+});
+
+test('tự giải thích quá ngắn không tính bằng chứng; tự chấm ghi rõ là tự chấm', () => {
+  const s = fresh();
+  assert.equal(A.saveWritten(s, ix, 'l1', 'explain', 'Ngắn quá', [true, true, true], NOW).counted, false);
+  assert.equal(s.learning.evidence.length, 0);
+  const r = A.saveWritten(s, ix, 'l1', 'apply', 'Tôi đã thử tính ngân sách tháng này và tách chi phí thiết yếu.', [true, false], NOW);
+  assert.deepEqual([r.counted, r.score], [true, 0.5]);
+  assert.deepEqual(plain([s.learning.evidence[0].kind, s.learning.evidence[0].grader]), ['apply', 'self']);
+});
+
+test('nhiệm vụ ngày: chốt bài của hôm nay, đánh dấu xong theo việc thật đã làm', () => {
+  const s = fresh();
+  assert.equal(A.ensureDaily(s, ix, NOW), true);
+  assert.equal(A.ensureDaily(s, ix, NOW), false);
+  let m = A.dailyMission(s, ix, NOW);
+  assert.equal(m.lessonId, 'l1');
+  assert.deepEqual(plain(m.items.map((i) => i.key)), ['review', 'learn', 'practice', 'explain', 'apply', 'reflect']);
+  assert.deepEqual(plain(m.items.map((i) => i.done)), [true, false, false, false, false, false]);
+  A.markRead(s, 'l1', NOW);
+  A.answerQuestion(s, ix, 'l1', DOC.lessons[0].quiz[0], 1, NOW, 'lesson');
+  A.saveWritten(s, ix, 'l1', 'explain', 'Ngân sách là kế hoạch chia tiền cho từng khoản trước khi tiêu, để không thiếu.', [true, true, true], NOW);
+  s.daily[A.vnDay(NOW)].reflection = 'Mai ôn lại phần quỹ dự phòng.';
+  m = A.dailyMission(s, ix, NOW);
+  assert.deepEqual(plain(m.items.map((i) => i.done)), [true, true, true, true, false, true]);
+  s.profile.minutesPerDay = 15;
+  assert.equal(A.dailyMission(s, ix, NOW).items.some((i) => i.key === 'apply'), false, 'ít thời gian thì bỏ bước áp dụng');
+});
+
+test('thời gian học theo ngày giờ VN', () => {
+  const s = fresh();
+  A.addMinutes(s, NOW, 1);
+  A.addMinutes(s, NOW, 2);
+  const days = plain(A.studyDays(s, NOW, 3));
+  assert.deepEqual(days.map((d) => d.minutes), [0, 0, 3]);
+  assert.equal(days[2].day, '2026-11-25');
+});
+
+test('fold bỏ dấu tiếng Việt để tìm kiếm', () => {
+  assert.equal(A.fold('  Tư  duy Phản biện Đúng '), 'tu duy phan bien dung');
+});

@@ -1634,6 +1634,477 @@ var ATLAS_CONFIG = {
 })(typeof window !== 'undefined' ? window : this);
 </script>
 
+<!-- ===================== ENGINE: lộ trình, ôn tập, sổ lỗi, năng lực, nhiệm vụ ngày (ES5, có test) ===================== -->
+<script id="atlas-engine">
+/* atlas-engine: lộ trình, trạng thái bài, câu hỏi, ôn ngắt quãng, sổ lỗi, năng lực theo bằng chứng, nhiệm vụ ngày.
+   Hàm thuần trên dữ liệu: đổi trực tiếp object state được truyền vào, không đụng DOM, giờ lấy từ nowMs truyền vào. ES5. */
+(function (root) {
+  'use strict';
+  var A = root.ATLAS, U = A.util, hasOwn = Object.prototype.hasOwnProperty;
+  var arr = U.arr, obj = U.obj, str = U.str, keys = U.keys, inList = U.inList, isObj = U.isObj;
+  var DAY = 86400000;
+
+  A.ENGINE_VERSION = '0.3.0';
+  A.LEVEL_VI = { foundation: 'Nền tảng', beginner: 'Cơ bản', intermediate: 'Trung cấp', advanced: 'Nâng cao', mastery: 'Làm chủ' };
+  A.dayOf = function (iso) { var t = typeof iso === 'string' ? Date.parse(iso) : NaN; return isFinite(t) ? A.vnDay(t) : ''; };
+  A.addDays = function (nowMs, days) { return A.vnIso(nowMs + days * DAY); };
+  /* id duy nhất: thời điểm + số thứ tự + phần ngẫu nhiên (để 2 máy không trùng khi đồng bộ) */
+  A.newId = function (prefix, nowMs, salt) {
+    return prefix + '-' + nowMs.toString(36) + '-' + (salt === undefined ? '' : String(salt)) + Math.random().toString(36).slice(2, 7);
+  };
+  A.fold = function (s) {
+    s = String(s === null || s === undefined ? '' : s).toLowerCase();
+    if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return s.replace(/đ/g, 'd').replace(/\s+/g, ' ').trim();
+  };
+
+  /* ================= nội dung bài học ================= */
+  A.readLessons = function (doc) {
+    var el = (doc && doc.getElementById) ? doc.getElementById('atlas-lessons') : null;
+    if (!el) throw new Error('Thiếu khối nội dung atlas-lessons.');
+    return JSON.parse(el.textContent);
+  };
+  /* Chỉ mục: bài, module, chuẩn đầu ra, thứ tự lộ trình của từng học viện */
+  A.indexLessons = function (content, doc) {
+    var ix = { lessons: {}, modules: {}, outcomes: {}, academyModules: {}, academyOrder: {}, order: [], lessonAcademy: {}, lessonModule: {}, outcomeLessons: {} };
+    var i, j, k, a, outs, m, l;
+    for (i = 0; i < content.academies.length; i++) {
+      a = content.academies[i];
+      ix.academyModules[a.id] = []; ix.academyOrder[a.id] = [];
+      for (j = 0; j < A.LEVEL_IDS.length; j++) {
+        outs = arr(a.levels[A.LEVEL_IDS[j]]);
+        for (k = 0; k < outs.length; k++) ix.outcomes[outs[k].id] = { id: outs[k].id, academy: a.id, level: A.LEVEL_IDS[j], text: outs[k].text, evidence: outs[k].evidence };
+      }
+    }
+    var lessonList = arr(doc && doc.lessons);
+    for (i = 0; i < lessonList.length; i++) ix.lessons[lessonList[i].id] = lessonList[i];
+    var mods = arr(doc && doc.modules).slice();
+    mods.sort(function (x, y) {
+      var dl = A.LEVEL_IDS.indexOf(x.level) - A.LEVEL_IDS.indexOf(y.level);
+      return dl !== 0 ? dl : (x.no || 0) - (y.no || 0);
+    });
+    for (i = 0; i < mods.length; i++) {
+      m = mods[i];
+      ix.modules[m.id] = m;
+      if (!ix.academyModules[m.academy]) continue;
+      ix.academyModules[m.academy].push(m);
+      for (j = 0; j < arr(m.lessons).length; j++) {
+        l = ix.lessons[m.lessons[j]];
+        if (!l) continue;
+        ix.academyOrder[m.academy].push(l.id);
+        ix.lessonAcademy[l.id] = m.academy; ix.lessonModule[l.id] = m.id;
+        for (k = 0; k < arr(l.outcomes).length; k++) {
+          if (!ix.outcomeLessons[l.outcomes[k]]) ix.outcomeLessons[l.outcomes[k]] = [];
+          ix.outcomeLessons[l.outcomes[k]].push(l.id);
+        }
+      }
+    }
+    for (i = 0; i < content.academies.length; i++) ix.order = ix.order.concat(ix.academyOrder[content.academies[i].id]);
+    return ix;
+  };
+  /* Kiểm tra nội dung bài học theo khung 13 mục; trả về danh sách lỗi */
+  A.checkLessons = function (content, doc) {
+    var problems = [], seen = {}, i, j, l, m, q;
+    function bad(x) { problems.push(x); }
+    if (!isObj(doc) || doc.schema !== 'atlas-lessons') { bad('Sai schema nội dung bài học.'); return problems; }
+    var ix = A.indexLessons(content, doc);
+    var mods = arr(doc.modules), placed = {}, legacy = A.legacyMap(content), branchIds = {};
+    for (i = 0; i < mods.length; i++) {
+      m = mods[i];
+      if (!str(m.id) || hasOwn.call(seen, m.id)) bad('Module trùng hoặc thiếu id: ' + m.id);
+      seen[m.id] = true;
+      if (!inList(A.ACADEMY_IDS, m.academy)) bad(m.id + ': học viện lạ.');
+      if (!inList(A.LEVEL_IDS, m.level)) bad(m.id + ': cấp lạ.');
+      if (!str(m.title) || !str(m.summary)) bad(m.id + ': thiếu tên hoặc tóm tắt.');
+      for (j = 0; j < arr(m.lessons).length; j++) {
+        if (!ix.lessons[m.lessons[j]]) bad(m.id + ': không thấy bài ' + m.lessons[j]);
+        if (hasOwn.call(placed, m.lessons[j])) bad('Bài ' + m.lessons[j] + ' nằm ở 2 module.');
+        placed[m.lessons[j]] = m;
+      }
+    }
+    for (i = 0; i < content.academies.length; i++) for (j = 0; j < content.academies[i].branches.length; j++) branchIds[content.academies[i].branches[j].id] = content.academies[i].id;
+    var ls = arr(doc.lessons);
+    for (i = 0; i < ls.length; i++) {
+      l = ls[i];
+      if (!isObj(l) || !str(l.id)) { bad('Bài thứ ' + (i + 1) + ' thiếu id.'); continue; }
+      var who = 'Bài ' + l.id;
+      if (hasOwn.call(seen, l.id)) bad('Trùng id: ' + l.id);
+      seen[l.id] = true;
+      if (typeof l.version !== 'number' || l.version < 1) bad(who + ': thiếu version.');
+      if (!str(l.title) || !str(l.summary)) bad(who + ': thiếu tên hoặc tóm tắt.');
+      if (typeof l.minutes !== 'number' || l.minutes < 3) bad(who + ': thiếu thời lượng.');
+      var m2 = placed[l.id];
+      if (!m2) bad(who + ': chưa nằm trong module nào.');
+      else {
+        if (l.academy !== m2.academy) bad(who + ': học viện khác với module.');
+        if (l.level !== m2.level) bad(who + ': cấp khác với module.');
+      }
+      if (hasOwn.call(legacy, l.id) && legacy[l.id] !== l.academy) bad(who + ': bài cũ phải ở học viện ' + legacy[l.id] + '.');
+      if (!l.branch || branchIds[l.branch] !== l.academy) bad(who + ': nhánh thiếu hoặc không thuộc học viện.');
+      if (!arr(l.outcomes).length) bad(who + ': chưa gắn chuẩn đầu ra.');
+      for (j = 0; j < arr(l.outcomes).length; j++) { if (!ix.outcomes[l.outcomes[j]] || ix.outcomes[l.outcomes[j]].academy !== l.academy) bad(who + ': chuẩn đầu ra lạ ' + l.outcomes[j]); }
+      var need = [['why', 'string'], ['objectives', 'array'], ['prereq', 'array'], ['explain', 'array'], ['simple', 'string'], ['example', 'object'], ['diagram', 'object'], ['mistakes', 'array'],
+        ['practice', 'array'], ['quiz', 'array'], ['explainCheck', 'object'], ['apply', 'object'], ['sources', 'array'], ['summary', 'array'], ['cards', 'array']];
+      for (j = 0; j < need.length; j++) {
+        var v = l[need[j][0]], ok = need[j][1] === 'array' ? (U.isArr(v) && v.length > 0) : (need[j][1] === 'object' ? isObj(v) : str(v).length > 0);
+        if (!ok) bad(who + ': thiếu mục ' + need[j][0] + '.');
+      }
+      for (j = 0; j < arr(l.explain).length; j++) { if (!str(l.explain[j].title) || !arr(l.explain[j].body).length) bad(who + ': phần giải thích ' + (j + 1) + ' thiếu tiêu đề hoặc nội dung.'); }
+      if (arr(l.quiz).length < 2) bad(who + ': cần ít nhất 2 câu hỏi.');
+      var qseen = {};
+      for (j = 0; j < arr(l.quiz).length; j++) {
+        q = l.quiz[j];
+        if (!str(q.id) || hasOwn.call(qseen, q.id)) bad(who + ': câu hỏi thiếu id hoặc trùng.');
+        qseen[q.id] = true;
+        if (!str(q.q) || arr(q.options).length < 3 || typeof q.correct !== 'number' || q.correct < 0 || q.correct >= arr(q.options).length || !str(q.explain)) bad(who + ' / ' + q.id + ': câu hỏi chưa đủ (đề, ≥3 phương án, đáp án đúng, giải thích).');
+        if (!inList(['recall', 'apply'], q.kind)) bad(who + ' / ' + q.id + ': kind phải là recall hoặc apply.');
+        if (!q.outcome || arr(l.outcomes).indexOf(q.outcome) === -1) bad(who + ' / ' + q.id + ': chuẩn đầu ra của câu hỏi không thuộc bài.');
+      }
+      for (j = 0; j < arr(l.practice).length; j++) { if (!str(l.practice[j].id) || !str(l.practice[j].prompt) || !str(l.practice[j].answer)) bad(who + ': bài tự làm thiếu id, đề hoặc gợi ý.'); }
+      if (arr(obj(l.explainCheck).rubric).length < 2 || !str(obj(l.explainCheck).prompt)) bad(who + ': phần tự giải thích cần đề và ≥ 2 tiêu chí.');
+      if (arr(obj(l.apply).rubric).length < 2 || !str(obj(l.apply).prompt)) bad(who + ': phần áp dụng cần đề và ≥ 2 tiêu chí.');
+      if (arr(obj(l.example).steps).length < 2) bad(who + ': ví dụ cần ≥ 2 bước.');
+      if (!inList(['flow', 'compare', 'cycle', 'stack', 'formula'], obj(l.diagram).type)) bad(who + ': sơ đồ thiếu hoặc sai loại.');
+      for (j = 0; j < arr(l.sources).length; j++) {
+        var s = l.sources[j];
+        if (!str(s.title) || !U.DAY_RE.test(str(s.accessed)) || !inList(['primary', 'secondary', 'opinion', 'hypothesis'], s.type)) bad(who + ': nguồn thứ ' + (j + 1) + ' thiếu tên, ngày truy cập hoặc loại.');
+        if (s.url && !/^https:\/\//.test(s.url)) bad(who + ': nguồn phải dùng https.');
+      }
+      if (arr(l.cards).length > 5) bad(who + ': tối đa 5 thẻ ôn mỗi bài.');
+      for (j = 0; j < arr(l.cards).length; j++) { if (!str(l.cards[j].q) || !str(l.cards[j].a)) bad(who + ': thẻ ôn thiếu mặt trước/sau.'); }
+      for (j = 0; j < arr(l.prereqLessons).length; j++) { if (!ix.lessons[l.prereqLessons[j]]) bad(who + ': bài tiên quyết lạ ' + l.prereqLessons[j]); }
+    }
+    var lk = keys(legacy);
+    for (i = 0; i < lk.length; i++) { if (!ix.lessons[lk[i]]) bad('Thiếu bài cũ ' + lk[i] + ' trong nội dung mới.'); }
+    var text = JSON.stringify(doc).toLowerCase();
+    for (i = 0; i < A.BANNED_TOPICS.length; i++) { if (text.indexOf(A.BANNED_TOPICS[i]) !== -1) bad('Có nội dung học ngoại ngữ: "' + A.BANNED_TOPICS[i] + '".'); }
+    return problems;
+  };
+
+  /* ================= trạng thái học ================= */
+  function completionOf(state, lessonId) {
+    var c = state.learning.completions, i;
+    for (i = 0; i < c.length; i++) if (c[i].lessonId === lessonId) return c[i];
+    return null;
+  }
+  function reviewOf(state, lessonId) {
+    var r = state.learning.reviews, i;
+    for (i = 0; i < r.length; i++) if (r[i].lessonId === lessonId) return r[i];
+    return null;
+  }
+  A.completionOf = completionOf;
+  A.reviewOf = reviewOf;
+  A.isDone = function (state, lessonId) { return !!completionOf(state, lessonId); };
+  /* 'new' | 'reading' | 'done' | 'due' (đã học, đến hạn ôn) */
+  A.lessonStatus = function (state, lessonId, nowMs) {
+    if (completionOf(state, lessonId)) {
+      var r = reviewOf(state, lessonId);
+      return (r && Date.parse(r.due) <= nowMs) ? 'due' : 'done';
+    }
+    return state.learning.reads[lessonId] ? 'reading' : 'new';
+  };
+  A.academyProgress = function (state, ix, academyId) {
+    var order = ix.academyOrder[academyId] || [], done = 0, i, next = null;
+    for (i = 0; i < order.length; i++) { if (completionOf(state, order[i])) done++; else if (!next) next = order[i]; }
+    return { total: order.length, done: done, next: next };
+  };
+  A.priorityAcademies = function (state) {
+    var out = [], i, p = state.profile.priorities;
+    for (i = 0; i < p.length; i++) out.push(p[i]);
+    if (state.plan.focusAcademy && out.indexOf(state.plan.focusAcademy) === -1) out.push(state.plan.focusAcademy);
+    for (i = 0; i < A.ACADEMY_IDS.length; i++) if (out.indexOf(A.ACADEMY_IDS[i]) === -1) out.push(A.ACADEMY_IDS[i]);
+    return out;
+  };
+  /* Bài nên học tiếp: bài đầu tiên chưa học của học viện ưu tiên */
+  A.nextLesson = function (state, ix, academyId) {
+    var i, list = academyId ? [academyId] : A.priorityAcademies(state), p;
+    for (i = 0; i < list.length; i++) { p = A.academyProgress(state, ix, list[i]); if (p.next) return p.next; }
+    return null;
+  };
+  /* Học tiếp: bài đang đọc dở gần nhất, nếu không có thì bài tiếp theo của lộ trình */
+  A.continueLesson = function (state, ix) {
+    var best = null, bestT = -1, ids = keys(state.learning.reads), i, t;
+    for (i = 0; i < ids.length; i++) {
+      if (!ix.lessons[ids[i]] || completionOf(state, ids[i])) continue;
+      t = Date.parse(state.learning.reads[ids[i]].lastAt);
+      if (t > bestT) { bestT = t; best = ids[i]; }
+    }
+    return best || A.nextLesson(state, ix);
+  };
+  A.neighbors = function (ix, lessonId) {
+    var ac = ix.lessonAcademy[lessonId], order = ix.academyOrder[ac] || [], i = order.indexOf(lessonId);
+    return { prev: i > 0 ? order[i - 1] : null, next: i >= 0 && i < order.length - 1 ? order[i + 1] : null };
+  };
+
+  /* ================= ghi nhận việc học ================= */
+  A.markRead = function (state, lessonId, nowMs) {
+    var now = A.vnIso(nowMs), r = state.learning.reads[lessonId];
+    if (r) { r.lastAt = now; r.count += 1; } else state.learning.reads[lessonId] = { firstAt: now, lastAt: now, count: 1 };
+  };
+  function answersOf(state, lessonId) {
+    var a = state.learning.answers[lessonId];
+    if (!a) a = state.learning.answers[lessonId] = { practice: {}, explain: null, apply: null };
+    return a;
+  }
+  A.answersOf = function (state, lessonId) { return state.learning.answers[lessonId] || { practice: {}, explain: null, apply: null }; };
+  A.addEvidence = function (state, ev, nowMs) {
+    var e = {
+      id: ev.id || A.newId('ev', nowMs, state.learning.evidence.length), kind: ev.kind, outcomeId: ev.outcomeId || null, lessonId: ev.lessonId || null,
+      academy: ev.academy || null, level: ev.level || null, score: Math.max(0, Math.min(1, ev.score)), grader: ev.grader || 'auto', at: A.vnIso(nowMs), ref: ev.ref || ''
+    };
+    state.learning.evidence.push(e);
+    return e;
+  };
+  /* Trả lời một câu trắc nghiệm. context: lesson | review | retest | assessment.
+     Sai thì vào Sổ lỗi; đúng khi ôn hoặc làm lại thì lỗi tương ứng được đánh dấu đã sửa. */
+  A.answerQuestion = function (state, ix, lessonId, question, chosen, nowMs, context) {
+    var lesson = ix.lessons[lessonId], correct = chosen === question.correct, now = A.vnIso(nowMs);
+    var outcomeId = question.outcome || (lesson && lesson.outcomes ? lesson.outcomes[0] : null), om = outcomeId ? ix.outcomes[outcomeId] : null;
+    context = context || 'lesson';
+    state.learning.attempts.push({ id: A.newId('at', nowMs, state.learning.attempts.length), lessonId: lessonId, questionId: question.id, answer: chosen, correct: correct, practice: false, step: 0, at: now, context: context });
+    if (context !== 'assessment') {
+      A.addEvidence(state, { kind: question.kind === 'apply' ? 'apply' : 'recall', outcomeId: outcomeId, lessonId: lessonId, academy: om ? om.academy : (lesson ? lesson.academy : null),
+        level: om ? om.level : null, score: correct ? 1 : 0, grader: 'auto', ref: question.id }, nowMs);
+    }
+    var mistake = null;
+    if (!correct && context !== 'assessment') mistake = A.recordMistake(state, lessonId, question, chosen, nowMs);
+    if (correct && (context === 'retest' || context === 'review')) A.resolveMistakeByQuestion(state, lessonId, question.id, nowMs);
+    return { correct: correct, mistake: mistake };
+  };
+  A.lastAnswer = function (state, lessonId, questionId) {
+    var at = state.learning.attempts, i;
+    for (i = at.length - 1; i >= 0; i--) if (at[i].lessonId === lessonId && at[i].questionId === questionId) return at[i];
+    return null;
+  };
+
+  /* Tự giải thích / áp dụng: tự chấm theo tiêu chí, ghi rõ là tự chấm. Bài viết dưới 40 ký tự không tính bằng chứng. */
+  A.saveWritten = function (state, ix, lessonId, part, text, rubric, nowMs) {
+    var lesson = ix.lessons[lessonId], a = answersOf(state, lessonId), checked = 0, i;
+    for (i = 0; i < rubric.length; i++) if (rubric[i]) checked++;
+    a[part] = { text: text, rubric: rubric.slice(), at: A.vnIso(nowMs) };
+    var counted = text.replace(/\s+/g, ' ').trim().length >= 40 && rubric.length > 0;
+    if (counted) {
+      var outs = arr(lesson && lesson.outcomes), oid = outs.length ? outs[0] : null, om = oid ? ix.outcomes[oid] : null;
+      A.addEvidence(state, { kind: part === 'explain' ? 'explain' : 'apply', outcomeId: oid, lessonId: lessonId, academy: lesson ? lesson.academy : null, level: om ? om.level : null,
+        score: checked / rubric.length, grader: 'self', ref: part }, nowMs);
+    }
+    return { counted: counted, score: rubric.length ? checked / rubric.length : 0 };
+  };
+  A.revealPractice = function (state, lessonId, pid) { answersOf(state, lessonId).practice[pid] = true; };
+
+  /* Hoàn thành bài: lưu mốc, đặt lịch ôn bài (1 → 3 → 7 → 14 → 30 → 60 → 120 ngày), thêm thẻ ôn của bài */
+  A.LESSON_INTERVALS = [1, 3, 7, 14, 30, 60, 120];
+  A.canComplete = function (state, ix, lessonId) {
+    var lesson = ix.lessons[lessonId], answered = {}, i, at = state.learning.attempts, need = arr(lesson && lesson.quiz);
+    for (i = 0; i < at.length; i++) if (at[i].lessonId === lessonId && at[i].questionId) answered[at[i].questionId] = true;
+    for (i = 0; i < need.length; i++) if (!answered[need[i].id]) return false;
+    return true;
+  };
+  A.completeLesson = function (state, ix, lessonId, nowMs, reflection) {
+    var lesson = ix.lessons[lessonId], now = A.vnIso(nowMs), c = completionOf(state, lessonId);
+    if (c) { if (reflection) c.reflection = reflection; return { added: 0, already: true }; }
+    state.learning.completions.push({ lessonId: lessonId, completedAt: now, reflection: reflection || '', selfExplain: null, version: lesson ? lesson.version : null });
+    if (!reviewOf(state, lessonId)) state.learning.reviews.push({ lessonId: lessonId, due: A.addDays(nowMs, 1), step: 0 });
+    return { added: lesson ? A.addLessonCards(state, lesson, nowMs) : 0, already: false };
+  };
+  A.addLessonCards = function (state, lesson, nowMs) {
+    var existing = {}, i, added = 0, cards = state.learning.cards, list = arr(lesson.cards);
+    for (i = 0; i < cards.length; i++) existing[A.fold(cards[i].front)] = true;
+    for (i = 0; i < list.length && i < 5; i++) {
+      var key = A.fold(list[i].q);
+      if (existing[key]) continue;
+      existing[key] = true;
+      cards.push({ id: 'card-' + lesson.id + '-' + i, lessonId: lesson.id, front: list[i].q, back: list[i].a, source: 'lesson', due: A.addDays(nowMs, 1),
+        interval: 0, ease: 2.5, reps: 0, lapses: 0, createdAt: A.vnIso(nowMs), lastAt: null });
+      added++;
+    }
+    return added;
+  };
+
+  /* ================= ôn tập ================= */
+  function byDue(a, b) { return Date.parse(a.due) - Date.parse(b.due); }
+  A.dueReviews = function (state, nowMs) { return state.learning.reviews.filter(function (r) { return Date.parse(r.due) <= nowMs; }).sort(byDue); };
+  /* Ôn bài: đúng thì giãn lịch, sai thì quay lại sau 1 ngày */
+  A.reviewLesson = function (state, lessonId, correct, nowMs) {
+    var r = reviewOf(state, lessonId);
+    if (!r) return null;
+    r.step = correct ? Math.min(r.step + 1, A.MAX_STEP) : 0;
+    r.due = A.addDays(nowMs, correct ? A.LESSON_INTERVALS[r.step] : 1);
+    return r;
+  };
+  /* Câu hỏi dùng khi ôn bài: xoay vòng theo bậc ôn để không lặp một câu */
+  A.reviewQuestion = function (ix, review) {
+    var l = ix.lessons[review.lessonId], q = arr(l && l.quiz);
+    return q.length ? q[review.step % q.length] : null;
+  };
+  A.dueCards = function (state, nowMs) { return state.learning.cards.filter(function (c) { return Date.parse(c.due) <= nowMs; }).sort(byDue); };
+  /* Thẻ ghi nhớ: 4 mức Quên / Khó / Nhớ / Dễ (SM-2 rút gọn), tối đa 180 ngày */
+  A.SRS_GRADES = ['again', 'hard', 'good', 'easy'];
+  A.srsNext = function (card, grade, nowMs) {
+    var ivl = card.interval || 0, ease = card.ease || 2.5, reps = card.reps || 0, lapses = card.lapses || 0;
+    if (grade === 'again') { lapses += 1; reps = 0; ease = Math.max(1.3, ease - 0.2); ivl = 1; }
+    else if (grade === 'hard') { reps += 1; ease = Math.max(1.3, ease - 0.15); ivl = Math.max(1, Math.round((ivl || 1) * 1.2)); }
+    else if (grade === 'easy') { reps += 1; ease = Math.min(3, ease + 0.15); ivl = ivl === 0 ? 3 : Math.round(ivl * ease * 1.3); }
+    else { reps += 1; ivl = ivl === 0 ? 1 : (ivl === 1 ? 3 : Math.round(ivl * ease)); }
+    ivl = Math.min(180, Math.max(1, ivl));
+    return { interval: ivl, ease: Math.round(ease * 100) / 100, reps: reps, lapses: lapses, due: A.addDays(nowMs, ivl), lastAt: A.vnIso(nowMs) };
+  };
+  A.gradeCard = function (state, ix, cardId, grade, nowMs) {
+    var c = null, i;
+    for (i = 0; i < state.learning.cards.length; i++) if (state.learning.cards[i].id === cardId) c = state.learning.cards[i];
+    if (!c) return null;
+    var n = A.srsNext(c, grade, nowMs), k;
+    for (k in n) if (hasOwn.call(n, k)) c[k] = n[k];
+    var lesson = c.lessonId ? ix.lessons[c.lessonId] : null, oid = lesson && lesson.outcomes ? lesson.outcomes[0] : null, om = oid ? ix.outcomes[oid] : null;
+    A.addEvidence(state, { kind: 'recall', outcomeId: oid, lessonId: c.lessonId, academy: lesson ? lesson.academy : null, level: om ? om.level : null,
+      score: grade === 'again' ? 0 : (grade === 'hard' ? 0.6 : 1), grader: 'self', ref: c.id }, nowMs);
+    return c;
+  };
+  A.addCard = function (state, front, back, source, lessonId, nowMs) {
+    var key = A.fold(front), i;
+    if (!key) return { ok: false, error: 'Thẻ cần mặt trước.' };
+    for (i = 0; i < state.learning.cards.length; i++) if (A.fold(state.learning.cards[i].front) === key) return { ok: false, error: 'Đã có thẻ giống hệt mặt trước này.' };
+    var c = { id: A.newId('card', nowMs, state.learning.cards.length), lessonId: lessonId || null, front: front, back: back || '', source: source || 'manual',
+      due: A.addDays(nowMs, 1), interval: 0, ease: 2.5, reps: 0, lapses: 0, createdAt: A.vnIso(nowMs), lastAt: null };
+    state.learning.cards.push(c);
+    return { ok: true, card: c };
+  };
+
+  /* ================= sổ lỗi sai ================= */
+  A.CAUSE_LABELS = { concept: 'Hiểu sai khái niệm', term: 'Nhầm thuật ngữ', calc: 'Tính toán sai', reading: 'Đọc vội, hiểu sai đề', prereq: 'Thiếu kiến thức nền', other: 'Lý do khác' };
+  A.recordMistake = function (state, lessonId, question, chosen, nowMs) {
+    var list = state.learning.mistakes, i, given = arr(question.options)[chosen], right = arr(question.options)[question.correct];
+    for (i = 0; i < list.length; i++) {
+      if (list[i].lessonId === lessonId && list[i].questionId === question.id && list[i].status === 'open') {
+        list[i].given = str(given); list[i].retestDue = A.addDays(nowMs, 1);
+        return list[i];
+      }
+    }
+    var m = { id: A.newId('mis', nowMs, list.length), lessonId: lessonId, questionId: question.id, prompt: question.q, given: str(given), correctText: str(right),
+      explanation: str(question.explain), cause: '', note: '', fix: '', status: 'open', createdAt: A.vnIso(nowMs), fixedAt: null, retestDue: A.addDays(nowMs, 1) };
+    list.push(m);
+    return m;
+  };
+  A.resolveMistakeByQuestion = function (state, lessonId, questionId, nowMs) {
+    var list = state.learning.mistakes, i, n = 0;
+    for (i = 0; i < list.length; i++) {
+      if (list[i].lessonId === lessonId && list[i].questionId === questionId && list[i].status === 'open') { list[i].status = 'fixed'; list[i].fixedAt = A.vnIso(nowMs); n++; }
+    }
+    return n;
+  };
+  A.dueRetests = function (state, nowMs) {
+    return state.learning.mistakes.filter(function (m) { return m.status === 'open' && m.retestDue && Date.parse(m.retestDue) <= nowMs; });
+  };
+  A.openMistakes = function (state) { return state.learning.mistakes.filter(function (m) { return m.status === 'open'; }); };
+  A.findQuestion = function (ix, lessonId, questionId) {
+    var l = ix.lessons[lessonId], i;
+    if (!l) return null;
+    for (i = 0; i < arr(l.quiz).length; i++) if (l.quiz[i].id === questionId) return l.quiz[i];
+    return null;
+  };
+  A.dueCount = function (state, nowMs) {
+    return A.dueReviews(state, nowMs).length + A.dueCards(state, nowMs).length + A.dueRetests(state, nowMs).length;
+  };
+
+  /* ================= năng lực theo bằng chứng ================= */
+  /* 6 bậc: [tiếp xúc, nhớ, giải thích, áp dụng, tạo ra, làm chủ]. Một bậc đạt khi bằng chứng gần nhất loại đó đạt ≥ 0,7.
+     Làm chủ: đạt nhớ + giải thích + áp dụng (+ tạo ra nếu chuẩn đầu ra đòi sản phẩm), có bằng chứng đạt ở ít nhất 2 ngày cách nhau ≥ 7 ngày. */
+  A.PASS = 0.7;
+  A.outcomeLevels = function (state, ix, outcomeId) {
+    var ev = state.learning.evidence, latest = {}, passDays = [], i, e, t;
+    for (i = 0; i < ev.length; i++) {
+      e = ev[i];
+      if (e.outcomeId !== outcomeId) continue;
+      t = Date.parse(e.at);
+      if (!latest[e.kind] || t >= latest[e.kind].t) latest[e.kind] = { t: t, score: e.score };
+      if (e.score >= A.PASS) passDays.push(t);
+    }
+    var exposure = keys(latest).length > 0, lessonsOf = ix.outcomeLessons[outcomeId] || [];
+    for (i = 0; i < lessonsOf.length && !exposure; i++) if (state.learning.reads[lessonsOf[i]]) exposure = true;
+    function ok(kind) { return !!latest[kind] && latest[kind].score >= A.PASS; }
+    var needBuild = !!(ix.outcomes[outcomeId] && ix.outcomes[outcomeId].evidence === 'build');
+    passDays.sort(function (a, b) { return a - b; });
+    var spread = passDays.length >= 2 && (passDays[passDays.length - 1] - passDays[0]) >= 7 * DAY;
+    var mastery = ok('recall') && ok('explain') && ok('apply') && (!needBuild || ok('build')) && spread;
+    return [exposure, ok('recall'), ok('explain'), ok('apply'), ok('build'), mastery];
+  };
+  /* Tổng hợp theo học viện: số chuẩn đầu ra đạt từng bậc, theo từng cấp */
+  A.academyMastery = function (state, ix, content, academyId) {
+    var a = A.academy(content, academyId), out = { outcomes: 0, withLessons: 0, counts: [0, 0, 0, 0, 0, 0], byLevel: {} }, i, j, k, lv, outs, levels;
+    if (!a) return out;
+    for (i = 0; i < A.LEVEL_IDS.length; i++) {
+      lv = A.LEVEL_IDS[i]; outs = arr(a.levels[lv]);
+      out.byLevel[lv] = { outcomes: outs.length, withLessons: 0, counts: [0, 0, 0, 0, 0, 0] };
+      for (j = 0; j < outs.length; j++) {
+        out.outcomes++;
+        if (ix.outcomeLessons[outs[j].id]) { out.withLessons++; out.byLevel[lv].withLessons++; }
+        levels = A.outcomeLevels(state, ix, outs[j].id);
+        for (k = 0; k < 6; k++) if (levels[k]) { out.counts[k]++; out.byLevel[lv].counts[k]++; }
+      }
+    }
+    return out;
+  };
+  A.evidenceStats = function (state) {
+    var ev = state.learning.evidence, s = { total: ev.length, passed: 0, byKind: { recall: 0, explain: 0, apply: 0, build: 0 }, byGrader: { auto: 0, self: 0, ai: 0 } }, i;
+    for (i = 0; i < ev.length; i++) { if (ev[i].score >= A.PASS) { s.passed++; s.byKind[ev[i].kind]++; s.byGrader[ev[i].grader]++; } }
+    return s;
+  };
+
+  /* ================= nhiệm vụ hằng ngày ================= */
+  function sameDay(iso, day) { return !!iso && A.dayOf(iso) === day; }
+  /* Chốt bài học của hôm nay một lần, để nhiệm vụ không đổi giữa chừng */
+  A.ensureDaily = function (state, ix, nowMs) {
+    var day = A.vnDay(nowMs), cur = state.daily[day];
+    if (cur && (!cur.lessonId || ix.lessons[cur.lessonId])) return false;
+    state.daily[day] = { lessonId: A.continueLesson(state, ix), reflection: cur ? cur.reflection : '', createdAt: A.vnIso(nowMs) };
+    return true;
+  };
+  /* Phiên học trong ngày: ôn → học mới → bài tập → giải thích → áp dụng → ghi nhận. Đánh dấu xong theo việc thật đã làm hôm nay. */
+  A.dailyMission = function (state, ix, nowMs) {
+    var day = A.vnDay(nowMs), entry = state.daily[day] || { lessonId: A.continueLesson(state, ix), reflection: '' };
+    var L = entry.lessonId ? ix.lessons[entry.lessonId] : null, budget = state.profile.minutesPerDay, items = [], i;
+    var due = A.dueCount(state, nowMs), reviewedToday = 0, at = state.learning.attempts, ev = state.learning.evidence;
+    for (i = 0; i < at.length; i++) if ((at[i].context === 'review' || at[i].context === 'retest') && sameDay(at[i].at, day)) reviewedToday++;
+    for (i = 0; i < ev.length; i++) if (ev[i].grader === 'self' && ev[i].kind === 'recall' && sameDay(ev[i].at, day)) reviewedToday++;
+    items.push({ key: 'review', kind: 'review', title: due ? 'Ôn ' + due + ' mục đến hạn' : 'Ôn kiến thức đến hạn',
+      detail: due ? 'Thẻ ghi nhớ, câu ôn bài và câu cần làm lại trong Sổ lỗi.' : (reviewedToday ? 'Đã ôn ' + reviewedToday + ' mục hôm nay.' : 'Hôm nay không có mục nào đến hạn.'),
+      minutes: due ? Math.max(2, Math.min(due, Math.round(budget * 0.3))) : 0, route: 'review', done: due === 0 });
+    if (L) {
+      var a = state.learning.answers[L.id] || {}, comp = completionOf(state, L.id), read = state.learning.reads[L.id], quizToday = 0;
+      for (i = 0; i < at.length; i++) if (at[i].lessonId === L.id && at[i].context === 'lesson' && sameDay(at[i].at, day)) quizToday++;
+      var doneToday = !!(comp && sameDay(comp.completedAt, day));
+      items.push({ key: 'learn', kind: 'learn', title: 'Học: ' + L.title, detail: A.LEVEL_VI[L.level] + ' · khoảng ' + L.minutes + ' phút', minutes: L.minutes,
+        route: 'lesson/' + L.id, done: doneToday || !!(read && sameDay(read.lastAt, day)) });
+      items.push({ key: 'practice', kind: 'practice', title: 'Làm bài tập và câu hỏi của bài', detail: arr(L.quiz).length + ' câu kiểm tra hiểu, ' + arr(L.practice).length + ' bài tự làm',
+        minutes: 5, route: 'lesson/' + L.id + '?at=s9', done: quizToday > 0 || doneToday });
+      items.push({ key: 'explain', kind: 'explain', title: 'Giải thích lại bằng lời của bạn', detail: 'Viết 3–5 câu, tự chấm theo tiêu chí.', minutes: 5,
+        route: 'lesson/' + L.id + '?at=s10', done: !!(a.explain && sameDay(a.explain.at, day)) });
+      if (budget >= 20) items.push({ key: 'apply', kind: 'apply', title: 'Áp dụng vào một tình huống thật', detail: 'Một việc nhỏ làm được ngay.', minutes: Math.max(5, Math.round(budget * 0.2)),
+        route: 'lesson/' + L.id + '?at=s11', done: !!(a.apply && sameDay(a.apply.at, day)) });
+    } else {
+      items.push({ key: 'learn', kind: 'learn', title: 'Đã học hết các bài đang có', detail: 'Bài mới đang được biên soạn. Hãy ôn tập hoặc làm một dự án.', minutes: 0, route: 'academies', done: true });
+    }
+    items.push({ key: 'reflect', kind: 'reflect', title: 'Ghi lại điều cần cải thiện', detail: 'Một câu: hôm nay vướng ở đâu, mai làm gì khác.', minutes: 2, route: '', done: !!str(entry.reflection) });
+    var doneCount = 0, minutes = 0;
+    for (i = 0; i < items.length; i++) { if (items[i].done) doneCount++; minutes += items[i].minutes; }
+    return { day: day, lessonId: L ? L.id : null, items: items, done: doneCount, total: items.length, minutes: minutes, budget: budget };
+  };
+
+  /* Thời gian học trong ngày (nhật ký) */
+  A.addMinutes = function (state, nowMs, minutes) {
+    var day = A.vnDay(nowMs), j = state.journal[day];
+    if (!j) j = state.journal[day] = { minutes: 0, understand: null, note: '', firstOpen: A.vnIso(nowMs) };
+    j.minutes += minutes;
+    return j.minutes;
+  };
+  A.studyDays = function (state, nowMs, n) {
+    var out = [], i, d;
+    for (i = n - 1; i >= 0; i--) { d = A.vnDay(nowMs - i * DAY); out.push({ day: d, minutes: state.journal[d] ? state.journal[d].minutes : 0 }); }
+    return out;
+  };
+})(typeof window !== 'undefined' ? window : this);
+</script>
+
 <!-- ===================== GIAO DIỆN (ES5) ===================== -->
 <script id="atlas-ui-kit">
 /* atlas-ui-kit: dựng DOM, component dùng chung, khung app, router, lưu dữ liệu. ES5 thuần. */
