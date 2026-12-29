@@ -31,6 +31,12 @@
    "ok": true,
    "title": "Overview of HTTP - HTTP | MDN"
   },
+  "https://en.wikipedia.org/wiki/Technology_readiness_level": {
+   "date": "2026-12-29",
+   "status": 200,
+   "ok": true,
+   "title": "Technology readiness level - Wikipedia"
+  },
   "https://github.com/Introduction-to-Autonomous-Robots/Introduction-to-Autonomous-Robots": {
    "date": "2026-12-29",
    "status": 200,
