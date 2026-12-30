@@ -118,7 +118,7 @@ Bài cũ đều ở mức Foundation và dài khoảng 5 phút. AI & Engineering
 | `ai-mentor` | AI Mentor | Chưa triển khai | 5 |
 | `project-lab` | Project Lab | Chưa triển khai | 6 |
 | `knowledge-vault` | Knowledge Vault | Chưa triển khai | 6 |
-| `bilingual-lessons` | Bài học song ngữ Việt – Anh | Hoạt động thật (đủ 40 bài, chọn ngôn ngữ ở Hồ sơ) | 3 |
+| `bilingual-lessons` | Bài học song ngữ Việt – Anh | Hoạt động thật (đủ 44 bài, chọn ngôn ngữ ở Hồ sơ) | 3 |
 | `open-program` | Chương trình 120 tín chỉ dựa trên giáo trình mở | Hoạt động thật (giờ học tự khai) | 3 |
 
 Trong lúc nâng cấp, ATLAS cũ (`index.html`) vẫn chạy bình thường.
