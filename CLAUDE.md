@@ -50,7 +50,7 @@ node tools/es5-check.mjs
 node --test tools/test/*.test.mjs
 ```
 
-GitHub Actions chạy y hệt mỗi lần đẩy code. Soát bằng trình duyệt thật (cần Playwright, không chạy trong CI): `node tools/browser-check.mjs`.
+GitHub Actions chạy y hệt mỗi lần đẩy code. Anh Han cho phép (30/12/2026): soát đạt hết thì đẩy nhánh dev rồi đưa thẳng lên `main` (fast-forward), không cần hỏi lại. Soát bằng trình duyệt thật (cần Playwright, không chạy trong CI): `node tools/browser-check.mjs`.
 
 ## Tiến độ
 
