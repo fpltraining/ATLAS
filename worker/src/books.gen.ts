@@ -1,8 +1,24 @@
 // Sinh bởi tools/build-books.mjs từ content/program.json. Không sửa tay.
 export const BOOKS: Record<string, { repo: string; sha: string }> = {
+  "python-programming": {
+    "repo": "openstax/osbooks-introduction-python-programming",
+    "sha": "d215dd3b99c33db855c49315152ebd5fbadc8534"
+  },
+  "precalculus": {
+    "repo": "openstax/osbooks-college-algebra-bundle",
+    "sha": "709c7417a68293f40a42531c727fbb41877afed5"
+  },
   "calculus-1": {
     "repo": "openstax/osbooks-calculus-bundle",
     "sha": "a1d4e43b56e53f7022f9eb04f727ee3b7d2c3ea3"
+  },
+  "college-algebra": {
+    "repo": "openstax/osbooks-college-algebra-bundle",
+    "sha": "709c7417a68293f40a42531c727fbb41877afed5"
+  },
+  "data-science": {
+    "repo": "openstax/osbooks-principles-data-science",
+    "sha": "cc5a81d59c7d9b8b153a2297098e89dfaca7b2d3"
   },
   "intro-business": {
     "repo": "openstax/osbooks-introduction-business",
@@ -36,6 +52,10 @@ export const BOOKS: Record<string, { repo: string; sha: string }> = {
     "repo": "openstax/osbooks-principles-finance",
     "sha": "e3e5135ae36e21282d7afb4cccd5ce09f421d830"
   },
+  "managerial-accounting": {
+    "repo": "openstax/osbooks-principles-accounting-bundle",
+    "sha": "2165bf6454c0279c1284e19ac7febc101f7956ad"
+  },
   "statistics": {
     "repo": "openstax/osbooks-introductory-statistics-bundle",
     "sha": "24e9884724b13baba2b8879d03103cccafc7e25d"
@@ -60,6 +80,26 @@ export const BOOKS: Record<string, { repo: string; sha: string }> = {
     "repo": "openstax/osbooks-astronomy",
     "sha": "dff6acf8df597ceda73985308f838ed38417a606"
   },
+  "intellectual-property": {
+    "repo": "openstax/osbooks-introduction-intellectual-property",
+    "sha": "6dad5479f5a7974df9a2dcb01f4ce9a970658029"
+  },
+  "workplace-software": {
+    "repo": "openstax/osbooks-workplace-software-skills",
+    "sha": "4ec59c186873eccfd21234586c6bfd9682532ead"
+  },
+  "information-systems": {
+    "repo": "openstax/osbooks-foundations-information-systems",
+    "sha": "057882c68a7867af80c42e86937d3a2454bfd86a"
+  },
+  "physics-energy": {
+    "repo": "openstax/osbooks-university-physics-bundle",
+    "sha": "12ebc76dc68a2026b8f6a7b876234d438568836d"
+  },
+  "additive-manufacturing": {
+    "repo": "openstax/osbooks-additive-manufacturing",
+    "sha": "461b9c36ac439a4797fbfe2e41d8f9b1dbf90610"
+  },
   "org-behavior": {
     "repo": "openstax/osbooks-principles-of-management-bundle",
     "sha": "f2b749648a176dbe114dbc4e35ec20c030be4713"
@@ -83,5 +123,9 @@ export const BOOKS: Record<string, { repo: string; sha: string }> = {
   "contemporary-math": {
     "repo": "openstax/osbooks-contemporary-mathematics",
     "sha": "2319ce22654c12c946a7faed3b135f4a2c6f613e"
+  },
+  "college-success": {
+    "repo": "openstax/osbooks-college-success-bundle",
+    "sha": "cca7cd1d4ab230f2e2cb6131ed7e161d50548f07"
   }
 };

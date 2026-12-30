@@ -29,7 +29,8 @@ test('giáo trình: chuẩn hoá bỏ mục đọc không hợp lệ, giữ mụ
 test('giáo trình: mỗi môn có book thì có mục lục đúng repo/commit, giấy phép mở và đủ mục', () => {
   const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/program.json'), 'utf8'));
   const withBook = P.courses.filter((c) => c.book);
-  assert.equal(withBook.length, 21);
+  assert.equal(withBook.length, 32, 'môn nào cũng có sách đọc trong app');
+  assert.equal(withBook.length, P.courses.length);
   for (const c of withBook) {
     assert.match(c.book.sha, /^[0-9a-f]{40}$/, c.id);
     assert.match(c.book.repo, /^openstax\/osbooks-/, c.id);

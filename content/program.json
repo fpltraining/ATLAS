@@ -24,36 +24,46 @@
   ],
   "courses": [
     {
-      "id": "cs50x",
+      "id": "python-programming",
       "academy": "ai-engineering",
       "year": 1,
       "credits": 6,
-      "provider": "Harvard University",
-      "url": "https://cs50.harvard.edu/x/",
-      "vi": "CS50: Nhập môn khoa học máy tính",
-      "en": "CS50: Introduction to Computer Science",
-      "aboutVi": "Khoá nhập môn lập trình nổi tiếng của Harvard: tư duy thuật toán, C, Python, SQL, web.",
-      "aboutEn": "Harvard's well-known introduction to programming: algorithmic thinking, C, Python, SQL and the web.",
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/introduction-python-programming",
+      "vi": "Nhập môn lập trình Python",
+      "en": "Introduction to Python Programming",
+      "aboutVi": "Lập trình từ con số 0 bằng Python: biến, điều kiện, vòng lặp, hàm, danh sách, tệp, lập trình hướng đối tượng, xử lý dữ liệu.",
+      "aboutEn": "Programming from zero with Python: variables, conditions, loops, functions, lists, files, object-oriented programming and data handling.",
       "bridges": [
         "aie-f1-01",
         "aie-f1-02"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-introduction-python-programming",
+        "sha": "d215dd3b99c33db855c49315152ebd5fbadc8534",
+        "collection": "introduction-python-programming"
+      }
     },
     {
-      "id": "mit-6-0001",
+      "id": "precalculus",
       "academy": "ai-engineering",
       "year": 1,
       "credits": 4,
-      "provider": "MIT OpenCourseWare",
-      "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/",
-      "vi": "MIT 6.0001: Khoa học máy tính và lập trình Python",
-      "en": "MIT 6.0001: Introduction to Computer Science and Programming in Python",
-      "aboutVi": "Lập trình Python để giải bài toán: hàm, vòng lặp, đệ quy, đối tượng, độ phức tạp.",
-      "aboutEn": "Python programming for problem solving: functions, loops, recursion, objects and complexity.",
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/precalculus-2e",
+      "vi": "Tiền giải tích (toán nền cho AI)",
+      "en": "Precalculus",
+      "aboutVi": "Hàm số, đồ thị, hàm mũ và logarit, lượng giác, véc-tơ, dãy số: phần toán cần trước khi học AI và giải tích.",
+      "aboutEn": "Functions, graphs, exponential and logarithmic functions, trigonometry, vectors and sequences: the maths needed before AI and calculus.",
       "bridges": [
         "aie-f1-02",
         "thinking-2"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-college-algebra-bundle",
+        "sha": "709c7417a68293f40a42531c727fbb41877afed5",
+        "collection": "precalculus-2e"
+      }
     },
     {
       "id": "calculus-1",
@@ -77,37 +87,47 @@
       }
     },
     {
-      "id": "mit-18-06",
+      "id": "college-algebra",
       "academy": "ai-engineering",
       "year": 2,
       "credits": 3,
-      "provider": "MIT OpenCourseWare",
-      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
-      "vi": "MIT 18.06: Đại số tuyến tính",
-      "en": "MIT 18.06: Linear Algebra",
-      "aboutVi": "Ma trận, không gian vectơ, trị riêng: ngôn ngữ toán của AI.",
-      "aboutEn": "Matrices, vector spaces and eigenvalues: the mathematical language of AI.",
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/college-algebra-2e",
+      "vi": "Đại số đại học (có ma trận)",
+      "en": "College Algebra",
+      "aboutVi": "Phương trình, hàm số, hệ phương trình, ma trận và định thức: nền tảng đại số dùng trong máy học.",
+      "aboutEn": "Equations, functions, systems of equations, matrices and determinants: the algebra used in machine learning.",
       "bridges": [
         "sci-f1-01",
         "aie-f1-02"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-college-algebra-bundle",
+        "sha": "709c7417a68293f40a42531c727fbb41877afed5",
+        "collection": "college-algebra-2e"
+      }
     },
     {
-      "id": "cs50-ai",
+      "id": "data-science",
       "academy": "ai-engineering",
       "year": 2,
       "credits": 4,
-      "provider": "Harvard University",
-      "url": "https://cs50.harvard.edu/ai/",
-      "vi": "CS50 AI: Trí tuệ nhân tạo với Python",
-      "en": "CS50's Introduction to Artificial Intelligence with Python",
-      "aboutVi": "Tìm kiếm, suy luận, xác suất, học máy, mạng nơ-ron và xử lý ngôn ngữ, có dự án lập trình.",
-      "aboutEn": "Search, reasoning, probability, machine learning, neural networks and language, with programming projects.",
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/principles-data-science",
+      "vi": "Nguyên lý khoa học dữ liệu (có học máy và AI)",
+      "en": "Principles of Data Science",
+      "aboutVi": "Thu thập và làm sạch dữ liệu, thống kê, trực quan hoá, học máy, mạng nơ-ron và AI, đạo đức khi dùng dữ liệu.",
+      "aboutEn": "Collecting and cleaning data, statistics, visualisation, machine learning, neural networks and AI, and data ethics.",
       "bridges": [
         "aie-f2-01",
         "technology-2",
         "aie-b1-01"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-principles-data-science",
+        "sha": "cc5a81d59c7d9b8b153a2297098e89dfaca7b2d3",
+        "collection": "principles-data-science"
+      }
     },
     {
       "id": "intro-business",
@@ -283,21 +303,26 @@
       }
     },
     {
-      "id": "mit-15-401",
+      "id": "managerial-accounting",
       "academy": "finance",
       "year": 3,
       "credits": 4,
-      "provider": "MIT OpenCourseWare",
-      "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/",
-      "vi": "MIT 15.401: Lý thuyết tài chính",
-      "en": "MIT 15.401: Finance Theory I",
-      "aboutVi": "Định giá tài sản, danh mục đầu tư, rủi ro, quyền chọn ở mức nhập môn cao học.",
-      "aboutEn": "Asset valuation, portfolios, risk and options at an introductory graduate level.",
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/principles-managerial-accounting",
+      "vi": "Kế toán quản trị",
+      "en": "Principles of Accounting, Volume 2: Managerial Accounting",
+      "aboutVi": "Chi phí, giá thành, điểm hoà vốn, lập ngân sách, đánh giá dự án đầu tư, ra quyết định tài chính trong doanh nghiệp.",
+      "aboutEn": "Costs, costing, break-even, budgeting, capital investment decisions and financial decision-making inside a business.",
       "bridges": [
         "fin-f1-02",
         "case-berkshire",
         "decisions-2"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-principles-accounting-bundle",
+        "sha": "2165bf6454c0279c1284e19ac7febc101f7956ad",
+        "collection": "principles-managerial-accounting"
+      }
     },
     {
       "id": "statistics",
@@ -427,84 +452,109 @@
       }
     },
     {
-      "id": "elements-ai",
-      "academy": "future-tech",
-      "year": 1,
-      "credits": 2,
-      "provider": "University of Helsinki & MinnaLearn",
-      "url": "https://www.elementsofai.com/",
-      "vi": "Elements of AI: AI là gì",
-      "en": "Elements of AI",
-      "aboutVi": "AI làm được gì, không làm được gì và tác động tới xã hội, không cần lập trình.",
-      "aboutEn": "What AI can and cannot do and its impact on society, no programming required.",
-      "bridges": [
-        "aie-f2-01",
-        "technology-2"
-      ]
-    },
-    {
-      "id": "intro-cs-openstax",
+      "id": "intellectual-property",
       "academy": "future-tech",
       "year": 1,
       "credits": 2,
       "provider": "OpenStax (Rice University)",
-      "url": "https://openstax.org/details/books/introduction-computer-science",
-      "vi": "Nhập môn khoa học máy tính (OpenStax)",
-      "en": "Introduction to Computer Science (OpenStax)",
-      "aboutVi": "Phần cứng, phần mềm, mạng, dữ liệu, bảo mật: toàn cảnh công nghệ số.",
-      "aboutEn": "Hardware, software, networks, data and security: an overview of digital technology.",
+      "url": "https://openstax.org/details/books/introduction-intellectual-property",
+      "vi": "Nhập môn sở hữu trí tuệ",
+      "en": "Introduction to Intellectual Property",
+      "aboutVi": "Bằng sáng chế, nhãn hiệu, bản quyền, bí mật kinh doanh: bảo vệ ý tưởng và sản phẩm công nghệ mới.",
+      "aboutEn": "Patents, trademarks, copyright and trade secrets: protecting new ideas and technology products.",
+      "bridges": [
+        "aie-f2-01",
+        "technology-2"
+      ],
+      "book": {
+        "repo": "openstax/osbooks-introduction-intellectual-property",
+        "sha": "6dad5479f5a7974df9a2dcb01f4ce9a970658029",
+        "collection": "introduction-intellectual-property"
+      }
+    },
+    {
+      "id": "workplace-software",
+      "academy": "future-tech",
+      "year": 1,
+      "credits": 2,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/workplace-software-skills",
+      "vi": "Kỹ năng phần mềm nơi làm việc",
+      "en": "Workplace Software and Skills",
+      "aboutVi": "Dùng thành thạo máy tính, văn bản, bảng tính, trình chiếu, cộng tác trực tuyến và an toàn số trong công việc.",
+      "aboutEn": "Using computers, documents, spreadsheets, presentations, online collaboration and digital safety at work.",
       "bridges": [
         "aie-f1-01",
         "aie-f1-02"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-workplace-software-skills",
+        "sha": "4ec59c186873eccfd21234586c6bfd9682532ead",
+        "collection": "workplace-software-skills"
+      }
     },
     {
-      "id": "cs50-cyber",
+      "id": "information-systems",
       "academy": "future-tech",
       "year": 2,
       "credits": 2,
-      "provider": "Harvard University",
-      "url": "https://cs50.harvard.edu/cybersecurity/",
-      "vi": "CS50 An ninh mạng",
-      "en": "CS50's Introduction to Cybersecurity",
-      "aboutVi": "Bảo vệ tài khoản, dữ liệu, hệ thống và quyền riêng tư.",
-      "aboutEn": "Securing accounts, data, systems and privacy.",
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/foundations-information-systems",
+      "vi": "Nền tảng hệ thống thông tin (có an ninh mạng)",
+      "en": "Foundations of Information Systems",
+      "aboutVi": "Phần cứng, phần mềm, mạng, cơ sở dữ liệu, an ninh mạng và quyền riêng tư, hệ thống thông tin trong doanh nghiệp.",
+      "aboutEn": "Hardware, software, networks, databases, cybersecurity and privacy, and information systems in business.",
       "bridges": [
         "aie-f1-01",
         "ct-f2-02"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-foundations-information-systems",
+        "sha": "057882c68a7867af80c42e86937d3a2454bfd86a",
+        "collection": "foundations-information-systems"
+      }
     },
     {
-      "id": "mit-22-081",
+      "id": "physics-energy",
       "academy": "future-tech",
       "year": 2,
       "credits": 4,
-      "provider": "MIT OpenCourseWare",
-      "url": "https://ocw.mit.edu/courses/22-081j-introduction-to-sustainable-energy-fall-2010/",
-      "vi": "MIT 22.081J: Năng lượng bền vững",
-      "en": "MIT 22.081J: Introduction to Sustainable Energy",
-      "aboutVi": "Các nguồn năng lượng, hiệu suất, chi phí và tác động môi trường.",
-      "aboutEn": "Energy sources, efficiency, costs and environmental impact.",
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/university-physics-volume-2",
+      "vi": "Vật lý đại học 2: nhiệt, điện, từ (nền cho năng lượng)",
+      "en": "University Physics Volume 2",
+      "aboutVi": "Nhiệt động lực học, điện, mạch điện, từ trường, cảm ứng điện từ: nền tảng khoa học của năng lượng và pin.",
+      "aboutEn": "Thermodynamics, electricity, circuits, magnetism and electromagnetic induction: the science behind energy and batteries.",
       "bridges": [
         "technology-1",
         "ft-f1-02"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-university-physics-bundle",
+        "sha": "12ebc76dc68a2026b8f6a7b876234d438568836d",
+        "collection": "university-physics-volume-2"
+      }
     },
     {
-      "id": "mit-2-12",
+      "id": "additive-manufacturing",
       "academy": "future-tech",
       "year": 3,
       "credits": 4,
-      "provider": "MIT OpenCourseWare",
-      "url": "https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/",
-      "vi": "MIT 2.12: Nhập môn robot",
-      "en": "MIT 2.12: Introduction to Robotics",
-      "aboutVi": "Động học, điều khiển, cảm biến và lập kế hoạch chuyển động của robot.",
-      "aboutEn": "Robot kinematics, control, sensing and motion planning.",
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/additive-manufacturing-essentials",
+      "vi": "Sản xuất bồi đắp (in 3D)",
+      "en": "Additive Manufacturing Essentials",
+      "aboutVi": "In 3D: thiết kế, vật liệu, các công nghệ in, quy trình sản xuất và ứng dụng trong công nghiệp tương lai.",
+      "aboutEn": "3D printing: design, materials, printing technologies, production processes and industrial applications.",
       "bridges": [
         "ft-f1-01",
         "aie-f1-02"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-additive-manufacturing",
+        "sha": "461b9c36ac439a4797fbfe2e41d8f9b1dbf90610",
+        "collection": "additive-manufacturing-essentials"
+      }
     },
     {
       "id": "org-behavior",
@@ -634,20 +684,25 @@
       }
     },
     {
-      "id": "mit-24-241",
+      "id": "college-success",
       "academy": "critical-thinking",
       "year": 2,
       "credits": 4,
-      "provider": "MIT OpenCourseWare",
-      "url": "https://ocw.mit.edu/courses/24-241-logic-i-fall-2009/",
-      "vi": "MIT 24.241: Logic I",
-      "en": "MIT 24.241: Logic I",
-      "aboutVi": "Logic hình thức: mệnh đề, vị từ, chứng minh. Nền của lập luận chặt chẽ.",
-      "aboutEn": "Formal logic: propositions, predicates and proofs. The basis of rigorous reasoning.",
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/college-success-2e",
+      "vi": "Học đại học thành công (tư duy phản biện, cách học)",
+      "en": "College Success",
+      "aboutVi": "Cách học hiệu quả, ghi nhớ, đọc hiểu, tư duy phản biện và sáng tạo, quản lý thời gian, giao tiếp, lập kế hoạch.",
+      "aboutEn": "Effective learning, memory, reading, critical and creative thinking, time management, communication and planning.",
       "bridges": [
         "ct-f2-01",
         "ct-f2-02"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-college-success-bundle",
+        "sha": "cca7cd1d4ab230f2e2cb6131ed7e161d50548f07",
+        "collection": "college-success-2e"
+      }
     }
   ]
 }

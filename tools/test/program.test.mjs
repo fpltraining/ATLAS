@@ -53,26 +53,26 @@ test('chương trình: tín chỉ chỉ tính khi đủ 80% giờ, có bài tổ
 
 test('chương trình: chuẩn hoá giữ nhật ký hợp lệ, loại dòng hỏng', () => {
   const s = A.emptyState(NOW);
-  A.logCourseStudy(s, P, 'cs50x', 60, 'tuần 0', NOW);
+  A.logCourseStudy(s, P, 'python-programming', 60, 'tuần 0', NOW);
   s.learning.courseLogs.push({ id: 'x', course: 'Sai Ten', at: 'hôm qua', minutes: 10 });
-  s.learning.courseSummaries.cs50x = { text: 'tổng kết', at: A.vnIso(NOW) };
+  s.learning.courseSummaries['python-programming'] = { text: 'tổng kết', at: A.vnIso(NOW) };
   s.learning.courseSummaries['../hack'] = { text: 'x', at: A.vnIso(NOW) };
   const r = A.normalizeState(plain(s), NOW);
   assert.equal(r.state.learning.courseLogs.length, 1);
-  assert.deepEqual(Object.keys(r.state.learning.courseSummaries), ['cs50x']);
+  assert.deepEqual(Object.keys(r.state.learning.courseSummaries), ['python-programming']);
   assert.ok(r.problems.length >= 2);
 });
 
 test('chương trình: chuẩn hoá giữ kết quả thi và đề đang làm hợp lệ, loại dữ liệu hỏng', () => {
   const s = A.emptyState(NOW), QS = [1, 2, 3, 4].map((i) => ({ q: 'Câu ' + i, rubric: ['a', 'b', 'c', 'd'] }));
-  A.startExam(s, P, 'cs50x', QS, NOW);
-  A.recordExam(s, P, 'cs50x', { pct: 75, results: [], overall: '' }, NOW);
-  A.startExam(s, P, 'cs50x', QS, NOW + 1);
+  A.startExam(s, P, 'python-programming', QS, NOW);
+  A.recordExam(s, P, 'python-programming', { pct: 75, results: [], overall: '' }, NOW);
+  A.startExam(s, P, 'python-programming', QS, NOW + 1);
   s.learning.examDrafts.statistics = { at: A.vnIso(NOW), questions: QS.slice(0, 2), answers: [] };
   s.learning.courseExams['Sai'] = { last: { at: A.vnIso(NOW), pct: 100 } };
   const r = A.normalizeState(plain(s), NOW);
-  assert.equal(r.state.learning.courseExams.cs50x.best, 75);
-  assert.deepEqual(Object.keys(r.state.learning.examDrafts), ['cs50x']);
+  assert.equal(r.state.learning.courseExams['python-programming'].best, 75);
+  assert.deepEqual(Object.keys(r.state.learning.examDrafts), ['python-programming']);
   assert.equal(r.state.learning.courseExams.Sai, undefined);
 });
 
