@@ -16,7 +16,7 @@ Từ 30/12/2026 khoảng 17:50, khi các phiên Claude Code hết giới hạn, 
 | entrepreneurship | 12/79 | có | Claude Duet đang dịch |
 | business-ethics | 6/61 | có | Claude Duet đang dịch |
 | business-law | 15/47 | có | Claude Duet đang dịch |
-| economics | 5/182 | có | Claude Duet đang dịch |
+| economics | 6/182 | có | Claude Duet đang dịch |
 | accounting | 5/104 | có | Claude Duet đang dịch |
 
 ## Phiên mới làm tiếp thế nào
