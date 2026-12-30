@@ -375,6 +375,11 @@ details.qa{border-top:1px solid var(--border);padding:10px 0} details.qa summary
 :root[data-motion="reduce"] *,:root[data-motion="reduce"] *::before,:root[data-motion="reduce"] *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 @media print{.sidebar,.topbar,.tabbar,.toasts{display:none!important}.content{padding:0}}
 
+.mentor-log{display:flex;flex-direction:column;gap:var(--s3)}
+.mentor-msg{border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s3) var(--s4);background:var(--surface)}
+.mentor-msg.user{align-self:flex-end;max-width:88%;background:var(--sunk)}
+.mentor-msg .who{font-size:.8rem;font-weight:600;color:var(--text-2);margin-bottom:4px}
+.mentor-msg .txt{white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -3850,7 +3855,8 @@ var ATLAS_CONFIG = {
     main.push(block('s13', 'Tóm tắt & thẻ ôn', h('div', { 'class': 'stack' }, [bullets(L.recap),
       h('div', null, [h('p', { 'class': 'eyebrow', text: 'Thẻ ôn (' + arr(L.cards).length + ')' }), arr(L.cards).map(function (c) { return h('details', { 'class': 'qa' }, [h('summary', { text: c.q }), h('p', { style: { margin: '6px 0 0' }, text: c.a })]); }),
         h('p', { 'class': 'caption', text: 'Thẻ được thêm vào lịch ôn khi bạn hoàn thành bài.' })]),
-      UI.btn('Ghi vào Knowledge Vault', { kind: 'secondary', icon: 'vault', href: '#/note/new?lesson=' + L.id }),
+      h('div', { 'class': 'row' }, [UI.btn('Ghi vào Knowledge Vault', { kind: 'secondary', icon: 'vault', href: '#/note/new?lesson=' + L.id }),
+        UI.btn('Hỏi AI Mentor về bài này', { kind: 'secondary', icon: 'mentor', href: '#/mentor?lesson=' + L.id })]),
       arr(L.terms).length ? h('div', null, [h('p', { 'class': 'eyebrow', text: 'Thuật ngữ' }), L.terms.map(function (t) { return h('div', { 'class': 'term' }, [h('b', { text: t.term }), h('span', { text: t.def })]); })]) : null])));
     main.push(completeBox);
 
@@ -3965,7 +3971,6 @@ var ATLAS_CONFIG = {
           UI.btn('Về Tổng quan', { href: '#/', kind: 'secondary', icon: 'home' })]))]);
     }, { title: title, nav: id, narrow: true });
   }
-  soon('mentor', 'AI Mentor', 'ai-mentor', 'Gia sư AI 6 chế độ, chạy trên máy chủ (Supabase Edge Function), bắt đăng nhập, khoá AI không nằm trong app.');
 })(window);
 
 </script>
@@ -4435,6 +4440,219 @@ var ATLAS_CONFIG = {
 })(window);
 
 </script>
+<script id="atlas-ui-mentor">
+/* atlas-ui-mentor: đăng nhập Supabase (email + mật khẩu) và AI Mentor. ES5, XMLHttpRequest.
+   Chỉ dùng khoá anon/publishable; khoá Claude nằm ở Edge Function. Không lưu hội thoại trên máy chủ. */
+(function (root) {
+  'use strict';
+  var UI = root.UI, A = root.ATLAS, h = UI.h, arr = A.util.arr, I = UI.illo;
+  var CFG = root.ATLAS_CONFIG || {}, AUTH_KEY = 'atlas_academy_auth_v1';
+  function configured() { return !!(CFG.supabaseUrl && CFG.supabaseAnonKey); }
+  function base() { return String(CFG.supabaseUrl).replace(/\/+$/, ''); }
+
+  function request(method, url, headers, body, cb) {
+    var x = new XMLHttpRequest(), k;
+    x.open(method, url, true);
+    for (k in headers) if (Object.prototype.hasOwnProperty.call(headers, k)) x.setRequestHeader(k, headers[k]);
+    x.timeout = 180000;
+    x.onload = function () { var d = null; try { d = JSON.parse(x.responseText); } catch (e) { d = null; } cb(x.status, d); };
+    x.onerror = function () { cb(0, null); };
+    x.ontimeout = function () { cb(0, null); };
+    x.send(body ? JSON.stringify(body) : null);
+  }
+  function authErr(status, d) {
+    var m = d ? String(d.error_description || d.msg || d.message || d.error || '') : '';
+    if (status === 0) return 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.';
+    if (/invalid login|invalid_grant/i.test(m)) return 'Sai email hoặc mật khẩu.';
+    if (/not confirmed/i.test(m)) return 'Email chưa xác nhận: mở thư Supabase gửi và bấm liên kết xác nhận.';
+    if (/already registered|already exists/i.test(m)) return 'Email này đã có tài khoản, hãy đăng nhập.';
+    if (/password/i.test(m)) return 'Mật khẩu chưa đạt yêu cầu (ít nhất 8 ký tự).';
+    return 'Chưa đăng nhập được' + (m ? ': ' + m : '.');
+  }
+
+  /* ---------- phiên đăng nhập (khoá riêng của ATLAS mới) ---------- */
+  var Auth = {
+    get: function () {
+      var raw = UI.store.get(AUTH_KEY), s = null;
+      if (!raw) return null;
+      try { s = JSON.parse(raw); } catch (e) { return null; }
+      return s && s.access_token && s.refresh_token ? s : null;
+    },
+    keep: function (d) {
+      var s = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at || Math.floor(Date.now() / 1000) + (d.expires_in || 3600),
+        email: d.user && d.user.email ? d.user.email : '', savedAt: A.vnIso(Date.now()) };
+      UI.store.set(AUTH_KEY, JSON.stringify(s));
+      return s;
+    },
+    forget: function () { UI.store.set(AUTH_KEY, ''); },
+    headers: function (token) {
+      var o = { apikey: CFG.supabaseAnonKey, 'Content-Type': 'application/json' };
+      if (token) o.Authorization = 'Bearer ' + token;
+      return o;
+    },
+    signIn: function (email, pw, cb) {
+      request('POST', base() + '/auth/v1/token?grant_type=password', Auth.headers(), { email: email, password: pw }, function (st, d) {
+        if (st === 200 && d && d.access_token) { Auth.keep(d); cb(null); } else cb(authErr(st, d));
+      });
+    },
+    signUp: function (email, pw, cb) {
+      request('POST', base() + '/auth/v1/signup', Auth.headers(), { email: email, password: pw }, function (st, d) {
+        if (st === 200 && d && d.access_token) { Auth.keep(d); cb(null, false); }
+        else if (st === 200 && d) cb(null, true);
+        else cb(authErr(st, d));
+      });
+    },
+    token: function (cb) {
+      var s = Auth.get();
+      if (!s) { cb(null); return; }
+      if (s.expires_at - 60 > Date.now() / 1000) { cb(s.access_token); return; }
+      request('POST', base() + '/auth/v1/token?grant_type=refresh_token', Auth.headers(), { refresh_token: s.refresh_token }, function (st, d) {
+        if (st === 200 && d && d.access_token) cb(Auth.keep(d).access_token);
+        else { if (st >= 400 && st < 500) Auth.forget(); cb(null); }
+      });
+    },
+    signOut: function (cb) {
+      var s = Auth.get();
+      Auth.forget();
+      if (s) request('POST', base() + '/auth/v1/logout', Auth.headers(s.access_token), null, function () { /* phiên trên máy đã xoá, máy chủ chỉ là thêm */ });
+      if (cb) cb();
+    }
+  };
+  UI.auth = Auth;
+
+  /* Hộp tài khoản: dùng ở Hồ sơ & dữ liệu và trang Mentor */
+  UI.accountBox = function (onChange) {
+    if (!configured()) return h('div', { 'class': 'stack' }, [UI.statusBadge('planned'),
+      h('p', { 'class': 'muted', text: 'Đăng nhập chưa bật: anh Han cần điền địa chỉ Supabase và khoá anon/publishable vào khối atlas-config (xem docs/PHASE5_SETUP.md). Dữ liệu học vẫn lưu trên máy này.' })]);
+    var s = Auth.get();
+    if (s) return h('div', { 'class': 'stack' }, [h('p', null, ['Đang đăng nhập: ', h('b', { text: s.email || 'tài khoản Supabase' })]),
+      h('p', { 'class': 'caption', text: 'Đăng nhập dùng cho AI Mentor. Đồng bộ dữ liệu học lên mây chưa triển khai: dữ liệu học vẫn chỉ nằm trên máy này.' }),
+      UI.btn('Đăng xuất', { kind: 'secondary', onClick: function () { Auth.signOut(function () { UI.toast('Đã đăng xuất.'); if (onChange) onChange(); else UI.render(); }); } })]);
+    var f = { email: '', pw: '' }, err = h('p', { 'class': 'err', role: 'alert' }), busy = false;
+    function go(isNew) {
+      if (busy) return;
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim())) { err.textContent = 'Email chưa đúng.'; return; }
+      if (f.pw.length < 8) { err.textContent = 'Mật khẩu ít nhất 8 ký tự.'; return; }
+      busy = true; err.textContent = 'Đang gửi…';
+      (isNew ? Auth.signUp : Auth.signIn)(f.email.trim(), f.pw, function (e, needConfirm) {
+        busy = false;
+        if (e) { err.textContent = e; return; }
+        if (needConfirm) { err.textContent = 'Đã tạo tài khoản. Mở email để xác nhận, rồi quay lại đăng nhập.'; return; }
+        UI.toast('Đã đăng nhập.');
+        if (onChange) onChange(); else UI.render();
+      });
+    }
+    return h('div', { 'class': 'stack' }, [
+      UI.field({ label: 'Email', type: 'email', autocomplete: 'email', onInput: function (v) { f.email = v; } }),
+      UI.field({ label: 'Mật khẩu', type: 'password', autocomplete: 'current-password', help: 'Ít nhất 8 ký tự.', onInput: function (v) { f.pw = v; } }),
+      err,
+      h('div', { 'class': 'row' }, [UI.btn('Đăng nhập', { onClick: function () { go(false); } }), UI.btn('Tạo tài khoản', { kind: 'secondary', onClick: function () { go(true); } })])]);
+  };
+
+  /* ---------- AI Mentor ---------- */
+  var MODES = [
+    { value: 'socratic', label: 'Gợi mở', desc: 'Hỏi ngược để bạn tự tìm ra câu trả lời.' },
+    { value: 'eli10', label: 'Dễ hiểu', desc: 'Giải thích như cho trẻ 10 tuổi, có ví dụ đời thường.' },
+    { value: 'deep', label: 'Đào sâu', desc: 'Cơ chế, giả định, giới hạn và ngoại lệ.' },
+    { value: 'project', label: 'Dự án', desc: 'Huấn luyện dự án: bước tiếp theo nhỏ nhất.' },
+    { value: 'examiner', label: 'Giám khảo', desc: 'Ra câu tự luận và chấm theo tiêu chí.' },
+    { value: 'mistakes', label: 'Ôn lỗi sai', desc: 'Dựa trên lỗi sai của bạn, ra câu làm lại.' }
+  ];
+  var conv = { mode: 'socratic', lessonId: '', messages: [], busy: false, info: '' };
+
+  function contextFor(lessonId, mode) {
+    var s = UI.state, L = lessonId ? UI.ix.lessons[lessonId] : null, ctx = { goal: s.profile.goal || '' };
+    if (L) { ctx.academy = UI.academyName(L.academy); ctx.level = A.LEVEL_VI[L.level]; ctx.lessonId = L.id; ctx.lessonTitle = L.title; ctx.recap = arr(L.recap).slice(0, 8); }
+    if (mode === 'mistakes' || L) {
+      ctx.mistakes = s.learning.mistakes.filter(function (m) { return m.status === 'open' && (!L || m.lessonId === L.id); }).slice(-5).map(function (m) {
+        return { prompt: m.prompt, given: m.given, correct: m.correctText, cause: m.cause };
+      });
+    }
+    return ctx;
+  }
+  function sentContextLabel(lessonId) {
+    var L = lessonId ? UI.ix.lessons[lessonId] : null;
+    return 'Gửi kèm câu hỏi: chế độ, ' + (L ? 'tên bài "' + L.title + '", ý chính của bài, ' : '') + 'mục tiêu học trong hồ sơ và tối đa 5 lỗi sai chưa sửa' + (L ? ' của bài' : ' (chế độ Ôn lỗi sai)') + '. Không gửi tên hay email. Máy chủ không lưu cuộc trò chuyện; tải lại trang là mất, muốn giữ thì bấm "Lưu vào Vault".';
+  }
+
+  function pageMentor(params, query) {
+    if (query.lesson && UI.ix.lessons[query.lesson] && conv.lessonId !== query.lesson && !conv.messages.length) conv.lessonId = query.lesson;
+    var head = UI.pageHead('AI Mentor', { lead: 'Gia sư AI theo bài bạn đang học. Mentor gợi ý từng bước, nói rõ điều chưa chắc và không bịa nguồn.' });
+    if (!configured()) {
+      return h('div', null, [head, UI.card(h('div', { 'class': 'stack' }, [UI.statusBadge('planned'),
+        h('p', { text: 'AI Mentor chưa bật trên bản này. Cần cài phần máy chủ (Supabase: đăng nhập, bảng đếm lượt, Edge Function giữ khoá Claude) theo hướng dẫn docs/PHASE5_SETUP.md.' }),
+        h('p', { 'class': 'caption', text: 'Không có câu trả lời giả lập: khi chưa cài, trang này chỉ hiện thông báo này.' })]), { cls: 'section' })]);
+    }
+    if (!Auth.get()) {
+      return h('div', null, [head, UI.section('Đăng nhập để dùng Mentor', UI.card(UI.accountBox(function () { UI.render(); })))]);
+    }
+    var log = h('div', { 'class': 'mentor-log', 'aria-live': 'polite' }), status = h('p', { 'class': 'caption', role: 'status' });
+    var input = UI.field({ label: 'Câu hỏi của bạn', multiline: true, rows: 4, maxlength: 4000, placeholder: 'Ví dụ: vì sao lãi kép mạnh hơn lãi đơn khi thời gian dài?' });
+    var sendBtn;
+    function drawLog() {
+      UI.replace(log, conv.messages.length ? conv.messages.map(function (m, i) {
+        var who = m.role === 'user' ? 'Bạn' : 'Mentor';
+        return h('div', { 'class': 'mentor-msg ' + m.role }, [h('div', { 'class': 'who', text: who + (m.modeLabel ? ' · ' + m.modeLabel : '') }), h('div', { 'class': 'txt', text: m.content }),
+          m.truncated ? h('p', { 'class': 'caption', text: 'Câu trả lời dài quá giới hạn nên bị cắt. Hỏi "tiếp tục" để Mentor nói nốt.' }) : null,
+          m.role === 'assistant' ? h('div', { 'class': 'row' }, [UI.btn('Lưu vào Vault', { kind: 'ghost', size: 'sm', icon: 'vault', onClick: function () {
+            var q = conv.messages[i - 1] ? conv.messages[i - 1].content : 'Hỏi Mentor', r;
+            UI.mutate(function (st) { r = A.saveNote(st, UI.ix, { title: ('Mentor: ' + q).slice(0, 150), body: 'Hỏi: ' + q + '\n\nMentor (' + (m.modeLabel || '') + ', ' + A.vnLabel(m.at) + '):\n' + m.content,
+              kind: 'note', lessonId: conv.lessonId, academy: conv.lessonId ? UI.ix.lessons[conv.lessonId].academy : '', level: conv.lessonId ? UI.ix.lessons[conv.lessonId].level : '', tags: 'ai-mentor', status: 'draft' }, Date.now()); }, { immediate: true });
+            UI.toast(r.ok ? 'Đã lưu vào Knowledge Vault (nháp). Nhớ tự kiểm tra lại nội dung.' : r.error);
+          } })]) : null]);
+      }) : [UI.empty('Chưa có câu hỏi', 'Chọn chế độ và bài học (nếu có), rồi đặt câu hỏi đầu tiên.')]);
+      if (conv.busy) log.appendChild(h('div', { 'class': 'mentor-msg assistant' }, [h('div', { 'class': 'who', text: 'Mentor' }), h('div', { 'class': 'txt muted', text: 'Đang suy nghĩ… (có thể mất tới một phút)' })]));
+    }
+    function send() {
+      var text = input.control.value.trim(), modeLabel = '';
+      if (conv.busy || !text) return;
+      MODES.forEach(function (m) { if (m.value === conv.mode) modeLabel = m.label; });
+      conv.messages.push({ role: 'user', content: text, at: A.vnIso(Date.now()) });
+      conv.busy = true; input.control.value = ''; status.textContent = ''; sendBtn.disabled = true; drawLog();
+      var payload = { mode: conv.mode, context: contextFor(conv.lessonId, conv.mode), messages: conv.messages.map(function (m) { return { role: m.role, content: m.content }; }) };
+      function fail(msg) {
+        conv.busy = false; sendBtn.disabled = false;
+        conv.messages.pop(); input.control.value = text; status.textContent = msg; drawLog();
+      }
+      Auth.token(function (t) {
+        if (!t) { fail('Phiên đăng nhập hết hạn. Hãy đăng nhập lại.'); UI.render(); return; }
+        request('POST', base() + '/functions/v1/' + (CFG.mentorFunction || 'mentor'), Auth.headers(t), payload, function (st, d) {
+          if (st === 200 && d && d.text) {
+            conv.busy = false; sendBtn.disabled = false;
+            conv.messages.push({ role: 'assistant', content: String(d.text), truncated: !!d.truncated, modeLabel: modeLabel, at: A.vnIso(Date.now()) });
+            conv.info = typeof d.remaining === 'number' ? 'Còn ' + d.remaining + ' lượt hỏi hôm nay.' : '';
+            status.textContent = conv.info; drawLog();
+            return;
+          }
+          if (st === 401) Auth.forget();
+          fail(d && d.error ? String(d.error) : (st === 0 ? 'Không kết nối được Mentor. Kiểm tra mạng rồi thử lại.' : 'Mentor gặp lỗi (' + st + '), thử lại sau.'));
+        });
+      });
+    }
+    sendBtn = UI.btn('Gửi', { icon: 'arrow-right', onClick: send });
+    input.control.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') send(); });
+    drawLog();
+    status.textContent = conv.info;
+    var lessonOpts = [{ value: '', label: 'Không gắn bài' }];
+    UI.ix.order.forEach(function (id) { var x = UI.ix.lessons[id]; lessonOpts.push({ value: id, label: I.shortName(A.academy(UI.content, x.academy)) + ': ' + x.title }); });
+    var ctxNote = h('p', { 'class': 'caption', text: sentContextLabel(conv.lessonId) });
+    var modeDesc = h('p', { 'class': 'caption' });
+    function drawDesc() { MODES.forEach(function (m) { if (m.value === conv.mode) modeDesc.textContent = m.desc; }); }
+    drawDesc();
+    return h('div', null, [head,
+      UI.card(h('div', { 'class': 'stack' }, [
+        h('div', { 'class': 'field' }, [h('span', { 'class': 'label', text: 'Chế độ' }), UI.seg(MODES.map(function (m) { return { value: m.value, label: m.label }; }), conv.mode, function (v) { conv.mode = v; drawDesc(); }, 'Chế độ Mentor'), modeDesc]),
+        UI.field({ label: 'Bài đang hỏi', options: lessonOpts, value: conv.lessonId, onChange: function (v) { conv.lessonId = v; ctxNote.textContent = sentContextLabel(v); } }),
+        ctxNote]), { cls: 'section' }),
+      h('div', { 'class': 'section' }, [log]),
+      UI.card(h('div', { 'class': 'stack' }, [input, status, h('div', { 'class': 'row' }, [sendBtn,
+        UI.btn('Cuộc trò chuyện mới', { kind: 'secondary', onClick: function () { if (conv.busy) return; conv.messages = []; conv.info = ''; status.textContent = ''; drawLog(); } })]),
+        h('p', { 'class': 'caption', text: 'Mentor có thể sai. Đối chiếu với bài học và nguồn gốc trước khi dùng. Mỗi ngày có giới hạn số lượt hỏi.' })]), { cls: 'section' })]);
+  }
+
+  UI.route('mentor', pageMentor, { title: 'AI Mentor', nav: 'mentor', narrow: true });
+})(window);
+</script>
 <script id="atlas-ui-settings">
 /* atlas-ui-settings: hồ sơ học, giao diện, sao lưu / khôi phục. ES5. */
 (function (root) {
@@ -4451,6 +4669,7 @@ var ATLAS_CONFIG = {
         h('div', { 'class': 'field' }, [h('span', { 'class': 'label', text: 'Cỡ chữ' }), UI.seg([{ value: 'normal', label: 'Vừa' }, { value: 'large', label: 'Lớn' }], s.settings.textSize, function (v) {
           UI.mutate(function (st) { st.settings.textSize = v; }); UI.applyPrefs(); }, 'Cỡ chữ')]),
         UI.check('Giảm chuyển động', s.settings.reduceMotion, function (v) { UI.mutate(function (st) { st.settings.reduceMotion = v; }); UI.applyPrefs(); })]))),
+      UI.section('Tài khoản', UI.card(UI.accountBox())),
       UI.section('Sao lưu và khôi phục', UI.card(h('div', { 'class': 'stack' }, [
         h('p', { 'class': 'muted', text: 'Dữ liệu học đang lưu trên trình duyệt của máy này' + (raw ? ' (' + UI.kb(raw.length * 2) + ')' : '') + '. Đồng bộ đám mây chưa triển khai: hãy tải file sao lưu định kỳ.' }),
         h('div', { 'class': 'row' }, [UI.btn('Tải file sao lưu', { icon: 'download', onClick: function () { var t = Date.now(); UI.download(A.exportName(t), A.exportJson(UI.state, t)); } }),

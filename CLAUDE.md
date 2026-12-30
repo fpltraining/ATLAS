@@ -58,5 +58,6 @@ GitHub Actions chạy y hệt mỗi lần đẩy code. Soát bằng trình duy�
 - Còn của Phase 3: đăng nhập và đồng bộ Supabase. Không đổi `index.html`.
 - Phase 4 (đo năng lực): xong ở `next.html`, chờ anh Han duyệt. Sổ lỗi (`#/mistakes`: nguyên nhân, ghi chú, làm lại), đánh giá đầu vào (`#/assessment`: 2 câu mỗi học viện, gợi ý cấp bắt đầu, đặt học viện yếu làm ưu tiên; không tạo lỗi, không tính năng lực), Tiến độ (`#/progress`). Lõi: `updateMistake`, `buildAssessment`, `finishAssessment`, `weakestAcademies` có test.
 - Phase 6 (Project Lab + Knowledge Vault): xong ở `next.html`. Dự án theo 5 bước, gắn chuẩn đầu ra, hoàn thành ghi bằng chứng "Tạo ra" (tự chấm); Vault có tìm không dấu, liên kết, liên kết ngược, thẻ ôn từ ghi chép, đồ thị tri thức. Lõi có test.
-- Phase 5 (AI Mentor): đang làm, anh Han tự cài phía Supabase theo `docs/PHASE5_SETUP.md`.
+- Phase 5 (AI Mentor): code xong (Edge Function `supabase/functions/mentor`, logic thuần `lib.ts` có test; SQL đếm lượt + gỡ có test; trang `#/mentor`, đăng nhập ở `#/settings`). Chờ anh Han cài Supabase theo `docs/PHASE5_SETUP.md`; xong thì chuyển `ai-mentor` sang live. Supabase vướng thì được dùng Cloudflare Worker cho phần máy chủ (anh Han đồng ý 30/12/2026), GitHub Pages vẫn host app.
+- Phiên đăng nhập lưu ở khoá `atlas_academy_auth_v1`; đăng xuất ghi rỗng (không dùng `removeItem`).
 - Sau mỗi phase báo: đã kiểm tra gì, tệp nào đổi, tính năng nào chạy thật, test nào đã chạy và kết quả, việc còn lại. Còn lỗi nghiêm trọng thì không sang phase sau.

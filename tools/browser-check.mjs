@@ -215,6 +215,59 @@ try {
       check(errors.length === 0, `${l2}: không lỗi console${errors.length ? ' → ' + errors.join(' | ') : ''}`);
       await ctx.close();
     }
+    /* AI Mentor: chưa cấu hình thì báo chưa bật; có cấu hình thì đăng nhập → hỏi → lưu Vault (máy chủ Supabase giả lập) */
+    {
+      const { ctx, page, errors } = await open(browser, opts, scheme);
+      const l2 = `${label} · mentor`;
+      const SB = 'https://demo.supabase.test';
+      const html = fs.readFileSync(path.join(ROOT, 'next.html'), 'utf8')
+        .replace("supabaseUrl: ''", `supabaseUrl: '${SB}'`).replace("supabaseAnonKey: ''", "supabaseAnonKey: 'anon-test'");
+      const sent = [];
+      await ctx.route((u) => u.pathname === '/next.html' && u.search === '?cfg=1', (r) => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: html }));
+      await ctx.route(`${SB}/**`, async (r) => {
+        const req = r.request(), u = new URL(req.url());
+        const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' };
+        if (req.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
+        if (u.pathname === '/auth/v1/token') return r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ access_token: 'tok-1', refresh_token: 'ref-1', expires_in: 3600, user: { email: 'hoc@vi.du' } }) });
+        if (u.pathname === '/functions/v1/mentor') {
+          sent.push({ auth: req.headers()['authorization'], apikey: req.headers()['apikey'], body: req.postDataJSON() });
+          return r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ text: 'Thử nghĩ xem: sau 10 năm, phần lãi sinh ra từ lãi lớn cỡ nào?', remaining: 29, limit: 30 }) });
+        }
+        return r.fulfill({ status: 204, headers: cors });
+      });
+      await page.goto(`${BASE}/next.html`);
+      await page.getByRole('button', { name: 'Bắt đầu học' }).click();
+      await page.waitForFunction(() => (document.querySelector('h1') || {}).textContent === 'Thiết lập lộ trình');
+      await page.getByRole('button', { name: 'Bắt đầu học' }).click();
+      await page.waitForSelector('a.door');
+      await page.goto(`${BASE}/next.html#/mentor`);
+      await page.waitForSelector('h1');
+      check((await facts(page)).text.includes('AI Mentor chưa bật'), `${l2}: chưa cấu hình thì báo chưa bật, không giả lập trả lời`);
+      await page.goto(`${BASE}/next.html?cfg=1#/mentor?lesson=fin-f1-02`);
+      await page.waitForSelector('h1');
+      await page.getByLabel('Email').fill('hoc@vi.du');
+      await page.getByLabel('Mật khẩu').fill('matkhau123');
+      await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
+      await page.waitForSelector('textarea');
+      await page.getByLabel('Câu hỏi của bạn').fill('Vì sao lãi kép mạnh hơn lãi đơn?');
+      await page.getByRole('button', { name: 'Gửi', exact: true }).click();
+      await page.waitForSelector('.mentor-msg.assistant .txt:not(.muted)');
+      let f = await facts(page);
+      check(f.text.includes('phần lãi sinh ra từ lãi') && f.text.includes('Còn 29 lượt'), `${l2}: hiện câu trả lời và số lượt còn lại`);
+      const b = sent[0] || { body: {} };
+      check(b.auth === 'Bearer tok-1' && b.apikey === 'anon-test', `${l2}: gửi JWT người dùng và khoá anon, không gửi khoá nào khác`);
+      check(b.body.mode === 'socratic' && b.body.context && b.body.context.lessonTitle && !JSON.stringify(b.body).includes('hoc@vi.du'), `${l2}: gửi ngữ cảnh bài, không gửi email`);
+      check(f.overflow <= 0, `${l2}: trang Mentor không tràn ngang (${f.overflow}px)`);
+      if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `mentor-${name}.png`) });
+      await page.getByRole('button', { name: 'Lưu vào Vault' }).click();
+      check(await page.evaluate((k) => JSON.parse(localStorage.getItem(k)).state.vault.notes.some((n) => n.tags.indexOf('ai-mentor') !== -1), NEW_KEY), `${l2}: lưu câu trả lời vào Vault`);
+      check(JSON.stringify((await facts(page)).keys) === JSON.stringify(['atlas_academy_auth_v1', NEW_KEY].sort()), `${l2}: chỉ thêm khoá dữ liệu và khoá phiên của ATLAS mới`);
+      await page.goto(`${BASE}/next.html?cfg=1#/settings`);
+      await page.getByRole('button', { name: 'Đăng xuất' }).click();
+      check(await page.evaluate(() => localStorage.getItem('atlas_academy_auth_v1')) === '', `${l2}: đăng xuất xoá phiên trên máy`);
+      check(errors.length === 0, `${l2}: không lỗi console${errors.length ? ' → ' + errors.join(' | ') : ''}`);
+      await ctx.close();
+    }
   }
 } finally {
   await browser.close();

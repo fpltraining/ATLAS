@@ -104,3 +104,40 @@ test('rollback gỡ sạch, chạy lại được, không đụng bảng khác',
   const fn = await db.query(`select count(*)::int as n from pg_proc where proname = 'academy_state_before_update'`);
   assert.equal(fn.rows[0].n, 0);
 });
+
+/* ---------- AI Mentor: đếm lượt ---------- */
+const MUP = fs.readFileSync(path.join(ROOT, 'supabase/migrations/20261230_mentor_usage.sql'), 'utf8');
+const MDOWN = fs.readFileSync(path.join(ROOT, 'supabase/rollback/20261230_mentor_usage_down.sql'), 'utf8');
+async function mentorDb() {
+  const db = new PGlite();
+  await db.exec(SUPABASE_STUB);
+  await db.exec(MUP);
+  await db.exec(MUP);
+  await db.exec(GRANTS);
+  return db;
+}
+
+test('Mentor: lấy lượt theo người đăng nhập, hết lượt thì trả -1 và không đếm thêm', { skip }, async () => {
+  const db = await mentorDb();
+  const take = async (uid, n) => (await as(db, uid, 'select public.mentor_take_quota($1) as r', [n])).rows[0].r;
+  assert.equal(await take(A, 2), 1);
+  assert.equal(await take(A, 2), 0);
+  assert.equal(await take(A, 2), -1);
+  assert.equal(await take(B, 2), 1, 'người khác có hạn mức riêng');
+  const own = await as(db, A, 'select user_id, requests from public.academy_mentor_usage');
+  assert.deepEqual(own.rows.map((r) => [r.user_id, r.requests]), [[A, 2]], 'chỉ thấy dòng của mình');
+  await assert.rejects(as(db, A, `insert into public.academy_mentor_usage (user_id, day, requests) values ('${A}', '2026-01-01', 0)`));
+  const upd = await as(db, A, 'update public.academy_mentor_usage set requests = 0');
+  assert.equal(upd.affectedRows, 0, 'không tự đặt lại lượt được');
+  await assert.rejects(as(db, A, 'select public.mentor_take_quota(100000)'));
+});
+
+test('Mentor: chưa đăng nhập thì không lấy lượt được; gỡ sạch', { skip }, async () => {
+  const db = await mentorDb();
+  await db.exec(`set role anon; select set_config('request.jwt.claim.sub', '', false);`);
+  await assert.rejects(db.query('select public.mentor_take_quota(5)'));
+  await db.exec('reset role;');
+  await db.exec(MDOWN);
+  const r = await db.query(`select count(*)::int as n from pg_class where relname = 'academy_mentor_usage'`);
+  assert.equal(r.rows[0].n, 0);
+});

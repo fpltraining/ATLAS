@@ -27,6 +27,7 @@ next.html                  ATLAS mới đang xây
   <script id="atlas-ui-review">   ôn tập; trang "chưa triển khai" của Project Lab, Vault, Mentor, Tiến độ
   <script id="atlas-ui-progress"> Sổ lỗi, đánh giá đầu vào, Tiến độ
   <script id="atlas-ui-build">    Project Lab, Knowledge Vault, đồ thị tri thức
+  <script id="atlas-ui-mentor">   đăng nhập Supabase (email + mật khẩu, XMLHttpRequest), trang AI Mentor
   <script id="atlas-ui-settings"> hồ sơ học, giao diện, sao lưu / khôi phục
   <script id="atlas-ui-boot"> khởi động
 brand/                     logo, icon (SVG + PNG) — xem docs/DESIGN_SYSTEM.md
@@ -106,14 +107,14 @@ Phase 3 thêm `modules[]` và `lessons[]`:
   - Trigger: máy gửi bản cũ hơn bản trên mây thì giữ bản trên mây; mỗi giờ cất một bản vào `academy_state_history`, giữ 60 bản gần nhất để lấy lại khi ghi nhầm.
 - Gỡ: `supabase/rollback/20261125_academy_state_down.sql` (xoá dữ liệu đã đồng bộ; chỉ chạy khi chưa dùng hoặc đã xuất dữ liệu).
 - Đăng nhập bằng email và mật khẩu. Không dùng đăng nhập ẩn danh như bản cũ: mất phiên là mất đường vào dữ liệu.
-- Phase 5 thêm `academy_mentor_messages` và `academy_mentor_usage`.
+- Phase 5 thêm `academy_mentor_usage` (`supabase/migrations/20261230_mentor_usage.sql`, gỡ bằng `supabase/rollback/20261230_mentor_usage_down.sql`): chỉ đếm lượt hỏi mỗi người mỗi ngày theo giờ VN, ghi qua hàm `mentor_take_quota` dùng `auth.uid()`. Không lưu nội dung hội thoại trên máy chủ.
 
-## AI Mentor (Phase 5, chưa làm)
+## AI Mentor (Phase 5: code xong, chờ anh Han cài Supabase theo `docs/PHASE5_SETUP.md`)
 
 Luồng: app → Supabase Edge Function `mentor` (kèm JWT của người dùng) → kiểm tra JWT → kiểm tra hạn mức trong `academy_mentor_usage` → dựng ngữ cảnh từ dữ liệu của chính người đó (đọc bằng JWT của họ, RLS chặn dữ liệu người khác) → gọi nhà cung cấp AI → lưu tin nhắn → trả về dạng stream.
 
 - **Lớp nhà cung cấp:** interface `generate({system, messages, mode, maxTokens})` trả về stream. Adapter đầu tiên dùng SDK chính thức `npm:@anthropic-ai/sdk`. Đổi nhà cung cấp thì thêm adapter, app không đổi.
-- **Model:** mặc định `claude-opus-5-5`, đặt trong biến môi trường `MENTOR_MODEL` để đổi không cần sửa code. Đổi sang model rẻ hơn là quyết định của anh Han.
+- **Model:** mặc định `claude-opus-5-6` (cần tài khoản Console lưu dữ liệu 30 ngày; tài khoản ZDR dùng `claude-opus-5-5`), đặt trong biến môi trường `MENTOR_MODEL` để đổi không cần sửa code. Đổi sang model rẻ hơn là quyết định của anh Han.
 - **Effort:** Opus 5.5 không tắt được thinking và effort mặc định là `medium`, nên đặt rõ theo chế độ (gợi ý ban đầu: hỏi nhanh và ELI10 `low`; Socratic, Review Mistakes `medium`; Deep Dive, Examiner, Project Coach `high`). Đo trên câu hỏi thật ở Phase 5 rồi mới chốt.
 - **An toàn khi model từ chối:** bật server-side fallback (`fallbacks: "default"`) như hàm `grade` của ATLAS-Hoc đang làm; luôn kiểm tra `stop_reason` trước khi đọc nội dung. Không prefill, không ép `tool_choice`.
 - **Prompt caching:** phần hệ thống cố định (vai trò, luật chung, chế độ) đặt đầu và đánh dấu cache; ngữ cảnh người học (bài, cấp, lỗi gần đây) đặt sau; không chèn giờ hiện tại vào phần cố định. Đổi chế độ giữa hội thoại bằng system message chèn giữa hội thoại để không mất cache. Theo dõi `cache_read_input_tokens`.
