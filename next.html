@@ -4142,7 +4142,7 @@ var ATLAS_CONFIG = {
     kk.state = 'loading';
     root.__atlasacademyKokoro = function (Lib, err) {
       if (err || !Lib) { kk.state = 'failed'; kk.err = 'Không tải được thư viện giọng Kokoro'; kkDone(kk.err); return; }
-      /* Safari (iPad/iPhone/Mac): WebGPU của onnxruntime còn lỗi, tiếng dễ méo như robot → dùng WASM q8 (chuẩn, khoảng 90 MB) */
+      /* Safari (iPad/iPhone/Mac): WebGPU của onnxruntime còn lỗi → chạy WASM */
       var ua = root.navigator.userAgent || '', safari = /Safari\//.test(ua) && !/Chrome\/|Chromium\/|CriOS\/|Edg\//.test(ua) || /iPad|iPhone|iPod/.test(ua) || (root.navigator.platform === 'MacIntel' && root.navigator.maxTouchPoints > 1);
       var gpu = !!root.navigator.gpu && !safari, files = {};
       function progress(p) {
@@ -4155,14 +4155,16 @@ var ATLAS_CONFIG = {
       }
       function start(device, dtype, next) {
         Lib.KokoroTTS.from_pretrained(KOKORO_MODEL, { dtype: dtype, device: device, progress_callback: progress }).then(function (tts) {
-          kk.tts = tts; kk.state = 'ready'; kk.device = device; kk.lib = Lib; kkStatus('Giọng Kokoro đã sẵn sàng (' + (device === 'webgpu' ? 'WebGPU' : 'WASM') + ').'); kkDone(null);
+          kk.tts = tts; kk.state = 'ready'; kk.device = device; kk.dtype = dtype; kk.lib = Lib; kkStatus('Giọng Kokoro đã sẵn sàng (' + (device === 'webgpu' ? 'WebGPU' : 'WASM') + ', ' + dtype + ').'); kkDone(null);
         }, function (e) {
           if (next) { next(); return; }
           kk.state = 'failed'; kk.err = 'Không tải được mô hình Kokoro (' + String(e && e.message || e).slice(0, 80) + ')'; kkStatus(kk.err + '.'); kkDone(kk.err);
         });
       }
       kkStatus('Đang tải giọng Kokoro lần đầu…');
+      /* Safari: bản q8 (nén) chạy trên WASM của Safari cho tiếng méo như robot → dùng bản đầy đủ fp32 (khoảng 330 MB, tải một lần) */
       if (gpu) start('webgpu', 'fp32', function () { start('wasm', 'q8', null); });
+      else if (safari) start('wasm', 'fp32', function () { start('wasm', 'q8', null); });
       else start('wasm', 'q8', null);
     };
     var sc = doc.createElement('script');
@@ -4191,7 +4193,7 @@ var ATLAS_CONFIG = {
     audioCtx(); /* mở khoá âm thanh ngay trong lần bấm (Safari iOS cần) */
     if (clips[key]) { playClip(clips[key], btn, my); return; }
     btn.setAttribute('aria-busy', 'true');
-    if (kk.state === 'idle') UI.toast('Đang tải giọng Kokoro lần đầu (khoảng 90 MB trên iPad, 1–2 phút). Lần sau đọc ngay.', { ms: 7000 });
+    if (kk.state === 'idle') UI.toast('Đang tải giọng Kokoro lần đầu (khoảng 330 MB, vài phút, nên dùng Wi‑Fi). Lần sau đọc ngay.', { ms: 8000 });
     loadKokoro(function (err) {
       if (my !== token) return;
       if (err) { btn.removeAttribute('aria-busy'); UI.toast(err + '. Tạm dùng giọng trong máy.', { ms: 5000 }); systemSay(text, rate, btn); return; }
@@ -4205,7 +4207,7 @@ var ATLAS_CONFIG = {
         if (my !== token) return;
         if (kk.device === 'webgpu' && kk.lib) {
           kkStatus('WebGPU đọc lỗi, chuyển sang bản WASM…');
-          kk.lib.KokoroTTS.from_pretrained(KOKORO_MODEL, { dtype: 'q8', device: 'wasm' }).then(function (tts) {
+          kk.lib.KokoroTTS.from_pretrained(KOKORO_MODEL, { dtype: 'fp32', device: 'wasm' }).then(function (tts) {
             kk.tts = tts; kk.device = 'wasm'; kkStatus('Giọng Kokoro đã sẵn sàng (WASM).');
             if (my === token) kokoroSay(text, rate, btn, my);
           }, function () { btn.removeAttribute('aria-busy'); UI.toast('Giọng Kokoro đọc lỗi. Tạm dùng giọng trong máy.'); systemSay(text, rate, btn); });
@@ -4229,7 +4231,7 @@ var ATLAS_CONFIG = {
     if (useKokoro()) kokoroSay(text, rate === 0.6 ? 0.7 : 1, btn, token);
     else systemSay(text, rate, btn);
   }
-  UI.kokoro = { load: function (cb) { loadKokoro(cb || function () {}); }, info: function () { return { state: kk.state, err: kk.err, pct: kk.pct, device: kk.device || '' }; } };
+  UI.kokoro = { load: function (cb) { loadKokoro(cb || function () {}); }, info: function () { return { state: kk.state, err: kk.err, pct: kk.pct, device: kk.device || '', dtype: kk.dtype || '' }; } };
   function systemSay(text, rate, btn) {
     if (!synth) { btn.setAttribute('aria-pressed', 'false'); if (playing === btn) playing = null; return; }
     var u = new root.SpeechSynthesisUtterance(text);
@@ -6005,7 +6007,7 @@ var ATLAS_CONFIG = {
             if (UI.stopSay) UI.stopSay(); UI.mutate(function (st) { st.settings.voice = v; }); }, 'Giọng đọc'),
           h('p', { 'class': 'caption', text: 'Kokoro là giọng AI chạy ngay trên máy: lần đầu tải khoảng 90–330 MB từ Hugging Face (nên dùng Wi‑Fi), sau đó lưu trong trình duyệt, đọc không cần mạng. Chữ trong bài không gửi đi đâu. Tải lỗi thì tự dùng giọng trong máy.' }),
           h('p', { 'class': 'caption', id: 'kokoro-status', role: 'status', text: !UI.kokoro ? '' : s.settings.voice === 'system' ? 'Đang dùng giọng trong máy.' :
-            UI.kokoro.info().state === 'ready' ? 'Giọng Kokoro đã sẵn sàng (' + (UI.kokoro.info().device === 'webgpu' ? 'WebGPU' : 'WASM') + ').' :
+            UI.kokoro.info().state === 'ready' ? 'Giọng Kokoro đã sẵn sàng (' + (UI.kokoro.info().device === 'webgpu' ? 'WebGPU' : 'WASM') + ', ' + UI.kokoro.info().dtype + ').' :
             UI.kokoro.info().state === 'failed' ? UI.kokoro.info().err + '. Đang dùng giọng trong máy.' : 'Giọng Kokoro chưa tải: bấm Tải trước hoặc Nghe thử.' }),
           h('div', { 'class': 'row' }, [
             s.settings.voice !== 'system' && UI.kokoro ? UI.btn('Tải trước giọng Kokoro', { kind: 'secondary', icon: 'download', onClick: function () { UI.kokoro.load(function (e) { UI.toast(e ? e + '.' : 'Giọng Kokoro đã sẵn sàng.'); }); } }) : null,
