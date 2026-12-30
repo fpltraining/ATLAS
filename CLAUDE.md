@@ -56,5 +56,6 @@ GitHub Actions chạy y hệt mỗi lần đẩy code. Soát bằng trình duy�
 - Phase 3a (nội dung): xong. 40 bài / 16 module ở khối `atlas-lessons`, sinh bằng `node tools/build-lessons.mjs` từ `content/lessons/*.json` (sửa nội dung ở đó, không sửa tay khối này). Liên kết nguồn soát bằng workflow "Liên kết nguồn".
 - Phase 3b (giao diện học): xong ở `next.html`, chờ anh Han duyệt. Có: chào mừng + chuyển dữ liệu cũ (hỏi trước, khoá cũ chỉ đọc), thiết lập lộ trình, Tổng quan, 7 trang học viện, trình đọc bài 13 mục (câu hỏi, tự giải thích, áp dụng, hoàn thành), Nhiệm vụ hôm nay, Ôn tập cơ bản, Hồ sơ & dữ liệu (sao lưu/khôi phục).
 - Còn của Phase 3: đổi `index.html` → `legacy.html` và `next.html` → `index.html` (chờ anh Han đồng ý); đăng nhập và đồng bộ Supabase.
-- Phase 4 tiếp theo: Sổ lỗi, đánh giá đầu vào, trang Tiến độ.
+- Phase 4 (đo năng lực): xong ở `next.html`, chờ anh Han duyệt. Sổ lỗi (`#/mistakes`: nguyên nhân, ghi chú, làm lại), đánh giá đầu vào (`#/assessment`: 2 câu mỗi học viện, gợi ý cấp bắt đầu, đặt học viện yếu làm ưu tiên; không tạo lỗi, không tính năng lực), Tiến độ (`#/progress`). Lõi: `updateMistake`, `buildAssessment`, `finishAssessment`, `weakestAcademies` có test.
+- Phase 5 tiếp theo: AI Mentor (Edge Function + SQL + giao diện). Cần anh Han tạo/chọn project Supabase và đặt khoá Claude trong secrets.
 - Sau mỗi phase báo: đã kiểm tra gì, tệp nào đổi, tính năng nào chạy thật, test nào đã chạy và kết quả, việc còn lại. Còn lỗi nghiêm trọng thì không sang phase sau.

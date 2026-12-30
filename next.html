@@ -835,10 +835,10 @@ var ATLAS_CONFIG = {
     {"id": "lesson-reader", "name": "Trình đọc bài học", "status": "live", "phase": 3},
     {"id": "daily-mission", "name": "Daily Mission", "status": "live", "phase": 3},
     {"id": "cloud-sync", "name": "Đăng nhập và đồng bộ Supabase", "status": "planned", "phase": 3},
-    {"id": "assessment", "name": "Đánh giá đầu vào", "status": "planned", "phase": 4},
+    {"id": "assessment", "name": "Đánh giá đầu vào", "status": "live", "phase": 4},
     {"id": "quiz", "name": "Quiz và bài tập", "status": "live", "phase": 4},
     {"id": "spaced-repetition", "name": "Ôn tập ngắt quãng", "status": "live", "phase": 4},
-    {"id": "error-notebook", "name": "Sổ lỗi sai", "status": "planned", "phase": 4},
+    {"id": "error-notebook", "name": "Sổ lỗi sai", "status": "live", "phase": 4},
     {"id": "mastery", "name": "Đo năng lực theo bằng chứng", "status": "live", "phase": 4},
     {"id": "ai-mentor", "name": "AI Mentor", "status": "planned", "phase": 5},
     {"id": "project-lab", "name": "Project Lab", "status": "planned", "phase": 6},
@@ -2143,6 +2143,60 @@ var ATLAS_CONFIG = {
     return s;
   };
 
+  /* Sổ lỗi: ghi nguyên nhân, ghi chú, cách sửa của một lỗi */
+  A.updateMistake = function (state, id, patch) {
+    var list = state.learning.mistakes, i;
+    for (i = 0; i < list.length; i++) {
+      if (list[i].id !== id) continue;
+      if (patch.cause !== undefined) list[i].cause = inList(A.MISTAKE_CAUSES, patch.cause) ? patch.cause : '';
+      if (patch.note !== undefined) list[i].note = str(patch.note).slice(0, 1000);
+      if (patch.fix !== undefined) list[i].fix = str(patch.fix).slice(0, 1000);
+      return list[i];
+    }
+    return null;
+  };
+
+  /* ================= đánh giá đầu vào ================= */
+  /* Mỗi học viện lấy câu nhớ lại của tối đa n bài đầu lộ trình */
+  A.buildAssessment = function (content, ix, perAcademy) {
+    var items = [], i, j, k, order, L, q, n;
+    perAcademy = perAcademy || 2;
+    for (i = 0; i < content.academies.length; i++) {
+      order = ix.academyOrder[content.academies[i].id] || [];
+      n = 0;
+      for (j = 0; j < order.length && n < perAcademy; j++) {
+        L = ix.lessons[order[j]]; q = null;
+        for (k = 0; k < arr(L.quiz).length; k++) if (L.quiz[k].kind === 'recall') { q = L.quiz[k]; break; }
+        if (!q && arr(L.quiz).length) q = L.quiz[0];
+        if (q) { items.push({ academy: content.academies[i].id, lessonId: L.id, level: L.level, q: q }); n++; }
+      }
+    }
+    return items;
+  };
+  /* chosen[i]: chỉ số đáp án, hoặc null khi chọn "Chưa biết". Không tạo lỗi, không tính năng lực. */
+  A.finishAssessment = function (state, ix, items, chosen, nowMs) {
+    var results = {}, suggestions = {}, score = 0, i, it, r, ok;
+    for (i = 0; i < items.length; i++) {
+      it = items[i];
+      r = results[it.academy] || (results[it.academy] = { correct: 0, total: 0 });
+      r.total++;
+      ok = false;
+      if (typeof chosen[i] === 'number') ok = A.answerQuestion(state, ix, it.lessonId, it.q, chosen[i], nowMs, 'assessment').correct;
+      if (ok) { r.correct++; score++; }
+    }
+    var ids = keys(results);
+    for (i = 0; i < ids.length; i++) suggestions[ids[i]] = results[ids[i]].total && results[ids[i]].correct === results[ids[i]].total ? 'beginner' : 'foundation';
+    state.learning.entryAssessment = { score: score, total: items.length, completedAt: A.vnIso(nowMs), legacy: false, results: results, suggestions: suggestions };
+    return state.learning.entryAssessment;
+  };
+  /* Học viện yếu nhất theo kết quả đánh giá (tỉ lệ đúng thấp trước, hoà thì giữ thứ tự 7 học viện) */
+  A.weakestAcademies = function (ea, n) {
+    var res = obj(ea && ea.results), list = [], i;
+    for (i = 0; i < A.ACADEMY_IDS.length; i++) if (res[A.ACADEMY_IDS[i]] && res[A.ACADEMY_IDS[i]].total) list.push({ id: A.ACADEMY_IDS[i], r: res[A.ACADEMY_IDS[i]].correct / res[A.ACADEMY_IDS[i]].total, o: i });
+    list.sort(function (a, b) { return a.r - b.r || a.o - b.o; });
+    return list.slice(0, n || 3).map(function (x) { return x.id; });
+  };
+
   /* ================= nhiệm vụ hằng ngày ================= */
   function sameDay(iso, day) { return !!iso && A.dayOf(iso) === day; }
   /* Chốt bài học của hôm nay một lần, để nhiệm vụ không đổi giữa chừng */
@@ -3327,6 +3381,7 @@ var ATLAS_CONFIG = {
     var name = s.profile.name;
     nodes.push(UI.pageHead(name ? 'Chào ' + name : 'Tổng quan', { eyebrow: UI.vnDateLong(now) }));
     if (UI.lessonError) nodes.push(UI.note('danger', UI.lessonError));
+    if (!s.learning.entryAssessment || s.learning.entryAssessment.legacy) nodes.push(UI.note('info', [h('span', { text: 'Chưa có đánh giá đầu vào theo 7 học viện. Khoảng 8 phút để biết nên bắt đầu từ đâu. ' }), h('a', { href: '#/assessment', text: 'Làm đánh giá' })]));
     var contId = A.continueLesson(s, ix), C = contId ? ix.lessons[contId] : null;
     var cont;
     if (C) {
@@ -3733,7 +3788,7 @@ var ATLAS_CONFIG = {
       UI.replace(wrap, h('div', { 'class': 'stack' }, [head, src, box]));
     }
     next();
-    return h('div', null, [UI.pageHead('Ôn tập', { lead: 'Câu ôn bài theo lịch 1 → 3 → 7 → 14 → 30 → 60 → 120 ngày, thẻ ghi nhớ và câu sai cần làm lại. Trang Sổ lỗi đầy đủ có ở Phase 4.' }),
+    return h('div', null, [UI.pageHead('Ôn tập', { lead: 'Câu ôn bài theo lịch 1 → 3 → 7 → 14 → 30 → 60 → 120 ngày, thẻ ghi nhớ và câu sai cần làm lại. Câu sai được ghi vào Sổ lỗi.', actions: [UI.btn('Sổ lỗi', { href: '#/mistakes', kind: 'secondary', icon: 'note' })] }),
       UI.note('info', total + ' mục đến hạn lúc mở trang.'), h('div', { 'class': 'section' }, [wrap])]);
   }
   UI.route('review', pageReview, { title: 'Ôn tập', nav: 'review', narrow: true });
@@ -3752,7 +3807,181 @@ var ATLAS_CONFIG = {
   soon('projects', 'Project Lab', 'project-lab', 'Dự án thật theo quy trình Vấn đề → Mục tiêu → Mốc → Sản phẩm → Đánh giá; là bằng chứng cho bậc Tạo ra và Làm chủ.');
   soon('vault', 'Knowledge Vault', 'knowledge-vault', 'Kho ghi chép, khái niệm, công thức, nguồn; có liên kết và đồ thị tri thức.');
   soon('mentor', 'AI Mentor', 'ai-mentor', 'Gia sư AI 6 chế độ, chạy trên máy chủ (Supabase Edge Function), bắt đăng nhập, khoá AI không nằm trong app.');
-  soon('progress', 'Tiến độ', 'mastery', 'Báo cáo năng lực 6 bậc theo từng học viện, cấp và chuẩn đầu ra.');
+})(window);
+
+</script>
+<script id="atlas-ui-progress">
+/* atlas-ui-progress: Sổ lỗi sai, đánh giá đầu vào, Tiến độ. ES5. */
+(function (root) {
+  'use strict';
+  var UI = root.UI, A = root.ATLAS, h = UI.h, U = A.util, arr = U.arr, icon = UI.icon, I = UI.illo;
+
+  /* ---------- Sổ lỗi sai ---------- */
+  var mistakeFilter = 'open';
+  function retest(m) {
+    var q = A.findQuestion(UI.ix, m.lessonId, m.questionId);
+    if (!q) { UI.toast('Câu hỏi này không còn trong bài.'); return; }
+    var holder = h('div');
+    holder.appendChild(UI.quizBox(m.lessonId, q, { context: 'retest', fresh: true, noRetry: true, onAnswer: function (res) {
+      UI.replace(holder, UI.note(res.correct ? 'ok' : 'warn', [h('b', { text: res.correct ? 'Đúng. Lỗi này đã được đánh dấu là đã sửa. ' : 'Chưa đúng. Làm lại sau 1 ngày. ' }), q.explain]));
+    } }));
+    UI.modal('Làm lại câu sai', holder, [{ label: 'Đóng' }], function () { UI.refresh(); });
+  }
+  function mistakeCard(m) {
+    var L = m.lessonId ? UI.ix.lessons[m.lessonId] : null, draft = { cause: m.cause, note: m.note, fix: m.fix };
+    var causeOpts = [{ value: '', label: 'Chưa chọn' }];
+    A.MISTAKE_CAUSES.forEach(function (c) { causeOpts.push({ value: c, label: A.CAUSE_LABELS[c] }); });
+    var due = m.status === 'open' && m.retestDue ? Date.parse(m.retestDue) <= Date.now() : false;
+    return UI.card(h('div', { 'class': 'stack' }, [
+      h('div', { 'class': 'row between' }, [h('div', { 'class': 'row' }, [UI.badge(m.status === 'open' ? 'Chưa sửa' : 'Đã sửa', m.status === 'open' ? 'danger' : 'ok'), due ? UI.badge('Đến hạn làm lại', 'warn') : null]),
+        h('span', { 'class': 'caption', text: 'Ghi lúc ' + A.vnLabel(m.createdAt) })]),
+      h('p', { 'class': 'quiz-q', style: { margin: 0 }, text: m.prompt }),
+      L ? h('p', { 'class': 'caption', style: { margin: 0 } }, ['Từ bài: ', h('a', { href: '#/lesson/' + L.id, text: L.title })]) : null,
+      UI.kvTable([['Bạn đã chọn', m.given || '—'], ['Đáp án đúng', m.correctText || '—']]),
+      m.explanation ? h('p', { 'class': 'muted', style: { margin: 0 }, text: m.explanation }) : null,
+      h('details', { 'class': 'qa', open: m.status === 'open' && !m.cause ? true : null }, [h('summary', { text: 'Phân tích lỗi' + (m.cause ? ': ' + A.CAUSE_LABELS[m.cause] : '') }),
+        h('div', { 'class': 'stack', style: { marginTop: '8px' } }, [
+          UI.field({ label: 'Vì sao sai?', options: causeOpts, value: m.cause, onChange: function (v) { draft.cause = v; } }),
+          UI.field({ label: 'Ghi chú', multiline: true, rows: 2, maxlength: 1000, value: m.note, onInput: function (v) { draft.note = v; } }),
+          UI.field({ label: 'Lần sau mình sẽ làm gì khác?', multiline: true, rows: 2, maxlength: 1000, value: m.fix, onInput: function (v) { draft.fix = v; } }),
+          UI.btn('Lưu phân tích', { kind: 'secondary', size: 'sm', icon: 'check', onClick: function () {
+            UI.mutate(function (st) { A.updateMistake(st, m.id, draft); }, { immediate: true });
+            UI.toast('Đã lưu phân tích lỗi.');
+          } })])]),
+      m.status === 'open' ? h('div', { 'class': 'row' }, [UI.btn('Làm lại ngay', { icon: 'review', onClick: function () { retest(m); } }),
+        h('span', { 'class': 'caption', text: m.retestDue ? 'Lịch làm lại: ' + A.dayLabel(A.dayOf(m.retestDue)) : '' })])
+        : h('p', { 'class': 'caption', text: 'Đã sửa lúc ' + A.vnLabel(m.fixedAt) + ' (làm lại đúng).' })
+    ]));
+  }
+  function pageMistakes() {
+    var all = UI.state.learning.mistakes.slice().reverse(), open = all.filter(function (m) { return m.status === 'open'; }), fixed = all.filter(function (m) { return m.status !== 'open'; });
+    var list = h('div', { 'class': 'stack' }), causes = {};
+    open.forEach(function (m) { var c = m.cause || 'none'; causes[c] = (causes[c] || 0) + 1; });
+    function draw() {
+      var shown = mistakeFilter === 'open' ? open : fixed;
+      UI.replace(list, shown.length ? shown.map(mistakeCard) : UI.empty(mistakeFilter === 'open' ? 'Không có lỗi nào chưa sửa' : 'Chưa có lỗi nào được sửa',
+        mistakeFilter === 'open' ? 'Câu trả lời sai trong bài học và khi ôn tập sẽ được ghi vào đây.' : 'Làm lại đúng một câu sai thì lỗi chuyển sang mục này.'));
+    }
+    draw();
+    var causeRows = A.MISTAKE_CAUSES.filter(function (c) { return causes[c]; }).map(function (c) { return [A.CAUSE_LABELS[c], causes[c]]; });
+    if (causes.none) causeRows.push(['Chưa phân tích', causes.none]);
+    return h('div', null, [UI.pageHead('Sổ lỗi sai', { lead: 'Mỗi câu trả lời sai được ghi lại để làm lại sau 1 ngày. Làm lại đúng thì lỗi được đánh dấu đã sửa. Ghi nguyên nhân giúp thấy mình hay sai kiểu gì.',
+      actions: [UI.btn('Ôn tập', { href: '#/review', kind: 'secondary', icon: 'review' })] }),
+      causeRows.length ? UI.card([h('p', { 'class': 'eyebrow', text: 'Lỗi chưa sửa theo nguyên nhân' }), UI.kvTable(causeRows)], { cls: 'section' }) : null,
+      h('div', { 'class': 'section stack' }, [UI.seg([{ value: 'open', label: 'Chưa sửa (' + open.length + ')' }, { value: 'fixed', label: 'Đã sửa (' + fixed.length + ')' }], mistakeFilter,
+        function (v) { mistakeFilter = v; draw(); }, 'Lọc lỗi'), list])]);
+  }
+
+  /* ---------- Đánh giá đầu vào ---------- */
+  var run = null;
+  function resultsView(ea) {
+    var s = UI.state, nodes = [];
+    if (ea.legacy) {
+      nodes.push(UI.note('info', 'Kết quả từ ATLAS cũ: đúng ' + ea.score + '/' + ea.total + ' câu' + (ea.completedAt ? ', làm lúc ' + A.vnLabel(ea.completedAt) : '') + '. Bản cũ không chia theo học viện; làm bài mới để có gợi ý theo 7 học viện.'));
+      return nodes;
+    }
+    nodes.push(h('p', { 'class': 'muted', text: 'Làm lúc ' + A.vnLabel(ea.completedAt) + ' · đúng ' + ea.score + '/' + ea.total + ' câu. Đây chỉ là gợi ý điểm bắt đầu, không tính vào năng lực.' }));
+    nodes.push(h('ul', { 'class': 'llist' }, UI.content.academies.map(function (a) {
+      var r = ea.results[a.id];
+      if (!r) return h('li', { style: { padding: '12px 4px' } }, [h('span', { 'class': 'row' }, [icon('i-' + a.id, { cls: 'sm' }), h('span', { 'class': 'grow', text: I.shortName(a) }), h('span', { 'class': 'caption', text: 'Chưa có câu hỏi' })])]);
+      return h('li', { style: { padding: '12px 4px' } }, [h('div', { 'class': 'row' }, [icon('i-' + a.id, { cls: 'sm' }), h('b', { 'class': 'grow', text: I.shortName(a) }),
+        h('span', { 'class': 'num', text: r.correct + '/' + r.total })]), h('div', { style: { margin: '6px 0' } }, [UI.progress(r.correct, r.total, I.shortName(a) + ': đúng ' + r.correct + ' trên ' + r.total)]),
+        h('span', { 'class': 'caption', text: 'Gợi ý bắt đầu từ cấp ' + A.LEVEL_VI[ea.suggestions[a.id] || 'foundation'] + (ea.suggestions[a.id] === 'beginner' ? ': vẫn nên lướt lại bài Nền tảng để có bằng chứng.' : '.') })]);
+    })));
+    var weak = A.weakestAcademies(ea, 3);
+    if (weak.length) {
+      nodes.push(h('div', { 'class': 'stack' }, [h('p', { text: 'Học viện cần bù nhiều nhất: ' + weak.map(UI.academyName).join(', ') + '.' }),
+        UI.btn('Đặt làm học viện ưu tiên', { icon: 'target', disabled: s.profile.priorities.join() === weak.join(), onClick: function () {
+          UI.mutate(function (st) {
+            st.profile.priorities = weak.slice();
+            st.plan.focusAcademy = weak[0];
+            var day = A.vnDay(Date.now()), d = st.daily[day];
+            if (d && d.lessonId && !st.learning.reads[d.lessonId]) delete st.daily[day];
+            A.ensureDaily(st, UI.ix, Date.now());
+          }, { refresh: true });
+          UI.toast('Đã đổi học viện ưu tiên. Bài tiếp theo lấy từ ' + UI.academyName(weak[0]) + '.');
+        } }),
+        s.profile.priorities.join() === weak.join() ? h('p', { 'class': 'caption', text: 'Đang là học viện ưu tiên của bạn.' }) : null]));
+    }
+    return nodes;
+  }
+  function pageAssessment(params, query) {
+    var ea = UI.state.learning.entryAssessment, wrap = h('div', { 'class': 'section' });
+    if (ea && !ea.legacy && !query.redo && !run) {
+      return h('div', null, [UI.pageHead('Đánh giá đầu vào', { actions: [UI.btn('Làm lại', { href: '#/assessment?redo=1', kind: 'secondary', icon: 'review' })] }), UI.card(h('div', { 'class': 'stack' }, resultsView(ea)))]);
+    }
+    if (!run) {
+      var items = A.buildAssessment(UI.content, UI.ix, 2);
+      run = { items: items, chosen: [], i: -1 };
+    }
+    function draw() {
+      if (run.i === -1) {
+        UI.replace(wrap, UI.card(h('div', { 'class': 'stack' }, [h('h2', { text: run.items.length + ' câu, khoảng ' + Math.max(3, Math.round(run.items.length * 0.6)) + ' phút' }),
+          h('p', { text: 'Mỗi học viện vài câu từ những bài đầu lộ trình. Không biết thì bấm "Chưa biết", đừng đoán. Kết quả chỉ để gợi ý điểm bắt đầu: không tạo lỗi trong Sổ lỗi, không tính vào năng lực.' }),
+          ea && ea.legacy ? resultsView(ea)[0] : null,
+          h('div', { 'class': 'row' }, [UI.btn('Bắt đầu', { iconRight: 'arrow-right', onClick: function () { run.i = 0; draw(); } }),
+            ea && !ea.legacy ? UI.btn('Huỷ', { kind: 'ghost', onClick: function () { run = null; UI.go('assessment'); } }) : null])])));
+        return;
+      }
+      if (run.i >= run.items.length) {
+        var res;
+        UI.mutate(function (st) { res = A.finishAssessment(st, UI.ix, run.items, run.chosen, Date.now()); }, { immediate: true });
+        run = null;
+        UI.replace(wrap, UI.card(h('div', { 'class': 'stack' }, [h('h2', { text: 'Kết quả' })].concat(resultsView(res)))));
+        return;
+      }
+      var it = run.items[run.i];
+      function pick(v) { run.chosen[run.i] = v; run.i++; draw(); var t = wrap.querySelector('.quiz-q'); if (t) { t.setAttribute('tabindex', '-1'); t.focus(); } }
+      UI.replace(wrap, UI.card(h('div', { 'class': 'stack' }, [
+        h('div', { 'class': 'row between' }, [h('span', { 'class': 'row' }, [icon('i-' + it.academy, { cls: 'sm' }), UI.academyName(it.academy)]), h('span', { 'class': 'caption num', text: 'Câu ' + (run.i + 1) + '/' + run.items.length })]),
+        UI.progress(run.i, run.items.length, 'Đã làm ' + run.i + ' trên ' + run.items.length + ' câu'),
+        h('p', { 'class': 'quiz-q', text: it.q.q }),
+        h('div', { role: 'group', 'aria-label': 'Các lựa chọn' }, it.q.options.map(function (o, k) {
+          return h('button', { 'class': 'opt', type: 'button', onclick: function () { pick(k); } }, [h('span', { 'class': 'key', 'aria-hidden': 'true', text: 'ABCDEF'.charAt(k) }), h('span', { text: o })]);
+        })),
+        h('div', { 'class': 'row' }, [UI.btn('Chưa biết', { kind: 'ghost', onClick: function () { pick(null); } })])])));
+    }
+    draw();
+    return h('div', null, [UI.pageHead('Đánh giá đầu vào', { lead: 'Biết mình đang ở đâu trong 7 học viện để chọn chỗ bắt đầu.' }), wrap]);
+  }
+  root.addEventListener('hashchange', function () { if (run && UI.current && UI.current.path !== 'assessment') run = null; });
+
+  /* ---------- Tiến độ ---------- */
+  function pageProgress() {
+    var s = UI.state, ix = UI.ix, now = Date.now(), ev = A.evidenceStats(s);
+    var total = ix.order.length, done = 0;
+    ix.order.forEach(function (id) { if (A.isDone(s, id)) done++; });
+    var days30 = A.studyDays(s, now, 30), minutes30 = 0, active30 = 0;
+    days30.forEach(function (d) { minutes30 += d.minutes; if (d.minutes) active30++; });
+    var mis = s.learning.mistakes, openN = mis.filter(function (m) { return m.status === 'open'; }).length;
+    var ea = s.learning.entryAssessment;
+    var nodes = [UI.pageHead('Tiến độ', { lead: 'Mọi con số tính từ dữ liệu học thật trên máy này. Năng lực chỉ sáng lên khi có bằng chứng: câu trả lời, bài giải thích, bài áp dụng, sản phẩm.' })];
+    nodes.push(h('div', { 'class': 'grid two' }, [
+      UI.card([h('p', { 'class': 'eyebrow', text: 'Tổng quan' }), UI.kvTable([['Bài đã học', done + '/' + total], ['Ngày có học (30 ngày)', active30], ['Phút học (30 ngày)', minutes30],
+        ['Thẻ ôn', s.learning.cards.length], ['Lỗi chưa sửa / đã sửa', openN + ' / ' + (mis.length - openN)], ['Đánh giá đầu vào', ea ? ea.score + '/' + ea.total + ' câu' : 'Chưa làm']]),
+        h('div', { 'class': 'row', style: { marginTop: '12px' } }, [UI.btn(ea ? 'Xem đánh giá đầu vào' : 'Làm đánh giá đầu vào', { href: '#/assessment', kind: 'secondary', size: 'sm' }),
+          UI.btn('Sổ lỗi', { href: '#/mistakes', kind: 'ghost', size: 'sm' })])]),
+      UI.card([h('p', { 'class': 'eyebrow', text: 'Bằng chứng đạt (≥ 70%)' }), UI.kvTable([['Nhớ lại', ev.byKind.recall], ['Giải thích', ev.byKind.explain], ['Áp dụng', ev.byKind.apply], ['Sản phẩm (dự án)', ev.byKind.build],
+        ['Chấm tự động / tự chấm / AI', ev.byGrader.auto + ' / ' + ev.byGrader.self + ' / ' + ev.byGrader.ai]]),
+        h('p', { 'class': 'caption', text: ev.total + ' bằng chứng đã ghi, ' + ev.passed + ' đạt.' })])
+    ]));
+    nodes.push(UI.section('14 ngày gần nhất', UI.card(UI.studyBars(A.studyDays(s, now, 14)))));
+    nodes.push(UI.section('Năng lực theo học viện', h('div', { 'class': 'stack' }, UI.content.academies.map(function (a) {
+      var m = A.academyMastery(s, ix, UI.content, a.id), p = A.academyProgress(s, ix, a.id), vals = [], k;
+      for (k = 0; k < 6; k++) vals.push(m.outcomes ? m.counts[k] / m.outcomes : 0);
+      return h('a', { 'class': 'card card-link', href: '#/academy/' + a.id }, [h('div', { 'class': 'row', style: { alignItems: 'flex-start' } }, [
+        h('div', { style: { width: '84px', flex: 'none' } }, [I.rings(vals, a.vi + ': tỉ lệ chuẩn đầu ra đạt từng bậc')]),
+        h('div', { 'class': 'grow stack' }, [h('div', { 'class': 'row between' }, [h('b', { text: I.shortName(a) }), h('span', { 'class': 'caption num', text: p.done + '/' + p.total + ' bài' })]),
+          p.total ? UI.progress(p.done, p.total, a.vi + ': ' + p.done + ' trên ' + p.total + ' bài') : null,
+          h('p', { 'class': 'caption', style: { margin: 0 }, text: UI.LEVELS6.map(function (l, i) { return l + ' ' + m.counts[i]; }).join(' · ') + ' (trên ' + m.outcomes + ' chuẩn đầu ra, ' + m.withLessons + ' đã có bài)' })])])]);
+    }))));
+    nodes.push(h('p', { 'class': 'caption section', text: 'Làm chủ một chuẩn đầu ra cần: nhớ, giải thích, áp dụng đều đạt, bằng chứng đạt cách nhau ít nhất 7 ngày; từ cấp Trung cấp cần thêm bằng chứng từ dự án.' }));
+    return h('div', null, nodes);
+  }
+
+  UI.route('mistakes', pageMistakes, { title: 'Sổ lỗi sai', nav: 'review', narrow: true });
+  UI.route('assessment', pageAssessment, { title: 'Đánh giá đầu vào', nav: 'progress', narrow: true });
+  UI.route('progress', pageProgress, { title: 'Tiến độ', nav: 'progress' });
 })(window);
 
 </script>

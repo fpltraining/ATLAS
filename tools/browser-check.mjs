@@ -143,6 +143,28 @@ try {
       const saved = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)).state.learning, NEW_KEY);
       check(saved.completions.some((c) => c.lessonId === 'fin-f1-02' && /\+07:00$/.test(c.completedAt)), `${l2}: lưu hoàn thành, giờ VN +07:00`);
       check(saved.evidence.some((e) => e.kind === 'explain' && e.grader === 'self'), `${l2}: bài giải thích lưu làm bằng chứng tự chấm`);
+      /* Phase 4: Sổ lỗi, đánh giá đầu vào, Tiến độ */
+      await page.goto(`${BASE}/next.html#/mistakes`);
+      await page.waitForSelector('h1');
+      const openMis = saved.mistakes.filter((m) => m.status === 'open').length;
+      check(openMis > 0 && (await facts(page)).text.includes(`Chưa sửa (${openMis})`), `${l2}: Sổ lỗi hiện ${openMis} lỗi chưa sửa`);
+      await page.locator('select').first().selectOption('concept');
+      await page.getByRole('button', { name: 'Lưu phân tích' }).first().click();
+      check(await page.evaluate((k) => JSON.parse(localStorage.getItem(k)).state.learning.mistakes.some((m) => m.cause === 'concept'), NEW_KEY), `${l2}: lưu nguyên nhân lỗi`);
+      await page.getByRole('button', { name: 'Làm lại ngay' }).first().click();
+      check(await page.locator('[role="dialog"] button.opt').count() >= 3, `${l2}: làm lại câu sai trong hộp thoại`);
+      await page.keyboard.press('Escape');
+      await page.goto(`${BASE}/next.html#/assessment`);
+      await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
+      for (let i = 0; i < 40 && await page.locator('main button.opt').count(); i++) await page.locator('main button.opt').first().click();
+      f = await facts(page);
+      check(/Kết quả/i.test(f.text) && f.text.includes('Gợi ý bắt đầu từ cấp'), `${l2}: đánh giá đầu vào ra kết quả theo học viện`);
+      check(f.overflow <= 0, `${l2}: đánh giá không tràn ngang (${f.overflow}px)`);
+      await page.goto(`${BASE}/next.html#/progress`);
+      await page.waitForSelector('h1');
+      f = await facts(page);
+      check(f.h1 === 'Tiến độ' && /đánh giá đầu vào/i.test(f.text) && f.overflow <= 0, `${l2}: trang Tiến độ có số liệu thật, không tràn ngang`);
+      if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `progress-${name}.png`), fullPage: true });
       await page.goto(`${BASE}/next.html#/review`);
       await page.waitForSelector('h1');
       check((await facts(page)).h1 === 'Ôn tập', `${l2}: mở được trang ôn tập`);

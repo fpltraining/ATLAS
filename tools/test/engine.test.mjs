@@ -216,3 +216,31 @@ test('chuẩn đầu ra từ cấp Trung cấp trở lên: Làm chủ cần bằ
   A.addEvidence(s, { kind: 'build', outcomeId: 'lead.i3', academy: 'leadership', level: 'intermediate', score: 1, grader: 'self', ref: 'proj-1' }, NOW + 9 * DAY);
   assert.equal(plain(A.outcomeLevels(s, ix2, 'lead.i3'))[5], true);
 });
+
+test('sổ lỗi: ghi nguyên nhân hợp lệ, bỏ nguyên nhân lạ, cắt ghi chú quá dài', () => {
+  const s = fresh();
+  A.answerQuestion(s, ix, 'l1', DOC.lessons[0].quiz[0], 0, NOW, 'lesson');
+  const id = s.learning.mistakes[0].id;
+  A.updateMistake(s, id, { cause: 'calc', note: 'x'.repeat(2000), fix: 'Đọc lại công thức' });
+  assert.equal(s.learning.mistakes[0].cause, 'calc');
+  assert.equal(s.learning.mistakes[0].note.length, 1000);
+  A.updateMistake(s, id, { cause: 'lạ' });
+  assert.equal(s.learning.mistakes[0].cause, '');
+  assert.equal(A.updateMistake(s, 'khong-co', { cause: 'calc' }), null);
+});
+
+test('đánh giá đầu vào: chấm theo học viện, đề xuất cấp, không tạo lỗi hay bằng chứng', () => {
+  const s = fresh();
+  const items = A.buildAssessment(content, ix, 2);
+  assert.deepEqual(plain(items.map((x) => [x.academy, x.lessonId, x.q.kind])), [['business', 'money-1', 'recall'], ['finance', 'l1', 'recall'], ['finance', 'money-3', 'recall']]);
+  const ea = A.finishAssessment(s, ix, items, [1, 1, null], NOW);
+  assert.deepEqual(plain(ea.results), { business: { correct: 1, total: 1 }, finance: { correct: 1, total: 2 } });
+  assert.deepEqual(plain(ea.suggestions), { business: 'beginner', finance: 'foundation' });
+  assert.equal(ea.score, 2);
+  assert.match(ea.completedAt, /\+07:00$/);
+  assert.equal(s.learning.mistakes.length, 0);
+  assert.equal(s.learning.evidence.length, 0);
+  assert.deepEqual(plain(A.weakestAcademies(ea, 3)), ['finance', 'business']);
+  const n = A.normalizeState(JSON.parse(JSON.stringify(s)), NOW).state;
+  assert.deepEqual(plain(n.learning.entryAssessment), plain(ea));
+});
