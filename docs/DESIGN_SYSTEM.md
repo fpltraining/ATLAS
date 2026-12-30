@@ -59,7 +59,7 @@ Dùng biến CSS, không đặt mã màu trực tiếp trong component.
 - Lime chỉ làm nền nhấn có chữ mực đặt lên trên (12,3:1). Không dùng lime làm màu chữ trên nền sáng.
 - `#747B8C` trong brief chỉ đạt 3,9:1 trên nền ngà, không đủ cho chữ nhỏ. Màu này chỉ dùng cho viền và hình trang trí.
 - 7 học viện không có 7 màu riêng: phân biệt bằng icon và tên.
-- Đổi 30/12/2026 (tên mới "Đại học Tương lai"): nền ngà ấm hơn, nút chính từ xanh mực sang xanh lá đậm (một màu "đi tiếp" duy nhất trên mỗi màn hình), thẻ "Việc hôm nay" có nền xanh lá nhạt. Đỏ chỉ dùng cho lỗi. Chữ thương hiệu dùng font hệ thống để hiện đúng dấu tiếng Việt; biểu tượng la bàn giữ nguyên.
+- Đổi 30/12/2026 (tên mới "Đại học Tương lai"): nền ngà ấm hơn, nút chính từ xanh mực sang xanh lá đậm (một màu "đi tiếp" duy nhất trên mỗi màn hình), thẻ "Việc hôm nay" có nền xanh lá nhạt. Đỏ chỉ dùng cho lỗi. Chữ thương hiệu dùng font hệ thống để hiện đúng dấu tiếng Việt. Biểu tượng mới: khiên đỏ thẫm `#9E0B22` viền vàng `#E5B33A`, chữ H màu kem `#FFF8E8`, hai cành nguyệt quế (vẽ lại bằng SVG trong `tools/build-brand.mjs` từ logo anh Han gửi); thay biểu tượng la bàn. Đỏ thẫm chỉ ở huy hiệu, không dùng cho nút.
 - Giao diện tối tự theo máy. Người học chọn được Sáng / Tối / Theo máy trong Hồ sơ (`data-theme` trên `<html>`).
 
 ## Chữ
