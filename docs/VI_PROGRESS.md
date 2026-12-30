@@ -8,7 +8,7 @@ Từ 30/12/2026 khoảng 17:50, khi các phiên Claude Code hết giới hạn, 
 |---|---|---|---|
 | python-programming | 115/115 | có | xong |
 | precalculus | 16/87 | có | Claude Duet đang dịch |
-| calculus-1 | 26/55 | có | Claude Duet đang dịch |
+| calculus-1 | 27/55 | có | Claude Duet đang dịch |
 | college-algebra | 23/69 | có | Claude Duet đang dịch |
 | data-science | 20/59 | có | Claude Duet đang dịch |
 | intro-business | 26/153 | có | Claude Duet đang dịch |
@@ -16,7 +16,7 @@ Từ 30/12/2026 khoảng 17:50, khi các phiên Claude Code hết giới hạn, 
 | entrepreneurship | 12/79 | có | Claude Duet đang dịch |
 | business-ethics | 6/61 | có | Claude Duet đang dịch |
 | business-law | 16/47 | có | Claude Duet đang dịch |
-| economics | 6/182 | có | Claude Duet đang dịch |
+| economics | 7/182 | có | Claude Duet đang dịch |
 | accounting | 5/104 | có | Claude Duet đang dịch |
 
 ## Phiên mới làm tiếp thế nào
