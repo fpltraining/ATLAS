@@ -1,0 +1,416 @@
+{
+"lead-f4-01": {
+ "title": "Managing stress",
+ "summary": "Understand how your body reacts to pressure and have a set of responses you can use right away.",
+ "why": "Everyone faces pressure: money, work, family, competition. Short stress can help you focus, but long-lasting stress harms your health, sleep and decisions. Spotting the signs early and having responses ready helps you keep performing instead of being swept away by pressure.",
+ "objectives": [
+  "Recognise your own signs of stress in your body, emotions and behaviour.",
+  "Separate what is within your control from what is not, then choose a fitting response for each.",
+  "Make a 7-day stress-reduction plan and record the results."
+ ],
+ "prereq": [
+  "Best taken after \"Designing a sustainable rhythm\" so you already track your time and energy."
+ ],
+ "explain": [
+  {
+   "title": "Intuition: the body's alarm bell",
+   "body": [
+    "When something hard happens, the body switches into alarm mode: the heart beats faster, breathing quickens, muscles tense. This mode is useful when you need to react quickly for a short time.",
+    "The problem starts when the alarm rings day after day. Then you sleep badly, get irritable, struggle to focus and tend to decide in a rush."
+   ]
+  },
+  {
+   "title": "The essence: short stress, long stress and two kinds of coping",
+   "body": [
+    "Psychology distinguishes acute stress (short, it passes when the event is over) from chronic stress (lasting weeks or months). Chronic stress is the one to take seriously because it affects both physical and mental health.",
+    "There are two kinds of coping. Problem-focused coping changes the situation itself, for example breaking work into steps, asking for more time, learning a missing skill. Emotion-focused coping adjusts how you react, for example breathing slowly, exercising, talking to someone you trust, seeing the event from another angle.",
+    "Rule of thumb: for things within your control, lean on problem-focused coping; for things outside your control, lean on emotion-focused coping and prepare for the possibilities. The shared foundation for both is enough sleep, regular movement and staying in touch with people close to you.",
+    "When long stress keeps you from sleeping for weeks, stops you from doing everyday tasks, or brings thoughts of harming yourself, it is time to get help: family, a doctor or a mental health professional. If there is a danger to life, call emergency services (115 in Vietnam) right away."
+   ]
+  }
+ ],
+ "simple": "Short stress is normal; long stress needs handling. Solve the problem when it is within reach, adjust your emotions when it is not, and always protect sleep, movement and your people.",
+ "example": {
+  "intro": "A coach has 2 weeks until an important match, the team keeps losing, and they sleep no more than 5 hours a night.",
+  "steps": [
+   "Note the signs: headaches, snapping at players, lying awake replaying the losses.",
+   "List the sources of pressure in two columns. Within control: the training plan, how matches are analysed, the team's rest schedule. Outside control: which tactics the opponent picks, opinions online.",
+   "Within-control column: each day pick exactly 1 most important task and do it before 11 a.m.",
+   "Outside-control column: prepare 2 plans for 2 possible opponent tactics, and turn off social media notifications after 9 p.m.",
+   "Foundation: a fixed bedtime, a 20-minute walk every afternoon, a call with a friend on Sunday evening.",
+   "After 7 days: sleep is up to about 6.5 hours and there is less irritation; keep the approach and add a rest day for the whole team."
+  ]
+ },
+ "diagram": {
+  "title": "Choosing a response by control",
+  "left": {"title": "Within your control", "points": ["Break work down, do the important task first", "Ask for more time or for help", "Learn the missing skill"]},
+  "right": {"title": "Outside your control", "points": ["Breathe slowly, move, take short breaks", "Prepare plans for the possibilities", "Talk with someone you trust"]},
+  "caption": "Both columns share one foundation: enough sleep, regular movement, staying connected with your people."
+ },
+ "mistakes": [
+  "Trying to endure everything alone until you burn out.",
+  "Pouring worry into things outside your control.",
+  "Dropping sleep and exercise right when pressure is highest.",
+  "Numbing yourself with alcohol or late-night phone scrolling instead of dealing with the source of pressure."
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "prompt": "You must repay a large debt within 2 months, and there are rumours of layoffs at your company. Split the sources of pressure into two columns by control and write one concrete action for each column.",
+   "answer": "Sample. Within control: make a budget and a repayment plan, ask the lender about the schedule, update your CV; concrete action: tonight write down every income and expense for this month. Outside control: the company's layoff decision; concrete action: prepare a backup plan (a list of 5 places to apply) and walk for 20 minutes every evening to lower stress."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "q": "Which kind of stress most needs serious handling?",
+   "options": ["Short stress before a presentation", "Stress lasting several weeks that affects sleep and work", "Excitement while watching a great match"],
+   "explain": "Short stress usually passes; long-lasting stress is what harms health and decisions."
+  },
+  {
+   "id": "q2",
+   "q": "You are anxious because you don't know which style the opponent will play. Which response makes the most sense?",
+   "options": ["Stay up late guessing every possibility until you are sure", "Prepare 2 to 3 plans, then rest and keep your bedtime", "Prepare nothing since you can't know anyway"],
+   "explain": "For things outside your control, prepare for the possibilities and manage your emotions rather than trying to guess right."
+  },
+  {
+   "id": "q3",
+   "q": "When should you see a doctor or a mental health professional?",
+   "options": ["Only after trying everything else for years", "When you have lost sleep for weeks, can't manage everyday tasks, or have thoughts of harming yourself", "Never, stress goes away by itself"],
+   "explain": "Those are signs that professional help is needed; if life is in danger, call emergency services (115 in Vietnam)."
+  }
+ ],
+ "explainCheck": {
+  "prompt": "Explain in your own words the difference between problem-focused and emotion-focused coping, with one example of each from your life.",
+  "rubric": ["Defines both kinds of coping correctly.", "Each kind has one real, concrete example.", "States when to favour each kind."]
+ },
+ "apply": {
+  "prompt": "For the next 7 days, each evening record your stress level from 1 to 10, hours of sleep and the biggest source of pressure that day. Choose 2 concrete changes (one for the problem, one for emotions or the foundation) and do them consistently. At the end of the week compare and note which change helped.",
+  "rubric": ["Full 7-day log of stress level, sleep and source of pressure.", "2 concrete changes, carried out, with the days noted.", "An end-of-week reflection based on the recorded data."]
+ },
+ "recap": [
+  "Short stress is normal; long-lasting stress harms health and decisions.",
+  "Within your control: solve the problem. Outside your control: manage emotions and prepare plans.",
+  "Foundation: enough sleep, regular movement, staying connected; when it is too much, get professional help."
+ ],
+ "cards": [
+  {"q": "How does acute stress differ from chronic stress?", "a": "Acute is short and passes when the event ends; chronic lasts weeks or months and causes harm."},
+  {"q": "What is problem-focused coping?", "a": "Changing the situation itself: breaking work down, asking for time, learning a missing skill."},
+  {"q": "What is emotion-focused coping?", "a": "Adjusting how you react: slow breathing, exercise, talking, seeing it from another angle."},
+  {"q": "The three foundations against stress?", "a": "Enough sleep, regular movement, staying connected with your people."}
+ ],
+ "terms": [
+  {"term": "Chronic stress", "def": "Stress lasting weeks or months that affects health."},
+  {"term": "Coping", "def": "How a person handles pressure, by changing the situation or adjusting emotions."},
+  {"term": "Sphere of control", "def": "The things you can decide or directly influence yourself."}
+ ]
+},
+"lead-f4-02": {
+ "title": "Deciding under pressure",
+ "summary": "A short process so you don't decide in a rush when flustered, nor put decisions off forever.",
+ "why": "High pressure is when bad decisions are most likely: either rushing to get it over with or not daring to choose. A simple process helps you calm down, tell which decisions need speed and which need care, and see the consequences before choosing.",
+ "objectives": [
+  "Classify decisions by urgency and by whether they can be reversed.",
+  "Use the Pause, Separate, Scenarios, Choose, Record process on a real decision."
+ ],
+ "prereq": [
+  "Best taken after \"Managing stress\" and \"Thinking in scenarios\"."
+ ],
+ "explain": [
+  {
+   "title": "Intuition: one-way doors and two-way doors",
+   "body": [
+    "Some decisions are like two-way doors: if you go the wrong way you can come back, like trying a new training plan for a week. Others are one-way doors: hard or impossible to undo, like taking a big loan or quitting a job.",
+    "Two-way doors deserve quick decisions followed by adjustment. One-way doors deserve more time, more people consulted and a careful look at the consequences."
+   ]
+  },
+  {
+   "title": "The essence: a five-step process under stress",
+   "body": [
+    "Pause: before an important decision, take a few minutes, breathe slowly, or sleep on it if the situation allows. When you are angry, tired or hungry, your ability to weigh options drops noticeably.",
+    "Separate: write down what you know, what you don't know, and when the real deadline is. Many \"must decide now\" deadlines can actually wait until tomorrow.",
+    "Scenarios: for each option, ask what the best, worst and most likely outcomes are, and whether you could live with the worst one. You can also ask: what will I think of this choice in 10 minutes, 10 months and 10 years.",
+    "Choose and record: decide, write down your reasons and what would make you change your mind. Later, reread it to learn from how you thought, not only from the result, because results also depend on luck."
+   ]
+  }
+ ],
+ "simple": "Under pressure: pause briefly, separate what you know from what you don't, look at the best and worst scenarios, then choose and write down why. Decide fast on reversible choices and slowly on irreversible ones.",
+ "example": {
+  "intro": "An unemployed person gets a job offer paying 20% less than hoped and must answer within 2 days.",
+  "steps": [
+   "Pause: don't answer on the call; promise a reply by the next afternoon.",
+   "Separate: known, savings cover 2 months of living costs; unknown, whether other opportunities exist; the real deadline is 2 days.",
+   "Classify: accepting is a two-way door because they can keep looking for something better; refusing while money runs out is riskier.",
+   "Scenarios: accept, the worst case is lower income for a while; refuse, the worst case is running out of money in 2 months with no job.",
+   "Choose: accept, ask about a path to a raise after 6 months, and keep applying elsewhere at weekends.",
+   "Record: the reason is financial safety; they will change course if there is no raise path after 6 months."
+  ]
+ },
+ "diagram": {
+  "title": "Decision process under pressure",
+  "items": ["Pause", "Separate known from unknown", "Look at scenarios", "Choose", "Record your reasons"],
+  "caption": "Two-way door: move through the steps quickly. One-way door: spend more time on the scenarios step."
+ },
+ "mistakes": [
+  "Making big decisions while angry or exhausted.",
+  "Believing everything must be decided immediately without asking for the real deadline.",
+  "Hesitating forever over decisions that can be reversed.",
+  "Judging a decision only by its result, forgetting that luck plays a part."
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "prompt": "Classify each decision as a one-way or two-way door: (a) changing the team's training time for 2 weeks, (b) signing a 3-year lease, (c) trying a new way of organising your work schedule, (d) selling the house you live in.",
+   "answer": "(a) two-way, (b) one-way, (c) two-way, (d) one-way. For two-way doors, try quickly and watch the result; for one-way doors, take time over the worst case and ask experienced people."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "q": "What is a \"one-way door\" decision?",
+   "options": ["A decision that is easy to change later", "A decision that is hard or impossible to reverse", "A decision only one person knows about"],
+   "explain": "One-way doors are hard to undo, so they deserve more time to weigh."
+  },
+  {
+   "id": "q2",
+   "q": "Furious after an argument, you want to text your resignation right now. What should you do first?",
+   "options": ["Send it now and be done", "Pause and wait until you are calm before looking at scenarios", "Ask for opinions on social media"],
+   "explain": "Quitting is a one-way door; decisions made in anger are usually driven by emotion."
+  },
+  {
+   "id": "q3",
+   "q": "Why write down your reasons when deciding?",
+   "options": ["To learn later from how you thought, not only from the result", "To prove you are always right", "Because the law requires it"],
+   "explain": "Results also depend on luck; recorded reasons let you judge your thinking fairly."
+  }
+ ],
+ "explainCheck": {
+  "prompt": "Explain why you should decide quickly on two-way doors and slowly on one-way doors, with one example of each from your life.",
+  "rubric": ["Defines both kinds of decisions correctly.", "Each kind has one real example.", "States the benefit of recording your reasons."]
+ },
+ "apply": {
+  "prompt": "Pick a real decision you are facing. Go through all five steps: Pause, Separate, Scenarios, Choose, Record. Write each step down. After 2 to 4 weeks, reread it and note what you learned.",
+  "rubric": ["Classifies it as a one-way or two-way door.", "Best, worst and most likely scenarios for at least 2 options.", "Reasons, conditions for changing course and a reread note after 2 to 4 weeks."]
+ },
+ "recap": [
+  "Two-way doors: decide fast and adjust. One-way doors: decide slowly and look hard at consequences.",
+  "Five steps: Pause, Separate known from unknown, Scenarios, Choose, Record.",
+  "Judge a decision by the thinking at the time, not only by the result."
+ ],
+ "cards": [
+  {"q": "What is a two-way door and how should you decide on it?", "a": "A reversible decision; decide quickly and adjust based on results."},
+  {"q": "The five steps for deciding under pressure?", "a": "Pause, Separate, Scenarios, Choose, Record."},
+  {"q": "What is the 10-10-10 question?", "a": "What will I think of this choice in 10 minutes, 10 months and 10 years."}
+ ],
+ "terms": [
+  {"term": "One-way door", "def": "A decision that is hard or impossible to reverse."},
+  {"term": "Two-way door", "def": "A decision you can try and then undo if it goes badly."},
+  {"term": "Real deadline", "def": "The latest moment a decision truly must be made, as opposed to the feeling of having to decide now."}
+ ]
+},
+"lead-f4-03": {
+ "title": "Bouncing back from failure",
+ "summary": "Turn a lost match, a lost job or a collapsed plan into a lesson and a next step.",
+ "why": "Anyone doing real work fails sometimes: losing a match, losing a client, failing an exam, losing money. The difference lies in how you get back up. People who recover well are not those who never feel sad, but those who give themselves time, look at events fairly and find the next thing to do.",
+ "objectives": [
+  "Recognise three self-explanations that make failure worse and rewrite them more fairly.",
+  "Run a four-question review on a real failure."
+ ],
+ "prereq": [
+  "Best taken after \"Managing stress\"."
+ ],
+ "explain": [
+  {
+   "title": "Intuition: losing a match is not losing the season",
+   "body": [
+    "After a loss, one person thinks \"I'm bad, it's always like this, I can't do anything\". Another thinks \"this match I prepared one thing wrong, and it can be fixed\".",
+    "Same event, but different self-explanations lead down two different roads: giving up or improving."
+   ]
+  },
+  {
+   "title": "The essence: self-explanations and the review",
+   "body": [
+    "Psychology describes three self-explanations that make failure worse: seeing it as permanent (\"it's always like this\"), as spreading to everything (\"I've ruined it all\"), and putting all the blame on yourself or all of it on others. A fairer view: this failure is temporary, limited to one specific thing, and partly due to you and partly due to circumstances.",
+    "The review uses four questions: what did we intend to achieve, what actually happened, why is there a gap, and what will we keep and change next time. Focus on what can be done, not on finding someone to blame.",
+    "Giving yourself time to feel sad is normal; run the review once you are calm, usually after a day or two. Treat yourself the way you would treat a friend who just had a setback: honest about the mistakes, but not crushing."
+   ]
+  }
+ ],
+ "simple": "Failure is temporary, limited to one thing, and partly due to you and partly to circumstances. Once calm, ask four questions: what was intended, what happened, why, and what to keep and change next time.",
+ "example": {
+  "intro": "An esports team is knocked out in the group stage after being expected to advance.",
+  "steps": [
+   "Day one: the whole team rests, no analysis, no reading comments online.",
+   "Rewrite the self-blame: from \"our team is bad\" to \"our team lost 3 games because we were slow in the mid game\".",
+   "Question 1, what was intended: advance using a fast early-game style.",
+   "Question 2, what happened: strong early games, but all 3 losses came in the mid game.",
+   "Question 3, why: little practice on mid-game situations; against slow-playing opponents there was no plan B.",
+   "Question 4, keep and change: keep the early-game style; add 2 sessions a week on mid-game situations and prepare a plan B against slow play."
+  ]
+ },
+ "diagram": {
+  "title": "The recovery loop after failure",
+  "items": ["Give yourself time", "Rewrite your self-explanation", "Four-question review", "Choose one change", "Act and track"],
+  "caption": "The goal of this loop is the next step, not finding someone to blame."
+ },
+ "mistakes": [
+  "Running the review while still very upset or angry.",
+  "Concluding \"I'm bad at everything\" from one specific failure.",
+  "Blaming everything on circumstances so nothing is learned.",
+  "Making too many changes at once so you can't tell which one worked."
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "prompt": "Rewrite \"I failed the interview, nobody will ever want to hire me\" into a fairer sentence, then name one concrete action for the next interview.",
+   "answer": "Sample: \"I failed this interview, probably because my answer about management experience had no concrete example; this was one time, at one company.\" Concrete action: prepare 3 stories with numbers about times I led others and practise saying them aloud before the next interview."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "q": "Which self-explanation is fairest and most helpful for improving?",
+   "options": ["I always fail", "This time I under-prepared part X; next time I'll practise it more", "It's all other people's fault"],
+   "explain": "It treats failure as temporary and specific and points to an action you can take."
+  },
+  {
+   "id": "q2",
+   "q": "When should you run a review after a big failure?",
+   "options": ["Right away while very upset, so you don't forget", "Once calm, usually after a day or two", "Never, forgetting is best"],
+   "explain": "When calm you see events more fairly and can find the next thing to do."
+  },
+  {
+   "id": "q3",
+   "q": "What is the last question of the review?",
+   "options": ["Whose fault was it?", "What will we keep and change next time?", "Should we give up?"],
+   "explain": "The review ends with a concrete action for next time."
+  }
+ ],
+ "explainCheck": {
+  "prompt": "Explain the three self-explanations that make failure worse and how to rewrite each more fairly, with examples of your own.",
+  "rubric": ["Names the three correctly: permanent, spreading to everything, all the blame on one side.", "Each has a fairer rewritten sentence.", "Examples come from your real life."]
+ },
+ "apply": {
+  "prompt": "Pick a recent failure of yours or your team's. Rewrite the self-explanation, answer all four review questions, choose exactly one change and carry it out for 2 weeks. Record the result.",
+  "rubric": ["Includes the old self-explanation and the rewritten one.", "Answers all four questions with concrete evidence.", "One change carried out over 2 weeks with the result recorded."]
+ },
+ "recap": [
+  "Failure is temporary, limited to one thing, partly due to you and partly to circumstances.",
+  "Review once calm, using four questions.",
+  "Finish with one concrete change and track the result."
+ ],
+ "cards": [
+  {"q": "Three self-explanations that make failure worse?", "a": "Seeing it as permanent, as spreading to everything, and putting all the blame on one side."},
+  {"q": "The four review questions?", "a": "What was intended, what happened, why the gap, what to keep and change next time."},
+  {"q": "Why choose only one change at a time?", "a": "So you can tell whether that change worked."}
+ ],
+ "terms": [
+  {"term": "Self-explanation", "def": "How a person explains why good or bad things happen to them."},
+  {"term": "Review", "def": "Looking back at something done to decide what to keep and what to change."},
+  {"term": "Resilience", "def": "The ability to get back up and keep going after difficulty."}
+ ]
+},
+"fin-f1-03": {
+ "title": "A money plan when income drops",
+ "summary": "Keep the essentials and avoid bad debt when income suddenly falls or stops.",
+ "why": "Losing a job, a bad season, illness or slow business can cut income suddenly. With a plan, people keep their home, food and health; without one, they are tempted into hasty high-interest loans. This lesson is educational only, not personal financial advice.",
+ "objectives": [
+  "Build an emergency budget: rank expenses by priority and work out how many months you can last.",
+  "Make an action plan covering cuts, extra income and early contact with lenders."
+ ],
+ "prereq": [
+  "Best taken after the lesson on monthly budgets and emergency funds in the same module."
+ ],
+ "explain": [
+  {
+   "title": "Intuition: a leaking boat",
+   "body": [
+    "When income drops, it is like a boat with a hole: the first job is to plug the biggest leak, not to repaint the boat.",
+    "You need to know how long you can last, which expenses must stay, which can be cut, and how much more money you need each month."
+   ]
+  },
+  {
+   "title": "The essence: an emergency budget and priorities",
+   "body": [
+    "Step one: months of runway equal your emergency savings divided by essential monthly costs. Essential costs are housing, food, utilities, transport to work, medicine and minimum debt payments.",
+    "Step two: set priorities. Keep first what you need to live and to earn again; pause shopping, entertainment and unneeded subscriptions; postpone long-term savings goals during the hard period.",
+    "Step three: contact your bank or lender early to ask about restructuring or changing the repayment schedule. Don't wait until you have missed several payments.",
+    "Step four: avoid high-interest quick loans and illegal lenders. Very high interest can turn a small shortfall into a debt you can't repay. At the same time, look for extra income from skills you already have and check benefits such as unemployment insurance if you have paid into it."
+   ]
+  }
+ ],
+ "simple": "When income drops: work out your months of runway, keep the essentials, cut what isn't needed, contact lenders early and stay away from high-interest quick loans.",
+ "example": {
+  "intro": "Someone earning 15 million dong a month is cut to 9 million for at least 4 months; the emergency fund holds 20 million. The figures are for illustration only.",
+  "steps": [
+   "List essentials: housing 4 million, food 3.5 million, utilities and transport 1.5 million, minimum instalment 2 million; total 11 million.",
+   "Monthly shortfall: 11 million minus 9 million is 2 million. A 20 million emergency fund covers about 10 months if only essentials are spent.",
+   "Cut what isn't needed: pause 2 streaming subscriptions, eat out less; saves about 1 million more a month.",
+   "Contact the lender: ask whether the instalment can be deferred for 4 months.",
+   "Extra income: tutor 2 sessions a week, about 1.5 million a month.",
+   "Result: no more shortfall and the emergency fund stays almost intact; review the plan every month."
+  ]
+ },
+ "diagram": {
+  "title": "Plan when income drops",
+  "items": ["Work out months of runway", "Rank spending priorities", "Cut what isn't needed", "Contact lenders", "Find extra income"],
+  "caption": "Throughout: avoid high-interest quick loans and illegal lenders."
+ },
+ "mistakes": [
+  "Waiting until the money is gone before making a plan.",
+  "Taking high-interest quick loans to keep spending as before.",
+  "Avoiding lenders until several payments are missed.",
+  "Cutting the very costs that help you earn again, like transport to work or a phone for contact."
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "prompt": "Your emergency fund is 12 million dong, essential costs are 8 million a month, and your income has just stopped. How long can you last on essentials only, and name 3 things to do this week.",
+   "answer": "12 divided by 8 is 1.5 months. Three things: (1) cut all non-essential spending from today; (2) contact the lender about restructuring before the next due date; (3) find temporary income from existing skills and check unemployment insurance if you have paid into it. Don't take high-interest quick loans to keep the old spending level."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "q": "How are months of runway calculated?",
+   "options": ["Old income divided by costs", "Emergency savings divided by essential monthly costs", "Total debt divided by income"],
+   "explain": "This number tells you how much time you have to adjust."
+  },
+  {
+   "id": "q2",
+   "q": "Income has just dropped and an instalment is coming due. What should you do first?",
+   "options": ["Take a quick loan to pay on time", "Contact the lender early to ask about restructuring or changing the schedule", "Ignore it and see if they call"],
+   "explain": "Early contact usually opens more options; high-interest quick loans easily make debt balloon."
+  },
+  {
+   "id": "q3",
+   "q": "Which expense should you keep when cutting back?",
+   "options": ["Entertainment subscriptions", "Transport to work and to job interviews", "Buying new clothes"],
+   "explain": "Keep what you need to live and to earn income again."
+  }
+ ],
+ "explainCheck": {
+  "prompt": "Explain why you should avoid high-interest quick loans when income drops, and name three things to do instead.",
+  "rubric": ["Explains how high interest turns a small shortfall into a big debt.", "Names three sensible alternatives.", "Mentions contacting lenders early."]
+ },
+ "apply": {
+  "prompt": "Build an emergency budget for yourself assuming income falls 40% for 3 months: list essentials, cuttable items, calculate months of runway and write a 5-step action plan. You don't need real amounts if you'd rather not; percentages are fine.",
+  "rubric": ["Lists essentials and items that can be cut.", "Correctly calculates months of runway from the stated figures.", "The plan includes contacting lenders, extra income and does not rely on high-interest quick loans."]
+ },
+ "recap": [
+  "Months of runway: emergency savings divided by essential monthly costs.",
+  "Keep what you need to live and earn again; cut what isn't needed.",
+  "Contact lenders early, find extra income, avoid high-interest quick loans."
+ ],
+ "cards": [
+  {"q": "What counts as essential costs?", "a": "Housing, food, utilities, transport to work, medicine, minimum debt payments."},
+  {"q": "Why contact lenders early?", "a": "To get options like restructuring or a new schedule before missing several payments."},
+  {"q": "The biggest risk when income drops?", "a": "Taking high-interest quick loans to keep old spending, turning a small shortfall into big debt."}
+ ],
+ "terms": [
+  {"term": "Emergency budget", "def": "A minimal spending plan keeping only essentials, used while income is reduced."},
+  {"term": "Debt restructuring", "def": "An agreement with a lender to extend or pause the repayment schedule."},
+  {"term": "Illegal lending", "def": "Lending outside licensed systems, usually at very high interest with unlawful debt collection."}
+ ]
+}
+}

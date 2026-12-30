@@ -1,28 +1,23 @@
 {
  "note": "Lộ trình: module theo cấp, mỗi module gồm các bài theo thứ tự học. Học viện và cấp của bài lấy từ module. tools/build-lessons.mjs ghép thành khối atlas-lessons trong next.html.",
  "version": 1,
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "modules": [
   {"id": "aie-f1", "academy": "ai-engineering", "level": "foundation", "no": 1, "title": "Máy tính, web và tư duy lập trình", "summary": "Hiểu một trang web vận hành thế nào và viết những dòng code đầu tiên.", "lessons": ["aie-f1-01", "aie-f1-02"]},
   {"id": "aie-f2", "academy": "ai-engineering", "level": "foundation", "no": 2, "title": "AI và mô hình ngôn ngữ lớn", "summary": "Mô hình ngôn ngữ đọc, viết thế nào và vì sao nó có thể sai.", "lessons": ["aie-f2-01", "technology-2"]},
   {"id": "aie-b1", "academy": "ai-engineering", "level": "beginner", "no": 1, "title": "Làm việc hiệu quả với AI", "summary": "Giao việc cho AI bằng prompt rõ ràng và đánh giá kết quả bằng tiêu chí.", "lessons": ["aie-b1-01"]},
-
   {"id": "biz-f1", "academy": "business", "level": "foundation", "no": 1, "title": "Tiền, giá trị và lợi nhuận", "summary": "Doanh nghiệp tạo giá trị, thu tiền và giữ lại lợi nhuận thế nào.", "lessons": ["money-1", "money-2", "world-3"]},
   {"id": "biz-f2", "academy": "business", "level": "foundation", "no": 2, "title": "Từ vấn đề tới mô hình kinh doanh", "summary": "Bắt đầu từ vấn đề thật, thử giải pháp nhỏ, đọc bằng chứng trước khi mở rộng.", "lessons": ["business-1", "business-2", "business-3", "case-amazon"]},
-
-  {"id": "fin-f1", "academy": "finance", "level": "foundation", "no": 1, "title": "Tiền của bạn", "summary": "Ngân sách, quỹ dự phòng, tài sản ròng và lãi kép.", "lessons": ["fin-f1-01", "money-3", "fin-f1-02"]},
+  {"id": "fin-f1", "academy": "finance", "level": "foundation", "no": 1, "title": "Tiền của bạn", "summary": "Ngân sách, quỹ dự phòng, tài sản ròng và lãi kép.", "lessons": ["fin-f1-01", "money-3", "fin-f1-02", "fin-f1-03"]},
   {"id": "fin-f2", "academy": "finance", "level": "foundation", "no": 2, "title": "Giá cả, lạm phát và đầu tư dài hạn", "summary": "Cung cầu, sức mua và cách nhìn dài hạn của đầu tư giá trị.", "lessons": ["world-1", "world-2", "case-berkshire"]},
-
   {"id": "sci-f1", "academy": "science", "level": "foundation", "no": 1, "title": "Con số và biểu đồ", "summary": "Tỉ lệ, phần trăm, ước lượng nhanh và đọc biểu đồ không bị đánh lừa.", "lessons": ["sci-f1-01", "sci-f1-02"]},
   {"id": "sci-f2", "academy": "science", "level": "foundation", "no": 2, "title": "Phương pháp khoa học", "summary": "Đặt giả thuyết kiểm tra được và thử nghiệm một cách công bằng.", "lessons": ["technology-3"]},
   {"id": "sci-b1", "academy": "science", "level": "beginner", "no": 1, "title": "Dữ liệu và nhân quả", "summary": "Phân biệt tương quan với nhân quả trong tin tức và dữ liệu.", "lessons": ["sci-b1-01"]},
-
   {"id": "ft-f1", "academy": "future-tech", "level": "foundation", "no": 1, "title": "Công nghệ trong thế giới thật", "summary": "Công nghệ tạo giá trị thế nào; robot và điện mặt trời trong đời sống.", "lessons": ["technology-1", "ft-f1-01", "ft-f1-02"]},
-
   {"id": "lead-f1", "academy": "leadership", "level": "foundation", "no": 1, "title": "Dẫn dắt bản thân", "summary": "Điều bạn coi trọng, mục tiêu đo được, nhịp sống bền và trách nhiệm.", "lessons": ["life-1", "lead-f1-01", "life-2", "life-3"]},
   {"id": "lead-f2", "academy": "leadership", "level": "foundation", "no": 2, "title": "Làm việc cùng người khác", "summary": "Lắng nghe, giao việc rõ ràng và thiết kế cơ chế khuyến khích.", "lessons": ["leadership-1", "leadership-2", "leadership-3"]},
   {"id": "lead-f3", "academy": "leadership", "level": "foundation", "no": 3, "title": "Quyết định khi chưa chắc chắn", "summary": "Nghĩ bằng nhiều kịch bản và học từ nhật ký quyết định.", "lessons": ["decisions-2", "decisions-3"]},
-
+  {"id": "lead-f4", "academy": "leadership", "level": "foundation", "no": 4, "title": "Vững vàng trước áp lực", "summary": "Quản lý căng thẳng, quyết định khi bị áp lực và đứng dậy sau thất bại.", "lessons": ["lead-f4-01", "lead-f4-02", "lead-f4-03"]},
   {"id": "ct-f1", "academy": "critical-thinking", "level": "foundation", "no": 1, "title": "Biết mình biết gì", "summary": "Tách điều biết khỏi điều đoán, giải thích để kiểm tra hiểu biết, tìm bằng chứng trái chiều.", "lessons": ["thinking-1", "thinking-2", "thinking-3"]},
   {"id": "ct-f2", "academy": "critical-thinking", "level": "foundation", "no": 2, "title": "Lập luận, ngụy biện và lựa chọn", "summary": "Tách lập luận thành tiền đề và kết luận, nhận diện ngụy biện, tính chi phí cơ hội.", "lessons": ["ct-f2-01", "ct-f2-02", "decisions-1"]}
  ]

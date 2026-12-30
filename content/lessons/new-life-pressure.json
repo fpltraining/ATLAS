@@ -1,0 +1,496 @@
+[
+{
+ "id": "lead-f4-01",
+ "academy": "leadership",
+ "branch": "lead-self",
+ "outcomes": ["lead.f1"],
+ "minutes": 18,
+ "prereqLessons": ["life-2"],
+ "title": "Quản lý căng thẳng",
+ "summary": "Hiểu cơ thể phản ứng với áp lực thế nào và có một bộ cách xử lý dùng được ngay.",
+ "why": "Áp lực là chuyện ai cũng gặp: tiền bạc, công việc, gia đình, thi đấu. Căng thẳng ngắn có thể giúp bạn tập trung, nhưng căng thẳng kéo dài làm hại sức khoẻ, giấc ngủ và các quyết định. Biết nhận ra dấu hiệu sớm và có sẵn cách xử lý giúp bạn giữ được phong độ thay vì bị áp lực cuốn đi.",
+ "objectives": [
+  "Nhận ra dấu hiệu căng thẳng của chính mình ở cơ thể, cảm xúc và hành vi.",
+  "Phân biệt việc nằm trong tầm kiểm soát với việc nằm ngoài, rồi chọn cách xử lý phù hợp cho từng loại.",
+  "Lập một kế hoạch giảm căng thẳng 7 ngày và ghi lại kết quả."
+ ],
+ "prereq": [
+  "Nên học trước bài \"Thiết kế một nhịp sống bền\" để có thói quen theo dõi thời gian và năng lượng."
+ ],
+ "explain": [
+  {
+   "title": "Trực giác: chuông báo động của cơ thể",
+   "body": [
+    "Khi gặp chuyện khó, cơ thể bật chế độ báo động: tim đập nhanh, thở gấp, cơ bắp căng lên. Chế độ này có ích khi cần phản ứng nhanh trong thời gian ngắn.",
+    "Vấn đề nảy sinh khi chuông báo động kêu suốt ngày này qua ngày khác. Khi đó bạn dễ mất ngủ, cáu gắt, khó tập trung và hay quyết định vội."
+   ]
+  },
+  {
+   "title": "Bản chất: căng thẳng ngắn, căng thẳng kéo dài và hai kiểu ứng phó",
+   "body": [
+    "Tâm lý học phân biệt căng thẳng cấp tính (ngắn, qua đi khi sự việc xong) với căng thẳng mạn tính (kéo dài nhiều tuần, nhiều tháng). Căng thẳng mạn tính mới là thứ cần xử lý nghiêm túc vì nó ảnh hưởng tới sức khoẻ thể chất lẫn tinh thần.",
+    "Có hai kiểu ứng phó (coping). Ứng phó tập trung vào vấn đề: thay đổi chính tình huống, ví dụ chia nhỏ việc, xin thêm thời gian, học kỹ năng còn thiếu. Ứng phó tập trung vào cảm xúc: điều chỉnh cách mình phản ứng, ví dụ thở chậm, vận động, nói chuyện với người tin cậy, nhìn sự việc theo góc khác.",
+    "Quy tắc chọn: việc nằm trong tầm kiểm soát thì ưu tiên ứng phó vào vấn đề; việc nằm ngoài tầm kiểm soát thì ưu tiên ứng phó vào cảm xúc và chuẩn bị cho các khả năng. Nền tảng chung cho cả hai là ngủ đủ, vận động đều và giữ liên lạc với người thân.",
+    "Khi căng thẳng kéo dài làm bạn mất ngủ nhiều tuần, không làm nổi việc thường ngày, hoặc có ý nghĩ làm hại bản thân, đó là lúc cần người giúp: người thân, bác sĩ hoặc chuyên gia tâm lý. Nếu có nguy hiểm tính mạng, gọi cấp cứu 115 ngay."
+   ]
+  }
+ ],
+ "simple": "Căng thẳng ngắn là bình thường; căng thẳng kéo dài cần xử lý. Việc trong tầm tay thì giải quyết vấn đề, việc ngoài tầm tay thì điều chỉnh cảm xúc, và luôn giữ giấc ngủ, vận động, người thân.",
+ "example": {
+  "intro": "Một huấn luyện viên còn 2 tuần nữa tới trận quan trọng, đội đang thua liên tiếp, đêm nào cũng ngủ không quá 5 tiếng.",
+  "steps": [
+   "Ghi dấu hiệu: đau đầu, hay cáu với học trò, đêm nằm nghĩ mãi về trận thua.",
+   "Liệt kê nguồn áp lực rồi chia hai cột. Trong tầm kiểm soát: giáo án tập, cách phân tích trận, lịch nghỉ của đội. Ngoài tầm kiểm soát: đối thủ chọn chiến thuật gì, ý kiến trên mạng.",
+   "Cột trong tầm kiểm soát: mỗi ngày chọn đúng 1 việc quan trọng nhất và làm trước 11 giờ sáng.",
+   "Cột ngoài tầm kiểm soát: chuẩn bị sẵn 2 phương án cho 2 kiểu chiến thuật của đối thủ, tắt thông báo mạng xã hội sau 21 giờ.",
+   "Nền tảng: đặt giờ đi ngủ cố định, đi bộ 20 phút mỗi chiều, tối Chủ nhật gọi điện cho một người bạn.",
+   "Sau 7 ngày: giấc ngủ tăng lên khoảng 6,5 tiếng, ít cáu hơn; giữ cách làm và thêm một buổi nghỉ cho cả đội."
+  ]
+ },
+ "diagram": {
+  "type": "compare",
+  "title": "Chọn cách ứng phó theo tầm kiểm soát",
+  "left": {"title": "Trong tầm kiểm soát", "points": ["Chia việc nhỏ, làm việc quan trọng trước", "Xin thêm thời gian hoặc người giúp", "Học kỹ năng còn thiếu"]},
+  "right": {"title": "Ngoài tầm kiểm soát", "points": ["Thở chậm, vận động, nghỉ ngắn", "Chuẩn bị sẵn phương án cho các khả năng", "Nói chuyện với người tin cậy"]},
+  "caption": "Hai cột dùng chung một nền: ngủ đủ, vận động đều, giữ kết nối với người thân."
+ },
+ "mistakes": [
+  "Cố chịu đựng một mình cho tới khi kiệt sức.",
+  "Dồn sức lo lắng vào việc nằm ngoài tầm kiểm soát.",
+  "Bỏ ngủ và bỏ vận động đúng lúc áp lực cao nhất.",
+  "Tìm cách quên tạm bằng rượu bia, chơi điện thoại tới khuya thay vì xử lý nguồn áp lực."
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "prompt": "Bạn sắp phải trả một khoản nợ lớn trong 2 tháng, còn công ty đang có tin đồn cắt giảm nhân sự. Hãy chia các nguồn áp lực thành hai cột theo tầm kiểm soát và viết một việc cụ thể cho mỗi cột.",
+   "answer": "Mẫu. Trong tầm kiểm soát: lập ngân sách và kế hoạch trả nợ, hỏi bên cho vay về lịch trả, cập nhật hồ sơ xin việc; việc cụ thể: tối nay viết ra mọi khoản thu chi tháng này. Ngoài tầm kiểm soát: quyết định cắt giảm của công ty; việc cụ thể: chuẩn bị phương án dự phòng (danh sách 5 nơi có thể nộp hồ sơ) và mỗi tối đi bộ 20 phút để giảm căng thẳng."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "kind": "recall",
+   "outcome": "lead.f1",
+   "q": "Loại căng thẳng nào cần xử lý nghiêm túc nhất?",
+   "options": ["Căng thẳng ngắn trước một buổi thuyết trình", "Căng thẳng kéo dài nhiều tuần, ảnh hưởng tới giấc ngủ và công việc", "Hồi hộp khi xem một trận đấu hay"],
+   "correct": 1,
+   "explain": "Căng thẳng ngắn thường qua đi; căng thẳng kéo dài mới gây hại cho sức khoẻ và quyết định."
+  },
+  {
+   "id": "q2",
+   "kind": "apply",
+   "outcome": "lead.f1",
+   "q": "Bạn lo lắng vì không biết đối thủ sẽ đánh theo kiểu nào. Cách ứng phó nào hợp lý nhất?",
+   "options": ["Thức khuya đoán mọi khả năng tới khi chắc chắn", "Chuẩn bị sẵn 2 đến 3 phương án, rồi nghỉ ngơi và giữ giờ ngủ", "Không chuẩn bị gì vì đằng nào cũng không biết trước"],
+   "correct": 1,
+   "explain": "Việc ngoài tầm kiểm soát thì chuẩn bị cho các khả năng và điều chỉnh cảm xúc, không cố đoán trúng."
+  },
+  {
+   "id": "q3",
+   "kind": "recall",
+   "outcome": "lead.f1",
+   "q": "Khi nào nên tìm tới bác sĩ hoặc chuyên gia tâm lý?",
+   "options": ["Chỉ khi đã thử mọi cách khác suốt nhiều năm", "Khi mất ngủ nhiều tuần, không làm nổi việc thường ngày hoặc có ý nghĩ làm hại bản thân", "Không bao giờ, vì căng thẳng tự hết"],
+   "correct": 1,
+   "explain": "Đó là các dấu hiệu cần người có chuyên môn giúp; nguy hiểm tính mạng thì gọi cấp cứu 115."
+  }
+ ],
+ "explainCheck": {
+  "prompt": "Giải thích bằng lời của bạn sự khác nhau giữa ứng phó tập trung vào vấn đề và ứng phó tập trung vào cảm xúc, kèm một ví dụ cho mỗi kiểu từ cuộc sống của bạn.",
+  "rubric": ["Định nghĩa đúng hai kiểu ứng phó.", "Mỗi kiểu có một ví dụ thật, cụ thể.", "Nêu được khi nào nên ưu tiên kiểu nào."]
+ },
+ "apply": {
+  "prompt": "Trong 7 ngày tới: mỗi tối ghi mức căng thẳng từ 1 đến 10, số giờ ngủ và nguồn áp lực lớn nhất trong ngày. Chọn 2 thay đổi cụ thể (một cho vấn đề, một cho cảm xúc hoặc nền tảng) và làm đều. Cuối tuần so sánh và ghi lại thay đổi nào có tác dụng.",
+  "rubric": ["Có ghi chép đủ 7 ngày gồm mức căng thẳng, giờ ngủ, nguồn áp lực.", "Có 2 thay đổi cụ thể, đã thực hiện, ghi rõ ngày làm.", "Có nhận xét cuối tuần dựa trên số liệu đã ghi."]
+ },
+ "sources": [
+  {"title": "Psychology 2e", "org": "OpenStax, Rice University", "url": "https://openstax.org/details/books/psychology-2e", "type": "secondary", "note": "Đọc thêm: chương về căng thẳng, lối sống và sức khoẻ (Stress, Lifestyle, and Health)."},
+  {"title": "College Success", "org": "OpenStax, Rice University", "url": "https://openstax.org/details/books/college-success", "type": "secondary", "note": "Đọc thêm: chương về sức khoẻ và cân bằng, có phần quản lý căng thẳng."}
+ ],
+ "recap": [
+  "Căng thẳng ngắn là bình thường; căng thẳng kéo dài làm hại sức khoẻ và quyết định.",
+  "Việc trong tầm kiểm soát: giải quyết vấn đề. Việc ngoài tầm kiểm soát: điều chỉnh cảm xúc và chuẩn bị phương án.",
+  "Nền tảng: ngủ đủ, vận động đều, giữ kết nối; khi quá sức thì tìm người có chuyên môn giúp."
+ ],
+ "cards": [
+  {"q": "Căng thẳng cấp tính khác căng thẳng mạn tính thế nào?", "a": "Cấp tính ngắn, qua đi khi sự việc xong; mạn tính kéo dài nhiều tuần, nhiều tháng và gây hại."},
+  {"q": "Ứng phó tập trung vào vấn đề là gì?", "a": "Thay đổi chính tình huống: chia việc, xin thêm thời gian, học kỹ năng còn thiếu."},
+  {"q": "Ứng phó tập trung vào cảm xúc là gì?", "a": "Điều chỉnh cách mình phản ứng: thở chậm, vận động, nói chuyện, nhìn theo góc khác."},
+  {"q": "Ba nền tảng chống căng thẳng?", "a": "Ngủ đủ, vận động đều, giữ kết nối với người thân."}
+ ],
+ "terms": [
+  {"term": "Căng thẳng mạn tính", "def": "Căng thẳng kéo dài nhiều tuần hoặc nhiều tháng, ảnh hưởng tới sức khoẻ."},
+  {"term": "Ứng phó (coping)", "def": "Cách một người xử lý áp lực, bằng thay đổi tình huống hoặc điều chỉnh cảm xúc."},
+  {"term": "Tầm kiểm soát", "def": "Những việc bạn có thể tự quyết định hoặc tác động trực tiếp."}
+ ]
+},
+{
+ "id": "lead-f4-02",
+ "academy": "leadership",
+ "branch": "lead-decisions",
+ "outcomes": ["lead.i3"],
+ "minutes": 18,
+ "prereqLessons": ["lead-f4-01"],
+ "title": "Ra quyết định khi bị áp lực",
+ "summary": "Một quy trình ngắn để không quyết định vội khi đang rối, mà cũng không chần chừ mãi.",
+ "why": "Lúc áp lực cao là lúc dễ quyết định sai nhất: hoặc làm vội cho xong, hoặc không dám chọn. Một quy trình đơn giản giúp bạn bình tĩnh lại, phân biệt quyết định nào cần nhanh, quyết định nào cần chậm, và nhìn ra hậu quả trước khi chọn.",
+ "objectives": [
+  "Phân loại quyết định theo mức khẩn cấp và khả năng quay lại.",
+  "Dùng quy trình Dừng, Tách, Xem kịch bản, Chọn, Ghi lại cho một quyết định thật."
+ ],
+ "prereq": [
+  "Nên học trước bài \"Quản lý căng thẳng\" và bài \"Nghĩ bằng nhiều kịch bản\"."
+ ],
+ "explain": [
+  {
+   "title": "Trực giác: cửa một chiều và cửa hai chiều",
+   "body": [
+    "Có quyết định giống cửa hai chiều: đi sai thì quay lại được, như thử một giáo án tập mới trong một tuần. Có quyết định giống cửa một chiều: khó hoặc không thể quay lại, như vay một khoản tiền lớn hay nghỉ việc.",
+    "Cửa hai chiều thì nên quyết nhanh rồi điều chỉnh theo kết quả. Cửa một chiều thì đáng bỏ thêm thời gian, hỏi thêm người và xem kỹ hậu quả."
+   ]
+  },
+  {
+   "title": "Bản chất: quy trình năm bước khi đang căng thẳng",
+   "body": [
+    "Dừng: trước quyết định quan trọng, nghỉ vài phút, thở chậm, hoặc ngủ một đêm nếu việc cho phép. Khi đang tức giận, mệt hay đói, khả năng cân nhắc giảm rõ rệt.",
+    "Tách: viết ra điều gì đã biết, điều gì chưa biết, hạn chót thật là khi nào. Nhiều hạn chót \"phải quyết ngay\" thực ra có thể chờ tới ngày mai.",
+    "Xem kịch bản: với mỗi lựa chọn, hỏi kết quả tốt nhất, tệ nhất và hay gặp nhất là gì, và mình có chịu nổi kịch bản tệ nhất không. Có thể hỏi thêm: 10 phút, 10 tháng, 10 năm sau mình sẽ nghĩ gì về lựa chọn này.",
+    "Chọn và ghi lại: quyết định, ghi lý do và điều sẽ làm mình đổi ý. Sau này đọc lại để học từ cách mình đã nghĩ, không chỉ từ kết quả, vì kết quả còn phụ thuộc may rủi."
+   ]
+  }
+ ],
+ "simple": "Khi bị áp lực: dừng lại một chút, tách điều đã biết với chưa biết, xem kịch bản tốt nhất và tệ nhất, rồi chọn và ghi lý do. Việc quay lại được thì quyết nhanh, việc không quay lại được thì quyết chậm.",
+ "example": {
+  "intro": "Một người đang thất nghiệp nhận được lời mời làm việc với lương thấp hơn mong muốn 20%, phải trả lời trong 2 ngày.",
+  "steps": [
+   "Dừng: không trả lời ngay trong cuộc gọi, hẹn trả lời vào chiều hôm sau.",
+   "Tách: đã biết là tiền tiết kiệm đủ sống 2 tháng; chưa biết là còn cơ hội nào khác không; hạn chót thật là 2 ngày.",
+   "Phân loại: nhận việc là cửa hai chiều vì vẫn có thể tiếp tục tìm việc tốt hơn; từ chối khi sắp hết tiền thì rủi ro hơn.",
+   "Xem kịch bản: nhận việc, tệ nhất là thu nhập thấp một thời gian; từ chối, tệ nhất là hết tiền sau 2 tháng mà chưa có việc.",
+   "Chọn: nhận việc, hỏi thêm về lộ trình tăng lương sau 6 tháng, vẫn ứng tuyển nơi khác vào cuối tuần.",
+   "Ghi lại: lý do là giữ an toàn tài chính; sẽ đổi ý nếu sau 6 tháng không có lộ trình tăng lương."
+  ]
+ },
+ "diagram": {
+  "type": "flow",
+  "title": "Quy trình quyết định khi bị áp lực",
+  "items": ["Dừng", "Tách điều đã biết và chưa biết", "Xem kịch bản", "Chọn", "Ghi lại lý do"],
+  "caption": "Cửa hai chiều: đi nhanh qua các bước. Cửa một chiều: dành thêm thời gian ở bước xem kịch bản."
+ },
+ "mistakes": [
+  "Quyết định lớn ngay lúc đang tức giận hoặc kiệt sức.",
+  "Tin rằng mọi việc đều phải quyết ngay mà không hỏi hạn chót thật.",
+  "Chần chừ mãi với những quyết định có thể quay lại.",
+  "Đánh giá quyết định chỉ bằng kết quả, quên rằng may rủi cũng góp phần."
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "prompt": "Phân loại mỗi quyết định sau là cửa một chiều hay cửa hai chiều: (a) đổi giờ tập của đội trong 2 tuần, (b) ký hợp đồng thuê nhà 3 năm, (c) thử một cách sắp xếp lịch làm việc mới, (d) bán căn nhà đang ở.",
+   "answer": "(a) hai chiều, (b) một chiều, (c) hai chiều, (d) một chiều. Hai chiều thì thử nhanh và xem kết quả; một chiều thì dành thời gian xem kịch bản tệ nhất và hỏi thêm người có kinh nghiệm."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "kind": "recall",
+   "outcome": "lead.i3",
+   "q": "Quyết định \"cửa một chiều\" là gì?",
+   "options": ["Quyết định dễ thay đổi sau đó", "Quyết định khó hoặc không thể quay lại", "Quyết định chỉ một người được biết"],
+   "correct": 1,
+   "explain": "Cửa một chiều khó quay lại nên đáng bỏ thêm thời gian cân nhắc."
+  },
+  {
+   "id": "q2",
+   "kind": "apply",
+   "outcome": "lead.i3",
+   "q": "Đang rất tức giận sau một cuộc cãi nhau, bạn muốn nhắn tin nghỉ việc ngay. Bước nên làm đầu tiên là gì?",
+   "options": ["Gửi ngay cho xong", "Dừng lại, chờ tới khi bình tĩnh rồi mới xem kịch bản", "Hỏi ý kiến trên mạng xã hội"],
+   "correct": 1,
+   "explain": "Nghỉ việc là cửa một chiều; quyết định lúc tức giận thường bị cảm xúc chi phối."
+  },
+  {
+   "id": "q3",
+   "kind": "recall",
+   "outcome": "lead.i3",
+   "q": "Vì sao nên ghi lại lý do khi quyết định?",
+   "options": ["Để sau này học từ cách mình đã nghĩ, không chỉ từ kết quả", "Để chứng minh mình luôn đúng", "Vì luật bắt buộc"],
+   "correct": 0,
+   "explain": "Kết quả còn phụ thuộc may rủi; ghi lý do giúp bạn đánh giá cách nghĩ một cách công bằng."
+  }
+ ],
+ "explainCheck": {
+  "prompt": "Giải thích vì sao nên quyết nhanh với cửa hai chiều và quyết chậm với cửa một chiều, kèm một ví dụ mỗi loại từ cuộc sống của bạn.",
+  "rubric": ["Định nghĩa đúng hai loại quyết định.", "Mỗi loại có một ví dụ thật.", "Nêu được lợi ích của việc ghi lại lý do."]
+ },
+ "apply": {
+  "prompt": "Chọn một quyết định thật bạn đang phải làm. Đi qua đủ năm bước: Dừng, Tách, Xem kịch bản, Chọn, Ghi lại. Viết ra từng bước. Sau 2 đến 4 tuần, đọc lại và ghi điều bạn học được.",
+  "rubric": ["Có phân loại cửa một chiều hay hai chiều.", "Có kịch bản tốt nhất, tệ nhất, hay gặp nhất cho ít nhất 2 lựa chọn.", "Có lý do, điều kiện đổi ý và ghi chép đọc lại sau 2 đến 4 tuần."]
+ },
+ "sources": [
+  {"title": "Principles of Management", "org": "OpenStax, Rice University", "url": "https://openstax.org/details/books/principles-management", "type": "secondary", "note": "Đọc thêm: chương về ra quyết định trong quản trị."},
+  {"title": "Psychology 2e", "org": "OpenStax, Rice University", "url": "https://openstax.org/details/books/psychology-2e", "type": "secondary", "note": "Đọc thêm: phần về tư duy, giải quyết vấn đề và ảnh hưởng của căng thẳng."}
+ ],
+ "recap": [
+  "Cửa hai chiều: quyết nhanh rồi điều chỉnh. Cửa một chiều: quyết chậm, xem kỹ hậu quả.",
+  "Năm bước: Dừng, Tách điều đã biết và chưa biết, Xem kịch bản, Chọn, Ghi lại.",
+  "Đánh giá quyết định bằng cách nghĩ lúc đó, không chỉ bằng kết quả."
+ ],
+ "cards": [
+  {"q": "Cửa hai chiều là gì và nên quyết thế nào?", "a": "Quyết định quay lại được; nên quyết nhanh rồi điều chỉnh theo kết quả."},
+  {"q": "Năm bước quyết định khi bị áp lực?", "a": "Dừng, Tách, Xem kịch bản, Chọn, Ghi lại."},
+  {"q": "Câu hỏi 10-10-10 là gì?", "a": "10 phút, 10 tháng, 10 năm sau mình sẽ nghĩ gì về lựa chọn này."}
+ ],
+ "terms": [
+  {"term": "Cửa một chiều", "def": "Quyết định khó hoặc không thể quay lại."},
+  {"term": "Cửa hai chiều", "def": "Quyết định có thể thử rồi quay lại nếu kết quả không tốt."},
+  {"term": "Hạn chót thật", "def": "Thời điểm muộn nhất thật sự phải quyết, khác với cảm giác phải quyết ngay."}
+ ]
+},
+{
+ "id": "lead-f4-03",
+ "academy": "leadership",
+ "branch": "lead-self",
+ "outcomes": ["lead.f1"],
+ "minutes": 18,
+ "prereqLessons": ["lead-f4-01"],
+ "title": "Phục hồi sau thất bại",
+ "summary": "Biến một lần thua, một lần mất việc hay một kế hoạch đổ vỡ thành bài học và bước đi tiếp theo.",
+ "why": "Ai làm việc thật cũng có lúc thất bại: thua trận, mất khách hàng, thi trượt, mất tiền. Khác biệt nằm ở cách đứng dậy. Người phục hồi tốt không phải là người không buồn, mà là người biết cho mình thời gian, nhìn sự việc một cách công bằng và rút ra được việc cần làm tiếp.",
+ "objectives": [
+  "Nhận ra ba kiểu tự giải thích làm thất bại nặng thêm và viết lại chúng một cách công bằng hơn.",
+  "Thực hiện một buổi rút kinh nghiệm bốn câu hỏi cho một thất bại thật."
+ ],
+ "prereq": [
+  "Nên học trước bài \"Quản lý căng thẳng\"."
+ ],
+ "explain": [
+  {
+   "title": "Trực giác: thua một trận chưa phải là thua cả mùa",
+   "body": [
+    "Sau một trận thua, có người nghĩ \"mình kém, lúc nào cũng thế, chẳng làm được gì\". Có người nghĩ \"trận này mình chuẩn bị sai một chỗ, sửa được\".",
+    "Cùng một sự việc, nhưng cách tự giải thích khác nhau dẫn tới hai con đường khác nhau: bỏ cuộc hoặc tiến bộ."
+   ]
+  },
+  {
+   "title": "Bản chất: cách tự giải thích và buổi rút kinh nghiệm",
+   "body": [
+    "Tâm lý học mô tả ba kiểu tự giải thích làm thất bại nặng thêm: coi nó là mãi mãi (\"lúc nào cũng thế\"), coi nó lan ra mọi thứ (\"mình hỏng hết\"), và đổ hết lỗi cho bản thân hoặc hết lỗi cho người khác. Cách công bằng hơn: thất bại này là tạm thời, chỉ ở một việc cụ thể, và có cả phần do mình lẫn phần do hoàn cảnh.",
+    "Buổi rút kinh nghiệm dùng bốn câu hỏi: mình đã định đạt được gì, thực tế đã xảy ra gì, vì sao có khoảng cách, lần sau sẽ giữ gì và đổi gì. Tập trung vào việc làm được, không tìm người để trách.",
+    "Cho mình thời gian buồn là bình thường; nên làm buổi rút kinh nghiệm khi đã bình tĩnh, thường sau một hoặc hai ngày. Đối xử với bản thân như cách bạn đối xử với một người bạn vừa gặp chuyện: thẳng thắn về lỗi, nhưng không chà đạp."
+   ]
+  }
+ ],
+ "simple": "Thất bại là tạm thời, ở một việc cụ thể, và có cả phần do mình lẫn phần do hoàn cảnh. Khi bình tĩnh, hỏi bốn câu: định làm gì, thực tế ra sao, vì sao, lần sau giữ gì đổi gì.",
+ "example": {
+  "intro": "Một đội thể thao điện tử bị loại ở vòng bảng sau khi được kỳ vọng vào vòng trong.",
+  "steps": [
+   "Ngày đầu: cả đội nghỉ, không phân tích, không đọc bình luận trên mạng.",
+   "Viết lại lời tự trách: từ \"đội mình kém\" thành \"đội mình thua 3 trận vì giai đoạn giữa trận xử lý chậm\".",
+   "Câu 1, định đạt gì: vào vòng trong với lối đánh nhanh đầu trận.",
+   "Câu 2, thực tế: đầu trận tốt, nhưng thua cả 3 trận ở giai đoạn giữa trận.",
+   "Câu 3, vì sao: ít tập các tình huống giữa trận; gặp đối thủ chơi chậm thì không có phương án B.",
+   "Câu 4, giữ và đổi: giữ lối đánh đầu trận; thêm 2 buổi mỗi tuần tập tình huống giữa trận và chuẩn bị phương án B cho lối chơi chậm."
+  ]
+ },
+ "diagram": {
+  "type": "cycle",
+  "title": "Vòng phục hồi sau thất bại",
+  "items": ["Cho mình thời gian", "Viết lại lời tự giải thích", "Rút kinh nghiệm bốn câu hỏi", "Chọn một thay đổi", "Làm và theo dõi"],
+  "caption": "Mục tiêu của vòng này là bước đi tiếp theo, không phải tìm người để trách."
+ },
+ "mistakes": [
+  "Rút kinh nghiệm ngay khi đang rất buồn hoặc tức giận.",
+  "Kết luận \"mình kém mọi thứ\" từ một thất bại cụ thể.",
+  "Đổ hết lỗi cho hoàn cảnh nên không rút ra được gì.",
+  "Ra quá nhiều thay đổi cùng lúc nên không biết thay đổi nào có tác dụng."
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "prompt": "Viết lại câu \"Mình trượt phỏng vấn, chắc chẳng ai muốn nhận mình đâu\" thành một câu công bằng hơn, rồi nêu một việc cụ thể cho lần phỏng vấn sau.",
+   "answer": "Mẫu: \"Mình trượt lần phỏng vấn này, có lẽ vì trả lời câu về kinh nghiệm quản lý chưa có ví dụ cụ thể; đây là một lần, ở một công ty.\" Việc cụ thể: chuẩn bị sẵn 3 câu chuyện có số liệu về những lần mình dẫn dắt người khác và tập nói thành tiếng trước buổi phỏng vấn sau."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "kind": "recall",
+   "outcome": "lead.f1",
+   "q": "Câu tự giải thích nào công bằng và giúp tiến bộ nhất?",
+   "options": ["Mình lúc nào cũng thất bại", "Lần này mình chuẩn bị thiếu phần X, lần sau sẽ tập thêm phần đó", "Tất cả là do người khác"],
+   "correct": 1,
+   "explain": "Câu này coi thất bại là tạm thời, cụ thể và chỉ ra việc làm được."
+  },
+  {
+   "id": "q2",
+   "kind": "apply",
+   "outcome": "lead.f1",
+   "q": "Khi nào nên làm buổi rút kinh nghiệm sau một thất bại lớn?",
+   "options": ["Ngay lúc đang rất buồn để không quên", "Khi đã bình tĩnh, thường sau một hoặc hai ngày", "Không cần làm, quên đi là tốt nhất"],
+   "correct": 1,
+   "explain": "Khi bình tĩnh bạn nhìn sự việc công bằng hơn và tìm được việc làm tiếp."
+  },
+  {
+   "id": "q3",
+   "kind": "recall",
+   "outcome": "lead.f1",
+   "q": "Câu hỏi cuối của buổi rút kinh nghiệm là gì?",
+   "options": ["Ai có lỗi?", "Lần sau sẽ giữ gì và đổi gì?", "Có nên bỏ cuộc không?"],
+   "correct": 1,
+   "explain": "Buổi rút kinh nghiệm kết thúc bằng hành động cụ thể cho lần sau."
+  }
+ ],
+ "explainCheck": {
+  "prompt": "Giải thích ba kiểu tự giải thích làm thất bại nặng thêm và cách viết lại từng kiểu cho công bằng hơn, kèm ví dụ của bạn.",
+  "rubric": ["Nêu đúng ba kiểu: mãi mãi, lan ra mọi thứ, đổ hết lỗi về một phía.", "Mỗi kiểu có một câu viết lại công bằng hơn.", "Ví dụ là chuyện thật của bạn."]
+ },
+ "apply": {
+  "prompt": "Chọn một thất bại gần đây của bạn hoặc đội của bạn. Viết lại lời tự giải thích, trả lời đủ bốn câu hỏi rút kinh nghiệm, chọn đúng một thay đổi và làm trong 2 tuần. Ghi lại kết quả.",
+  "rubric": ["Có câu tự giải thích cũ và câu viết lại.", "Trả lời đủ bốn câu hỏi, có bằng chứng cụ thể.", "Có một thay đổi đã thực hiện trong 2 tuần và kết quả ghi lại."]
+ },
+ "sources": [
+  {"title": "Psychology 2e", "org": "OpenStax, Rice University", "url": "https://openstax.org/details/books/psychology-2e", "type": "secondary", "note": "Đọc thêm: các phần về căng thẳng, ứng phó và cảm xúc."},
+  {"title": "College Success", "org": "OpenStax, Rice University", "url": "https://openstax.org/details/books/college-success", "type": "secondary", "note": "Đọc thêm: phần về tư duy phát triển và học từ sai lầm."}
+ ],
+ "recap": [
+  "Thất bại là tạm thời, ở một việc cụ thể, có phần do mình và phần do hoàn cảnh.",
+  "Rút kinh nghiệm khi đã bình tĩnh, bằng bốn câu hỏi.",
+  "Kết thúc bằng một thay đổi cụ thể và theo dõi kết quả."
+ ],
+ "cards": [
+  {"q": "Ba kiểu tự giải thích làm thất bại nặng thêm?", "a": "Coi là mãi mãi, coi là lan ra mọi thứ, đổ hết lỗi về một phía."},
+  {"q": "Bốn câu hỏi rút kinh nghiệm?", "a": "Định đạt gì, thực tế ra sao, vì sao có khoảng cách, lần sau giữ gì đổi gì."},
+  {"q": "Vì sao chỉ nên chọn một thay đổi mỗi lần?", "a": "Để biết thay đổi đó có tác dụng hay không."}
+ ],
+ "terms": [
+  {"term": "Cách tự giải thích", "def": "Cách một người lý giải vì sao chuyện tốt hoặc xấu xảy ra với mình."},
+  {"term": "Rút kinh nghiệm", "def": "Buổi nhìn lại một việc đã làm để quyết định giữ gì và đổi gì."},
+  {"term": "Phục hồi", "def": "Khả năng đứng dậy và làm tiếp sau khó khăn."}
+ ]
+},
+{
+ "id": "fin-f1-03",
+ "academy": "finance",
+ "branch": "fin-personal",
+ "outcomes": ["fin.f1"],
+ "minutes": 18,
+ "prereqLessons": ["fin-f1-01"],
+ "title": "Kế hoạch tài chính khi thu nhập giảm",
+ "summary": "Giữ được những thứ thiết yếu và tránh rơi vào nợ xấu khi thu nhập bất ngờ giảm hoặc mất.",
+ "why": "Mất việc, mùa giải kém, ốm đau hay kinh doanh chậm có thể làm thu nhập giảm đột ngột. Lúc đó, người có kế hoạch giữ được nhà ở, bữa ăn và sức khoẻ, còn người không có kế hoạch dễ vay vội với lãi rất cao. Bài này chỉ mang tính giáo dục, không phải lời khuyên tài chính cá nhân.",
+ "objectives": [
+  "Lập ngân sách khẩn cấp: xếp các khoản chi theo thứ tự ưu tiên và tính được số tháng cầm cự.",
+  "Lập kế hoạch hành động gồm cắt giảm, thu thêm và liên hệ sớm với bên cho vay."
+ ],
+ "prereq": [
+  "Nên học trước bài về lập ngân sách tháng và quỹ dự phòng trong cùng module."
+ ],
+ "explain": [
+  {
+   "title": "Trực giác: con thuyền bị thủng",
+   "body": [
+    "Khi thu nhập giảm, giống như thuyền bị thủng: việc đầu tiên là bịt chỗ nước vào nhiều nhất, không phải sơn lại thuyền.",
+    "Bạn cần biết mình cầm cự được bao lâu, khoản chi nào phải giữ, khoản nào cắt được, và cần thêm bao nhiêu tiền mỗi tháng."
+   ]
+  },
+  {
+   "title": "Bản chất: ngân sách khẩn cấp và thứ tự ưu tiên",
+   "body": [
+    "Bước một: tính số tháng cầm cự bằng tiền dự phòng chia cho chi phí thiết yếu mỗi tháng. Chi phí thiết yếu là nhà ở, ăn uống, điện nước, đi lại để đi làm, thuốc men và khoản trả nợ tối thiểu.",
+    "Bước hai: xếp thứ tự ưu tiên. Giữ trước những thứ để sống và để kiếm lại thu nhập; tạm dừng mua sắm, giải trí, gói dịch vụ không cần; hoãn các mục tiêu tiết kiệm dài hạn trong thời gian khó.",
+    "Bước ba: liên hệ sớm với ngân hàng hoặc bên cho vay để hỏi về giãn nợ hoặc điều chỉnh lịch trả. Đừng chờ tới khi đã trễ hạn nhiều kỳ.",
+    "Bước bốn: tránh vay nóng lãi cao và tín dụng đen. Lãi suất rất cao có thể biến một khoản thiếu hụt nhỏ thành món nợ không trả nổi. Song song, tìm nguồn thu thêm từ kỹ năng sẵn có và kiểm tra các quyền lợi như bảo hiểm thất nghiệp nếu bạn có đóng."
+   ]
+  }
+ ],
+ "simple": "Khi thu nhập giảm: tính số tháng cầm cự, giữ các khoản thiết yếu, cắt khoản không cần, liên hệ sớm với bên cho vay và tránh xa vay nóng lãi cao.",
+ "example": {
+  "intro": "Một người có thu nhập 15 triệu đồng mỗi tháng thì bị cắt còn 9 triệu trong ít nhất 4 tháng; quỹ dự phòng có 20 triệu. Số liệu chỉ để minh hoạ.",
+  "steps": [
+   "Liệt kê chi thiết yếu: nhà 4 triệu, ăn uống 3,5 triệu, điện nước và đi lại 1,5 triệu, trả góp tối thiểu 2 triệu; tổng 11 triệu.",
+   "Thiếu hụt mỗi tháng: 11 triệu trừ 9 triệu bằng 2 triệu. Quỹ dự phòng 20 triệu đủ bù khoảng 10 tháng nếu chỉ chi thiết yếu.",
+   "Cắt khoản không cần: tạm dừng 2 gói dịch vụ xem phim, giảm ăn ngoài; tiết kiệm thêm khoảng 1 triệu mỗi tháng.",
+   "Liên hệ bên cho vay: hỏi khả năng giãn khoản trả góp trong 4 tháng.",
+   "Thu thêm: nhận dạy kèm 2 buổi mỗi tuần, khoảng 1,5 triệu mỗi tháng.",
+   "Kết quả: không còn thiếu hụt, quỹ dự phòng gần như giữ nguyên; xem lại kế hoạch mỗi tháng."
+  ]
+ },
+ "diagram": {
+  "type": "flow",
+  "title": "Kế hoạch khi thu nhập giảm",
+  "items": ["Tính số tháng cầm cự", "Xếp ưu tiên chi tiêu", "Cắt khoản không cần", "Liên hệ bên cho vay", "Tìm thu nhập thêm"],
+  "caption": "Suốt quá trình: tránh vay nóng lãi cao và tín dụng đen."
+ },
+ "mistakes": [
+  "Chờ hết sạch tiền mới bắt đầu lập kế hoạch.",
+  "Vay nóng lãi cao để giữ nguyên mức chi tiêu cũ.",
+  "Né tránh bên cho vay cho tới khi trễ hạn nhiều kỳ.",
+  "Cắt luôn cả những khoản giúp kiếm lại thu nhập, như đi lại để đi làm hay điện thoại liên lạc."
+ ],
+ "practice": [
+  {
+   "id": "p1",
+   "prompt": "Quỹ dự phòng của bạn là 12 triệu đồng, chi phí thiết yếu 8 triệu mỗi tháng, thu nhập vừa mất hẳn. Bạn cầm cự được bao lâu nếu chỉ chi thiết yếu, và nêu 3 việc nên làm ngay trong tuần này.",
+   "answer": "12 chia 8 bằng 1,5 tháng. Ba việc: (1) cắt mọi khoản không thiết yếu ngay từ hôm nay; (2) liên hệ bên cho vay để hỏi giãn nợ trước kỳ trả tới; (3) tìm nguồn thu tạm thời từ kỹ năng sẵn có và kiểm tra quyền lợi bảo hiểm thất nghiệp nếu có đóng. Không vay nóng lãi cao để giữ mức chi cũ."
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "kind": "recall",
+   "outcome": "fin.f1",
+   "q": "Số tháng cầm cự được tính thế nào?",
+   "options": ["Thu nhập cũ chia cho chi phí", "Tiền dự phòng chia cho chi phí thiết yếu mỗi tháng", "Tổng nợ chia cho thu nhập"],
+   "correct": 1,
+   "explain": "Con số này cho biết bạn có bao nhiêu thời gian để điều chỉnh."
+  },
+  {
+   "id": "q2",
+   "kind": "apply",
+   "outcome": "fin.f1",
+   "q": "Thu nhập vừa giảm và sắp tới hạn trả góp. Việc nào nên làm trước?",
+   "options": ["Vay nóng để trả đúng hạn", "Liên hệ sớm với bên cho vay để hỏi về giãn nợ hoặc điều chỉnh lịch trả", "Bỏ qua, chờ xem họ có gọi không"],
+   "correct": 1,
+   "explain": "Liên hệ sớm thường mở ra nhiều lựa chọn hơn; vay nóng lãi cao dễ làm nợ phình to."
+  },
+  {
+   "id": "q3",
+   "kind": "recall",
+   "outcome": "fin.f1",
+   "q": "Khoản nào nên giữ khi phải cắt giảm chi tiêu?",
+   "options": ["Gói dịch vụ giải trí", "Đi lại để đi làm và tìm việc", "Mua sắm quần áo mới"],
+   "correct": 1,
+   "explain": "Giữ những khoản giúp bạn sống và kiếm lại thu nhập."
+  }
+ ],
+ "explainCheck": {
+  "prompt": "Giải thích vì sao nên tránh vay nóng lãi cao khi thu nhập giảm và nêu ba việc nên làm thay thế.",
+  "rubric": ["Giải thích được lãi cao làm khoản thiếu hụt nhỏ thành nợ lớn.", "Nêu đủ ba việc thay thế hợp lý.", "Có nhắc tới việc liên hệ sớm với bên cho vay."]
+ },
+ "apply": {
+  "prompt": "Lập ngân sách khẩn cấp cho chính bạn với giả định thu nhập giảm 40% trong 3 tháng: liệt kê chi thiết yếu, khoản có thể cắt, tính số tháng cầm cự và viết kế hoạch hành động 5 bước. Không cần ghi số tiền thật nếu bạn không muốn, có thể dùng tỉ lệ phần trăm.",
+  "rubric": ["Có danh sách chi thiết yếu và khoản có thể cắt.", "Tính đúng số tháng cầm cự theo số liệu đã nêu.", "Kế hoạch có liên hệ bên cho vay, nguồn thu thêm và không dựa vào vay nóng lãi cao."]
+ },
+ "sources": [
+  {"title": "College Success", "org": "OpenStax, Rice University", "url": "https://openstax.org/details/books/college-success", "type": "secondary", "note": "Đọc thêm: chương về quản lý tài chính cá nhân, ngân sách và nợ."},
+  {"title": "Principles of Finance", "org": "OpenStax, Rice University", "url": "https://openstax.org/details/books/principles-finance", "type": "secondary", "note": "Đọc thêm: phần về tài chính cá nhân và lãi suất."}
+ ],
+ "recap": [
+  "Tính số tháng cầm cự: tiền dự phòng chia cho chi thiết yếu mỗi tháng.",
+  "Giữ khoản để sống và để kiếm lại thu nhập; cắt khoản không cần.",
+  "Liên hệ sớm với bên cho vay, tìm thu thêm, tránh vay nóng lãi cao."
+ ],
+ "cards": [
+  {"q": "Chi phí thiết yếu gồm những gì?", "a": "Nhà ở, ăn uống, điện nước, đi lại để đi làm, thuốc men, khoản trả nợ tối thiểu."},
+  {"q": "Vì sao nên liên hệ sớm với bên cho vay?", "a": "Để có thêm lựa chọn như giãn nợ, điều chỉnh lịch trả, trước khi trễ hạn nhiều kỳ."},
+  {"q": "Rủi ro lớn nhất khi thu nhập giảm là gì?", "a": "Vay nóng lãi cao để giữ mức chi cũ, biến thiếu hụt nhỏ thành nợ lớn."}
+ ],
+ "terms": [
+  {"term": "Ngân sách khẩn cấp", "def": "Kế hoạch chi tiêu tối thiểu, chỉ giữ khoản thiết yếu, dùng trong thời gian thu nhập giảm."},
+  {"term": "Giãn nợ", "def": "Thoả thuận với bên cho vay để kéo dài hoặc tạm hoãn lịch trả."},
+  {"term": "Tín dụng đen", "def": "Cho vay ngoài hệ thống được cấp phép, thường lãi rất cao và đòi nợ trái pháp luật."}
+ ]
+}
+]
