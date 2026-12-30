@@ -11,9 +11,9 @@ Từ 30/12/2026 khoảng 17:50, khi các phiên Claude Code hết giới hạn, 
 | calculus-1 | 49/55 | có | Claude Duet đang dịch |
 | college-algebra | 38/69 | có | Claude Duet đang dịch |
 | data-science | 43/59 | có | Claude Duet đang dịch |
-| intro-business | 95/153 | có | Claude Duet đang dịch |
+| intro-business | 98/153 | có | Claude Duet đang dịch |
 | marketing | 84/132 | có | Claude Duet đang dịch |
-| entrepreneurship | 38/79 | có | Claude Duet đang dịch |
+| entrepreneurship | 39/79 | có | Claude Duet đang dịch |
 | business-ethics | 25/61 | có | Claude Duet đang dịch |
 | business-law | 47/47 | có | xong |
 | economics | 82/182 | có | Claude Duet đang dịch |
