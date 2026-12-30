@@ -150,6 +150,144 @@
    "status": 200,
    "ok": true,
    "title": "SI Risk Management Framework | NIST"
+  },
+  "https://cs50.harvard.edu/x/": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "CS50x 2026"
+  },
+  "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "Introduction to Computer Science and Programming in Python | Electrical Engineering and Computer Science | MIT OpenCourseWare"
+  },
+  "https://openstax.org/details/books/calculus-volume-1": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "Linear Algebra | Mathematics | MIT OpenCourseWare"
+  },
+  "https://cs50.harvard.edu/ai/": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "CS50's Introduction to Artificial Intelligence with Python"
+  },
+  "https://openstax.org/details/books/introduction-business": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://openstax.org/details/books/principles-marketing": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://openstax.org/details/books/business-law-i-essentials": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://openstax.org/details/books/principles-financial-accounting": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "Finance Theory I | Sloan School of Management | MIT OpenCourseWare"
+  },
+  "https://openstax.org/details/books/biology-2e": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://openstax.org/details/books/college-physics-2e": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://openstax.org/details/books/chemistry-2e": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://openstax.org/details/books/astronomy-2e": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://www.elementsofai.com/": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "A free online introduction to artificial intelligence for non-experts"
+  },
+  "https://openstax.org/details/books/introduction-computer-science": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://cs50.harvard.edu/cybersecurity/": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "CS50's Introduction to Cybersecurity"
+  },
+  "https://ocw.mit.edu/courses/22-081j-introduction-to-sustainable-energy-fall-2010/": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "Introduction to Sustainable Energy | Nuclear Science and Engineering | MIT OpenCourseWare"
+  },
+  "https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "Introduction to Robotics | Mechanical Engineering | MIT OpenCourseWare"
+  },
+  "https://openstax.org/details/books/writing-guide": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://openstax.org/details/books/introduction-sociology-3e": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://openstax.org/details/books/contemporary-mathematics": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "OpenStax"
+  },
+  "https://ocw.mit.edu/courses/24-241-logic-i-fall-2009/": {
+   "date": "2026-12-30",
+   "status": 200,
+   "ok": true,
+   "title": "Logic I | Linguistics and Philosophy | MIT OpenCourseWare"
   }
  }
 }
