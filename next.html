@@ -251,6 +251,8 @@ a.tt:hover{text-decoration:underline}
 .collapsed .sidebar{width:84px;flex-basis:84px} .collapsed .sidebar .label,.collapsed .sidebar .nav .count,.collapsed .sidebar .sidebar-foot .label{display:none}
 .sidebar .logo .sym{display:none} .collapsed .sidebar .logo .full{display:none} .collapsed .sidebar .logo .sym{display:block}
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
+.langbar{position:sticky;top:0;z-index:20;display:flex;justify-content:flex-end;padding:6px 0;margin:-6px 0 8px;background:var(--bg)}
+@media (max-width:1099px){.langbar{top:calc(52px + env(safe-area-inset-top))}}
 .topbar{display:none;position:sticky;top:0;z-index:30;align-items:center;gap:var(--s2);padding:8px var(--s3);padding-top:max(8px,env(safe-area-inset-top));
   background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--border)}
 .content{width:100%;max-width:1180px;margin:0 auto;padding:var(--s6) var(--s6) var(--s9)}
@@ -3235,6 +3237,7 @@ var ATLAS_CONFIG = {
       if (root.console) root.console.error(err);
     }
     UI.main.className = 'content' + (found && found.route.opts.narrow ? ' narrow' : '');
+    if (found && found.route.opts.lang && UI.langBar) page = h('div', null, [UI.langBar(), page]);
     replace(UI.main, page);
     doc.title = (found && found.route.opts.title ? (typeof found.route.opts.title === 'function' ? found.route.opts.title(UI.current.params) : found.route.opts.title) + ' · ' : '') + 'Đại học Tương lai';
     UI.markNav();
@@ -3248,6 +3251,13 @@ var ATLAS_CONFIG = {
     if (loc.query.at) { var target = doc.getElementById(loc.query.at); if (target) target.scrollIntoView(); }
   };
   UI.refresh = function () { UI.render(true); };
+  /* Thanh chọn ngôn ngữ dính ở đầu các trang có nội dung song ngữ (bài học, môn, giáo trình): không cần vào Hồ sơ */
+  UI.langBar = function () {
+    var cur = (UI.state && UI.state.settings && UI.state.settings.lessonLang) || 'both';
+    return h('div', { 'class': 'langbar', role: 'group', 'aria-label': 'Ngôn ngữ hiển thị' }, [
+      UI.seg([{ value: 'both', label: 'Song ngữ' }, { value: 'vi', label: 'Tiếng Việt' }, { value: 'en', label: 'English' }], cur, function (v) {
+        UI.mutate(function (st) { st.settings.lessonLang = v; }); UI.render(true); }, 'Ngôn ngữ hiển thị')]);
+  };
   root.addEventListener('hashchange', function () { UI.render(); });
 
   UI.pageHead = function (title, opts) {
@@ -4391,7 +4401,7 @@ var ATLAS_CONFIG = {
       nb.next ? UI.btn('Bài sau: ' + ix.lessons[nb.next].title, { kind: 'secondary', href: '#/lesson/' + nb.next, iconRight: 'arrow-right' }) : UI.btn('Về ' + (a ? UI.illo.shortName(a) : 'học viện'), { kind: 'secondary', href: '#/academy/' + L.academy })]);
     return h('div', null, [head, h('div', { 'class': 'lesson-layout', style: { marginTop: '8px' } }, [h('div', null, [tocBtn, h('div', null, main), lnav]), h('aside', { 'class': 'toc-side', 'aria-label': 'Mục lục' }, [toc])])]);
   }
-  UI.route('lesson/:id', pageLesson, { title: function (p) { var L = UI.ix && UI.ix.lessons[p.id]; return L ? L.title : 'Bài học'; }, nav: 'academies' });
+  UI.route('lesson/:id', pageLesson, { title: function (p) { var L = UI.ix && UI.ix.lessons[p.id]; return L ? L.title : 'Bài học'; }, nav: 'academies', lang: true });
 })(window);
 
 </script>
@@ -5468,7 +5478,7 @@ var ATLAS_CONFIG = {
   }
 
   UI.route('program', pageProgram, { title: 'Chương trình đại học', nav: 'academies' });
-  UI.route('course/:id', pageCourse, { title: function (p) { var c = A.courseOf(program(), p.id); return c ? c.vi : 'Môn học'; }, nav: 'academies' });
+  UI.route('course/:id', pageCourse, { title: function (p) { var c = A.courseOf(program(), p.id); return c ? c.vi : 'Môn học'; }, nav: 'academies', lang: true });
 })(window);
 </script>
 <script id="atlas-ui-books">
@@ -5480,7 +5490,7 @@ var ATLAS_CONFIG = {
   var UI = root.UI, A = root.ATLAS, h = UI.h, doc = root.document, U = A.util, arr = U.arr, icon = UI.icon;
   var MATHNS = 'http://www.w3.org/1998/Math/MathML';
   var TOCS = {}, MODS = {}, VI = {};          /* bộ nhớ trong phiên: mục lục, mục đã tải, bản dịch */
-  var GROUP_UNITS = 10, GROUP_CHARS = 2500, PARALLEL = 4;   /* nhóm nhỏ: đoạn đầu trang dịch xong trước, hiện dần */
+  var GROUP_UNITS = 25, GROUP_CHARS = 3000, PARALLEL = 4;   /* nhóm theo độ dài chữ (tên mục ngắn gom nhiều, đỡ tốn lượt); đoạn đầu trang dịch xong trước, hiện dần */
   var LICENSES = { 'Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International': 'CC BY-NC-SA 4.0', 'Creative Commons Attribution 4.0 International': 'CC BY 4.0', 'Creative Commons Attribution License': 'CC BY 4.0' };
 
   function program() { return UI.program(); }
@@ -5731,7 +5741,8 @@ var ATLAS_CONFIG = {
         return h('span', { 'class': 'bi-pair' + (i ? '' : ' first') }, [h('span', { 'class': 'vi-line' }, rich(pr[0], u.holds)),
           h('span', { 'class': 'en-line', lang: 'en' }, rich(pr[1], u.holds).concat([UI.sayBtns ? UI.sayBtns(speakText(pr[1])) : null]))]);
       });
-      else kidsOut = (vi ? [h('span', { 'class': 'vi-line' }, rich(vi, u.holds))] : [h('span', { 'class': 'bk-pending vi-line', text: 'Đang dịch đoạn này…' })])
+      /* chỉ báo "đang dịch" khi thật sự đang dịch (đã đăng nhập, đoạn chưa có kết quả); dịch hỏng hoặc chưa đăng nhập thì chỉ hiện tiếng Anh */
+      else kidsOut = (vi ? [h('span', { 'class': 'vi-line' }, rich(vi, u.holds))] : (canTranslate() && !VI.hasOwnProperty(u.en) ? [h('span', { 'class': 'bk-pending vi-line', text: 'Đang dịch đoạn này…' })] : []))
         .concat([h('span', { 'class': 'en-line', lang: 'en' }, rich(u.en, u.holds).concat([UI.sayBtns ? UI.sayBtns(speakText(u.en)) : null]))]);
     }
     kidsOut.forEach(function (x) { if (x) el.appendChild(x); });
@@ -5833,7 +5844,6 @@ var ATLAS_CONFIG = {
       box.appendChild(UI.card(h('div', { 'class': 'stack' }, [
         h('div', { 'class': 'row between' }, [h('b', { text: 'Đã đọc ' + bp.read + '/' + bp.total + ' mục' }), bp.next ? UI.btn(bp.read ? 'Đọc tiếp' : 'Bắt đầu đọc', { href: '#/read/' + c.id + '/' + bp.next, iconRight: 'arrow-right' }) : UI.badge('Đã đọc hết', 'ok')]),
         UI.progress(bp.read, bp.total, 'Tiến độ đọc giáo trình')])));
-      box.appendChild(langSwitch());
       if (!canTranslate() && mode() !== 'en') box.appendChild(loginNote(function () { UI.render(); }));
       box.appendChild(status);
       toc.chapters.forEach(function (ch, ci) {
@@ -5856,13 +5866,6 @@ var ATLAS_CONFIG = {
       UI.crumbs([{ label: 'Học viện', href: '#/academies' }, a ? { label: UI.illo.shortName(a), href: '#/academy/' + a.id } : null, { label: c.vi, href: '#/course/' + c.id }, { label: 'Giáo trình' }].filter(Boolean)),
       UI.pageHead('Giáo trình: ' + c.vi, { eyebrow: c.provider + ' · đọc trong app, song ngữ', lead: 'Đọc từng mục ngay tại đây. Xong mục nào thì đánh dấu đã đọc, nhớ ghi giờ học ở trang môn.' }),
       box]);
-  }
-
-  /* Đổi ngôn ngữ ngay trên trang đọc (cùng cài đặt với Hồ sơ: settings.lessonLang) */
-  function langSwitch() {
-    return h('div', { 'class': 'field bk-lang' }, [h('span', { 'class': 'label', text: 'Ngôn ngữ' }),
-      UI.seg([{ value: 'both', label: 'Song ngữ' }, { value: 'vi', label: 'Tiếng Việt' }, { value: 'en', label: 'English' }], UI.state.settings.lessonLang, function (v) {
-        UI.mutate(function (st) { st.settings.lessonLang = v; }); UI.render(); }, 'Ngôn ngữ giáo trình')]);
   }
 
   /* ---------- trang đọc một mục ---------- */
@@ -5894,7 +5897,6 @@ var ATLAS_CONFIG = {
         if (!mod) { body.appendChild(UI.note('warn', 'Chưa tải được mục này từ nguồn (GitHub). Kiểm tra mạng rồi mở lại.')); return; }
         var view = renderBlocks(mod), ens = mod.units.map(function (u) { return u.en; }).concat([title]);
         function refresh() { view.refresh(); fillUnit(titleEl, titleU); }
-        body.appendChild(langSwitch());
         if (!canTranslate() && mode() !== 'en') body.appendChild(loginNote(function () { UI.render(); }));
         body.appendChild(status);
         body.appendChild(view.el);
@@ -5916,8 +5918,8 @@ var ATLAS_CONFIG = {
       head, nav, body]);
   }
 
-  UI.route('book/:id', pageBook, { title: function (p) { var c = courseOf(p.id); return c ? 'Giáo trình ' + c.vi : 'Giáo trình'; }, nav: 'academies' });
-  UI.route('read/:id/:module', pageRead, { title: 'Đọc giáo trình', nav: 'academies' });
+  UI.route('book/:id', pageBook, { title: function (p) { var c = courseOf(p.id); return c ? 'Giáo trình ' + c.vi : 'Giáo trình'; }, nav: 'academies', lang: true });
+  UI.route('read/:id/:module', pageRead, { title: 'Đọc giáo trình', nav: 'academies', lang: true });
 })(window);
 </script>
 <script id="atlas-ui-settings">
