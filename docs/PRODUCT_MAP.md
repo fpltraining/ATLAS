@@ -106,7 +106,7 @@ Bài cũ đều ở mức Foundation và dài khoảng 5 phút. AI & Engineering
 | `academy-pages` | Trang học viện và lộ trình theo cấp | Chưa triển khai | 3 |
 | `lesson-reader` | Trình đọc bài học | Chưa triển khai | 3 |
 | `daily-mission` | Daily Mission | Hoạt động thật | 3 |
-| `listen-en` | Loa đọc dòng song ngữ của bài bằng giọng Kokoro (thường và chậm), dự phòng giọng trong máy | Hoạt động thật (Kokoro-82M chạy trong trình duyệt qua kokoro-js, tải mô hình lần đầu; lỗi thì Web Speech API) | 3 |
+| `listen-en` | Loa đọc dòng song ngữ của bài bằng giọng trong máy (thường và chậm) | Hoạt động thật (Web Speech API, tự chọn giọng tiếng Anh tốt nhất máy có; Kokoro đã bỏ 30/12/2026 vì trên iPad nghe như robot) | 3 |
 | `course-bridges` | Bài cầu nối cho 32 môn đại học | Hoạt động thật (2–3 bài của trường mỗi môn, ở trang môn và mục Học thêm) | 3 |
 | `book-reader` | Đọc giáo trình mở trong app, song ngữ, bản Việt dịch bằng máy (21 môn OpenStax) | Hoạt động thật (`#/book/:môn`, `#/read/:môn/:mục`; chữ gốc từ GitHub theo commit ghim, dịch qua Worker `POST /book/vi`, lưu chung ở D1 `book_vi`; 11 môn MIT/Harvard/Elements of AI vẫn mở trang gốc) | 3 |
 | `cloud-sync` | Đăng nhập và đồng bộ dữ liệu học lên Cloudflare D1 | Hoạt động thật (tự đồng bộ khi đăng nhập; hai bên cùng sửa thì hỏi, bản không chọn được giữ trên máy chủ) | 3 |

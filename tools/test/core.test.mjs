@@ -315,7 +315,7 @@ test('chuẩn hoá các phần mới: cài đặt, ưu tiên, thẻ ôn, sổ l�
     daily: { '2026-11-25': { lessonId: 'money-1' }, 'ngày-sai': {} }
   }, NOW);
   const s = plain(r.state);
-  assert.deepEqual(s.settings, { theme: 'auto', textSize: 'large', reduceMotion: false, lessonLang: 'both', voice: 'af_heart' });
+  assert.deepEqual(s.settings, { theme: 'auto', textSize: 'large', reduceMotion: false, lessonLang: 'both', voice: 'system' });
   assert.deepEqual(s.profile.priorities, ['finance', 'science']);
   assert.deepEqual(s.profile.experience, { finance: 'some' });
   assert.equal(s.learning.cards.length, 1);
