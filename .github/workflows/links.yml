@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'content/lessons/**'
+      - 'content/program.json'
       - 'tools/check-links.mjs'
       - '.github/workflows/links.yml'
   schedule:

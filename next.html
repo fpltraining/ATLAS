@@ -303,6 +303,9 @@ img,svg{display:block}
 .cite .kind{flex:none}
 .reveal{border:1px dashed var(--border-strong);border-radius:var(--r-sm);padding:var(--s3) var(--s4);margin-top:var(--s2)}
 .flash{border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface);padding:var(--s5);min-height:180px;display:flex;flex-direction:column;justify-content:center}
+.pbar{height:8px;border-radius:99px;background:var(--sunk);overflow:hidden}.pbar i{display:block;height:100%;background:var(--accent,#7bbf2a);border-radius:99px}
+.prog-stats{display:flex;gap:var(--s4);flex-wrap:wrap}.prog-stats>div{display:flex;flex-direction:column}.prog-stats b{font-size:1.6rem}
+.prog-course .prog-title{font-weight:600}
 .en-line{display:block;margin-top:4px;color:var(--text-2);font-style:italic}
 .quiz-q .en-line,.opt .en-line{font-weight:400}
 .term{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:var(--s3);padding:10px 0;border-top:1px solid var(--border);font-size:var(--fs-small)}
@@ -847,7 +850,9 @@ var ATLAS_CONFIG = {
     {"id": "mastery", "name": "Đo năng lực theo bằng chứng", "status": "live", "phase": 4},
     {"id": "ai-mentor", "name": "AI Mentor", "status": "live", "phase": 5},
     {"id": "project-lab", "name": "Project Lab", "status": "live", "phase": 6},
-    {"id": "knowledge-vault", "name": "Knowledge Vault", "status": "live", "phase": 6}
+    {"id": "knowledge-vault", "name": "Knowledge Vault", "status": "live", "phase": 6},
+    {"id": "bilingual-lessons", "name": "Bài học song ngữ Việt – Anh", "status": "preview", "phase": 3},
+    {"id": "open-program", "name": "Chương trình 120 tín chỉ (giáo trình mở)", "status": "live", "phase": 3}
   ]
 }
 </script>
@@ -912,6 +917,43 @@ var ATLAS_CONFIG = {
 {"id":"ct-f2-01","version":1,"origin":"new","academy":"critical-thinking","level":"foundation","module":"ct-f2","branch":"ct-logic","outcomes":["ct.f1"],"minutes":18,"prereqLessons":["thinking-1"],"title":"Tiền đề, kết luận và giả định ngầm","summary":"Tách một lập luận thành từng phần để xem nó có đứng vững không.","why":"Mỗi ngày bạn gặp rất nhiều lập luận: quảng cáo, bài đăng, cuộc họp, lời khuyên của người quen. Tách được lập luận thành tiền đề và kết luận giúp bạn thấy chính xác mình đang được yêu cầu tin điều gì, dựa trên cơ sở nào, và chỗ nào còn thiếu.","objectives":["Xác định tiền đề và kết luận của một lập luận, kể cả khi chúng không theo thứ tự.","Chỉ ra giả định ngầm mà lập luận cần để đúng.","Phân biệt lập luận chặt về cấu trúc với lập luận có tiền đề đúng."],"prereq":["Nên học trước bài \"Biết mình chưa biết gì\"."],"explain":[{"title":"Trực giác: kết luận cộng với lý do","body":["Một lập luận gồm kết luận (điều người nói muốn bạn tin hoặc làm) và tiền đề (lý do đưa ra để ủng hộ kết luận). Từ thường đứng trước kết luận: \"vì vậy\", \"do đó\", \"nên\"; từ thường đứng trước tiền đề: \"vì\", \"bởi\", \"do\", \"cho thấy\".","Kết luận không phải lúc nào cũng ở cuối. Câu \"Bạn nên mua bảo hiểm sức khoẻ, vì chi phí nằm viện rất cao\" đặt kết luận lên đầu và tiền đề ở sau."]},{"title":"Bản chất: giả định ngầm, cấu trúc và tiền đề đúng","body":["Giữa tiền đề và kết luận thường có một khoảng trống được lấp bằng giả định ngầm: điều người nói không viết ra nhưng phải đúng thì kết luận mới đứng được. \"Quán này đông khách, vậy đồ ăn chắc ngon\" ngầm giả định rằng khách đông là vì đồ ăn ngon, không phải vì giá rẻ hay vị trí thuận tiện.","Kiểm tra lập luận bằng hai câu hỏi tách biệt. Một: nếu các tiền đề đều đúng, kết luận có nhất thiết hoặc rất có khả năng đúng không (cấu trúc)? Hai: các tiền đề có thật sự đúng không (bằng chứng)? Một lập luận có thể chặt về cấu trúc mà tiền đề sai, hoặc tiền đề đúng mà kết luận không theo sau.","Cách tìm giả định ngầm: viết thêm câu còn thiếu để đi được từ tiền đề tới kết luận, rồi hỏi câu đó có đúng không."]}],"simple":"Tìm điều người ta muốn bạn tin (kết luận), lý do họ đưa ra (tiền đề), rồi viết ra câu họ chưa nói nhưng cần đúng (giả định ngầm).","example":{"intro":"Lập luận: \"Doanh số tháng này giảm 20%. Đội bán hàng mới vào làm từ đầu tháng. Vậy đội mới làm việc kém.\"","steps":["Kết luận: đội bán hàng mới làm việc kém.","Tiền đề: (1) doanh số tháng này giảm 20%; (2) đội mới vào làm từ đầu tháng.","Giả định ngầm: doanh số giảm là do đội bán hàng, không do mùa vụ, giá bán, đối thủ hay hàng hết kho.","Kiểm tra: tiền đề có thể đúng, nhưng giả định ngầm chưa được chứng minh. Cần so với cùng kỳ năm trước, xét các yếu tố khác và xem chỉ số riêng của đội như số khách được liên hệ, tỉ lệ chốt đơn.","Viết lại thận trọng: \"Doanh số giảm 20% trong tháng đội mới vào làm; cần kiểm tra các nguyên nhân khác trước khi kết luận về hiệu quả của đội.\""]},"diagram":{"type":"stack","title":"Cấu trúc một lập luận","items":["Tiền đề 1: lý do hoặc dữ kiện","Tiền đề 2: lý do hoặc dữ kiện","Giả định ngầm: câu không nói ra nhưng phải đúng","Kết luận: điều muốn bạn tin hoặc làm"],"caption":"Kiểm tra hai việc: tiền đề có đúng không, và kết luận có thật sự theo sau không."},"mistakes":["Nhầm một tiền đề nổi bật với kết luận.","Bác bỏ cả lập luận chỉ vì không thích kết luận, không chỉ ra tiền đề hay giả định nào yếu.","Không viết giả định ngầm ra, nên không thấy chỗ yếu nằm ngay ở đó.","Cho rằng tiền đề đúng thì kết luận chắc chắn đúng."],"practice":[{"id":"p1","prompt":"Phân tích: \"Học sinh ngày nay dùng điện thoại nhiều hơn trước. Điểm đọc hiểu năm nay thấp hơn năm ngoái. Vì vậy điện thoại làm học sinh đọc kém đi.\" Chỉ ra kết luận, tiền đề và ít nhất 2 giả định ngầm.","answer":"Kết luận: điện thoại làm học sinh đọc kém đi. Tiền đề: học sinh dùng điện thoại nhiều hơn; điểm đọc hiểu năm nay thấp hơn. Giả định ngầm: (1) những học sinh có điểm thấp hơn chính là những người dùng điện thoại nhiều hơn; (2) bài kiểm tra hai năm có độ khó tương đương; (3) không có nguyên nhân nào khác như thay đổi chương trình hay thời gian nghỉ học giải thích việc giảm điểm."}],"quiz":[{"id":"q1","kind":"recall","outcome":"ct.f1","q":"Trong câu \"Bạn nên ngủ trước 11 giờ, vì ngủ đủ giúp tập trung tốt hơn\", kết luận là gì?","options":["Ngủ đủ giúp tập trung tốt hơn","Bạn nên ngủ trước 11 giờ","Tập trung tốt là quan trọng"],"correct":1,"explain":"Từ \"vì\" đứng trước tiền đề; kết luận là điều được khuyên: ngủ trước 11 giờ."},{"id":"q2","kind":"apply","outcome":"ct.f1","q":"\"Sản phẩm này được nhiều người nổi tiếng dùng, nên chắc chắn chất lượng tốt.\" Giả định ngầm là gì?","options":["Người nổi tiếng chọn sản phẩm vì chất lượng, không vì được trả tiền quảng cáo","Sản phẩm có giá cao","Người nổi tiếng có nhiều người theo dõi"],"correct":0,"explain":"Kết luận chỉ đứng được nếu việc người nổi tiếng dùng phản ánh chất lượng; điều này chưa được chứng minh."},{"id":"q3","kind":"apply","outcome":"ct.f1","q":"\"Mọi loài chim đều biết bay. Chim cánh cụt là chim. Vậy chim cánh cụt biết bay.\" Nhận xét nào đúng?","options":["Cấu trúc chặt nhưng tiền đề thứ nhất sai, nên kết luận sai","Cấu trúc sai nhưng các tiền đề đều đúng","Lập luận hoàn toàn đúng"],"correct":0,"explain":"Nếu cả hai tiền đề đúng thì kết luận phải đúng, nên cấu trúc chặt. Nhưng không phải loài chim nào cũng biết bay, nên tiền đề thứ nhất sai."}],"explainCheck":{"prompt":"Giải thích cách bạn tách một lập luận thành tiền đề, kết luận và giả định ngầm, và vì sao phải kiểm tra riêng cấu trúc và tính đúng của tiền đề.","rubric":["Định nghĩa đúng tiền đề, kết luận và giả định ngầm.","Phân biệt được kiểm tra cấu trúc với kiểm tra tiền đề.","Có ví dụ của riêng bạn, chỉ ra được một giả định ngầm."]},"apply":{"prompt":"Chọn một bài báo ý kiến, một bài đăng hoặc một đề xuất trong công việc của bạn. Viết lại lập luận chính thành các tiền đề đánh số, giả định ngầm và kết luận. Đánh giá tiền đề nào có bằng chứng, giả định nào yếu nhất, rồi viết một phiên bản kết luận thận trọng hơn.","rubric":["Có nguồn thật (tên, ngày) và lập luận được viết lại đúng cấu trúc.","Chỉ ra ít nhất 2 giả định ngầm và giả định yếu nhất.","Kết luận viết lại tương xứng với bằng chứng."]},"sources":[{"title":"Informal Logic","org":"Stanford Encyclopedia of Philosophy","url":"https://plato.stanford.edu/entries/logic-informal/","type":"secondary","note":"Đọc thêm: tổng quan học thuật về logic phi hình thức và phân tích lập luận; bài không trích dẫn trực tiếp.","accessed":"2026-12-29"},{"title":"Introduction to Philosophy","org":"OpenStax, Rice University","url":"https://openstax.org/details/books/introduction-philosophy","type":"secondary","note":"Đọc thêm: có chương về logic và lập luận; bài không trích dẫn trực tiếp.","accessed":"2026-12-29"}],"recap":["Lập luận = kết luận + tiền đề; kết luận không nhất thiết ở cuối.","Giả định ngầm là câu không nói ra nhưng phải đúng; hãy viết nó ra để kiểm tra.","Kiểm tra riêng hai việc: cấu trúc có chặt không, tiền đề có đúng không."],"cards":[{"q":"Một lập luận gồm những phần nào?","a":"Tiền đề (lý do), kết luận (điều muốn bạn tin) và thường có giả định ngầm."},{"q":"Cách tìm giả định ngầm?","a":"Viết câu còn thiếu để đi từ tiền đề tới kết luận, rồi hỏi câu đó có đúng không."},{"q":"Hai câu hỏi để kiểm tra một lập luận?","a":"Nếu tiền đề đúng thì kết luận có theo sau không? Các tiền đề có thật sự đúng không?"}],"terms":[{"term":"Tiền đề","def":"Lý do hoặc dữ kiện đưa ra để ủng hộ kết luận."},{"term":"Kết luận","def":"Điều lập luận muốn người nghe tin hoặc làm."},{"term":"Giả định ngầm","def":"Điều không được nói ra nhưng phải đúng để kết luận đứng vững."}]},
 {"id":"ct-f2-02","version":1,"origin":"new","academy":"critical-thinking","level":"foundation","module":"ct-f2","branch":"ct-fallacies","outcomes":["ct.f2"],"minutes":20,"prereqLessons":["ct-f2-01"],"title":"Mười ngụy biện thường gặp","summary":"Gọi tên những lý do nghe hợp lý nhưng không thật sự ủng hộ kết luận.","why":"Ngụy biện xuất hiện trong quảng cáo, tranh luận trên mạng, cuộc họp và cả trong suy nghĩ của chính bạn. Nhận ra chúng giúp bạn không bị dẫn dắt bởi cảm xúc hay đám đông, và giúp bạn tự sửa lập luận của mình trước khi thuyết phục người khác.","objectives":["Nhận diện và gọi tên 10 ngụy biện phổ biến trong ví dụ đời thường.","Đưa cuộc trao đổi trở lại câu hỏi về bằng chứng sau khi nhận ra ngụy biện."],"prereq":["Nên học trước bài \"Tiền đề, kết luận và giả định ngầm\"."],"explain":[{"title":"Trực giác: lối tắt nghe có vẻ thuyết phục","body":["Ngụy biện là lỗi lập luận làm kết luận có vẻ được ủng hộ, trong khi lý do đưa ra không thật sự ủng hộ nó. Nhiều ngụy biện hiệu quả vì đánh vào cảm xúc, niềm tin vào số đông hoặc sự vội vàng.","Gọi tên được ngụy biện giúp bạn bình tĩnh tách phần lý do có giá trị khỏi phần chỉ gây ấn tượng. Nhưng một lập luận có ngụy biện chưa chắc có kết luận sai; nó chỉ cho thấy lý do đó chưa đủ."]},{"title":"Nhóm 1: nhắm sai chỗ","body":["Công kích cá nhân: bác bỏ ý kiến bằng cách chê người nói thay vì xét lý lẽ. Người rơm: bóp méo ý của người khác thành một phiên bản dễ bác bỏ rồi bác bỏ phiên bản đó. Đánh lạc hướng: đưa ra một chuyện khác để tránh trả lời câu hỏi chính.","Theo số đông: cho rằng điều nhiều người tin hoặc làm thì đúng. Dựa vào uy tín không phù hợp: viện dẫn người nổi tiếng, hoặc chuyên gia ở một lĩnh vực khác, làm bằng chứng."]},{"title":"Nhóm 2: suy luận đi quá xa","body":["Hai lựa chọn giả: chỉ đưa ra hai khả năng trong khi còn nhiều khả năng khác. Dốc trượt: khẳng định một bước nhỏ chắc chắn kéo theo chuỗi hậu quả tồi tệ mà không chứng minh từng bước.","Khái quát vội vàng: rút ra kết luận chung từ vài trường hợp. Sau nó nên vì nó: cho rằng A xảy ra trước B thì A gây ra B. Lập luận vòng quanh: dùng chính kết luận, diễn đạt theo cách khác, làm tiền đề."]}],"simple":"Ngụy biện là lý do nghe hợp lý nhưng không thật sự ủng hộ kết luận. Gọi tên nó, rồi hỏi: bằng chứng thật cho kết luận là gì?","example":{"intro":"Một cuộc tranh luận trên mạng về việc làm làn đường riêng cho xe đạp trong thành phố.","steps":["A: \"Nên có làn xe đạp riêng để giảm tai nạn cho người đi xe đạp.\"","B: \"Vậy là bạn muốn cấm hết ô tô à?\" Đây là người rơm: A không hề đề xuất cấm ô tô.","C: \"Người đề xuất còn chẳng có ô tô, biết gì mà nói.\" Đây là công kích cá nhân: lý do về tai nạn không được xem xét.","D: \"Hoặc làm làn xe đạp, hoặc thành phố mãi tắc đường.\" Đây là hai lựa chọn giả: còn nhiều giải pháp khác và có thể kết hợp.","Câu hỏi đưa cuộc trao đổi về bằng chứng: số vụ tai nạn của người đi xe đạp hiện nay là bao nhiêu, và ở những nơi đã làm làn riêng, con số đó thay đổi thế nào?"]},"diagram":{"type":"compare","title":"Hai nhóm ngụy biện","left":{"title":"Nhắm sai chỗ","points":["Công kích cá nhân","Người rơm","Đánh lạc hướng","Theo số đông","Dựa vào uy tín không phù hợp"]},"right":{"title":"Suy luận đi quá xa","points":["Hai lựa chọn giả","Dốc trượt","Khái quát vội vàng","Sau nó nên vì nó","Lập luận vòng quanh"]},"caption":"Gọi tên xong, hỏi tiếp: bằng chứng thật cho kết luận là gì?"},"mistakes":["Thấy ngụy biện rồi kết luận ngay rằng kết luận của người kia sai; đây cũng là một lỗi lập luận.","Gọi mọi bất đồng là ngụy biện để khỏi phải xét lý lẽ.","Chỉ soi ngụy biện của người khác, không kiểm tra lập luận của chính mình.","Nhầm việc dẫn ý kiến chuyên gia đúng lĩnh vực với dựa vào uy tín không phù hợp."],"practice":[{"id":"p1","prompt":"Gọi tên ngụy biện trong mỗi câu: (a) \"Ai cũng đang dùng ứng dụng này, bạn không dùng là lạc hậu.\" (b) \"Từ khi đổi huấn luyện viên, đội thua 2 trận; huấn luyện viên mới là nguyên nhân.\" (c) \"Nếu cho nhân viên làm việc từ xa 1 ngày, họ sẽ đòi làm từ xa cả tuần, rồi công ty sẽ sụp đổ.\"","answer":"(a) Theo số đông. (b) Sau nó nên vì nó; kết luận từ chỉ 2 trận cũng là khái quát vội vàng. (c) Dốc trượt."}],"quiz":[{"id":"q1","kind":"recall","outcome":"ct.f2","q":"\"Bạn muốn giảm giờ làm thêm à? Vậy là bạn không muốn công ty phát triển.\" Đây là ngụy biện gì?","options":["Người rơm","Lập luận vòng quanh","Dựa vào uy tín không phù hợp"],"correct":0,"explain":"Đề xuất giảm giờ làm thêm bị bóp méo thành \"không muốn công ty phát triển\" để dễ bác bỏ."},{"id":"q2","kind":"recall","outcome":"ct.f2","q":"\"Thuốc này hiệu quả vì nó có tác dụng chữa bệnh.\" Đây là ngụy biện gì?","options":["Lập luận vòng quanh","Dốc trượt","Theo số đông"],"correct":0,"explain":"\"Có tác dụng chữa bệnh\" chỉ là cách nói khác của \"hiệu quả\": kết luận được dùng làm tiền đề."},{"id":"q3","kind":"apply","outcome":"ct.f2","q":"Một ca sĩ nổi tiếng khuyên mọi người dùng một loại thuốc bổ để chữa bệnh tim. Cách phản hồi tốt nhất là gì?","options":["Tin theo vì ca sĩ rất nổi tiếng","Nhận ra đây là dựa vào uy tín không phù hợp, rồi tìm bằng chứng y khoa từ nguồn chuyên môn","Bác bỏ ngay vì ca sĩ không thể nói đúng"],"correct":1,"explain":"Ca sĩ không phải chuyên gia y khoa, nhưng bác bỏ chỉ vì người nói cũng là lỗi; hãy tìm bằng chứng."},{"id":"q4","kind":"apply","outcome":"ct.f2","q":"\"Tôi gặp 3 tài xế xe công nghệ chạy ẩu, vậy tài xế xe công nghệ đều chạy ẩu.\" Đây là ngụy biện gì?","options":["Khái quát vội vàng","Đánh lạc hướng","Hai lựa chọn giả"],"correct":0,"explain":"Kết luận về cả một nhóm rất lớn được rút ra từ 3 trường hợp."}],"explainCheck":{"prompt":"Chọn 3 ngụy biện trong bài, giải thích mỗi cái bằng lời của bạn kèm một ví dụ mới, và nói vì sao một lập luận có ngụy biện chưa chắc có kết luận sai.","rubric":["Giải thích đúng 3 ngụy biện, mỗi cái có ví dụ mới phù hợp.","Nêu được: ngụy biện làm lý do không đủ, nhưng không chứng minh kết luận sai.","Đề xuất được câu hỏi đưa cuộc trao đổi về bằng chứng."]},"apply":{"prompt":"Trong 1 tuần, sưu tầm 5 ví dụ ngụy biện thật từ quảng cáo, bình luận, tin nhắn nhóm hoặc cuộc họp, ẩn tên người nói. Với mỗi ví dụ: trích nguyên văn, gọi tên ngụy biện, giải thích vì sao, và viết lại thành một lập luận dựa trên bằng chứng.","rubric":["Có 5 ví dụ thật, ghi bối cảnh và ngày, đã ẩn danh.","Gọi tên và giải thích đúng ít nhất 4 trong 5 ví dụ.","Mỗi ví dụ có phiên bản viết lại dựa trên bằng chứng."]},"sources":[{"title":"Fallacies","org":"Stanford Encyclopedia of Philosophy","url":"https://plato.stanford.edu/entries/fallacies/","type":"secondary","note":"Đọc thêm: tổng quan học thuật về lịch sử và cách phân loại ngụy biện; bài không trích dẫn trực tiếp.","accessed":"2026-12-29"},{"title":"Introduction to Philosophy","org":"OpenStax, Rice University","url":"https://openstax.org/details/books/introduction-philosophy","type":"secondary","note":"Đọc thêm: có chương về logic, lập luận và ngụy biện; bài không trích dẫn trực tiếp.","accessed":"2026-12-29"}],"recap":["Ngụy biện: lý do nghe hợp lý nhưng không thật sự ủng hộ kết luận.","Nhóm nhắm sai chỗ: công kích cá nhân, người rơm, đánh lạc hướng, theo số đông, uy tín không phù hợp.","Nhóm suy luận quá xa: hai lựa chọn giả, dốc trượt, khái quát vội vàng, sau nó nên vì nó, lập luận vòng quanh."],"cards":[{"q":"Người rơm là gì?","a":"Bóp méo ý của người khác thành phiên bản dễ bác bỏ rồi bác bỏ phiên bản đó."},{"q":"Dốc trượt là gì?","a":"Khẳng định một bước nhỏ chắc chắn dẫn tới chuỗi hậu quả tồi tệ mà không chứng minh từng bước."},{"q":"Sau nó nên vì nó là gì?","a":"Cho rằng A xảy ra trước B thì A gây ra B."},{"q":"Lập luận vòng quanh là gì?","a":"Dùng chính kết luận, diễn đạt khác đi, làm tiền đề."},{"q":"Lập luận có ngụy biện thì kết luận có chắc chắn sai không?","a":"Không. Ngụy biện chỉ cho thấy lý do chưa đủ; cần tìm bằng chứng thật."}],"terms":[{"term":"Ngụy biện","def":"Lỗi lập luận làm kết luận có vẻ được ủng hộ trong khi lý do không đủ."},{"term":"Người rơm","def":"Bóp méo lập luận của người khác để dễ bác bỏ."},{"term":"Hai lựa chọn giả","def":"Trình bày như thể chỉ có hai khả năng trong khi còn khả năng khác."}]},
 {"id":"decisions-1","version":1,"origin":"legacy","academy":"critical-thinking","level":"foundation","module":"ct-f2","title":"Chi phí cơ hội","summary":"Mỗi lựa chọn dùng nguồn lực hữu hạn.","minutes":12,"branch":"ct-problem-solving","outcomes":["ct.f1"],"why":"Mỗi lựa chọn đều dùng thời gian, tiền và sự chú ý có hạn. Không thấy phương án bị bỏ qua, bạn sẽ đánh giá quá cao những việc trông như \"miễn phí\".","objectives":["Xác định được phương án tốt nhất bị bỏ qua trong một quyết định.","Tách chi phí đã mất khỏi chi phí và lợi ích còn ở phía trước.","Viết một quyết định thành lập luận và chỉ ra tiền đề còn thiếu."],"prereq":["Không cần kiến thức trước."],"explain":[{"title":"Cái giá của phương án bị bỏ qua","body":["Chi phí cơ hội là giá trị của phương án tốt nhất bị bỏ qua khi chọn một phương án khác.","Thời gian, tiền và sự chú ý đều có giới hạn. So sánh các lựa chọn theo cùng mục tiêu và khoảng thời gian."]},{"title":"Nhìn về phía trước, không nhìn tiền đã mất","body":["Thông tin đã có và nguồn lực đã mất không tự động là lý do để tiếp tục. Hãy xem lợi ích và chi phí còn ở phía trước."]}],"simple":"Dành một giờ cho việc này nghĩa là bạn không thể dùng đúng giờ đó cho việc khác.","example":{"intro":"Chọn một buổi họp không cần thiết có thể làm mất thời gian hoàn thành một việc quan trọng hơn.","steps":["Bạn có 2 giờ tối thứ Bảy. Phương án A: làm thêm được 300.000đ. Phương án B: hoàn thành bản thử nghiệm sản phẩm.","Chọn A thì chi phí cơ hội là giá trị của B: bản thử chậm một tuần, khách đang chờ có thể mất hứng.","Chọn B thì chi phí cơ hội là 300.000đ không kiếm được.","Lập luận đầy đủ: \"Tôi chọn B vì (1) khách đang chờ bản thử, (2) chậm một tuần có thể mất họ, (3) 300.000đ có thể kiếm lại tuần sau.\" Ý (3) là giả định cần kiểm tra."]},"diagram":{"type":"formula","title":"Chi phí thật của một lựa chọn","expr":"Chi phí thật = Tiền phải trả + Giá trị của phương án tốt nhất bị bỏ qua","parts":["Tiền phải trả: chi phí hiện ra trên hoá đơn","Phương án tốt nhất bị bỏ qua: chi phí cơ hội","Chi phí đã mất (chi phí chìm): không tính vào quyết định tiếp theo"],"caption":"So sánh các phương án theo cùng mục tiêu và cùng khoảng thời gian."},"mistakes":["Coi việc không tốn tiền là miễn phí, quên thời gian và sự chú ý.","Cộng mọi phương án bị bỏ qua lại với nhau; chỉ tính phương án tốt nhất.","Tiếp tục một việc chỉ vì đã lỡ bỏ nhiều công sức (chi phí chìm)."],"practice":[{"id":"p1","prompt":"Ghi một việc bạn định làm tuần này và phương án tốt nhất bạn sẽ phải bỏ qua.","answer":"Mẫu: Tuần này tôi định dành 5 giờ chỉnh lại logo. Phương án tốt nhất bị bỏ qua: 5 giờ gọi điện cho 10 khách hàng tiềm năng, việc trực tiếp kiểm chứng nhu cầu."}],"quiz":[{"id":"q1","kind":"recall","outcome":"ct.f1","q":"Chi phí cơ hội liên quan đến điều gì?","options":["Chỉ tiền đã chi","Phương án tốt nhất bị bỏ qua","Mọi lựa chọn không liên quan"],"correct":1,"explain":"Nguồn lực dùng cho một lựa chọn không còn sẵn cho phương án khác."},{"id":"q2","kind":"apply","outcome":"ct.f1","q":"Bạn có 2 giờ rảnh và chọn xem phim thay vì hoàn thành bản thử nghiệm. Chi phí cơ hội là gì?","options":["Giá trị của lựa chọn tốt nhất bạn đã bỏ qua","Mọi lựa chọn có thể tưởng tượng cộng lại","Luôn bằng giá vé xem phim"],"correct":0,"explain":"Chi phí cơ hội là giá trị của phương án thay thế tốt nhất bị bỏ qua. Nghỉ ngơi vẫn có thể là lựa chọn phù hợp tùy mục tiêu và trạng thái của bạn."}],"explainCheck":{"prompt":"Giải thích chi phí cơ hội và chi phí chìm, mỗi khái niệm kèm một ví dụ từ đời sống của bạn.","rubric":["Định nghĩa đúng chi phí cơ hội: giá trị của phương án tốt nhất bị bỏ qua.","Định nghĩa đúng chi phí chìm và vì sao không nên dựa vào nó.","Ví dụ cụ thể, có nhắc nguồn lực bị dùng (tiền, thời gian, sự chú ý)."]},"apply":{"prompt":"Viết một quyết định bạn sắp đưa ra dưới dạng lập luận: các lý do (tiền đề) dẫn tới lựa chọn (kết luận). Thêm tiền đề còn thiếu về phương án tốt nhất bạn sẽ bỏ qua, và đánh dấu giả định nào chưa chắc chắn.","rubric":["Lập luận có ít nhất 2 tiền đề và 1 kết luận rõ ràng.","Nêu được phương án tốt nhất bị bỏ qua và giá trị của nó.","Đánh dấu ít nhất một giả định ngầm cần kiểm tra."]},"sources":[{"title":"Principles of Economics 3e","org":"OpenStax, Rice University","url":"https://openstax.org/details/books/principles-economics-3e","type":"secondary","note":"Đọc thêm: có phần về chi phí cơ hội và lựa chọn; bài không trích dẫn trực tiếp.","accessed":"2026-12-29"}],"recap":["Chi phí cơ hội là giá trị của phương án tốt nhất bị bỏ qua.","So sánh các phương án theo cùng mục tiêu và cùng khoảng thời gian.","Chi phí đã mất không tự động là lý do để tiếp tục; xem lợi ích và chi phí còn ở phía trước."],"cards":[{"q":"Chi phí cơ hội là gì?","a":"Giá trị của phương án tốt nhất bị bỏ qua khi chọn một phương án khác."},{"q":"Chi phí chìm có nên ảnh hưởng tới quyết định tiếp theo?","a":"Không. Nó không lấy lại được; chỉ xét lợi ích và chi phí còn ở phía trước."}],"terms":[{"term":"Chi phí cơ hội","def":"Giá trị của phương án tốt nhất bị bỏ qua."},{"term":"Chi phí chìm","def":"Nguồn lực đã bỏ ra và không thể lấy lại, bất kể quyết định sau đó."}]}
+]}
+</script>
+<script id="atlas-program" type="application/json">
+{"schema":"atlas-program","version":1,"updated":"2026-12-30","note":"Chương trình 120 tín chỉ dựa trên giáo trình mở, miễn phí của các đại học và tổ chức giáo dục. 1 tín chỉ = 45 giờ (15 giờ học + 30 giờ tự học, làm bài). Liên kết được workflow Liên kết nguồn kiểm tra; giấy phép sử dụng xem ở trang nguồn.","hoursPerCredit":45,"totalCredits":120,"years":[{"no":1,"vi":"Năm 1 · Đại cương","en":"Year 1 · Foundations"},{"no":2,"vi":"Năm 2 · Cơ sở ngành","en":"Year 2 · Core"},{"no":3,"vi":"Năm 3 · Chuyên sâu","en":"Year 3 · Advanced"}],
+"courses":[
+{"id":"cs50x","academy":"ai-engineering","year":1,"credits":6,"provider":"Harvard University","url":"https://cs50.harvard.edu/x/","vi":"CS50: Nhập môn khoa học máy tính","en":"CS50: Introduction to Computer Science","aboutVi":"Khoá nhập môn lập trình nổi tiếng của Harvard: tư duy thuật toán, C, Python, SQL, web.","aboutEn":"Harvard's well-known introduction to programming: algorithmic thinking, C, Python, SQL and the web.","hours":270,"linkChecked":null},
+{"id":"mit-6-0001","academy":"ai-engineering","year":1,"credits":4,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/","vi":"MIT 6.0001: Khoa học máy tính và lập trình Python","en":"MIT 6.0001: Introduction to Computer Science and Programming in Python","aboutVi":"Lập trình Python để giải bài toán: hàm, vòng lặp, đệ quy, đối tượng, độ phức tạp.","aboutEn":"Python programming for problem solving: functions, loops, recursion, objects and complexity.","hours":180,"linkChecked":null},
+{"id":"calculus-1","academy":"ai-engineering","year":1,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/calculus-volume-1","vi":"Giải tích 1","en":"Calculus Volume 1","aboutVi":"Giới hạn, đạo hàm và tích phân: nền toán cho học máy và khoa học.","aboutEn":"Limits, derivatives and integrals: the maths foundation for machine learning and science.","hours":135,"linkChecked":null},
+{"id":"mit-18-06","academy":"ai-engineering","year":2,"credits":3,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/","vi":"MIT 18.06: Đại số tuyến tính","en":"MIT 18.06: Linear Algebra","aboutVi":"Ma trận, không gian vectơ, trị riêng: ngôn ngữ toán của AI.","aboutEn":"Matrices, vector spaces and eigenvalues: the mathematical language of AI.","hours":135,"linkChecked":null},
+{"id":"cs50-ai","academy":"ai-engineering","year":2,"credits":4,"provider":"Harvard University","url":"https://cs50.harvard.edu/ai/","vi":"CS50 AI: Trí tuệ nhân tạo với Python","en":"CS50's Introduction to Artificial Intelligence with Python","aboutVi":"Tìm kiếm, suy luận, xác suất, học máy, mạng nơ-ron và xử lý ngôn ngữ, có dự án lập trình.","aboutEn":"Search, reasoning, probability, machine learning, neural networks and language, with programming projects.","hours":180,"linkChecked":null},
+{"id":"intro-business","academy":"business","year":1,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introduction-business","vi":"Nhập môn kinh doanh","en":"Introduction to Business","aboutVi":"Toàn cảnh doanh nghiệp: kinh tế, đạo đức, khởi nghiệp, quản trị, marketing, tài chính.","aboutEn":"A broad survey of business: economics, ethics, entrepreneurship, management, marketing and finance.","hours":135,"linkChecked":null},
+{"id":"marketing","academy":"business","year":2,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-marketing","vi":"Nguyên lý marketing","en":"Principles of Marketing","aboutVi":"Hiểu khách hàng, định vị, sản phẩm, giá, kênh phân phối và truyền thông.","aboutEn":"Understanding customers, positioning, product, pricing, distribution and promotion.","hours":135,"linkChecked":null},
+{"id":"entrepreneurship","academy":"business","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/entrepreneurship","vi":"Khởi nghiệp","en":"Entrepreneurship","aboutVi":"Từ ý tưởng tới mô hình kinh doanh: cơ hội, kiểm chứng, kế hoạch, gọi vốn.","aboutEn":"From idea to business model: opportunity, validation, planning and funding.","hours":180,"linkChecked":"2026-12-29"},
+{"id":"business-ethics","academy":"business","year":2,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/business-ethics","vi":"Đạo đức kinh doanh","en":"Business Ethics","aboutVi":"Ra quyết định đúng đắn với khách hàng, nhân viên, xã hội và môi trường.","aboutEn":"Making sound decisions towards customers, employees, society and the environment.","hours":135,"linkChecked":"2026-12-29"},
+{"id":"business-law","academy":"business","year":3,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/business-law-i-essentials","vi":"Luật kinh doanh căn bản","en":"Business Law I Essentials","aboutVi":"Hợp đồng, trách nhiệm, sở hữu trí tuệ, loại hình doanh nghiệp (theo luật Mỹ, dùng để hiểu khái niệm).","aboutEn":"Contracts, liability, intellectual property and business entities (US law, used for the concepts).","hours":135,"linkChecked":null},
+{"id":"economics","academy":"finance","year":1,"credits":6,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-economics-3e","vi":"Nguyên lý kinh tế học (vi mô và vĩ mô)","en":"Principles of Economics (micro and macro)","aboutVi":"Cung cầu, thị trường, lạm phát, thất nghiệp, tiền tệ và chính sách.","aboutEn":"Supply and demand, markets, inflation, unemployment, money and policy.","hours":270,"linkChecked":"2026-12-29"},
+{"id":"accounting","academy":"finance","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-financial-accounting","vi":"Kế toán tài chính","en":"Principles of Accounting, Volume 1: Financial Accounting","aboutVi":"Đọc và lập báo cáo tài chính: bảng cân đối, kết quả kinh doanh, dòng tiền.","aboutEn":"Reading and preparing financial statements: balance sheet, income statement and cash flow.","hours":180,"linkChecked":null},
+{"id":"finance-principles","academy":"finance","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-finance","vi":"Nguyên lý tài chính","en":"Principles of Finance","aboutVi":"Giá trị thời gian của tiền, rủi ro và lợi nhuận, định giá, tài chính cá nhân và doanh nghiệp.","aboutEn":"Time value of money, risk and return, valuation, personal and corporate finance.","hours":180,"linkChecked":"2026-12-29"},
+{"id":"mit-15-401","academy":"finance","year":3,"credits":4,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/","vi":"MIT 15.401: Lý thuyết tài chính","en":"MIT 15.401: Finance Theory I","aboutVi":"Định giá tài sản, danh mục đầu tư, rủi ro, quyền chọn ở mức nhập môn cao học.","aboutEn":"Asset valuation, portfolios, risk and options at an introductory graduate level.","hours":180,"linkChecked":null},
+{"id":"statistics","academy":"science","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introductory-statistics-2e","vi":"Thống kê nhập môn","en":"Introductory Statistics","aboutVi":"Dữ liệu, xác suất, phân phối, ước lượng, kiểm định giả thuyết, hồi quy.","aboutEn":"Data, probability, distributions, estimation, hypothesis testing and regression.","hours":180,"linkChecked":"2026-12-29"},
+{"id":"biology","academy":"science","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/biology-2e","vi":"Sinh học","en":"Biology","aboutVi":"Tế bào, di truyền, tiến hoá, cơ thể người và hệ sinh thái.","aboutEn":"Cells, genetics, evolution, the human body and ecosystems.","hours":180,"linkChecked":null},
+{"id":"physics","academy":"science","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/college-physics-2e","vi":"Vật lý đại cương","en":"College Physics","aboutVi":"Chuyển động, năng lượng, nhiệt, điện từ, ánh sáng.","aboutEn":"Motion, energy, heat, electromagnetism and light.","hours":180,"linkChecked":null},
+{"id":"chemistry","academy":"science","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/chemistry-2e","vi":"Hoá học đại cương","en":"Chemistry","aboutVi":"Nguyên tử, liên kết, phản ứng, năng lượng hoá học.","aboutEn":"Atoms, bonding, reactions and chemical energy.","hours":180,"linkChecked":null},
+{"id":"psychology","academy":"science","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/psychology-2e","vi":"Tâm lý học","en":"Psychology","aboutVi":"Trí nhớ, học tập, động lực, cảm xúc, tính cách, hành vi xã hội.","aboutEn":"Memory, learning, motivation, emotion, personality and social behaviour.","hours":180,"linkChecked":"2026-12-29"},
+{"id":"astronomy","academy":"science","year":3,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/astronomy-2e","vi":"Thiên văn học","en":"Astronomy","aboutVi":"Hệ Mặt Trời, sao, thiên hà, vũ trụ học và cách khoa học đo những thứ rất xa.","aboutEn":"The solar system, stars, galaxies, cosmology and how science measures distant things.","hours":180,"linkChecked":null},
+{"id":"elements-ai","academy":"future-tech","year":1,"credits":2,"provider":"University of Helsinki & MinnaLearn","url":"https://www.elementsofai.com/","vi":"Elements of AI: AI là gì","en":"Elements of AI","aboutVi":"AI làm được gì, không làm được gì và tác động tới xã hội, không cần lập trình.","aboutEn":"What AI can and cannot do and its impact on society, no programming required.","hours":90,"linkChecked":null},
+{"id":"intro-cs-openstax","academy":"future-tech","year":1,"credits":2,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introduction-computer-science","vi":"Nhập môn khoa học máy tính (OpenStax)","en":"Introduction to Computer Science (OpenStax)","aboutVi":"Phần cứng, phần mềm, mạng, dữ liệu, bảo mật: toàn cảnh công nghệ số.","aboutEn":"Hardware, software, networks, data and security: an overview of digital technology.","hours":90,"linkChecked":null},
+{"id":"cs50-cyber","academy":"future-tech","year":2,"credits":2,"provider":"Harvard University","url":"https://cs50.harvard.edu/cybersecurity/","vi":"CS50 An ninh mạng","en":"CS50's Introduction to Cybersecurity","aboutVi":"Bảo vệ tài khoản, dữ liệu, hệ thống và quyền riêng tư.","aboutEn":"Securing accounts, data, systems and privacy.","hours":90,"linkChecked":null},
+{"id":"mit-22-081","academy":"future-tech","year":2,"credits":4,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/22-081j-introduction-to-sustainable-energy-fall-2010/","vi":"MIT 22.081J: Năng lượng bền vững","en":"MIT 22.081J: Introduction to Sustainable Energy","aboutVi":"Các nguồn năng lượng, hiệu suất, chi phí và tác động môi trường.","aboutEn":"Energy sources, efficiency, costs and environmental impact.","hours":180,"linkChecked":null},
+{"id":"mit-2-12","academy":"future-tech","year":3,"credits":4,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/","vi":"MIT 2.12: Nhập môn robot","en":"MIT 2.12: Introduction to Robotics","aboutVi":"Động học, điều khiển, cảm biến và lập kế hoạch chuyển động của robot.","aboutEn":"Robot kinematics, control, sensing and motion planning.","hours":180,"linkChecked":null},
+{"id":"org-behavior","academy":"leadership","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/organizational-behavior","vi":"Hành vi tổ chức","en":"Organizational Behavior","aboutVi":"Động lực, nhóm, giao tiếp, xung đột, lãnh đạo và văn hoá tổ chức.","aboutEn":"Motivation, teams, communication, conflict, leadership and organizational culture.","hours":180,"linkChecked":"2026-12-29"},
+{"id":"management","academy":"leadership","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-management","vi":"Nguyên lý quản trị","en":"Principles of Management","aboutVi":"Lập kế hoạch, tổ chức, lãnh đạo, kiểm soát; ra quyết định và chiến lược.","aboutEn":"Planning, organizing, leading and controlling; decision-making and strategy.","hours":180,"linkChecked":"2026-12-29"},
+{"id":"writing","academy":"leadership","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/writing-guide","vi":"Viết và lập luận","en":"Writing Guide with Handbook","aboutVi":"Viết rõ ràng, có lập luận, có dẫn chứng: kỹ năng giao tiếp của người dẫn dắt.","aboutEn":"Clear, well-argued, evidence-based writing: a core communication skill for leaders.","hours":180,"linkChecked":null},
+{"id":"sociology","academy":"leadership","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introduction-sociology-3e","vi":"Xã hội học","en":"Introduction to Sociology","aboutVi":"Nhóm, vai trò, văn hoá, bất bình đẳng: hiểu con người trong tập thể.","aboutEn":"Groups, roles, culture and inequality: understanding people in society.","hours":180,"linkChecked":null},
+{"id":"philosophy","academy":"critical-thinking","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introduction-philosophy","vi":"Nhập môn triết học","en":"Introduction to Philosophy","aboutVi":"Lập luận, tri thức, đạo đức, tâm trí: cách đặt câu hỏi đúng.","aboutEn":"Argument, knowledge, ethics and mind: how to ask the right questions.","hours":180,"linkChecked":"2026-12-29"},
+{"id":"contemporary-math","academy":"critical-thinking","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/contemporary-mathematics","vi":"Toán học ứng dụng đời sống","en":"Contemporary Mathematics","aboutVi":"Logic, tập hợp, xác suất, tài chính cá nhân, bầu cử: toán để suy nghĩ chặt chẽ.","aboutEn":"Logic, sets, probability, personal finance and voting: maths for rigorous thinking.","hours":180,"linkChecked":null},
+{"id":"mit-24-241","academy":"critical-thinking","year":2,"credits":4,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/24-241-logic-i-fall-2009/","vi":"MIT 24.241: Logic I","en":"MIT 24.241: Logic I","aboutVi":"Logic hình thức: mệnh đề, vị từ, chứng minh. Nền của lập luận chặt chẽ.","aboutEn":"Formal logic: propositions, predicates and proofs. The basis of rigorous reasoning.","hours":180,"linkChecked":null}
 ]}
 </script>
 
@@ -1186,6 +1228,7 @@ var ATLAS_CONFIG = {
 
   /* ---------- dữ liệu ATLAS mới (atlas-academy-state v1) ---------- */
   ATLAS.THEMES = ['auto', 'light', 'dark'];
+  var COURSE_RE = /^[a-z0-9][a-z0-9-]{1,40}$/;
   ATLAS.LESSON_LANGS = ['vi', 'en', 'both']; /* bài học: chỉ tiếng Việt, chỉ tiếng Anh, song ngữ (anh Han chốt 30/12/2026) */
   ATLAS.EXPERIENCE = ['none', 'some', 'solid'];
   ATLAS.EVIDENCE_KINDS = ['recall', 'explain', 'apply', 'build'];
@@ -1206,7 +1249,7 @@ var ATLAS_CONFIG = {
       profile: { name: '', minutesPerDay: 30, goal: '', priorities: [], experience: {} },
       plan: { focusAcademy: null, legacyFocus: null, outcome: '', reviewDate: '', evidence: {} },
       settings: { theme: 'auto', textSize: 'normal', reduceMotion: false, lessonLang: 'both' },
-      learning: { completions: [], reviews: [], attempts: [], entryAssessment: null, reads: {}, answers: {}, cards: [], mistakes: [], evidence: [] },
+      learning: { completions: [], reviews: [], attempts: [], entryAssessment: null, reads: {}, answers: {}, cards: [], mistakes: [], evidence: [], courseLogs: [], courseSummaries: {} },
       daily: {},
       evidence: { commitments: [] },
       projects: [],
@@ -1440,6 +1483,25 @@ var ATLAS_CONFIG = {
         academy: academyOrNull(x.academy), level: levelOrNull(x.level),
         score: Math.max(0, Math.min(1, score)), grader: pick(ATLAS.GRADERS, x.grader, 'self'), at: x.at, ref: str(x.ref)
       });
+    }
+
+    /* Chương trình 120 tín chỉ: nhật ký giờ học giáo trình mở (tự khai) và bài tổng kết mỗi môn */
+    seen = {};
+    var clogs = arr(L.courseLogs);
+    for (i = 0; i < clogs.length; i++) {
+      x = clogs[i];
+      if (!isObj(x) || !COURSE_RE.test(str(x.course)) || !validTime(x.at)) { problems.push('Bỏ một dòng nhật ký học không hợp lệ.'); continue; }
+      var clid = str(x.id) || ('log-' + i);
+      if (hasOwn.call(seen, clid)) continue;
+      seen[clid] = true;
+      out.learning.courseLogs.push({ id: clid, course: x.course, at: x.at, minutes: clampInt(num(x.minutes, 0), 1, 720), note: str(x.note).slice(0, 400) });
+    }
+    var csum = obj(L.courseSummaries);
+    ks = keys(csum);
+    for (i = 0; i < ks.length; i++) {
+      x = csum[ks[i]];
+      if (!COURSE_RE.test(ks[i]) || !isObj(x) || !validTime(x.at) || !str(x.text)) { problems.push('Bỏ một bài tổng kết môn không hợp lệ.'); continue; }
+      out.learning.courseSummaries[ks[i]] = { text: str(x.text).slice(0, 8000), at: x.at };
     }
 
     var daily = obj(src.daily);
@@ -1975,6 +2037,61 @@ var ATLAS_CONFIG = {
   };
 
   /* Tự giải thích / áp dụng: tự chấm theo tiêu chí, ghi rõ là tự chấm. Bài viết dưới 40 ký tự không tính bằng chứng. */
+  /* ---------- Chương trình 120 tín chỉ (giáo trình mở) ----------
+     Giờ học là tự khai và luôn ghi rõ như vậy. Một môn được tính tín chỉ khi:
+     đủ 80% số giờ của môn VÀ có bài tổng kết bằng lời của mình (ít nhất 300 ký tự). Bài thi do Mentor chấm sẽ bổ sung sau. */
+  A.COURSE_DONE_RATIO = 0.8;
+  A.COURSE_SUMMARY_MIN = 300;
+  function courseOf(program, id) {
+    var cs = arr(program && program.courses), i;
+    for (i = 0; i < cs.length; i++) if (cs[i].id === id) return cs[i];
+    return null;
+  }
+  function textLen(x) { return str(x).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').length; }
+  A.courseOf = courseOf;
+  A.logCourseStudy = function (state, program, courseId, minutes, note, nowMs) {
+    var m = Math.floor(Number(minutes));
+    if (!courseOf(program, courseId)) return { ok: false, error: 'Không có môn này trong chương trình.' };
+    if (!(m >= 5 && m <= 720)) return { ok: false, error: 'Mỗi lần ghi từ 5 đến 720 phút.' };
+    var at = A.vnIso(nowMs);
+    state.learning.courseLogs.push({ id: 'log-' + nowMs.toString(36) + '-' + state.learning.courseLogs.length, course: courseId, at: at, minutes: m, note: str(note).slice(0, 400) });
+    state.meta.updatedAt = at;
+    return { ok: true };
+  };
+  A.saveCourseSummary = function (state, program, courseId, text, nowMs) {
+    if (!courseOf(program, courseId)) return { ok: false, error: 'Không có môn này trong chương trình.' };
+    var clean = str(text).slice(0, 8000), at = A.vnIso(nowMs);
+    if (!textLen(clean)) return { ok: false, error: 'Hãy viết bài tổng kết trước khi lưu.' };
+    state.learning.courseSummaries[courseId] = { text: clean, at: at };
+    state.meta.updatedAt = at;
+    return { ok: true, counted: textLen(clean) >= A.COURSE_SUMMARY_MIN };
+  };
+  A.programProgress = function (state, program) {
+    var out = { courses: {}, creditsEarned: 0, minutesLogged: 0, totalCredits: 0, totalHours: 0, byAcademy: {} };
+    var cs = arr(program && program.courses), logs = arr(state.learning.courseLogs), sums = obj(state.learning.courseSummaries), i, c, p, a;
+    for (i = 0; i < cs.length; i++) {
+      c = cs[i];
+      out.courses[c.id] = { minutes: 0, hours: c.hours, ratio: 0, summary: false, done: false };
+      out.totalCredits += c.credits; out.totalHours += c.hours;
+      a = out.byAcademy[c.academy] = out.byAcademy[c.academy] || { credits: 0, earned: 0, hours: 0, minutes: 0 };
+      a.credits += c.credits; a.hours += c.hours;
+    }
+    for (i = 0; i < logs.length; i++) {
+      p = out.courses[logs[i].course];
+      if (!p) continue;
+      p.minutes += logs[i].minutes; out.minutesLogged += logs[i].minutes;
+    }
+    for (i = 0; i < cs.length; i++) {
+      c = cs[i]; p = out.courses[c.id]; a = out.byAcademy[c.academy];
+      p.ratio = Math.min(1, p.minutes / (c.hours * 60));
+      p.summary = !!(sums[c.id] && textLen(sums[c.id].text) >= A.COURSE_SUMMARY_MIN);
+      p.done = p.ratio >= A.COURSE_DONE_RATIO && p.summary;
+      a.minutes += p.minutes;
+      if (p.done) { out.creditsEarned += c.credits; a.earned += c.credits; }
+    }
+    return out;
+  };
+
   A.saveWritten = function (state, ix, lessonId, part, text, rubric, nowMs) {
     var lesson = ix.lessons[lessonId], a = answersOf(state, lessonId), checked = 0, i;
     for (i = 0; i < rubric.length; i++) if (rubric[i]) checked++;
@@ -2746,6 +2863,7 @@ var ATLAS_CONFIG = {
   UI.NAV = [
     { id: 'home', href: '#/', label: 'Tổng quan', icon: 'home' },
     { id: 'academies', href: '#/academies', label: 'Học viện', icon: 'grid' },
+    { id: 'program', href: '#/program', label: 'Chương trình đại học', short: 'Chương trình', icon: 'book' },
     { id: 'review', href: '#/review', label: 'Ôn tập & Sổ lỗi', short: 'Ôn tập', icon: 'review', badge: 'due' },
     { id: 'projects', href: '#/projects', label: 'Project Lab', icon: 'flask' },
     { id: 'vault', href: '#/vault', label: 'Knowledge Vault', icon: 'vault' },
@@ -4658,6 +4776,106 @@ var ATLAS_CONFIG = {
   }
 
   UI.route('mentor', pageMentor, { title: 'AI Mentor', nav: 'mentor', narrow: true });
+})(window);
+</script>
+<script id="atlas-ui-program">
+/* atlas-ui-program: Chương trình 120 tín chỉ dựa trên giáo trình mở (Harvard, MIT, OpenStax...). ES5.
+   Giờ học do người học tự khai và luôn ghi rõ là tự khai. Một môn qua khi đủ 80% giờ và có bài tổng kết ≥ 300 ký tự. */
+(function (root) {
+  'use strict';
+  var UI = root.UI, A = root.ATLAS, h = UI.h, doc = root.document, U = A.util, arr = U.arr;
+  var PROGRAM = null;
+  function program() {
+    if (PROGRAM) return PROGRAM;
+    try { PROGRAM = JSON.parse(doc.getElementById('atlas-program').textContent); } catch (e) { PROGRAM = { courses: [], years: [], totalCredits: 0 }; }
+    return PROGRAM;
+  }
+  UI.program = program;
+  function both(vi, en) { return UI.trText ? UI.trText(vi, en) : vi; }
+  function hoursText(min) { var hrs = min / 60; return (hrs < 10 ? Math.round(hrs * 10) / 10 : Math.round(hrs)).toLocaleString('vi-VN') + ' giờ'; }
+  function bar(ratio, label) {
+    var pct = Math.round(Math.max(0, Math.min(1, ratio)) * 100);
+    return h('div', { 'class': 'pbar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(pct), 'aria-label': label }, [h('i', { style: { width: pct + '%' } })]);
+  }
+  function extLink(c) {
+    return h('a', { 'class': 'btn btn-secondary btn-sm', href: c.url, target: '_blank', rel: 'noopener noreferrer' }, ['Mở giáo trình ↗']);
+  }
+
+  function courseRow(c, pr) {
+    var p = pr.courses[c.id];
+    return h('li', { 'class': 'card prog-course' }, [
+      h('div', { 'class': 'row', style: { justifyContent: 'space-between', alignItems: 'flex-start' } }, [
+        h('div', null, [h('a', { href: '#/course/' + c.id, 'class': 'prog-title' }, [UI.tr ? UI.tr(c.vi, c.en) : c.vi]),
+          h('p', { 'class': 'caption', text: c.provider + ' · ' + c.credits + ' tín chỉ · ' + c.hours + ' giờ' })]),
+        p.done ? UI.badge('Đã qua môn', 'ok') : (p.minutes ? UI.badge(Math.round(p.ratio * 100) + '% giờ') : null)]),
+      bar(p.ratio, 'Tiến độ giờ học môn ' + c.vi)]);
+  }
+
+  function pageProgram() {
+    var P = program(), s = UI.state, pr = A.programProgress(s, P), acs = UI.content.academies;
+    var head = UI.pageHead(both('Chương trình đại học', 'University programme'), {
+      eyebrow: P.totalCredits + ' tín chỉ · ' + pr.totalHours.toLocaleString('vi-VN') + ' giờ',
+      lead: 'Học bằng giáo trình mở, miễn phí của Harvard, MIT, OpenStax và các trường khác. ATLAS là nhà trường: lộ trình, giờ học, tổng kết, ôn tập và Mentor.' });
+    var sum = UI.card(h('div', { 'class': 'stack' }, [
+      h('div', { 'class': 'prog-stats' }, [
+        h('div', null, [h('b', { 'class': 'num', text: pr.creditsEarned + ' / ' + P.totalCredits }), h('span', { 'class': 'caption', text: 'tín chỉ đã qua' })]),
+        h('div', null, [h('b', { 'class': 'num', text: hoursText(pr.minutesLogged) }), h('span', { 'class': 'caption', text: 'đã học (tự khai) / ' + pr.totalHours.toLocaleString('vi-VN') + ' giờ' })])]),
+      bar(pr.minutesLogged / (pr.totalHours * 60), 'Tổng giờ học'),
+      UI.note('info', 'Qua một môn khi: đủ 80% số giờ của môn và có bài tổng kết bằng lời của bạn (ít nhất 300 ký tự). Giờ học là tự khai. Bài thi do AI Mentor chấm sẽ được thêm sau.')]));
+    var sections = acs.map(function (a) {
+      var cs = arr(P.courses).filter(function (c) { return c.academy === a.id; }).sort(function (x, y) { return x.year - y.year; });
+      var ba = pr.byAcademy[a.id] || { credits: 0, earned: 0 };
+      return UI.section(UI.illo.shortName(a) + ' · ' + ba.earned + '/' + ba.credits + ' tín chỉ', h('ul', { 'class': 'stack', style: { listStyle: 'none', padding: 0, margin: 0 } }, cs.map(function (c) { return courseRow(c, pr); })));
+    });
+    return h('div', null, [head, sum].concat(sections));
+  }
+
+  function pageCourse(params) {
+    var P = program(), c = A.courseOf(P, params.id);
+    if (!c) return h('div', null, [UI.pageHead('Không tìm thấy môn học'), UI.btn('Về chương trình', { href: '#/program' })]);
+    var s = UI.state, pr = A.programProgress(s, P), p = pr.courses[c.id], year = null, a = A.academy(UI.content, c.academy);
+    arr(P.years).forEach(function (y) { if (y.no === c.year) year = y; });
+    var logs = arr(s.learning.courseLogs).filter(function (x) { return x.course === c.id; }).slice().reverse();
+    var saved = s.learning.courseSummaries[c.id];
+
+    var mins = UI.field({ label: 'Số phút vừa học', type: 'number', inputmode: 'numeric', value: '45', help: 'Từ 5 đến 720 phút cho một lần ghi.' });
+    var note = UI.field({ label: 'Đã học phần nào (không bắt buộc)', maxlength: 400, placeholder: 'Ví dụ: Chương 2, mục 2.1–2.3; làm bài tập cuối chương.' });
+    var logBox = UI.card(h('div', { 'class': 'stack' }, [h('h2', { text: 'Ghi giờ học' }), mins, note,
+      UI.btn('Ghi lại', { icon: 'clock', onClick: function () {
+        var res;
+        UI.mutate(function (st) { res = A.logCourseStudy(st, P, c.id, mins.control.value, note.control.value, Date.now()); }, { refresh: true });
+        UI.toast(res.ok ? 'Đã ghi ' + mins.control.value + ' phút.' : res.error);
+      } })]));
+
+    var fld = UI.field({ label: 'Bài tổng kết môn, bằng lời của bạn', multiline: true, rows: 8, maxlength: 8000, value: saved ? saved.text : '',
+      help: 'Ít nhất 300 ký tự: những ý chính, điều bạn áp dụng được, điều còn chưa chắc.' });
+    var sumBox = UI.card(h('div', { 'class': 'stack' }, [h('h2', { text: 'Bài tổng kết' }), fld,
+      UI.btn('Lưu bài tổng kết', { icon: 'check', onClick: function () {
+        var res;
+        UI.mutate(function (st) { res = A.saveCourseSummary(st, P, c.id, fld.control.value, Date.now()); }, { refresh: true });
+        UI.toast(!res.ok ? res.error : (res.counted ? 'Đã lưu bài tổng kết.' : 'Đã lưu, nhưng cần ít nhất 300 ký tự mới được tính.'), { ms: 5000 });
+      } }),
+      saved ? h('p', { 'class': 'caption', text: 'Lưu lần cuối lúc ' + A.vnLabel(saved.at) + '.' }) : null]));
+
+    var history = logs.length ? UI.card(h('ul', { 'class': 'bullets' }, logs.slice(0, 30).map(function (x) {
+      return h('li', { text: A.vnLabel(x.at) + ' · ' + x.minutes + ' phút' + (x.note ? ' · ' + x.note : '') });
+    }))) : UI.empty('Chưa ghi buổi học nào cho môn này.');
+
+    return h('div', null, [
+      UI.crumbs([{ label: 'Chương trình', href: '#/program' }, { label: c.vi }]),
+      UI.pageHead(both(c.vi, c.en), { eyebrow: (a ? UI.illo.shortName(a) + ' · ' : '') + (year ? both(year.vi, year.en) + ' · ' : '') + c.credits + ' tín chỉ · ' + c.hours + ' giờ', lead: both(c.aboutVi, c.aboutEn) }),
+      UI.card(h('div', { 'class': 'stack' }, [
+        h('p', null, ['Giáo trình: ', h('b', { text: c.provider }), '. Miễn phí; điều kiện sử dụng xem ở trang nguồn. Nội dung gốc bằng tiếng Anh.']),
+        h('div', { 'class': 'row' }, [extLink(c), UI.btn('Hỏi AI Mentor', { kind: 'secondary', icon: 'mentor', href: '#/mentor' })]),
+        c.linkChecked ? h('p', { 'class': 'caption', text: 'Liên kết đã kiểm tra ngày ' + c.linkChecked + '.' }) : h('p', { 'class': 'caption', text: 'Liên kết đang chờ kiểm tra tự động.' }),
+        h('div', null, [h('p', { 'class': 'caption', text: 'Đã học ' + hoursText(p.minutes) + ' / ' + c.hours + ' giờ (tự khai) · ' + (p.summary ? 'đã có bài tổng kết' : 'chưa có bài tổng kết') + (p.done ? ' · ĐÃ QUA MÔN' : '') }), bar(p.ratio, 'Tiến độ giờ học')])]), { cls: 'section' }),
+      h('div', { 'class': 'section' }, [logBox]),
+      h('div', { 'class': 'section' }, [sumBox]),
+      UI.section('Nhật ký học', history)]);
+  }
+
+  UI.route('program', pageProgram, { title: 'Chương trình đại học', nav: 'program' });
+  UI.route('course/:id', pageCourse, { title: function (p) { var c = A.courseOf(program(), p.id); return c ? c.vi : 'Môn học'; }, nav: 'program' });
 })(window);
 </script>
 <script id="atlas-ui-settings">

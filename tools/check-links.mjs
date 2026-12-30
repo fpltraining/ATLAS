@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Kiểm tra mọi liên kết nguồn trong content/lessons/*.json: còn sống không, tiêu đề trang là gì.
+/* Kiểm tra mọi liên kết nguồn trong content/lessons/*.json và content/program.json: còn sống không, tiêu đề trang là gì.
    Chạy trong GitHub Actions (máy soát có mạng đầy đủ). Không chặn việc đẩy code: mặc định luôn thoát 0.
    Dùng: node tools/check-links.mjs [--out link-report.json] [--strict] */
 import fs from 'node:fs';
@@ -18,6 +18,8 @@ for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.json') && x !== '
   const text = fs.readFileSync(path.join(DIR, f), 'utf8');
   for (const m of text.matchAll(/"(https:\/\/[^"\s]+)"/g)) urls.add(m[1]);
 }
+/* giáo trình mở của chương trình 120 tín chỉ */
+for (const m of fs.readFileSync(path.join(ROOT, 'content/program.json'), 'utf8').matchAll(/"url": "(https:\/\/[^"\s]+)"/g)) urls.add(m[1]);
 
 /* Định danh rõ (Wikimedia yêu cầu); một số trang chỉ trả lời trình duyệt nên thử lại kiểu trình duyệt khi bị 403 */
 const UA_BOT = 'ATLAS-link-check/1.0 (+https://github.com/fpltraining/atlas)';
