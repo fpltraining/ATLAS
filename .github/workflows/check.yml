@@ -20,5 +20,7 @@ jobs:
         run: node tools/build-lessons.mjs --check
       - name: Chương trình 120 tín chỉ khớp nguồn
         run: node tools/build-program.mjs --check
+      - name: Mục lục giáo trình đọc trong app khớp nguồn
+        run: node tools/build-books.mjs --check
       - name: Kiểm thử (nội dung 7 học viện, chuyển dữ liệu, giờ VN, chỉ đọc, SQL Supabase)
         run: node --test tools/test/*.test.mjs

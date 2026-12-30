@@ -414,6 +414,33 @@ details.qa{border-top:1px solid var(--border);padding:10px 0} details.qa summary
 .mentor-msg.user{align-self:flex-end;max-width:88%;background:var(--sunk)}
 .mentor-msg .who{font-size:.8rem;font-weight:600;color:var(--text-2);margin-bottom:4px}
 .mentor-msg .txt{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* giáo trình đọc trong app */
+.bk-body { display: flex; flex-direction: column; gap: 14px; max-width: 72ch; }
+.bk-body .vi-line { display: block; }
+.bk-body .en-line { display: block; margin-top: 4px; color: var(--text-2); font-size: .94em; }
+.bk-h { margin: 18px 0 0; }
+.bk-h .en-line { font-weight: 500; }
+.bk-p { margin: 0; line-height: 1.65; }
+.bk-list { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 8px; }
+.bk-fig { margin: 4px 0; }
+.bk-fig img { max-width: 100%; height: auto; border-radius: 8px; background: #fff; }
+.bk-inline { max-height: 1.6em; vertical-align: middle; }
+.bk-cap { margin: -6px 0 0; }
+.bk-math { overflow-x: auto; padding: 6px 0; text-align: center; }
+.bk-box { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.bk-goals { background: var(--sunk); }
+.bk-box-t { font-weight: 600; }
+.bk-def { border-left: 3px solid var(--line); padding-left: 10px; }
+.bk-table-wrap { overflow-x: auto; }
+.bk-table { border-collapse: collapse; font-size: .92em; }
+.bk-table td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; }
+.bk-pending { color: var(--text-2); font-style: italic; }
+.bk-fn { cursor: help; }
+.bk-nav { flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.bk-ch summary { cursor: pointer; font-weight: 600; }
+.bk-ch .en-line { display: block; font-weight: 400; font-size: .9em; }
+.bk-attr { margin-top: 18px; }
 </style>
 </head>
 <body>
@@ -873,6 +900,7 @@ var ATLAS_CONFIG = {
     {"id": "daily-mission", "name": "Daily Mission", "status": "live", "phase": 3},
     {"id": "listen-en", "name": "Loa đọc dòng song ngữ của bài bằng giọng Kokoro (thường và chậm), dự phòng giọng trong máy", "status": "live", "phase": 3},
     {"id": "course-bridges", "name": "Bài cầu nối cho 32 môn đại học", "status": "live", "phase": 3},
+    {"id": "book-reader", "name": "Đọc giáo trình mở trong app, song ngữ, bản Việt dịch bằng máy (21 môn OpenStax)", "status": "live", "phase": 3},
     {"id": "cloud-sync", "name": "Đăng nhập và đồng bộ dữ liệu học lên Cloudflare D1", "status": "live", "phase": 3},
     {"id": "assessment", "name": "Đánh giá đầu vào", "status": "live", "phase": 4},
     {"id": "quiz", "name": "Quiz và bài tập", "status": "live", "phase": 4},
@@ -955,35 +983,35 @@ var ATLAS_CONFIG = {
 "courses":[
 {"id":"cs50x","academy":"ai-engineering","year":1,"credits":6,"provider":"Harvard University","url":"https://cs50.harvard.edu/x/","vi":"CS50: Nhập môn khoa học máy tính","en":"CS50: Introduction to Computer Science","aboutVi":"Khoá nhập môn lập trình nổi tiếng của Harvard: tư duy thuật toán, C, Python, SQL, web.","aboutEn":"Harvard's well-known introduction to programming: algorithmic thinking, C, Python, SQL and the web.","bridges":["aie-f1-01","aie-f1-02"],"hours":270,"linkChecked":"2026-12-30"},
 {"id":"mit-6-0001","academy":"ai-engineering","year":1,"credits":4,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/","vi":"MIT 6.0001: Khoa học máy tính và lập trình Python","en":"MIT 6.0001: Introduction to Computer Science and Programming in Python","aboutVi":"Lập trình Python để giải bài toán: hàm, vòng lặp, đệ quy, đối tượng, độ phức tạp.","aboutEn":"Python programming for problem solving: functions, loops, recursion, objects and complexity.","bridges":["aie-f1-02","thinking-2"],"hours":180,"linkChecked":"2026-12-30"},
-{"id":"calculus-1","academy":"ai-engineering","year":1,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/calculus-volume-1","vi":"Giải tích 1","en":"Calculus Volume 1","aboutVi":"Giới hạn, đạo hàm và tích phân: nền toán cho học máy và khoa học.","aboutEn":"Limits, derivatives and integrals: the maths foundation for machine learning and science.","bridges":["sci-f1-01","sci-f1-02"],"hours":135,"linkChecked":"2026-12-30"},
+{"id":"calculus-1","academy":"ai-engineering","year":1,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/calculus-volume-1","vi":"Giải tích 1","en":"Calculus Volume 1","aboutVi":"Giới hạn, đạo hàm và tích phân: nền toán cho học máy và khoa học.","aboutEn":"Limits, derivatives and integrals: the maths foundation for machine learning and science.","bridges":["sci-f1-01","sci-f1-02"],"book":{"repo":"openstax/osbooks-calculus-bundle","sha":"a1d4e43b56e53f7022f9eb04f727ee3b7d2c3ea3","collection":"calculus-volume-1"},"hours":135,"linkChecked":"2026-12-30"},
 {"id":"mit-18-06","academy":"ai-engineering","year":2,"credits":3,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/","vi":"MIT 18.06: Đại số tuyến tính","en":"MIT 18.06: Linear Algebra","aboutVi":"Ma trận, không gian vectơ, trị riêng: ngôn ngữ toán của AI.","aboutEn":"Matrices, vector spaces and eigenvalues: the mathematical language of AI.","bridges":["sci-f1-01","aie-f1-02"],"hours":135,"linkChecked":"2026-12-30"},
 {"id":"cs50-ai","academy":"ai-engineering","year":2,"credits":4,"provider":"Harvard University","url":"https://cs50.harvard.edu/ai/","vi":"CS50 AI: Trí tuệ nhân tạo với Python","en":"CS50's Introduction to Artificial Intelligence with Python","aboutVi":"Tìm kiếm, suy luận, xác suất, học máy, mạng nơ-ron và xử lý ngôn ngữ, có dự án lập trình.","aboutEn":"Search, reasoning, probability, machine learning, neural networks and language, with programming projects.","bridges":["aie-f2-01","technology-2","aie-b1-01"],"hours":180,"linkChecked":"2026-12-30"},
-{"id":"intro-business","academy":"business","year":1,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introduction-business","vi":"Nhập môn kinh doanh","en":"Introduction to Business","aboutVi":"Toàn cảnh doanh nghiệp: kinh tế, đạo đức, khởi nghiệp, quản trị, marketing, tài chính.","aboutEn":"A broad survey of business: economics, ethics, entrepreneurship, management, marketing and finance.","bridges":["money-1","money-2","business-1"],"hours":135,"linkChecked":"2026-12-30"},
-{"id":"marketing","academy":"business","year":2,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-marketing","vi":"Nguyên lý marketing","en":"Principles of Marketing","aboutVi":"Hiểu khách hàng, định vị, sản phẩm, giá, kênh phân phối và truyền thông.","aboutEn":"Understanding customers, positioning, product, pricing, distribution and promotion.","bridges":["business-1","business-2","world-3"],"hours":135,"linkChecked":"2026-12-30"},
-{"id":"entrepreneurship","academy":"business","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/entrepreneurship","vi":"Khởi nghiệp","en":"Entrepreneurship","aboutVi":"Từ ý tưởng tới mô hình kinh doanh: cơ hội, kiểm chứng, kế hoạch, gọi vốn.","aboutEn":"From idea to business model: opportunity, validation, planning and funding.","bridges":["business-2","business-3","case-amazon"],"hours":180,"linkChecked":"2026-12-29"},
-{"id":"business-ethics","academy":"business","year":2,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/business-ethics","vi":"Đạo đức kinh doanh","en":"Business Ethics","aboutVi":"Ra quyết định đúng đắn với khách hàng, nhân viên, xã hội và môi trường.","aboutEn":"Making sound decisions towards customers, employees, society and the environment.","bridges":["leadership-3","ct-f2-01"],"hours":135,"linkChecked":"2026-12-29"},
-{"id":"business-law","academy":"business","year":3,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/business-law-i-essentials","vi":"Luật kinh doanh căn bản","en":"Business Law I Essentials","aboutVi":"Hợp đồng, trách nhiệm, sở hữu trí tuệ, loại hình doanh nghiệp (theo luật Mỹ, dùng để hiểu khái niệm).","aboutEn":"Contracts, liability, intellectual property and business entities (US law, used for the concepts).","bridges":["life-3","ct-f2-01"],"hours":135,"linkChecked":"2026-12-30"},
-{"id":"economics","academy":"finance","year":1,"credits":6,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-economics-3e","vi":"Nguyên lý kinh tế học (vi mô và vĩ mô)","en":"Principles of Economics (micro and macro)","aboutVi":"Cung cầu, thị trường, lạm phát, thất nghiệp, tiền tệ và chính sách.","aboutEn":"Supply and demand, markets, inflation, unemployment, money and policy.","bridges":["world-1","world-2","decisions-1"],"hours":270,"linkChecked":"2026-12-29"},
-{"id":"accounting","academy":"finance","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-financial-accounting","vi":"Kế toán tài chính","en":"Principles of Accounting, Volume 1: Financial Accounting","aboutVi":"Đọc và lập báo cáo tài chính: bảng cân đối, kết quả kinh doanh, dòng tiền.","aboutEn":"Reading and preparing financial statements: balance sheet, income statement and cash flow.","bridges":["money-2","money-3"],"hours":180,"linkChecked":"2026-12-30"},
-{"id":"finance-principles","academy":"finance","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-finance","vi":"Nguyên lý tài chính","en":"Principles of Finance","aboutVi":"Giá trị thời gian của tiền, rủi ro và lợi nhuận, định giá, tài chính cá nhân và doanh nghiệp.","aboutEn":"Time value of money, risk and return, valuation, personal and corporate finance.","bridges":["fin-f1-01","fin-f1-02","money-3"],"hours":180,"linkChecked":"2026-12-29"},
+{"id":"intro-business","academy":"business","year":1,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introduction-business","vi":"Nhập môn kinh doanh","en":"Introduction to Business","aboutVi":"Toàn cảnh doanh nghiệp: kinh tế, đạo đức, khởi nghiệp, quản trị, marketing, tài chính.","aboutEn":"A broad survey of business: economics, ethics, entrepreneurship, management, marketing and finance.","bridges":["money-1","money-2","business-1"],"book":{"repo":"openstax/osbooks-introduction-business","sha":"2a839877ab89a207c9b9e501df438173013fa45c","collection":"introduction-business-2e"},"hours":135,"linkChecked":"2026-12-30"},
+{"id":"marketing","academy":"business","year":2,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-marketing","vi":"Nguyên lý marketing","en":"Principles of Marketing","aboutVi":"Hiểu khách hàng, định vị, sản phẩm, giá, kênh phân phối và truyền thông.","aboutEn":"Understanding customers, positioning, product, pricing, distribution and promotion.","bridges":["business-1","business-2","world-3"],"book":{"repo":"openstax/osbooks-principles-marketing","sha":"d1a10f7b8fbadf4c91de66ed48c93c36210dffe0","collection":"principles-marketing"},"hours":135,"linkChecked":"2026-12-30"},
+{"id":"entrepreneurship","academy":"business","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/entrepreneurship","vi":"Khởi nghiệp","en":"Entrepreneurship","aboutVi":"Từ ý tưởng tới mô hình kinh doanh: cơ hội, kiểm chứng, kế hoạch, gọi vốn.","aboutEn":"From idea to business model: opportunity, validation, planning and funding.","bridges":["business-2","business-3","case-amazon"],"book":{"repo":"openstax/osbooks-entrepreneurship","sha":"2ac8635c0711ea3754336ce8a4042bbe8a009801","collection":"entrepreneurship"},"hours":180,"linkChecked":"2026-12-29"},
+{"id":"business-ethics","academy":"business","year":2,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/business-ethics","vi":"Đạo đức kinh doanh","en":"Business Ethics","aboutVi":"Ra quyết định đúng đắn với khách hàng, nhân viên, xã hội và môi trường.","aboutEn":"Making sound decisions towards customers, employees, society and the environment.","bridges":["leadership-3","ct-f2-01"],"book":{"repo":"openstax/osbooks-business-ethics","sha":"37c6dbe07bd93b5ead10942092a348d60d5dfd30","collection":"business-ethics"},"hours":135,"linkChecked":"2026-12-29"},
+{"id":"business-law","academy":"business","year":3,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/business-law-i-essentials","vi":"Luật kinh doanh căn bản","en":"Business Law I Essentials","aboutVi":"Hợp đồng, trách nhiệm, sở hữu trí tuệ, loại hình doanh nghiệp (theo luật Mỹ, dùng để hiểu khái niệm).","aboutEn":"Contracts, liability, intellectual property and business entities (US law, used for the concepts).","bridges":["life-3","ct-f2-01"],"book":{"repo":"openstax/osbooks-business-law","sha":"0502c9f293fdb7745b76c4d7855d49acdaf8098b","collection":"business-law-i-essentials-2e"},"hours":135,"linkChecked":"2026-12-30"},
+{"id":"economics","academy":"finance","year":1,"credits":6,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-economics-3e","vi":"Nguyên lý kinh tế học (vi mô và vĩ mô)","en":"Principles of Economics (micro and macro)","aboutVi":"Cung cầu, thị trường, lạm phát, thất nghiệp, tiền tệ và chính sách.","aboutEn":"Supply and demand, markets, inflation, unemployment, money and policy.","bridges":["world-1","world-2","decisions-1"],"book":{"repo":"openstax/osbooks-principles-economics-bundle","sha":"3a278d79f1e64a6b61e064a6902870bd6136b97e","collection":"principles-economics-3e"},"hours":270,"linkChecked":"2026-12-29"},
+{"id":"accounting","academy":"finance","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-financial-accounting","vi":"Kế toán tài chính","en":"Principles of Accounting, Volume 1: Financial Accounting","aboutVi":"Đọc và lập báo cáo tài chính: bảng cân đối, kết quả kinh doanh, dòng tiền.","aboutEn":"Reading and preparing financial statements: balance sheet, income statement and cash flow.","bridges":["money-2","money-3"],"book":{"repo":"openstax/osbooks-principles-accounting-bundle","sha":"2165bf6454c0279c1284e19ac7febc101f7956ad","collection":"principles-financial-accounting"},"hours":180,"linkChecked":"2026-12-30"},
+{"id":"finance-principles","academy":"finance","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-finance","vi":"Nguyên lý tài chính","en":"Principles of Finance","aboutVi":"Giá trị thời gian của tiền, rủi ro và lợi nhuận, định giá, tài chính cá nhân và doanh nghiệp.","aboutEn":"Time value of money, risk and return, valuation, personal and corporate finance.","bridges":["fin-f1-01","fin-f1-02","money-3"],"book":{"repo":"openstax/osbooks-principles-finance","sha":"e3e5135ae36e21282d7afb4cccd5ce09f421d830","collection":"principles-finance-2e"},"hours":180,"linkChecked":"2026-12-29"},
 {"id":"mit-15-401","academy":"finance","year":3,"credits":4,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/","vi":"MIT 15.401: Lý thuyết tài chính","en":"MIT 15.401: Finance Theory I","aboutVi":"Định giá tài sản, danh mục đầu tư, rủi ro, quyền chọn ở mức nhập môn cao học.","aboutEn":"Asset valuation, portfolios, risk and options at an introductory graduate level.","bridges":["fin-f1-02","case-berkshire","decisions-2"],"hours":180,"linkChecked":"2026-12-30"},
-{"id":"statistics","academy":"science","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introductory-statistics-2e","vi":"Thống kê nhập môn","en":"Introductory Statistics","aboutVi":"Dữ liệu, xác suất, phân phối, ước lượng, kiểm định giả thuyết, hồi quy.","aboutEn":"Data, probability, distributions, estimation, hypothesis testing and regression.","bridges":["sci-f1-01","sci-f1-02","sci-b1-01"],"hours":180,"linkChecked":"2026-12-29"},
-{"id":"biology","academy":"science","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/biology-2e","vi":"Sinh học","en":"Biology","aboutVi":"Tế bào, di truyền, tiến hoá, cơ thể người và hệ sinh thái.","aboutEn":"Cells, genetics, evolution, the human body and ecosystems.","bridges":["technology-3","thinking-3"],"hours":180,"linkChecked":"2026-12-30"},
-{"id":"physics","academy":"science","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/college-physics-2e","vi":"Vật lý đại cương","en":"College Physics","aboutVi":"Chuyển động, năng lượng, nhiệt, điện từ, ánh sáng.","aboutEn":"Motion, energy, heat, electromagnetism and light.","bridges":["sci-f1-01","ft-f1-02"],"hours":180,"linkChecked":"2026-12-30"},
-{"id":"chemistry","academy":"science","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/chemistry-2e","vi":"Hoá học đại cương","en":"Chemistry","aboutVi":"Nguyên tử, liên kết, phản ứng, năng lượng hoá học.","aboutEn":"Atoms, bonding, reactions and chemical energy.","bridges":["sci-f1-01","technology-3"],"hours":180,"linkChecked":"2026-12-30"},
-{"id":"psychology","academy":"science","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/psychology-2e","vi":"Tâm lý học","en":"Psychology","aboutVi":"Trí nhớ, học tập, động lực, cảm xúc, tính cách, hành vi xã hội.","aboutEn":"Memory, learning, motivation, emotion, personality and social behaviour.","bridges":["sci-b1-01","thinking-1"],"hours":180,"linkChecked":"2026-12-29"},
-{"id":"astronomy","academy":"science","year":3,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/astronomy-2e","vi":"Thiên văn học","en":"Astronomy","aboutVi":"Hệ Mặt Trời, sao, thiên hà, vũ trụ học và cách khoa học đo những thứ rất xa.","aboutEn":"The solar system, stars, galaxies, cosmology and how science measures distant things.","bridges":["sci-f1-01","technology-3"],"hours":180,"linkChecked":"2026-12-30"},
+{"id":"statistics","academy":"science","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introductory-statistics-2e","vi":"Thống kê nhập môn","en":"Introductory Statistics","aboutVi":"Dữ liệu, xác suất, phân phối, ước lượng, kiểm định giả thuyết, hồi quy.","aboutEn":"Data, probability, distributions, estimation, hypothesis testing and regression.","bridges":["sci-f1-01","sci-f1-02","sci-b1-01"],"book":{"repo":"openstax/osbooks-introductory-statistics-bundle","sha":"24e9884724b13baba2b8879d03103cccafc7e25d","collection":"introductory-statistics-2e"},"hours":180,"linkChecked":"2026-12-29"},
+{"id":"biology","academy":"science","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/biology-2e","vi":"Sinh học","en":"Biology","aboutVi":"Tế bào, di truyền, tiến hoá, cơ thể người và hệ sinh thái.","aboutEn":"Cells, genetics, evolution, the human body and ecosystems.","bridges":["technology-3","thinking-3"],"book":{"repo":"openstax/osbooks-biology-bundle","sha":"b015417337900ae8d3a6cce8df5cfedec673ed4d","collection":"biology-2e"},"hours":180,"linkChecked":"2026-12-30"},
+{"id":"physics","academy":"science","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/college-physics-2e","vi":"Vật lý đại cương","en":"College Physics","aboutVi":"Chuyển động, năng lượng, nhiệt, điện từ, ánh sáng.","aboutEn":"Motion, energy, heat, electromagnetism and light.","bridges":["sci-f1-01","ft-f1-02"],"book":{"repo":"openstax/osbooks-college-physics-bundle","sha":"66fcef29596e3a32818162b837dd0c85b754cbad","collection":"college-physics-2e"},"hours":180,"linkChecked":"2026-12-30"},
+{"id":"chemistry","academy":"science","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/chemistry-2e","vi":"Hoá học đại cương","en":"Chemistry","aboutVi":"Nguyên tử, liên kết, phản ứng, năng lượng hoá học.","aboutEn":"Atoms, bonding, reactions and chemical energy.","bridges":["sci-f1-01","technology-3"],"book":{"repo":"openstax/osbooks-chemistry-bundle","sha":"78b742a7fed1379705c5d882cee1ebfab7f58dc9","collection":"chemistry-2e"},"hours":180,"linkChecked":"2026-12-30"},
+{"id":"psychology","academy":"science","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/psychology-2e","vi":"Tâm lý học","en":"Psychology","aboutVi":"Trí nhớ, học tập, động lực, cảm xúc, tính cách, hành vi xã hội.","aboutEn":"Memory, learning, motivation, emotion, personality and social behaviour.","bridges":["sci-b1-01","thinking-1"],"book":{"repo":"openstax/osbooks-psychology","sha":"b4d9073301bf932b9f834a15ed0efbb41451f304","collection":"psychology-2e"},"hours":180,"linkChecked":"2026-12-29"},
+{"id":"astronomy","academy":"science","year":3,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/astronomy-2e","vi":"Thiên văn học","en":"Astronomy","aboutVi":"Hệ Mặt Trời, sao, thiên hà, vũ trụ học và cách khoa học đo những thứ rất xa.","aboutEn":"The solar system, stars, galaxies, cosmology and how science measures distant things.","bridges":["sci-f1-01","technology-3"],"book":{"repo":"openstax/osbooks-astronomy","sha":"dff6acf8df597ceda73985308f838ed38417a606","collection":"astronomy-2e"},"hours":180,"linkChecked":"2026-12-30"},
 {"id":"elements-ai","academy":"future-tech","year":1,"credits":2,"provider":"University of Helsinki & MinnaLearn","url":"https://www.elementsofai.com/","vi":"Elements of AI: AI là gì","en":"Elements of AI","aboutVi":"AI làm được gì, không làm được gì và tác động tới xã hội, không cần lập trình.","aboutEn":"What AI can and cannot do and its impact on society, no programming required.","bridges":["aie-f2-01","technology-2"],"hours":90,"linkChecked":"2026-12-30"},
 {"id":"intro-cs-openstax","academy":"future-tech","year":1,"credits":2,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introduction-computer-science","vi":"Nhập môn khoa học máy tính (OpenStax)","en":"Introduction to Computer Science (OpenStax)","aboutVi":"Phần cứng, phần mềm, mạng, dữ liệu, bảo mật: toàn cảnh công nghệ số.","aboutEn":"Hardware, software, networks, data and security: an overview of digital technology.","bridges":["aie-f1-01","aie-f1-02"],"hours":90,"linkChecked":"2026-12-30"},
 {"id":"cs50-cyber","academy":"future-tech","year":2,"credits":2,"provider":"Harvard University","url":"https://cs50.harvard.edu/cybersecurity/","vi":"CS50 An ninh mạng","en":"CS50's Introduction to Cybersecurity","aboutVi":"Bảo vệ tài khoản, dữ liệu, hệ thống và quyền riêng tư.","aboutEn":"Securing accounts, data, systems and privacy.","bridges":["aie-f1-01","ct-f2-02"],"hours":90,"linkChecked":"2026-12-30"},
 {"id":"mit-22-081","academy":"future-tech","year":2,"credits":4,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/22-081j-introduction-to-sustainable-energy-fall-2010/","vi":"MIT 22.081J: Năng lượng bền vững","en":"MIT 22.081J: Introduction to Sustainable Energy","aboutVi":"Các nguồn năng lượng, hiệu suất, chi phí và tác động môi trường.","aboutEn":"Energy sources, efficiency, costs and environmental impact.","bridges":["technology-1","ft-f1-02"],"hours":180,"linkChecked":"2026-12-30"},
 {"id":"mit-2-12","academy":"future-tech","year":3,"credits":4,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/","vi":"MIT 2.12: Nhập môn robot","en":"MIT 2.12: Introduction to Robotics","aboutVi":"Động học, điều khiển, cảm biến và lập kế hoạch chuyển động của robot.","aboutEn":"Robot kinematics, control, sensing and motion planning.","bridges":["ft-f1-01","aie-f1-02"],"hours":180,"linkChecked":"2026-12-30"},
-{"id":"org-behavior","academy":"leadership","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/organizational-behavior","vi":"Hành vi tổ chức","en":"Organizational Behavior","aboutVi":"Động lực, nhóm, giao tiếp, xung đột, lãnh đạo và văn hoá tổ chức.","aboutEn":"Motivation, teams, communication, conflict, leadership and organizational culture.","bridges":["leadership-1","leadership-3"],"hours":180,"linkChecked":"2026-12-29"},
-{"id":"management","academy":"leadership","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-management","vi":"Nguyên lý quản trị","en":"Principles of Management","aboutVi":"Lập kế hoạch, tổ chức, lãnh đạo, kiểm soát; ra quyết định và chiến lược.","aboutEn":"Planning, organizing, leading and controlling; decision-making and strategy.","bridges":["lead-f1-01","leadership-2","decisions-3"],"hours":180,"linkChecked":"2026-12-29"},
-{"id":"writing","academy":"leadership","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/writing-guide","vi":"Viết và lập luận","en":"Writing Guide with Handbook","aboutVi":"Viết rõ ràng, có lập luận, có dẫn chứng: kỹ năng giao tiếp của người dẫn dắt.","aboutEn":"Clear, well-argued, evidence-based writing: a core communication skill for leaders.","bridges":["thinking-2","ct-f2-01"],"hours":180,"linkChecked":"2026-12-30"},
-{"id":"sociology","academy":"leadership","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introduction-sociology-3e","vi":"Xã hội học","en":"Introduction to Sociology","aboutVi":"Nhóm, vai trò, văn hoá, bất bình đẳng: hiểu con người trong tập thể.","aboutEn":"Groups, roles, culture and inequality: understanding people in society.","bridges":["leadership-3","sci-b1-01"],"hours":180,"linkChecked":"2026-12-30"},
-{"id":"philosophy","academy":"critical-thinking","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introduction-philosophy","vi":"Nhập môn triết học","en":"Introduction to Philosophy","aboutVi":"Lập luận, tri thức, đạo đức, tâm trí: cách đặt câu hỏi đúng.","aboutEn":"Argument, knowledge, ethics and mind: how to ask the right questions.","bridges":["ct-f2-01","ct-f2-02"],"hours":180,"linkChecked":"2026-12-29"},
-{"id":"contemporary-math","academy":"critical-thinking","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/contemporary-mathematics","vi":"Toán học ứng dụng đời sống","en":"Contemporary Mathematics","aboutVi":"Logic, tập hợp, xác suất, tài chính cá nhân, bầu cử: toán để suy nghĩ chặt chẽ.","aboutEn":"Logic, sets, probability, personal finance and voting: maths for rigorous thinking.","bridges":["sci-f1-01","decisions-1"],"hours":180,"linkChecked":"2026-12-30"},
+{"id":"org-behavior","academy":"leadership","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/organizational-behavior","vi":"Hành vi tổ chức","en":"Organizational Behavior","aboutVi":"Động lực, nhóm, giao tiếp, xung đột, lãnh đạo và văn hoá tổ chức.","aboutEn":"Motivation, teams, communication, conflict, leadership and organizational culture.","bridges":["leadership-1","leadership-3"],"book":{"repo":"openstax/osbooks-principles-of-management-bundle","sha":"f2b749648a176dbe114dbc4e35ec20c030be4713","collection":"organizational-behavior"},"hours":180,"linkChecked":"2026-12-29"},
+{"id":"management","academy":"leadership","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-management","vi":"Nguyên lý quản trị","en":"Principles of Management","aboutVi":"Lập kế hoạch, tổ chức, lãnh đạo, kiểm soát; ra quyết định và chiến lược.","aboutEn":"Planning, organizing, leading and controlling; decision-making and strategy.","bridges":["lead-f1-01","leadership-2","decisions-3"],"book":{"repo":"openstax/osbooks-principles-of-management-bundle","sha":"f2b749648a176dbe114dbc4e35ec20c030be4713","collection":"principles-management"},"hours":180,"linkChecked":"2026-12-29"},
+{"id":"writing","academy":"leadership","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/writing-guide","vi":"Viết và lập luận","en":"Writing Guide with Handbook","aboutVi":"Viết rõ ràng, có lập luận, có dẫn chứng: kỹ năng giao tiếp của người dẫn dắt.","aboutEn":"Clear, well-argued, evidence-based writing: a core communication skill for leaders.","bridges":["thinking-2","ct-f2-01"],"book":{"repo":"openstax/osbooks-writing-guide","sha":"7312ec11c4d7f95f2dc0565f9c52393903a4f677","collection":"writing-guide"},"hours":180,"linkChecked":"2026-12-30"},
+{"id":"sociology","academy":"leadership","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introduction-sociology-3e","vi":"Xã hội học","en":"Introduction to Sociology","aboutVi":"Nhóm, vai trò, văn hoá, bất bình đẳng: hiểu con người trong tập thể.","aboutEn":"Groups, roles, culture and inequality: understanding people in society.","bridges":["leadership-3","sci-b1-01"],"book":{"repo":"openstax/osbooks-introduction-sociology","sha":"1fb76e647756ae883bb4f3867b1c0b61a78461bd","collection":"introduction-sociology-3e"},"hours":180,"linkChecked":"2026-12-30"},
+{"id":"philosophy","academy":"critical-thinking","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introduction-philosophy","vi":"Nhập môn triết học","en":"Introduction to Philosophy","aboutVi":"Lập luận, tri thức, đạo đức, tâm trí: cách đặt câu hỏi đúng.","aboutEn":"Argument, knowledge, ethics and mind: how to ask the right questions.","bridges":["ct-f2-01","ct-f2-02"],"book":{"repo":"openstax/osbooks-introduction-philosophy","sha":"a0dbb585086d0302a9e509c0aa50f2ef436c3613","collection":"introduction-philosophy-2e"},"hours":180,"linkChecked":"2026-12-29"},
+{"id":"contemporary-math","academy":"critical-thinking","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/contemporary-mathematics","vi":"Toán học ứng dụng đời sống","en":"Contemporary Mathematics","aboutVi":"Logic, tập hợp, xác suất, tài chính cá nhân, bầu cử: toán để suy nghĩ chặt chẽ.","aboutEn":"Logic, sets, probability, personal finance and voting: maths for rigorous thinking.","bridges":["sci-f1-01","decisions-1"],"book":{"repo":"openstax/osbooks-contemporary-mathematics","sha":"2319ce22654c12c946a7faed3b135f4a2c6f613e","collection":"contemporary-mathematics"},"hours":180,"linkChecked":"2026-12-30"},
 {"id":"mit-24-241","academy":"critical-thinking","year":2,"credits":4,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/24-241-logic-i-fall-2009/","vi":"MIT 24.241: Logic I","en":"MIT 24.241: Logic I","aboutVi":"Logic hình thức: mệnh đề, vị từ, chứng minh. Nền của lập luận chặt chẽ.","aboutEn":"Formal logic: propositions, predicates and proofs. The basis of rigorous reasoning.","bridges":["ct-f2-01","ct-f2-02"],"hours":180,"linkChecked":"2026-12-30"}
 ]}
 </script>
@@ -1260,6 +1288,7 @@ var ATLAS_CONFIG = {
   /* ---------- dữ liệu ATLAS mới (atlas-academy-state v1) ---------- */
   ATLAS.THEMES = ['auto', 'light', 'dark'];
   var COURSE_RE = /^[a-z0-9][a-z0-9-]{1,40}$/;
+  var BOOKREAD_RE = /^[a-z0-9][a-z0-9-]{1,40}\/m\d{4,7}$/;
   ATLAS.VOICES = ['af_heart', 'af_bella', 'am_michael', 'bf_emma', 'system']; /* giọng đọc: Kokoro (4 giọng) hoặc giọng trong máy (anh Han chốt 30/12/2026) */
   ATLAS.LESSON_LANGS = ['vi', 'en', 'both']; /* bài học: chỉ tiếng Việt, chỉ tiếng Anh, song ngữ (anh Han chốt 30/12/2026) */
   ATLAS.EXPERIENCE = ['none', 'some', 'solid'];
@@ -1281,7 +1310,7 @@ var ATLAS_CONFIG = {
       profile: { name: '', minutesPerDay: 30, goal: '', priorities: [], experience: {} },
       plan: { focusAcademy: null, legacyFocus: null, outcome: '', reviewDate: '', evidence: {} },
       settings: { theme: 'auto', textSize: 'normal', reduceMotion: false, lessonLang: 'both', voice: 'af_heart' },
-      learning: { completions: [], reviews: [], attempts: [], entryAssessment: null, reads: {}, answers: {}, cards: [], mistakes: [], evidence: [], courseLogs: [], courseSummaries: {}, courseExams: {}, examDrafts: {} },
+      learning: { completions: [], reviews: [], attempts: [], entryAssessment: null, reads: {}, answers: {}, cards: [], mistakes: [], evidence: [], courseLogs: [], courseSummaries: {}, courseExams: {}, examDrafts: {}, bookReads: {} },
       daily: {},
       evidence: { commitments: [] },
       projects: [],
@@ -1565,6 +1594,14 @@ var ATLAS_CONFIG = {
       var dq = examQs(x.questions);
       if (!COURSE_RE.test(ks[i]) || !dq || !validTime(x.at)) { problems.push('Bỏ một đề thi đang làm không hợp lệ.'); continue; }
       out.learning.examDrafts[ks[i]] = { at: x.at, questions: dq, answers: [0, 1, 2, 3].map(function (j) { return str(arr(x.answers)[j]).slice(0, 3000); }) };
+    }
+
+    /* Mục giáo trình đã đọc xong (người học tự đánh dấu): khoá "môn/mã mục" → thời điểm */
+    var bks = obj(L.bookReads);
+    ks = keys(bks);
+    for (i = 0; i < ks.length; i++) {
+      if (!BOOKREAD_RE.test(ks[i]) || !validTime(bks[ks[i]])) { problems.push('Bỏ một mục giáo trình đã đọc không hợp lệ.'); continue; }
+      out.learning.bookReads[ks[i]] = bks[ks[i]];
     }
 
     var daily = obj(src.daily);
@@ -2172,6 +2209,23 @@ var ATLAS_CONFIG = {
   }
   function textLen(x) { return str(x).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').length; }
   A.courseOf = courseOf;
+  /* Giáo trình đọc trong app: đánh dấu đã đọc xong một mục (tự đánh dấu, không tính điểm năng lực) */
+  A.markBookRead = function (state, courseId, moduleId, done, nowMs) {
+    var k = courseId + '/' + moduleId;
+    if (!/^[a-z0-9][a-z0-9-]{1,40}\/m\d{4,7}$/.test(k)) return false;
+    if (done) state.learning.bookReads[k] = A.vnIso(nowMs); else delete state.learning.bookReads[k];
+    return true;
+  };
+  A.bookProgress = function (state, courseId, toc) {
+    var read = 0, total = 0, next = null, reads = state.learning.bookReads || {};
+    arr(toc && toc.chapters).forEach(function (ch) {
+      arr(ch.modules).forEach(function (m) {
+        total++;
+        if (reads[courseId + '/' + m.id]) read++; else if (!next) next = m.id;
+      });
+    });
+    return { read: read, total: total, next: next };
+  };
   A.logCourseStudy = function (state, program, courseId, minutes, note, nowMs) {
     var m = Math.floor(Number(minutes));
     if (!courseOf(program, courseId)) return { ok: false, error: 'Không có môn này trong chương trình.' };
@@ -3050,15 +3104,14 @@ var ATLAS_CONFIG = {
     { id: 'review', href: '#/review', label: 'Ôn tập & Sổ lỗi', short: 'Ôn tập', icon: 'review', badge: 'due' },
     { id: 'progress', href: '#/progress', label: 'Tiến độ', icon: 'chart' },
     { sep: true },
-    { id: 'academies', href: '#/academies', label: '7 học viện (bài học)', short: 'Học viện', icon: 'grid' },
-    { id: 'program', href: '#/program', label: 'Chương trình đại học', short: 'Chương trình', icon: 'book' },
+    { id: 'academies', href: '#/academies', label: 'Học viện & môn học', short: 'Học viện', icon: 'grid' },
     { sep: true },
     { id: 'mentor', href: '#/mentor', label: 'AI Mentor', short: 'Mentor', icon: 'mentor' },
     { id: 'projects', href: '#/projects', label: 'Project Lab', icon: 'flask' },
     { id: 'vault', href: '#/vault', label: 'Knowledge Vault', icon: 'vault' },
     { id: 'settings', href: '#/settings', label: 'Hồ sơ & dữ liệu', icon: 'sliders' }
   ];
-  UI.TABBAR = ['home', 'review', 'academies', 'program'];
+  UI.TABBAR = ['home', 'review', 'academies', 'mentor'];
   UI.badgeCount = function () { return 0; };   /* trang Ôn tập gắn hàm đếm thật */
 
   function navLink(it, compact) {
@@ -3196,7 +3249,7 @@ var ATLAS_CONFIG = {
   UI.pageHead = function (title, opts) {
     opts = opts || {};
     return h('div', { 'class': 'page-head' }, [
-      h('div', { 'class': 'grow' }, [opts.eyebrow ? h('p', { 'class': 'eyebrow', text: opts.eyebrow }) : null, h('h1', { 'class': 'page-title', tabindex: '-1', text: title }),
+      h('div', { 'class': 'grow' }, [opts.eyebrow ? h('p', { 'class': 'eyebrow', text: opts.eyebrow }) : null, typeof title === 'string' ? h('h1', { 'class': 'page-title', tabindex: '-1', text: title }) : h('h1', { 'class': 'page-title', tabindex: '-1' }, [title]),
         opts.titleEn ? h('p', { 'class': 'en-title', lang: 'en' }, [opts.titleEn, UI.sayBtns ? UI.sayBtns(opts.titleEn) : null]) : null,
         opts.lead ? h('p', { 'class': 'muted', style: { margin: '8px 0 0', maxWidth: '68ch' } }, opts.lead) : null]),
       opts.actions ? h('div', { 'class': 'row' }, opts.actions) : null
@@ -3935,14 +3988,15 @@ var ATLAS_CONFIG = {
   /* ---------- danh sách học viện ---------- */
   function pageAcademies() {
     var s = UI.state, ix = UI.ix;
-    return h('div', null, [UI.pageHead('7 học viện', { lead: 'Mỗi học viện có 5 cấp: Nền tảng → Cơ bản → Trung cấp → Nâng cao → Làm chủ. Bài học đang được biên soạn dần, bắt đầu từ cấp Nền tảng.' }),
+    return h('div', null, [UI.pageHead('7 học viện', { lead: 'Mỗi học viện gồm bài học ngắn của trường (5 cấp: Nền tảng → Làm chủ) và các môn đại học dùng giáo trình mở. Tất cả học ngay trong app.',
+        actions: [UI.btn('Chương trình 120 tín chỉ', { kind: 'secondary', icon: 'book', href: '#/program' })] }),
       h('div', { 'class': 'stack' }, UI.content.academies.map(function (a) {
         var p = A.academyProgress(s, ix, a.id), mods = ix.academyModules[a.id] || [], pri = s.profile.priorities.indexOf(a.id);
         return h('a', { 'class': 'card card-link', href: '#/academy/' + a.id }, [h('div', { 'class': 'row', style: { alignItems: 'flex-start' } }, [
           h('span', { 'class': 'icon-tile' }, [icon('i-' + a.id)]),
           h('div', { 'class': 'grow stack' }, [h('div', { 'class': 'row between' }, [h('h2', { style: { margin: 0, fontSize: '19px' }, text: a.no + '. ' + a.vi }), pri !== -1 ? UI.badge('Ưu tiên ' + (pri + 1), 'ok') : null]),
             h('p', { 'class': 'muted', style: { margin: 0 }, text: a.goal }),
-            h('p', { 'class': 'caption', style: { margin: 0 }, text: mods.length + ' module · ' + p.done + '/' + p.total + ' bài đã học' }),
+            h('p', { 'class': 'caption', style: { margin: 0 }, text: mods.length + ' module · ' + p.done + '/' + p.total + ' bài đã học' + (UI.courseList ? ' · ' + UI.courseList(a.id).count + ' môn đại học' : '') }),
             p.total ? UI.progress(p.done, p.total, a.vi + ': ' + p.done + ' trên ' + p.total + ' bài') : null])
         ])]);
       }))]);
@@ -3968,6 +4022,10 @@ var ATLAS_CONFIG = {
     nodes.push(UI.card([h('div', { 'class': 'row between' }, [h('b', { text: 'Lộ trình 5 cấp' }), h('span', { 'class': 'caption num', text: p.done + '/' + p.total + ' bài đã học' })]),
       h('div', { style: { marginTop: '16px' } }, [I.path(UI.content.levels, doneLv, cur === -1 ? (p.total ? -1 : 0) : cur)])], { cls: 'section' }));
 
+    var cl = UI.courseList ? UI.courseList(a.id) : null;
+    if (cl && cl.count) nodes.push(UI.section('Môn đại học · ' + cl.earned + '/' + cl.credits + ' tín chỉ', h('div', { 'class': 'stack' }, [
+      h('p', { 'class': 'muted small', style: { margin: 0 }, text: 'Môn học dài (giáo trình đại học) của học viện này. Bài học ngắn của trường ở các cấp bên dưới là bài nền, nhiều bài là bài cầu nối vào các môn này.' }),
+      cl.el, h('a', { href: '#/program', 'class': 'caption', text: 'Xem toàn bộ chương trình 120 tín chỉ →' })])));
     UI.content.levels.forEach(function (lv, li) {
       var lvMods = mods.filter(function (m) { return m.level === lv.id; }), outs = arr(a.levels[lv.id]);
       var body = [];
@@ -5313,6 +5371,14 @@ var ATLAS_CONFIG = {
     return PROGRAM;
   }
   UI.program = program;
+  /* Danh sách môn đại học của một học viện: dùng ở trang học viện (gộp bài học + môn học vào một chỗ) */
+  UI.courseList = function (academyId) {
+    var P = program(), pr = A.programProgress(UI.state, P);
+    var cs = arr(P.courses).filter(function (c) { return c.academy === academyId; }).sort(function (x, y) { return x.year - y.year; });
+    var ba = pr.byAcademy[academyId] || { credits: 0, earned: 0 };
+    return { count: cs.length, credits: ba.credits, earned: ba.earned,
+      el: h('ul', { 'class': 'stack', style: { listStyle: 'none', padding: 0, margin: 0 } }, cs.map(function (c) { return courseRow(c, pr); })) };
+  };
   function both(vi, en) { return UI.trText ? UI.trText(vi, en) : vi; }
   function hoursText(min) { var hrs = min / 60; return (hrs < 10 ? Math.round(hrs * 10) / 10 : Math.round(hrs)).toLocaleString('vi-VN') + ' giờ'; }
   function bar(ratio, label) {
@@ -5328,7 +5394,7 @@ var ATLAS_CONFIG = {
     return h('li', { 'class': 'card prog-course' }, [
       h('div', { 'class': 'row', style: { justifyContent: 'space-between', alignItems: 'flex-start' } }, [
         h('div', null, [h('a', { href: '#/course/' + c.id, 'class': 'prog-title' }, [UI.tr ? UI.tr(c.vi, c.en) : c.vi]),
-          h('p', { 'class': 'caption', text: c.provider + ' · ' + c.credits + ' tín chỉ · ' + c.hours + ' giờ' })]),
+          h('p', { 'class': 'caption', text: c.provider + ' · ' + c.credits + ' tín chỉ · ' + c.hours + ' giờ' + (c.book ? ' · giáo trình đọc trong app' : ' · bài giảng trên trang trường') })]),
         p.done ? UI.badge('Đã qua môn', 'ok') : (p.minutes ? UI.badge(Math.round(p.ratio * 100) + '% giờ') : null)]),
       bar(p.ratio, 'Tiến độ giờ học môn ' + c.vi)]);
   }
@@ -5422,6 +5488,7 @@ var ATLAS_CONFIG = {
     var s = UI.state, pr = A.programProgress(s, P), p = pr.courses[c.id], year = null, a = A.academy(UI.content, c.academy);
     arr(P.years).forEach(function (y) { if (y.no === c.year) year = y; });
     var logs = arr(s.learning.courseLogs).filter(function (x) { return x.course === c.id; }).slice().reverse();
+    var bk = c.book && UI.bookToc ? UI.bookToc(c) : null;
     var saved = s.learning.courseSummaries[c.id];
 
     var mins = UI.field({ label: 'Số phút vừa học', type: 'number', inputmode: 'numeric', value: '45', help: 'Từ 5 đến 720 phút cho một lần ghi.' });
@@ -5458,12 +5525,15 @@ var ATLAS_CONFIG = {
     }))) : UI.empty('Chưa ghi buổi học nào cho môn này.');
 
     return h('div', null, [
-      UI.crumbs([{ label: 'Chương trình', href: '#/program' }, { label: c.vi }]),
+      UI.crumbs([{ label: 'Học viện', href: '#/academies' }].concat(a ? [{ label: UI.illo.shortName(a), href: '#/academy/' + a.id }] : []).concat([{ label: c.vi }])),
       UI.pageHead(c.vi, { titleEn: UI.state.settings.lessonLang !== 'vi' ? c.en : null, eyebrow: (a ? UI.illo.shortName(a) + ' · ' : '') + (year ? both(year.vi, year.en) + ' · ' : '') + c.credits + ' tín chỉ · ' + c.hours + ' giờ', lead: UI.tr ? UI.tr(c.aboutVi, c.aboutEn) : c.aboutVi }),
       UI.card(h('div', { 'class': 'stack' }, [
-        h('p', null, ['Giáo trình: ', h('b', { text: c.provider }), '. Miễn phí; điều kiện sử dụng xem ở trang nguồn. Nội dung gốc bằng tiếng Anh.']),
-        h('div', { 'class': 'row' }, [extLink(c), UI.btn('Hỏi AI Mentor', { kind: 'secondary', icon: 'mentor', href: '#/mentor' })]),
-        c.linkChecked ? h('p', { 'class': 'caption', text: 'Liên kết đã kiểm tra ngày ' + c.linkChecked + '.' }) : h('p', { 'class': 'caption', text: 'Liên kết đang chờ kiểm tra tự động.' }),
+        c.book ? h('p', null, ['Giáo trình: ', h('b', { text: c.provider }), '. Đọc ngay trong app, song ngữ Việt – Anh (bản Việt do máy dịch từ bản gốc).'])
+          : h('p', null, ['Giáo trình: ', h('b', { text: c.provider }), '. Môn này là bài giảng video và bài tập trên trang của trường, chưa đọc được trong app; mở trang gốc để học.']),
+        c.book && bk ? h('p', { 'class': 'caption', text: 'Đã đọc ' + bk.read + '/' + bk.total + ' mục giáo trình.' }) : null,
+        h('div', { 'class': 'row' }, [c.book ? UI.btn(bk && bk.read ? 'Đọc tiếp giáo trình' : 'Đọc giáo trình', { icon: 'book', href: bk && bk.next && bk.read ? '#/read/' + c.id + '/' + bk.next : '#/book/' + c.id }) : extLink(c),
+          UI.btn('Hỏi AI Mentor', { kind: 'secondary', icon: 'mentor', href: '#/mentor' })]),
+        c.book ? null : (c.linkChecked ? h('p', { 'class': 'caption', text: 'Liên kết đã kiểm tra ngày ' + c.linkChecked + '.' }) : h('p', { 'class': 'caption', text: 'Liên kết đang chờ kiểm tra tự động.' })),
         h('div', null, [h('p', { 'class': 'caption', text: 'Đã học ' + hoursText(p.minutes) + ' / ' + c.hours + ' giờ (tự khai) · ' + (p.summary ? 'đã có bài tổng kết' : 'chưa có bài tổng kết') + ' · ' + (p.exam === null ? 'chưa thi' : 'thi ' + p.exam + '%') + (p.done ? ' · ĐÃ QUA MÔN' : '') }), bar(p.ratio, 'Tiến độ giờ học')])]), { cls: 'section' }),
       bridgeBox,
       h('div', { 'class': 'section' }, [logBox]),
@@ -5472,8 +5542,421 @@ var ATLAS_CONFIG = {
       UI.section('Nhật ký học', history)]);
   }
 
-  UI.route('program', pageProgram, { title: 'Chương trình đại học', nav: 'program' });
-  UI.route('course/:id', pageCourse, { title: function (p) { var c = A.courseOf(program(), p.id); return c ? c.vi : 'Môn học'; }, nav: 'program' });
+  UI.route('program', pageProgram, { title: 'Chương trình đại học', nav: 'academies' });
+  UI.route('course/:id', pageCourse, { title: function (p) { var c = A.courseOf(program(), p.id); return c ? c.vi : 'Môn học'; }, nav: 'academies' });
+})(window);
+</script>
+<script id="atlas-ui-books">
+/* atlas-ui-books: đọc giáo trình mở (OpenStax) ngay trong app, song ngữ Việt – Anh. ES5.
+   Chữ gốc tải thẳng từ GitHub theo đúng commit đã ghim (books/<môn>.json). Bản dịch tiếng Việt do máy chủ
+   dịch bằng Claude từng đoạn một lần, lưu chung; cần đăng nhập. Ảnh và công thức giữ nguyên từ bản gốc. */
+(function (root) {
+  'use strict';
+  var UI = root.UI, A = root.ATLAS, h = UI.h, doc = root.document, U = A.util, arr = U.arr, icon = UI.icon;
+  var MATHNS = 'http://www.w3.org/1998/Math/MathML';
+  var TOCS = {}, MODS = {}, VI = {};          /* bộ nhớ trong phiên: mục lục, mục đã tải, bản dịch */
+  var GROUP_UNITS = 30, GROUP_CHARS = 6500, PARALLEL = 3;
+  var LICENSES = { 'Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International': 'CC BY-NC-SA 4.0', 'Creative Commons Attribution 4.0 International': 'CC BY 4.0' };
+
+  function program() { return UI.program(); }
+  function courseOf(id) { var c = A.courseOf(program(), id); return c && c.book ? c : null; }
+  function get(url, cb) {
+    var x = new XMLHttpRequest();
+    x.open('GET', url, true);
+    x.timeout = 60000;
+    x.onload = function () { cb(x.status >= 200 && x.status < 300 ? x.responseText : null, x.status); };
+    x.onerror = x.ontimeout = function () { cb(null, 0); };
+    x.send(null);
+  }
+  function loadToc(c, cb) {
+    if (TOCS[c.id]) { cb(TOCS[c.id]); return; }
+    get('books/' + c.id + '.json', function (t) {
+      var d = null;
+      try { d = t ? JSON.parse(t) : null; } catch (e) { d = null; }
+      if (d && d.sha === c.book.sha) TOCS[c.id] = d;
+      cb(TOCS[c.id] || null);
+    });
+  }
+  function rawBase(c) { return 'https://raw.githubusercontent.com/' + c.book.repo + '/' + c.book.sha + '/'; }
+
+  /* ---------- đọc CNXML thành các khối + đoạn cần dịch ---------- */
+  function ln(n) { return n.localName || n.nodeName.replace(/^.*:/, ''); }
+  var BLOCK = { para: 1, list: 1, figure: 1, table: 1, equation: 1, note: 1, section: 1, exercise: 1, problem: 1, solution: 1, glossary: 1, definition: 1, example: 1, media: 1, title: 1, commentary: 1, quote: 0 };
+  function isInline(n) { return n.getAttribute && n.getAttribute('display') === 'inline'; }
+  function isBlockChild(n) { return n.nodeType === 1 && BLOCK[ln(n)] === 1 && !((ln(n) === 'media' || ln(n) === 'note') && isInline(n)); }
+  function norm(t) { return t.replace(/\s+/g, ' ').replace(/^ | $/g, ''); }
+
+  function parseModule(xmlText, c) {
+    var xml = new root.DOMParser().parseFromString(xmlText, 'application/xml');
+    if (!xml || xml.getElementsByTagName('parsererror').length) return null;
+    var units = [], blocks = [], base = rawBase(c);
+    function imgSrc(m) {
+      var im = null, k, kids = m.getElementsByTagName('*');
+      for (k = 0; k < kids.length; k++) if (ln(kids[k]) === 'image') { im = kids[k]; break; }
+      var src = im ? im.getAttribute('src') || '' : '';
+      return src ? base + 'media/' + src.replace(/^.*\//, '') : '';
+    }
+    /* chữ trong một đoạn: công thức, chú thích cuối trang, ảnh nhỏ thành chỗ giữ ⟦n⟧ */
+    function unit(nodes) {
+      var text = '', holds = [];
+      function walk(n) {
+        var k, name;
+        if (n.nodeType === 3 || n.nodeType === 4) { text += n.nodeValue; return; }
+        if (n.nodeType !== 1) return;
+        name = ln(n);
+        if (n.namespaceURI === MATHNS || name === 'footnote' || name === 'media' || name === 'note') {
+          text += '⟦' + holds.length + '⟧';
+          holds.push(name === 'media' ? { img: imgSrc(n), alt: n.getAttribute('alt') || '' } : name === 'footnote' || name === 'note' ? { note: norm(n.textContent) } : { math: n });
+          return;
+        }
+        if (name === 'newline' || name === 'space') { text += ' '; return; }
+        if (name === 'label') return;
+        if (BLOCK[name] === 1 || name === 'item') text += ' ';
+        for (k = 0; k < n.childNodes.length; k++) walk(n.childNodes[k]);
+        if (BLOCK[name] === 1 || name === 'item') text += ' ';
+      }
+      for (var i = 0; i < nodes.length; i++) walk(nodes[i]);
+      text = norm(text);
+      if (!/[A-Za-z]{2}/.test(text.replace(/⟦\d+⟧/g, ''))) return holds.length || text ? { raw: text, holds: holds } : null;
+      units.push({ en: text, holds: holds });
+      return units.length - 1;
+    }
+    function push(b) { blocks.push(b); }
+    function mediaAlt(el) {
+      if (ln(el) === 'media') return el.getAttribute('alt') || '';
+      var all = el.getElementsByTagName('*'), j;
+      for (j = 0; j < all.length; j++) if (ln(all[j]) === 'media') return all[j].getAttribute('alt') || '';
+      return '';
+    }
+    function inlineThenBlocks(el, kind, extra) {
+      var buf = [], k, n;
+      function flush() {
+        if (!buf.length) return;
+        var u = unit(buf); buf = [];
+        if (u === null) return;
+        var b = { t: kind };
+        if (typeof u === 'number') b.u = u; else b.raw = u;
+        for (var key in extra) if (extra.hasOwnProperty(key)) b[key] = extra[key];
+        push(b);
+      }
+      for (k = 0; k < el.childNodes.length; k++) {
+        n = el.childNodes[k];
+        if (isBlockChild(n)) { flush(); block(n, 0); } else buf.push(n);
+      }
+      flush();
+    }
+    function kids(el, depth) { for (var k = 0; k < el.childNodes.length; k++) if (el.childNodes[k].nodeType === 1) block(el.childNodes[k], depth); }
+    function block(el, depth) {
+      var name = ln(el), k, n;
+      if (el.namespaceURI === MATHNS) { push({ t: 'math', node: el }); return; }
+      switch (name) {
+        case 'title': { var u = unit([el]); if (typeof u === 'number') push({ t: 'h', u: u, level: Math.min(4, 2 + depth) }); return; }
+        case 'section': case 'example': case 'commentary': kids(el, depth + 1); return;
+        case 'para': inlineThenBlocks(el, 'p', {}); return;
+        case 'list': {
+          var ord = el.getAttribute('list-type') === 'enumerated' || el.getAttribute('number-style');
+          push({ t: 'ul-start', ordered: !!ord });
+          for (k = 0; k < el.childNodes.length; k++) {
+            n = el.childNodes[k];
+            if (n.nodeType !== 1) continue;
+            if (ln(n) === 'item') inlineThenBlocks(n, 'li', {}); else if (ln(n) === 'title') { var tu = unit([n]); if (typeof tu === 'number') push({ t: 'lt', u: tu }); }
+          }
+          push({ t: 'ul-end' });
+          return;
+        }
+        case 'figure': case 'media': case 'subfigure': {
+          var hasSub = false;
+          for (k = 0; k < el.childNodes.length; k++) if (el.childNodes[k].nodeType === 1 && ln(el.childNodes[k]) === 'subfigure') hasSub = true;
+          var src = hasSub ? '' : imgSrc(el);
+          if (src) push({ t: 'img', src: src, alt: mediaAlt(el) });
+          for (k = 0; k < el.childNodes.length; k++) {
+            n = el.childNodes[k];
+            if (n.nodeType === 1 && ln(n) === 'caption') { var cu = unit([n]); if (typeof cu === 'number') push({ t: 'cap', u: cu }); }
+            if (n.nodeType === 1 && ln(n) === 'subfigure') block(n, depth);
+          }
+          return;
+        }
+        case 'equation': {
+          var mm = null, all = el.getElementsByTagName('*');
+          for (k = 0; k < all.length; k++) if (all[k].namespaceURI === MATHNS && ln(all[k]) === 'math') { mm = all[k]; break; }
+          if (mm) push({ t: 'math', node: mm }); else inlineThenBlocks(el, 'p', {});
+          return;
+        }
+        case 'note': {
+          var tt = null;
+          for (k = 0; k < el.childNodes.length; k++) if (el.childNodes[k].nodeType === 1 && ln(el.childNodes[k]) === 'title') { tt = el.childNodes[k]; break; }
+          var nu = tt ? unit([tt]) : null;
+          push({ t: 'box-start', u: typeof nu === 'number' ? nu : null, cls: 'note' });
+          for (k = 0; k < el.childNodes.length; k++) { n = el.childNodes[k]; if (n.nodeType === 1 && n !== tt) block(n, depth + 1); }
+          push({ t: 'box-end' });
+          return;
+        }
+        case 'exercise': push({ t: 'box-start', u: null, cls: 'exercise' }); kids(el, depth + 1); push({ t: 'box-end' }); return;
+        case 'problem': kids(el, depth); return;
+        case 'solution': push({ t: 'sol-start' }); kids(el, depth); push({ t: 'sol-end' }); return;
+        case 'glossary': kids(el, depth); return;
+        case 'definition': {
+          var term = null, means = [];
+          for (k = 0; k < el.childNodes.length; k++) { n = el.childNodes[k]; if (n.nodeType !== 1) continue; if (ln(n) === 'term') term = n; else if (ln(n) === 'meaning') means.push(n); }
+          var dt = term ? unit([term]) : null, dm = means.length ? unit(means) : null;
+          if (typeof dt === 'number' || typeof dm === 'number') push({ t: 'def', term: typeof dt === 'number' ? dt : null, meaning: typeof dm === 'number' ? dm : null });
+          return;
+        }
+        case 'table': {
+          var rows = [], all2 = el.getElementsByTagName('*'), r, cells, j;
+          for (k = 0; k < all2.length; k++) {
+            if (ln(all2[k]) !== 'row') continue;
+            r = all2[k]; cells = [];
+            for (j = 0; j < r.childNodes.length; j++) if (r.childNodes[j].nodeType === 1 && ln(r.childNodes[j]) === 'entry') { var eu = unit([r.childNodes[j]]); cells.push(eu); }
+            rows.push(cells);
+          }
+          var cap = null;
+          for (k = 0; k < el.childNodes.length; k++) if (el.childNodes[k].nodeType === 1 && ln(el.childNodes[k]) === 'title') cap = unit([el.childNodes[k]]);
+          if (typeof cap === 'number') push({ t: 'cap', u: cap });
+          if (rows.length) push({ t: 'table', rows: rows });
+          return;
+        }
+        case 'metadata': case 'label': case 'footnote': return;
+        default: inlineThenBlocks(el, 'p', {});
+      }
+    }
+    var all = xml.getElementsByTagName('*'), content = null, abstract = null, k;
+    for (k = 0; k < all.length; k++) {
+      if (!content && ln(all[k]) === 'content') content = all[k];
+      if (!abstract && ln(all[k]) === 'abstract') abstract = all[k];
+    }
+    if (!content) return null;
+    if (abstract && norm(abstract.textContent)) { push({ t: 'box-start', u: null, cls: 'goals' }); inlineThenBlocks(abstract, 'p', {}); push({ t: 'box-end' }); }
+    kids(content, 0);
+    return { units: units, blocks: blocks };
+  }
+  UI.parseBookModule = parseModule;   /* để kiểm thử */
+  /* Tiến độ đọc của môn cho trang môn: có mục lục trong bộ nhớ thì trả ngay, chưa có thì tải rồi vẽ lại */
+  var tocAsked = {};
+  UI.bookToc = function (c) {
+    if (TOCS[c.id]) return A.bookProgress(UI.state, c.id, TOCS[c.id]);
+    if (!tocAsked[c.id]) { tocAsked[c.id] = 1; loadToc(c, function (t) { if (t) UI.render(); }); }
+    return null;
+  };
+
+  /* ---------- dịch: gửi từng nhóm vừa sức, 3 nhóm cùng lúc; máy chủ chỉ dịch đoạn có thật trong bản gốc ---------- */
+  function translate(c, moduleId, ens, onUpdate, onDone) {
+    var todo = [], seen = {}, groups = [], g = [], chars = 0, i, running = 0, idx = 0, stop = null, done = 0;
+    for (i = 0; i < ens.length; i++) if (!VI.hasOwnProperty(ens[i]) && !seen[ens[i]]) { seen[ens[i]] = 1; todo.push(ens[i]); }
+    if (!todo.length) { onDone(null); return; }
+    for (i = 0; i < todo.length; i++) {
+      if (g.length && (g.length >= GROUP_UNITS || chars + todo[i].length > GROUP_CHARS)) { groups.push(g); g = []; chars = 0; }
+      g.push(todo[i]); chars += todo[i].length;
+    }
+    if (g.length) groups.push(g);
+    function next() {
+      if (stop || idx >= groups.length) { if (!running) onDone(stop, done, groups.length); return; }
+      var grp = groups[idx++];
+      running++;
+      UI.api.post('/book/vi', { course: c.id, module: moduleId, units: grp, translate: true }, function (st, d) {
+        running--;
+        if (st === 200 && d && d.vi) {
+          for (var j = 0; j < grp.length; j++) VI[grp[j]] = d.vi[j] || null;
+          done++;
+          onUpdate(done, groups.length);
+        } else if (!stop) stop = d && d.error ? String(d.error) : 'Chưa dịch được (' + st + ').';
+        next();
+      });
+    }
+    for (i = 0; i < PARALLEL; i++) next();
+  }
+  function canTranslate() { return UI.api && UI.api.configured() && UI.auth && UI.auth.get(); }
+  function mode() { var m = UI.state.settings.lessonLang; return m === 'vi' || m === 'en' ? m : 'bi'; }
+
+  /* ---------- dựng chữ có công thức / ảnh nhỏ / chú thích ---------- */
+  function rich(text, holds) {
+    var out = [], parts = String(text).split(/(⟦\d+⟧)/), k, m, hd;
+    for (k = 0; k < parts.length; k++) {
+      m = /^⟦(\d+)⟧$/.exec(parts[k]);
+      if (!m) { if (parts[k]) out.push(doc.createTextNode(parts[k])); continue; }
+      hd = holds[Number(m[1])];
+      if (!hd) continue;
+      if (hd.math) out.push(doc.importNode(hd.math, true));
+      else if (hd.img) out.push(h('img', { src: hd.img, alt: hd.alt, 'class': 'bk-inline', loading: 'lazy' }));
+      else if (hd.note) out.push(h('sup', { 'class': 'bk-fn', title: hd.note, text: '*' }));
+    }
+    return out;
+  }
+  function speakText(text) { return String(text).replace(/⟦\d+⟧/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function fillUnit(el, u) {
+    var m = mode(), vi = VI[u.en], kidsOut = [];
+    while (el.firstChild) el.removeChild(el.firstChild);
+    if (m === 'en' || (!vi && m === 'en')) kidsOut = [h('span', { lang: 'en' }, rich(u.en, u.holds).concat([UI.sayBtns ? UI.sayBtns(speakText(u.en)) : null]))];
+    else if (m === 'vi') kidsOut = vi ? rich(vi, u.holds) : [h('span', { lang: 'en' }, rich(u.en, u.holds)), h('span', { 'class': 'bk-pending', text: ' (chưa dịch)' })];
+    else kidsOut = (vi ? [h('span', { 'class': 'vi-line' }, rich(vi, u.holds))] : [h('span', { 'class': 'bk-pending vi-line', text: 'Đang chờ bản dịch…' })])
+      .concat([h('span', { 'class': 'en-line', lang: 'en' }, rich(u.en, u.holds).concat([UI.sayBtns ? UI.sayBtns(speakText(u.en)) : null]))]);
+    kidsOut.forEach(function (x) { if (x) el.appendChild(x); });
+  }
+
+  function renderBlocks(mod) {
+    var rootEl = h('div', { 'class': 'bk-body' }), stack = [rootEl], slots = [];
+    function cur() { return stack[stack.length - 1]; }
+    function slot(tag, attrs, u) { var el = h(tag, attrs); slots.push({ el: el, u: mod.units[u] }); return el; }
+    function rawEl(tag, attrs, b) { return h(tag, attrs, rich(b.raw.raw, b.raw.holds)); }
+    mod.blocks.forEach(function (b) {
+      switch (b.t) {
+        case 'h': cur().appendChild(slot('h' + b.level, { 'class': 'bk-h' }, b.u)); break;
+        case 'p': cur().appendChild(b.raw ? rawEl('p', { 'class': 'bk-p' }, b) : slot('p', { 'class': 'bk-p' }, b.u)); break;
+        case 'ul-start': { var l = h(b.ordered ? 'ol' : 'ul', { 'class': 'bk-list' }); cur().appendChild(l); stack.push(l); break; }
+        case 'ul-end': stack.pop(); break;
+        case 'lt': cur().appendChild(slot('li', { 'class': 'bk-lt' }, b.u)); break;
+        case 'li': { var parent = cur(); if (parent.tagName !== 'UL' && parent.tagName !== 'OL') { parent.appendChild(b.raw ? rawEl('p', null, b) : slot('p', null, b.u)); break; }
+          parent.appendChild(b.raw ? rawEl('li', null, b) : slot('li', null, b.u)); break; }
+        case 'img': cur().appendChild(h('figure', { 'class': 'bk-fig' }, [h('img', { src: b.src, alt: b.alt, loading: 'lazy' })])); break;
+        case 'cap': cur().appendChild(slot('p', { 'class': 'bk-cap caption' }, b.u)); break;
+        case 'math': cur().appendChild(h('div', { 'class': 'bk-math' }, [doc.importNode(b.node, true)])); break;
+        case 'box-start': {
+          var box = h('div', { 'class': 'bk-box bk-' + b.cls });
+          if (b.cls === 'goals') box.appendChild(h('b', { text: 'Mục tiêu của mục này' }));
+          if (b.u !== null && b.u !== undefined) box.appendChild(slot('b', { 'class': 'bk-box-t' }, b.u));
+          cur().appendChild(box); stack.push(box); break;
+        }
+        case 'box-end': case 'sol-end': if (stack.length > 1) stack.pop(); break;
+        case 'sol-start': { var d = h('details', { 'class': 'bk-sol' }, [h('summary', { text: 'Lời giải' })]); cur().appendChild(d); stack.push(d); break; }
+        case 'def': {
+          var dl = h('div', { 'class': 'bk-def' });
+          if (b.term !== null) dl.appendChild(slot('b', null, b.term));
+          if (b.meaning !== null) dl.appendChild(slot('div', null, b.meaning));
+          cur().appendChild(dl); break;
+        }
+        case 'table': {
+          var tb = h('table', { 'class': 'bk-table' }, [h('tbody', null, b.rows.map(function (r) {
+            return h('tr', null, r.map(function (cu) { return typeof cu === 'number' ? slot('td', null, cu) : h('td', null, cu ? rich(cu.raw, cu.holds) : []); }));
+          }))]);
+          cur().appendChild(h('div', { 'class': 'bk-table-wrap' }, [tb])); break;
+        }
+      }
+    });
+    function refresh() { slots.forEach(function (s) { fillUnit(s.el, s.u); }); }
+    refresh();
+    return { el: rootEl, refresh: refresh };
+  }
+
+  function attribution(c, toc) {
+    var lic = toc && toc.license ? (LICENSES[toc.license.name] || toc.license.name) : 'giấy phép mở';
+    return h('p', { 'class': 'caption bk-attr' }, [
+      'Nguồn: ', h('i', { text: toc ? toc.title : c.en }), ' của OpenStax (Đại học Rice), giấy phép ',
+      toc && toc.license ? h('a', { href: toc.license.url, target: '_blank', rel: 'noopener noreferrer license', text: lic }) : lic,
+      '. Đọc miễn phí tại ', h('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer', text: 'openstax.org' }),
+      '. Bản tiếng Việt do máy (Claude) dịch từ bản gốc, không phải bản dịch chính thức của OpenStax; có thể còn chỗ chưa chuẩn, đối chiếu dòng tiếng Anh khi cần. Ảnh và công thức giữ nguyên bản gốc.']);
+  }
+  function statusLine() { return h('p', { 'class': 'caption bk-status', role: 'status' }); }
+  function loginNote(onLogin) {
+    if (!UI.api || !UI.api.configured()) return UI.note('info', 'Bản dịch tiếng Việt cần máy chủ Đại học Tương lai đang bật. Đang hiện bản tiếng Anh gốc.');
+    return h('div', { 'class': 'stack' }, [UI.note('info', 'Đăng nhập để xem bản dịch tiếng Việt (dịch trên máy chủ, mỗi đoạn dịch một lần rồi dùng lại). Chưa đăng nhập vẫn đọc được bản tiếng Anh gốc.'), UI.accountBox(onLogin)]);
+  }
+  function runTranslate(c, moduleId, ens, status, refresh) {
+    if (mode() === 'en') { status.textContent = ''; return; }
+    if (!canTranslate()) return;
+    var left = 0;
+    ens.forEach(function (e) { if (!VI.hasOwnProperty(e)) left++; });
+    if (!left) { status.textContent = ''; return; }
+    status.textContent = 'Đang dịch ' + left + ' đoạn sang tiếng Việt… (lần đầu mở mục này cần khoảng 1 phút, lần sau hiện ngay)';
+    translate(c, moduleId, ens, function (d, n) {
+      status.textContent = 'Đang dịch… ' + d + '/' + n + ' phần';
+      refresh();
+    }, function (err) {
+      refresh();
+      var miss = 0;
+      ens.forEach(function (e) { if (!VI[e]) miss++; });
+      status.textContent = err ? err + (miss ? ' Còn ' + miss + ' đoạn chưa dịch, đang hiện tiếng Anh.' : '') : (miss ? 'Còn ' + miss + ' đoạn chưa dịch được, đang hiện tiếng Anh.' : '');
+    });
+  }
+
+  /* ---------- trang mục lục giáo trình ---------- */
+  function pageBook(params) {
+    var c = courseOf(params.id);
+    if (!c) return h('div', null, [UI.pageHead('Môn này chưa có giáo trình đọc trong app'), UI.btn('Về học viện', { href: '#/academies' })]);
+    var a = A.academy(UI.content, c.academy), box = h('div', { 'class': 'stack' }, [h('p', { 'class': 'muted', text: 'Đang tải mục lục…' })]), status = statusLine();
+    loadToc(c, function (toc) {
+      while (box.firstChild) box.removeChild(box.firstChild);
+      if (!toc) { box.appendChild(UI.note('warn', 'Chưa tải được mục lục. Kiểm tra mạng rồi mở lại trang.')); return; }
+      var bp = A.bookProgress(UI.state, c.id, toc), ens = [], slots = [];
+      function t(en, tag, attrs) { ens.push(en); var el = h(tag, attrs); slots.push({ el: el, u: { en: en, holds: [] } }); return el; }
+      box.appendChild(UI.card(h('div', { 'class': 'stack' }, [
+        h('div', { 'class': 'row between' }, [h('b', { text: 'Đã đọc ' + bp.read + '/' + bp.total + ' mục' }), bp.next ? UI.btn(bp.read ? 'Đọc tiếp' : 'Bắt đầu đọc', { href: '#/read/' + c.id + '/' + bp.next, iconRight: 'arrow-right' }) : UI.badge('Đã đọc hết', 'ok')]),
+        UI.progress(bp.read, bp.total, 'Tiến độ đọc giáo trình')])));
+      if (!canTranslate() && mode() !== 'en') box.appendChild(loginNote(function () { UI.render(); }));
+      box.appendChild(status);
+      toc.chapters.forEach(function (ch, ci) {
+        var read = 0;
+        ch.modules.forEach(function (m) { if (UI.state.learning.bookReads[c.id + '/' + m.id]) read++; });
+        box.appendChild(h('details', { 'class': 'card bk-ch', open: ch.modules.some(function (m) { return m.id === bp.next; }) ? true : null }, [
+          h('summary', null, [h('span', { 'class': 'caption num', text: (ci + 1) + '. ' }), t(ch.title, 'span', { 'class': 'bk-cht' }), h('span', { 'class': 'caption num', text: ' · ' + read + '/' + ch.modules.length })]),
+          h('ul', { 'class': 'llist' }, ch.modules.map(function (m) {
+            var done = !!UI.state.learning.bookReads[c.id + '/' + m.id];
+            return h('li', null, [h('a', { href: '#/read/' + c.id + '/' + m.id }, [h('span', { 'class': 'mark' + (done ? ' done' : ''), 'aria-hidden': 'true' }, [done ? icon('check', { cls: 'sm' }) : '']),
+              t(m.title, 'span', { 'class': 'grow t' }), icon('arrow-right', { cls: 'sm' })])]);
+          }))]));
+      });
+      box.appendChild(attribution(c, toc));
+      function refresh() { slots.forEach(function (s) { fillUnit(s.el, s.u); }); }
+      refresh();
+      runTranslate(c, 'toc', ens, status, refresh);
+    });
+    return h('div', null, [
+      UI.crumbs([{ label: 'Học viện', href: '#/academies' }, a ? { label: UI.illo.shortName(a), href: '#/academy/' + a.id } : null, { label: c.vi, href: '#/course/' + c.id }, { label: 'Giáo trình' }].filter(Boolean)),
+      UI.pageHead('Giáo trình: ' + c.vi, { eyebrow: c.provider + ' · đọc trong app, song ngữ', lead: 'Đọc từng mục ngay tại đây. Xong mục nào thì đánh dấu đã đọc, nhớ ghi giờ học ở trang môn.' }),
+      box]);
+  }
+
+  /* ---------- trang đọc một mục ---------- */
+  function pageRead(params) {
+    var c = courseOf(params.id), moduleId = params.module;
+    if (!c || !/^m\d{4,7}$/.test(moduleId || '')) return h('div', null, [UI.pageHead('Không tìm thấy mục này'), UI.btn('Về học viện', { href: '#/academies' })]);
+    var a = A.academy(UI.content, c.academy), body = h('div', { 'class': 'stack' }, [h('p', { 'class': 'muted', text: 'Đang tải mục giáo trình…' })]);
+    var status = statusLine(), head = h('div'), nav = h('div');
+    loadToc(c, function (toc) {
+      var list = [], pos = -1, title = moduleId, chap = '';
+      if (toc) toc.chapters.forEach(function (ch) { ch.modules.forEach(function (m) { if (m.id === moduleId) { pos = list.length; title = m.title; chap = ch.title; } list.push(m); }); });
+      var prev = pos > 0 ? list[pos - 1] : null, nxt = pos >= 0 && pos < list.length - 1 ? list[pos + 1] : null;
+      var titleEl = h('span'), titleU = { en: title, holds: [] };
+      head.appendChild(UI.pageHead(titleEl, { eyebrow: (pos >= 0 ? 'Mục ' + (pos + 1) + '/' + list.length + ' · ' : '') + chap }));
+      function navRow() {
+        var done = !!UI.state.learning.bookReads[c.id + '/' + moduleId];
+        return h('div', { 'class': 'row between bk-nav' }, [
+          prev ? UI.btn('Mục trước', { kind: 'ghost', icon: 'chev-left', href: '#/read/' + c.id + '/' + prev.id }) : h('span'),
+          UI.btn(done ? 'Đã đọc xong ✓' : 'Đánh dấu đã đọc xong', { kind: done ? 'secondary' : 'primary', icon: done ? null : 'check', onClick: function () {
+            UI.mutate(function (st) { A.markBookRead(st, c.id, moduleId, !done, Date.now()); }, { immediate: true });
+            if (!done && nxt) { UI.toast('Đã đánh dấu. Sang mục tiếp theo.'); root.location.hash = '#/read/' + c.id + '/' + nxt.id; } else UI.render();
+          } }),
+          nxt ? UI.btn('Mục sau', { kind: 'ghost', iconRight: 'arrow-right', href: '#/read/' + c.id + '/' + nxt.id }) : h('span')]);
+      }
+      nav.appendChild(navRow());
+      var cached = MODS[c.id + '/' + moduleId];
+      function show(mod) {
+        while (body.firstChild) body.removeChild(body.firstChild);
+        if (!mod) { body.appendChild(UI.note('warn', 'Chưa tải được mục này từ nguồn (GitHub). Kiểm tra mạng rồi mở lại.')); return; }
+        var view = renderBlocks(mod), ens = mod.units.map(function (u) { return u.en; }).concat([title]);
+        function refresh() { view.refresh(); fillUnit(titleEl, titleU); }
+        if (!canTranslate() && mode() !== 'en') body.appendChild(loginNote(function () { UI.render(); }));
+        body.appendChild(status);
+        body.appendChild(view.el);
+        body.appendChild(navRow());
+        body.appendChild(attribution(c, toc));
+        refresh();
+        runTranslate(c, moduleId, ens, status, refresh);
+      }
+      fillUnit(titleEl, titleU);
+      if (cached) { show(cached); return; }
+      get(rawBase(c) + 'modules/' + moduleId + '/index.cnxml', function (t) {
+        var mod = t ? parseModule(t, c) : null;
+        if (mod) MODS[c.id + '/' + moduleId] = mod;
+        show(mod);
+      });
+    });
+    return h('div', { 'class': 'bk-read' }, [
+      UI.crumbs([{ label: 'Học viện', href: '#/academies' }, a ? { label: UI.illo.shortName(a), href: '#/academy/' + a.id } : null, { label: c.vi, href: '#/course/' + c.id }, { label: 'Giáo trình', href: '#/book/' + c.id }].filter(Boolean)),
+      head, nav, body]);
+  }
+
+  UI.route('book/:id', pageBook, { title: function (p) { var c = courseOf(p.id); return c ? 'Giáo trình ' + c.vi : 'Giáo trình'; }, nav: 'academies' });
+  UI.route('read/:id/:module', pageRead, { title: 'Đọc giáo trình', nav: 'academies' });
 })(window);
 </script>
 <script id="atlas-ui-settings">

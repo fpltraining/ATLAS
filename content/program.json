@@ -69,7 +69,12 @@
       "bridges": [
         "sci-f1-01",
         "sci-f1-02"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-calculus-bundle",
+        "sha": "a1d4e43b56e53f7022f9eb04f727ee3b7d2c3ea3",
+        "collection": "calculus-volume-1"
+      }
     },
     {
       "id": "mit-18-06",
@@ -119,7 +124,12 @@
         "money-1",
         "money-2",
         "business-1"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-introduction-business",
+        "sha": "2a839877ab89a207c9b9e501df438173013fa45c",
+        "collection": "introduction-business-2e"
+      }
     },
     {
       "id": "marketing",
@@ -136,7 +146,12 @@
         "business-1",
         "business-2",
         "world-3"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-principles-marketing",
+        "sha": "d1a10f7b8fbadf4c91de66ed48c93c36210dffe0",
+        "collection": "principles-marketing"
+      }
     },
     {
       "id": "entrepreneurship",
@@ -153,7 +168,12 @@
         "business-2",
         "business-3",
         "case-amazon"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-entrepreneurship",
+        "sha": "2ac8635c0711ea3754336ce8a4042bbe8a009801",
+        "collection": "entrepreneurship"
+      }
     },
     {
       "id": "business-ethics",
@@ -169,7 +189,12 @@
       "bridges": [
         "leadership-3",
         "ct-f2-01"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-business-ethics",
+        "sha": "37c6dbe07bd93b5ead10942092a348d60d5dfd30",
+        "collection": "business-ethics"
+      }
     },
     {
       "id": "business-law",
@@ -185,7 +210,12 @@
       "bridges": [
         "life-3",
         "ct-f2-01"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-business-law",
+        "sha": "0502c9f293fdb7745b76c4d7855d49acdaf8098b",
+        "collection": "business-law-i-essentials-2e"
+      }
     },
     {
       "id": "economics",
@@ -202,7 +232,12 @@
         "world-1",
         "world-2",
         "decisions-1"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-principles-economics-bundle",
+        "sha": "3a278d79f1e64a6b61e064a6902870bd6136b97e",
+        "collection": "principles-economics-3e"
+      }
     },
     {
       "id": "accounting",
@@ -218,7 +253,12 @@
       "bridges": [
         "money-2",
         "money-3"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-principles-accounting-bundle",
+        "sha": "2165bf6454c0279c1284e19ac7febc101f7956ad",
+        "collection": "principles-financial-accounting"
+      }
     },
     {
       "id": "finance-principles",
@@ -235,7 +275,12 @@
         "fin-f1-01",
         "fin-f1-02",
         "money-3"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-principles-finance",
+        "sha": "e3e5135ae36e21282d7afb4cccd5ce09f421d830",
+        "collection": "principles-finance-2e"
+      }
     },
     {
       "id": "mit-15-401",
@@ -269,7 +314,12 @@
         "sci-f1-01",
         "sci-f1-02",
         "sci-b1-01"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-introductory-statistics-bundle",
+        "sha": "24e9884724b13baba2b8879d03103cccafc7e25d",
+        "collection": "introductory-statistics-2e"
+      }
     },
     {
       "id": "biology",
@@ -285,7 +335,12 @@
       "bridges": [
         "technology-3",
         "thinking-3"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-biology-bundle",
+        "sha": "b015417337900ae8d3a6cce8df5cfedec673ed4d",
+        "collection": "biology-2e"
+      }
     },
     {
       "id": "physics",
@@ -301,7 +356,12 @@
       "bridges": [
         "sci-f1-01",
         "ft-f1-02"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-college-physics-bundle",
+        "sha": "66fcef29596e3a32818162b837dd0c85b754cbad",
+        "collection": "college-physics-2e"
+      }
     },
     {
       "id": "chemistry",
@@ -317,7 +377,12 @@
       "bridges": [
         "sci-f1-01",
         "technology-3"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-chemistry-bundle",
+        "sha": "78b742a7fed1379705c5d882cee1ebfab7f58dc9",
+        "collection": "chemistry-2e"
+      }
     },
     {
       "id": "psychology",
@@ -333,7 +398,12 @@
       "bridges": [
         "sci-b1-01",
         "thinking-1"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-psychology",
+        "sha": "b4d9073301bf932b9f834a15ed0efbb41451f304",
+        "collection": "psychology-2e"
+      }
     },
     {
       "id": "astronomy",
@@ -349,7 +419,12 @@
       "bridges": [
         "sci-f1-01",
         "technology-3"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-astronomy",
+        "sha": "dff6acf8df597ceda73985308f838ed38417a606",
+        "collection": "astronomy-2e"
+      }
     },
     {
       "id": "elements-ai",
@@ -445,7 +520,12 @@
       "bridges": [
         "leadership-1",
         "leadership-3"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-principles-of-management-bundle",
+        "sha": "f2b749648a176dbe114dbc4e35ec20c030be4713",
+        "collection": "organizational-behavior"
+      }
     },
     {
       "id": "management",
@@ -462,7 +542,12 @@
         "lead-f1-01",
         "leadership-2",
         "decisions-3"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-principles-of-management-bundle",
+        "sha": "f2b749648a176dbe114dbc4e35ec20c030be4713",
+        "collection": "principles-management"
+      }
     },
     {
       "id": "writing",
@@ -478,7 +563,12 @@
       "bridges": [
         "thinking-2",
         "ct-f2-01"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-writing-guide",
+        "sha": "7312ec11c4d7f95f2dc0565f9c52393903a4f677",
+        "collection": "writing-guide"
+      }
     },
     {
       "id": "sociology",
@@ -494,7 +584,12 @@
       "bridges": [
         "leadership-3",
         "sci-b1-01"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-introduction-sociology",
+        "sha": "1fb76e647756ae883bb4f3867b1c0b61a78461bd",
+        "collection": "introduction-sociology-3e"
+      }
     },
     {
       "id": "philosophy",
@@ -510,7 +605,12 @@
       "bridges": [
         "ct-f2-01",
         "ct-f2-02"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-introduction-philosophy",
+        "sha": "a0dbb585086d0302a9e509c0aa50f2ef436c3613",
+        "collection": "introduction-philosophy-2e"
+      }
     },
     {
       "id": "contemporary-math",
@@ -526,7 +626,12 @@
       "bridges": [
         "sci-f1-01",
         "decisions-1"
-      ]
+      ],
+      "book": {
+        "repo": "openstax/osbooks-contemporary-mathematics",
+        "sha": "2319ce22654c12c946a7faed3b135f4a2c6f613e",
+        "collection": "contemporary-mathematics"
+      }
     },
     {
       "id": "mit-24-241",

@@ -2,6 +2,7 @@
 // Khoá Claude chỉ nằm trong Worker Secrets; log không chứa khoá, email, mật khẩu hay nội dung hỏi.
 import { buildClaudeParams, corsHeaders, readResult, validateRequest } from './lib.ts';
 import { buildExamParams, readExamResult, validateExam } from './exam.ts';
+import { buildTranslateParams, normUnit, pickBatch, plainText, readTranslateResult, sourceUrl, tocSource, unitInSource, validateBookReq } from './books.ts';
 import { hashPassword, newToken, normEmail, sha256, SESSION_DAYS, validEmail, validPassword, verifyPassword, vnDay, vnIso } from './auth.ts';
 
 export interface D1Stmt { bind(...v: unknown[]): D1Stmt; first<T = Record<string, unknown>>(): Promise<T | null>; run(): Promise<unknown> }
@@ -13,11 +14,15 @@ export interface Env {
   MENTOR_DAILY_LIMIT?: string;
   MENTOR_MODEL?: string;
   MENTOR_MAX_TOKENS?: string;
+  TRANSLATE_MODEL?: string;         // mô hình dịch giáo trình; trống thì dùng MENTOR_MODEL
+  TRANSLATE_DAILY_LIMIT?: string;   // số lần gọi dịch mỗi tài khoản mỗi ngày
+  BOOKS_BASE?: string;              // nơi app đặt books/<môn>.json (mục lục), để kiểm tên chương khi dịch mục lục
 }
 export interface Deps {
   now(): number;
   // deno-lint-ignore no-explicit-any
   callClaude(params: any): Promise<{ stop_reason?: string | null; model?: string; content?: { type: string; text?: string }[]; usage?: Record<string, number> }>;
+  fetchText?(url: string): Promise<string | null>;   // tải chữ gốc giáo trình (có bộ nhớ đệm ở index.ts)
 }
 
 const LOGIN_FAILS = 10, LOGIN_WINDOW = 15 * 60000;
@@ -164,6 +169,67 @@ export async function handle(req: Request, env: Env, deps: Deps): Promise<Respon
       if (st === 429 || st === 529) return reply(503, { error: 'Mentor đang bận, thử lại sau ít phút.' });
       if (st === 401 || st === 403) return reply(500, { error: 'Khoá Claude trên máy chủ chưa đúng.' });
       return reply(502, { error: 'Mentor gặp lỗi, thử lại sau.' });
+    }
+  }
+
+  /* Giáo trình trong app: tra bản dịch tiếng Việt đã có; translate=true thì dịch thêm một mẻ đoạn còn thiếu.
+     Chỉ dịch đoạn có thật trong chữ gốc (máy chủ tự tải từ GitHub theo commit đã ghim). Bản dịch lưu chung, khoá theo mã băm đoạn gốc. */
+  if (path === '/book/vi' && req.method === 'POST') {
+    const u = await currentUser(req, db, now);
+    if (!u) return reply(401, { error: 'Phiên đăng nhập hết hạn, hãy đăng nhập lại.' });
+    if (Number(req.headers.get('Content-Length') || 0) > 900000) return reply(413, { error: 'Mục quá dài.' });
+    let body: unknown = null;
+    try { body = await req.json(); } catch { body = null; }
+    const v = validateBookReq(body);
+    if (!v.ok) return reply(400, { error: v.error });
+    const hashes = await Promise.all(v.units.map((t) => sha256(t)));
+    const vi: (string | null)[] = [];
+    for (const hsh of hashes) {
+      const r = await db.prepare('SELECT vi FROM book_vi WHERE hash = ?').bind(hsh).first<{ vi: string }>();
+      vi.push(r ? r.vi : null);
+    }
+    const missingIdx = vi.map((x, i) => (x === null ? i : -1)).filter((i) => i >= 0);
+    if (!v.translate || !missingIdx.length) return reply(200, { vi, missing: missingIdx.length, translated: 0 });
+
+    const url = sourceUrl(v.course, v.module, env.BOOKS_BASE || 'https://fpltraining.github.io/ATLAS/books/');
+    const raw = url && deps.fetchText ? await deps.fetchText(url) : null;
+    if (!raw) return reply(502, { error: 'Chưa tải được giáo trình gốc để kiểm, thử lại sau.' });
+    const source = v.module === 'toc' ? normUnit(tocSource(raw)) : plainText(raw);
+    const uniq: string[] = [], seen: Record<string, boolean> = {};
+    for (const i of missingIdx) { const t = v.units[i]; if (!seen[t] && unitInSource(t, source)) { seen[t] = true; uniq.push(t); } }
+    if (!uniq.length) return reply(200, { vi, missing: missingIdx.length, translated: 0, skipped: missingIdx.length });
+    const batch = pickBatch(uniq);
+
+    const limit = num(env.TRANSLATE_DAILY_LIMIT, 300, 1, 5000), day = vnDay(now);
+    const q = await db.prepare(`INSERT INTO translate_usage (user_id, day, calls) VALUES (?1, ?2, 1)
+      ON CONFLICT(user_id, day) DO UPDATE SET calls = calls + 1 WHERE calls < ?3 RETURNING calls`).bind(u.id, day, limit).first<{ calls: number }>();
+    if (!q) return reply(429, { error: 'Hôm nay đã dịch đủ ' + limit + ' lượt. Mai dịch tiếp nhé.', vi, missing: missingIdx.length });
+    const refund = () => db.prepare('UPDATE translate_usage SET calls = calls - 1 WHERE user_id = ? AND day = ? AND calls > 0').bind(u.id, day).run();
+    try {
+      const model = env.TRANSLATE_MODEL || env.MENTOR_MODEL || 'claude-opus-5-6';
+      const msg = await deps.callClaude(buildTranslateParams(batch, model));
+      const us = msg.usage || {};
+      console.log('translate', JSON.stringify({ course: v.course, module: v.module, units: batch.length, stop: msg.stop_reason, model: msg.model, in: us.input_tokens, out: us.output_tokens }));
+      const r = readTranslateResult(batch, msg);
+      if (!r.ok) { if (r.status !== 422) await refund(); return reply(r.status, { error: r.error, vi, missing: missingIdx.length }); }
+      const got: Record<string, string> = {};
+      let n = 0;
+      for (let i = 0; i < batch.length; i++) {
+        const t = r.vi[i];
+        if (!t) continue;
+        await db.prepare('INSERT INTO book_vi (hash, vi, model, chars, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(hash) DO NOTHING')
+          .bind(await sha256(batch[i]), t, msg.model || model, batch[i].length, vnIso(now)).run();
+        got[batch[i]] = t; n++;
+      }
+      for (let i = 0; i < vi.length; i++) if (vi[i] === null && got[v.units[i]]) vi[i] = got[v.units[i]];
+      return reply(200, { vi, missing: vi.filter((x) => x === null).length, translated: n });
+    } catch (e) {
+      await refund();
+      const st = e && typeof e === 'object' && 'status' in e ? Number((e as { status: unknown }).status) : 0;
+      console.error('claude_error', st || 'network');
+      if (st === 429 || st === 529) return reply(503, { error: 'Máy dịch đang bận, thử lại sau ít phút.', vi });
+      if (st === 401 || st === 403) return reply(500, { error: 'Khoá Claude trên máy chủ chưa đúng.', vi });
+      return reply(502, { error: 'Dịch gặp lỗi, thử lại sau.', vi });
     }
   }
 
