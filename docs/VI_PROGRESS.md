@@ -7,7 +7,7 @@ Từ 30/12/2026 khoảng 17:50, khi các phiên Claude Code hết giới hạn, 
 | Môn | Mục đã dịch | Mục lục | Trạng thái |
 |---|---|---|---|
 | python-programming | 115/115 | có | xong |
-| precalculus | 36/87 | có | Claude Duet đang dịch |
+| precalculus | 37/87 | có | Claude Duet đang dịch |
 | calculus-1 | 41/55 | có | Claude Duet đang dịch |
 | college-algebra | 34/69 | có | Claude Duet đang dịch |
 | data-science | 39/59 | có | Claude Duet đang dịch |
