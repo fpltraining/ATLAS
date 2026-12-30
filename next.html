@@ -335,6 +335,9 @@ a.tt:hover{text-decoration:underline}
 .en-title{margin:6px 0 0;font-size:1.15rem;font-style:italic;color:var(--text-2)}
 .bi-pair{display:block;margin-top:10px}.bi-pair.first{margin-top:0}.vi-line{display:block}
 .says{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle;font-style:normal}
+.vid-frame{position:relative;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden}.vid-frame iframe,.vid-frame>div{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.vid-line{margin:0;font-size:19px;line-height:1.5;min-height:3em}
+.vid-list{list-style:none;margin:0;padding:0;max-height:320px;overflow:auto;-webkit-overflow-scrolling:touch}.vid-list button{display:block;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.vid-list [aria-current] button{background:var(--sunk)}
 .say{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:28px;padding:0 8px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-2);font:600 12px/1 var(--font, inherit);cursor:pointer}
 .say:hover{color:var(--text);border-color:var(--text-2)}.say[aria-busy="true"]{opacity:.6;cursor:progress}.say[aria-pressed="true"]{background:var(--primary);color:var(--on-primary,#fff);border-color:var(--primary)}
 .opt-row{display:flex;align-items:center;gap:6px}.opt-row>.opt{flex:1;min-width:0}
@@ -906,6 +909,7 @@ var ATLAS_CONFIG = {
     {"id": "daily-mission", "name": "Daily Mission", "status": "live", "phase": 3},
     {"id": "listen-en", "name": "Loa đọc dòng song ngữ của bài bằng giọng trong máy (thường và chậm)", "status": "live", "phase": 3},
     {"id": "course-bridges", "name": "Bài cầu nối cho 32 môn đại học", "status": "live", "phase": 3},
+    {"id": "video-vi", "name": "Bài giảng video Harvard, MIT nghe bằng giọng Việt trong máy; mới có 9 phút đầu của một bài", "status": "preview", "phase": 3},
     {"id": "book-reader", "name": "Đọc giáo trình mở trong app, song ngữ (cả 32 môn, sách OpenStax); bản Việt dịch sẵn, miễn phí, đang làm dần từng cuốn", "status": "live", "phase": 3},
     {"id": "cloud-sync", "name": "Đăng nhập và đồng bộ dữ liệu học lên Cloudflare D1", "status": "live", "phase": 3},
     {"id": "assessment", "name": "Đánh giá đầu vào", "status": "live", "phase": 4},
@@ -2236,6 +2240,29 @@ var ATLAS_CONFIG = {
       });
     });
     return { read: read, total: total, next: next };
+  };
+  /* ---------- Bài giảng video giọng Việt: seg = [[giây bắt đầu, lời Việt], ...] tăng dần ---------- */
+  A.videoSegAt = function (seg, t) {
+    var i, k = -1;
+    for (i = 0; i < seg.length; i++) { if (seg[i][0] <= t) k = i; else break; }
+    return k;
+  };
+  /* Tới câu kế mà giọng chưa đọc xong thì giữ video lại (hold); nhảy chỗ khác thì đọc câu ở chỗ mới (speak) */
+  A.videoStep = function (seg, t, cur, speaking) {
+    var i = A.videoSegAt(seg, t), r = { hold: false, speak: -1, clear: false };
+    if (i === cur) return r;
+    if (i < 0) { r.clear = true; return r; }
+    if (speaking && i === cur + 1 && t - seg[i][0] < 1.5) { r.hold = true; return r; }
+    r.speak = i;
+    return r;
+  };
+  /* Tốc độ đọc cho vừa chỗ trống, chỉ nhanh hơn thường tối đa 25% để còn dễ nghe (giọng Việt cỡ 15 ký tự/giây) */
+  A.viSpeechRate = function (chars, slot) { return Math.round(Math.max(1, Math.min(1.25, chars / 15 / Math.max(slot, 0.5))) * 100) / 100; };
+  A.rankViVoices = function (voices) {
+    var out = [], i, v;
+    for (i = 0; i < voices.length; i++) { v = voices[i]; if (/^vi([-_]|$)/i.test(v.lang || '')) out.push({ v: v, s: (/premium/i.test(v.name + v.voiceURI) ? 3 : /enhanced|natural|neural|nâng cao/i.test(v.name + v.voiceURI) ? 2 : /compact/i.test(v.voiceURI || '') ? 0 : 1), i: i }); }
+    out.sort(function (a, b) { return b.s - a.s || a.i - b.i; });
+    return out.map(function (x) { return x.v; });
   };
   A.logCourseStudy = function (state, program, courseId, minutes, note, nowMs) {
     var m = Math.floor(Number(minutes));
@@ -4008,7 +4035,7 @@ var ATLAS_CONFIG = {
   function pageAcademies() {
     var s = UI.state, ix = UI.ix;
     return h('div', null, [UI.pageHead('7 học viện', { lead: 'Mỗi học viện gồm bài học ngắn của trường (5 cấp: Nền tảng → Làm chủ) và các môn đại học dùng giáo trình mở. Tất cả học ngay trong app.',
-        actions: [UI.btn('Chương trình 120 tín chỉ', { kind: 'secondary', icon: 'book', href: '#/program' })] }),
+        actions: [UI.btn('Chương trình 120 tín chỉ', { kind: 'secondary', icon: 'book', href: '#/program' }), UI.btn('Bài giảng Harvard, MIT', { kind: 'secondary', icon: 'volume', href: '#/videos' })] }),
       h('div', { 'class': 'stack' }, UI.content.academies.map(function (a) {
         var p = A.academyProgress(s, ix, a.id), mods = ix.academyModules[a.id] || [], pri = s.profile.priorities.indexOf(a.id);
         return h('a', { 'class': 'card card-link', href: '#/academy/' + a.id }, [h('div', { 'class': 'row', style: { alignItems: 'flex-start' } }, [
@@ -5934,6 +5961,207 @@ var ATLAS_CONFIG = {
 
   UI.route('book/:id', pageBook, { title: function (p) { var c = courseOf(p.id); return c ? 'Giáo trình ' + c.vi : 'Giáo trình'; }, nav: 'academies', lang: true });
   UI.route('read/:id/:module', pageRead, { title: 'Đọc giáo trình', nav: 'academies', lang: true });
+})(window);
+</script>
+<script id="atlas-ui-video">
+/* atlas-ui-video: xem bài giảng video Harvard, MIT bằng giọng Việt trong máy (anh Han yêu cầu 30/12/2026). ES5.
+   Video phát từ trình phát chính thức của YouTube, tắt tiếng gốc; lời Việt dịch sẵn theo mốc giây ở videos/<môn>/<bài>.json,
+   giọng trong máy (Web Speech API) đọc. Câu Việt dài hơn chỗ trống thì video tự đứng chờ, nên lời luôn khớp hình. */
+(function (root) {
+  'use strict';
+  var UI = root.UI, A = root.ATLAS, h = UI.h, doc = root.document, arr = UI.arr;
+  var synth = root.speechSynthesis || null, INDEX = null, LEC = {}, live = null;
+
+  function get(url, cb) {
+    var x = new XMLHttpRequest();
+    x.open('GET', url, true); x.timeout = 30000;
+    x.onload = function () { var d = null; try { d = x.status === 200 ? JSON.parse(x.responseText) : null; } catch (e) { d = null; } cb(d); };
+    x.onerror = x.ontimeout = function () { cb(null); };
+    x.send(null);
+  }
+  function loadIndex(cb) { if (INDEX) cb(INDEX); else get('videos/index.json', function (d) { INDEX = d; cb(d); }); }
+  function find(list, id) { var i; for (i = 0; i < arr(list).length; i++) if (list[i].id === id) return list[i]; return null; }
+
+  /* ---------- giọng Việt trong máy ---------- */
+  function viVoices() { return synth ? A.rankViVoices(synth.getVoices() || []) : []; }
+  function savedVoice() { try { return root.localStorage.getItem('atlas_academy_vivoice_v1') || ''; } catch (e) { return ''; } }
+  function pickVoice() {
+    var vs = viVoices(), want = savedVoice(), i;
+    for (i = 0; i < vs.length; i++) if (vs[i].voiceURI === want) return vs[i];
+    return vs[0] || null;
+  }
+  function utter(text, rate, done) {
+    var u = new root.SpeechSynthesisUtterance(text), v = pickVoice(), ended = false, timer;
+    function end() { if (ended) return; ended = true; root.clearTimeout(timer); done(); }
+    if (v) u.voice = v;
+    u.lang = v ? v.lang : 'vi-VN'; u.rate = rate;
+    u.onend = u.onerror = end;
+    /* Safari đôi khi không báo đọc xong: quá lâu thì coi như xong để video không đứng mãi */
+    timer = root.setTimeout(end, 5000 + text.length * 160 / rate);
+    synth.speak(u);
+    return u;
+  }
+
+  function stopLive() {
+    if (!live) return;
+    var L = live; live = null;
+    root.clearInterval(L.timer);
+    if (synth) synth.cancel();
+    if (L.player && L.player.destroy) { try { L.player.destroy(); } catch (e) { /* trình phát đã bị gỡ */ } }
+  }
+  root.addEventListener('hashchange', stopLive);
+
+  function loadYT(cb) {
+    var n = 0, t;
+    if (root.YT && root.YT.Player) { cb(true); return; }
+    if (!doc.getElementById('yt-api')) doc.head.appendChild(h('script', { id: 'yt-api', src: 'https://www.youtube.com/iframe_api' }));
+    t = root.setInterval(function () {
+      if (root.YT && root.YT.Player) { root.clearInterval(t); cb(true); }
+      else if (++n > 75) { root.clearInterval(t); cb(false); }
+    }, 200);
+  }
+
+  function voiceBox() {
+    var box = h('div', { 'class': 'stack' });
+    function draw() {
+      var vs = viVoices(), cur = pickVoice();
+      if (!synth) { UI.replace(box, [UI.note('warn', 'Trình duyệt này không đọc thành tiếng được. Lời Việt vẫn hiện dưới video.')]); return; }
+      UI.replace(box, [vs.length ? h('label', { 'class': 'label' }, ['Giọng đọc ', h('select', { onchange: function (e) {
+          try { root.localStorage.setItem('atlas_academy_vivoice_v1', e.target.value); } catch (x) { UI.toast('Máy không lưu được lựa chọn giọng.'); }
+        } }, vs.map(function (v) { return h('option', { value: v.voiceURI, selected: v === cur, text: v.name }); }))])
+          : UI.note('warn', 'Chưa thấy giọng tiếng Việt trong máy. Trên iPad, iPhone: mở Cài đặt, vào Trợ năng, tìm mục giọng nói của phần đọc nội dung, chọn Tiếng Việt rồi tải giọng về.'),
+        h('div', { 'class': 'row' }, [UI.btn('Nghe thử giọng', { kind: 'secondary', size: 'sm', icon: 'volume', onClick: function () {
+          if (live && live.running) return;
+          synth.cancel(); utter('Chào anh Han. Đây là giọng sẽ đọc bài giảng.', 1, function () {});
+        } })]),
+        h('p', { 'class': 'caption', text: 'Trong cài đặt giọng nói của máy có thể tải thêm giọng Việt chất lượng cao hơn. Không nghe gì thì kiểm tra nút gạt im lặng và âm lượng.' })]);
+    }
+    draw();
+    if (synth && synth.addEventListener) synth.addEventListener('voiceschanged', function () { if (doc.body.contains(box)) draw(); });
+    return box;
+  }
+
+  function mmss(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+
+  function playerView(c, l, d) {
+    var S = { mode: 'vi', cur: -1, speaking: false, token: 0, held: false, running: false, ready: false, player: null, timer: null, over: false };
+    var holder = h('div'), frame = h('div', { 'class': 'vid-frame' }, [holder]);
+    var line = h('p', { 'class': 'vid-line', lang: 'vi', text: 'Bấm nút bên dưới để bắt đầu.' });
+    var status = h('p', { 'class': 'caption', role: 'status', text: 'Đang tải video…' });
+    var list = h('ol', { 'class': 'vid-list' }), items = [];
+    function setLine(i) {
+      if (items[S.cur]) items[S.cur].removeAttribute('aria-current');
+      S.cur = i;
+      if (i < 0) return;
+      line.textContent = d.seg[i][1]; items[i].setAttribute('aria-current', 'true');
+      list.scrollTop = Math.max(0, items[i].offsetTop - list.offsetTop - 60);
+    }
+    function hush() { S.token++; S.speaking = false; if (synth) synth.cancel(); }
+    function speak(i) {
+      var tk = ++S.token, next = d.seg[i + 1] ? d.seg[i + 1][0] : d.end;
+      setLine(i);
+      if (!synth) return;
+      S.speaking = true;
+      utter(d.seg[i][1], A.viSpeechRate(d.seg[i][1].length, next - d.seg[i][0]), function () {
+        if (tk !== S.token || live !== S) return;
+        S.speaking = false;
+        if (S.held) { S.held = false; S.player.playVideo(); }
+      });
+    }
+    function tick() {
+      var t, st, act;
+      if (!doc.body.contains(frame)) { stopLive(); return; }
+      if (!S.ready || !S.player.getCurrentTime) return;
+      st = S.player.getPlayerState(); t = S.player.getCurrentTime();
+      if (S.mode !== 'vi') { if (st === 1) { act = A.videoSegAt(d.seg, t); if (act !== S.cur) setLine(act); } return; }
+      if (st === 2 && !S.held && S.speaking) { hush(); S.cur = -1; }   /* người học bấm dừng: im luôn, phát lại thì đọc lại câu đó */
+      if (st !== 1) { S.running = S.held; return; }
+      S.running = true;
+      if (!S.player.isMuted()) S.player.mute();
+      if (t >= d.end) {
+        if (S.speaking) { S.held = true; S.player.pauseVideo(); return; }
+        S.over = true; S.running = false; S.player.pauseVideo(); draw(); return;
+      }
+      act = A.videoStep(d.seg, t, S.cur, S.speaking);
+      if (act.hold) { S.held = true; S.player.pauseVideo(); }
+      else if (act.speak >= 0) { if (S.speaking) hush(); speak(act.speak); }
+      else if (act.clear) { hush(); setLine(-1); }
+    }
+    function startVi() {
+      if (!S.ready) { UI.toast('Video đang tải, đợi một chút.'); return; }
+      S.mode = 'vi'; S.over = false; hush(); setLine(-1); S.held = false;
+      /* iPad, iPhone chỉ cho phát tiếng sau khi chạm: câu trống này mở loa ngay trong lần chạm */
+      if (synth) synth.speak(new root.SpeechSynthesisUtterance(' '));
+      S.player.mute();
+      if (S.player.getCurrentTime() >= d.end || S.player.getCurrentTime() < 1) S.player.seekTo(Math.max(0, d.seg[0][0] - 1), true);
+      S.player.playVideo(); draw();
+    }
+    function startEn() {
+      if (!S.ready) return;
+      S.mode = 'en'; S.over = false; S.held = false; hush(); S.player.unMute(); S.player.playVideo(); draw();
+    }
+    /* dừng cả khi video đang đứng chờ giọng; bấm "Xem bằng giọng Việt" thì đọc lại từ đầu câu đang dở */
+    function pause() { if (!S.ready) return; S.held = false; hush(); S.cur = -1; S.player.pauseVideo(); }
+    var ctl = h('div', { 'class': 'row' });
+    function draw() {
+      UI.replace(ctl, [UI.btn('Xem bằng giọng Việt', { icon: 'volume', onClick: startVi }), UI.btn('Tạm dừng', { kind: 'secondary', onClick: pause }), UI.btn('Nghe tiếng gốc', { kind: 'secondary', onClick: startEn })]);
+      status.textContent = !S.ready ? 'Đang tải video…' : S.over ? 'Hết phần đã có giọng Việt (' + mmss(d.end) + '). Bấm "Nghe tiếng gốc" để xem tiếp bằng tiếng Anh.' :
+        S.mode === 'vi' ? 'Tiếng gốc đang tắt. Câu Việt dài hơn thì video tự đứng chờ đọc xong.' : 'Đang dùng tiếng gốc.';
+    }
+    items = d.seg.map(function (s) {
+      return h('li', null, [h('button', { type: 'button', onclick: function () { if (!S.ready) return; hush(); setLine(-1); S.held = false; S.over = false; S.player.seekTo(s[0], true); S.player.playVideo(); draw(); } }, [h('span', { 'class': 'num caption', text: mmss(s[0]) }), ' ' + s[1]])]);
+    });
+    items.forEach(function (x) { list.appendChild(x); });
+    stopLive(); live = S;
+    draw();
+    loadYT(function (ok) {
+      if (live !== S) return;
+      if (!ok) { status.textContent = 'Không tải được trình phát YouTube. Kiểm tra mạng rồi mở lại trang.'; return; }
+      S.player = new root.YT.Player(holder, { host: 'https://www.youtube-nocookie.com', videoId: l.yt, width: '100%', height: '100%', playerVars: { playsinline: 1, rel: 0, origin: root.location.origin },
+        events: { onReady: function () { if (live !== S) return; S.ready = true; draw(); S.timer = root.setInterval(tick, 200); },
+          onError: function () { status.textContent = 'YouTube không phát được video này ở đây. Mở trang của trường để xem.'; } } });
+    });
+    return h('div', { 'class': 'stack' }, [frame, line, ctl, status, UI.card(voiceBox()), UI.section('Lời Việt theo từng đoạn', h('div', { 'class': 'stack' }, [h('p', { 'class': 'caption', text: 'Chạm một dòng để nhảy tới đoạn đó.' }), list]))]);
+  }
+
+  function later(load, draw) {
+    var box = h('div', null, [h('p', { 'class': 'muted', text: 'Đang tải…' })]);
+    load(function (d) { root.setTimeout(function () { UI.replace(box, d ? draw(d) : [UI.note('warn', 'Không tải được dữ liệu. Kiểm tra mạng rồi mở lại trang.')]); }, 0); });
+    return box;
+  }
+  function courseCard(c) {
+    var ls = arr(c.lectures);
+    return UI.card(h('div', { 'class': 'stack' }, [h('h2', { style: { margin: 0, fontSize: '19px' }, text: c.vi }),
+      h('p', { 'class': 'muted', style: { margin: 0 }, text: c.about }),
+      ls.length ? h('ul', { 'class': 'llist' }, ls.map(function (l) {
+        return h('li', null, [h('a', { href: '#/video/' + c.id + '/' + l.id }, [h('span', { 'class': 'grow' }, [h('span', { 'class': 't', text: l.vi }), h('br'),
+          h('span', { 'class': 'sub', text: l.full ? 'giọng Việt cả bài' : 'giọng Việt ' + Math.floor(l.end / 60) + ' phút đầu, đang làm tiếp' })])])]);
+      })) : h('p', { 'class': 'caption', text: 'Chưa có bài nào có giọng Việt.' }),
+      h('p', { 'class': 'caption' }, [c.provider + ' · ', h('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer', text: 'trang của trường (tiếng Anh)' })])]));
+  }
+  function pageVideos() {
+    return h('div', null, [UI.crumbs([{ label: 'Học viện', href: '#/academies' }, { label: 'Bài giảng video' }]),
+      UI.pageHead('Bài giảng Harvard, MIT', { lead: 'Xem video gốc của trường, nghe bằng giọng Việt. Học thêm bên cạnh 32 môn có giáo trình, chưa tính tín chỉ.' }),
+      later(loadIndex, function (d) { return [h('div', { 'class': 'stack' }, arr(d.courses).map(courseCard))]; })]);
+  }
+  function pageVideo(p) {
+    return h('div', null, [UI.crumbs([{ label: 'Học viện', href: '#/academies' }, { label: 'Bài giảng video', href: '#/videos' }, { label: 'Bài ' + p.lec }]),
+      later(function (cb) {
+        loadIndex(function (ix) {
+          var c = ix && find(ix.courses, p.id), l = c && find(c.lectures, p.lec), k = p.id + '/' + p.lec;
+          if (!l) { cb(ix ? { none: true } : null); return; }
+          if (LEC[k]) { cb({ c: c, l: l, d: LEC[k] }); return; }
+          get('videos/' + c.id + '/' + l.id + '.json', function (d) { LEC[k] = d; cb(d ? { c: c, l: l, d: d } : null); });
+        });
+      }, function (x) {
+        if (x.none) return [UI.pageHead('Không tìm thấy bài giảng'), UI.btn('Về danh sách', { href: '#/videos' })];
+        if ((root.location.hash || '').split('?')[0] !== '#/video/' + p.id + '/' + p.lec) return [];
+        return [UI.pageHead(x.l.vi, { titleEn: x.l.en, eyebrow: x.c.vi }), playerView(x.c, x.l, x.d),
+          h('p', { 'class': 'caption' }, ['Nguồn: ', h('a', { href: x.c.url, target: '_blank', rel: 'noopener noreferrer', text: x.c.en }), ', ' + x.c.provider + ', giấy phép ' + x.c.license + '. Lời Việt là bản dịch lược cho vừa nhịp đọc, do máy dịch từ phụ đề của trường, dùng cùng giấy phép; trường không duyệt bản dịch này.'])];
+      })]);
+  }
+  UI.route('videos', pageVideos, { title: 'Bài giảng Harvard, MIT', nav: 'academies' });
+  UI.route('video/:id/:lec', pageVideo, { title: 'Bài giảng video', nav: 'academies', narrow: true });
 })(window);
 </script>
 <script id="atlas-ui-settings">
