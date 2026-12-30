@@ -15,71 +15,48 @@ Phần đã có:
 
 Máy chủ không lưu nội dung câu hỏi hay câu trả lời, chỉ lưu số lượt đã hỏi. Muốn giữ câu trả lời thì bấm "Lưu vào Vault" (lưu trên máy).
 
-Anh còn làm 4 bước, khoảng 15–20 phút.
+Anh còn làm 4 bước, **chỉ bấm trên web**, không cần Terminal, khoảng 15 phút.
 
-## Bước 1. Lấy khoá Claude
+## Bước 1. Lấy khoá Claude (5 phút)
 
-1. https://platform.claude.com → **API Keys → Create Key**, đặt tên `atlas-mentor`. Đây là tài khoản Claude Console, khác gói claude.ai, và cần nạp tiền hoặc gắn thẻ.
-2. Copy khoá (bắt đầu bằng `sk-ant-`). Khoá chỉ hiện một lần.
-3. **Không** dán khoá vào chat, vào `next.html` hay lên GitHub.
-4. Nên đặt giới hạn chi tiêu tháng: **Settings → Limits**, ví dụ 10–20 USD.
+1. Vào https://platform.claude.com, đăng nhập.
+2. Bấm **API Keys** → **Create Key** → đặt tên `atlas` → **Create**.
+3. Bấm copy khoá (bắt đầu bằng `sk-ant-`). Dán tạm vào Ghi chú trên máy. Khoá chỉ hiện một lần.
+4. Nếu Console đòi nạp tiền: vào **Billing**, nạp ít thôi (ví dụ 5–10 USD).
 
-## Bước 2. Đăng nhập Cloudflare trên máy
+Đừng gửi khoá này cho ai, kể cả em.
 
-Cần Node.js 20 trở lên. Mở Terminal ở thư mục `atlas/worker` (nhánh `claude/happy-allen-qm16ke`):
+## Bước 2. Cho Cloudflare lấy code từ GitHub (5 phút)
 
-```bash
-npm install
-```
+1. Vào https://dash.cloudflare.com → menu trái **Workers & Pages** (có thể nằm trong **Compute**).
+2. Bấm **Create** → **Import a repository** (hoặc "Connect to Git").
+3. Lần đầu, Cloudflare xin quyền GitHub: chọn tài khoản `fpltraining`, cho phép repo `atlas`.
+4. Chọn repo **atlas**, rồi điền:
+   - **Project name**: `atlas-academy` (phải đúng tên này)
+   - **Branch**: `claude/happy-allen-qm16ke`
+   - **Root directory** (mở mục Advanced nếu không thấy): `worker`
+   - Các ô khác để nguyên.
+5. Bấm **Deploy**. Chờ 1–2 phút tới khi thấy **Success**.
 
-```bash
-npx wrangler login
-```
+## Bước 3. Dán khoá vào Cloudflare (3 phút)
 
-## Bước 3. Đặt Secrets rồi đưa Worker lên
+Trong trang Worker `atlas-academy` vừa tạo → **Settings** → **Variables and Secrets** → **Add**. Thêm 2 dòng, mỗi dòng chọn loại **Secret**:
 
-Khoá Claude: chạy lệnh, rồi dán khoá khi được hỏi.
+| Tên (gõ đúng y hệt) | Giá trị |
+|---|---|
+| `ANTHROPIC_API_KEY` | khoá Claude ở bước 1 |
+| `SIGNUP_EMAILS` | email anh dùng để đăng nhập ATLAS |
 
-```bash
-npx wrangler secret put ANTHROPIC_API_KEY
-```
+Bấm **Deploy** (hoặc **Save**).
 
-Email được tạo tài khoản: dán email của anh khi được hỏi. Nhiều email thì cách nhau bằng dấu phẩy.
+## Bước 4. Gửi em địa chỉ (1 phút)
 
-```bash
-npx wrangler secret put SIGNUP_EMAILS
-```
+Ở trang Worker, chỗ **Domains & Routes** (hoặc ngay đầu trang) có địa chỉ dạng `https://atlas-academy.<tên-anh>.workers.dev`.
 
-Đưa Worker lên:
+- Bấm thử: thêm `/health` vào cuối địa chỉ, phải thấy `{"ok":true}`.
+- Copy địa chỉ gửi em. Địa chỉ này công khai, gửi chat được. Em điền vào app và đẩy code.
 
-```bash
-npx wrangler deploy
-```
-
-Lần đầu, wrangler có thể hỏi tạo subdomain `workers.dev`: chọn một tên bất kỳ. Xong lệnh, wrangler in ra địa chỉ dạng `https://atlas-academy.<tên>.workers.dev`. Mở `<địa chỉ>/health` phải thấy `{"ok":true}`.
-
-Nếu lệnh `secret put` báo Worker chưa tồn tại: chạy `npx wrangler deploy` trước, rồi đặt Secrets sau.
-
-### Tuỳ chọn (sửa `[vars]` trong `worker/wrangler.toml` rồi deploy lại)
-
-| Tên | Mặc định | Ý nghĩa |
-|---|---|---|
-| `MENTOR_DAILY_LIMIT` | `30` | Số lượt hỏi mỗi người mỗi ngày (giờ VN), từ 1 đến 500 |
-| `MENTOR_MODEL` | `claude-opus-5-6` | Model Claude. Opus 5.6 cần tài khoản Console lưu dữ liệu 30 ngày (mặc định là vậy). Nếu tài khoản bật không lưu dữ liệu (ZDR) thì đặt `claude-opus-5-5` |
-| `MENTOR_MAX_TOKENS` | `8000` | Độ dài tối đa một câu trả lời, từ 1000 đến 16000 |
-| `ALLOWED_ORIGINS` | `https://fpltraining.github.io` | Trang được gọi máy chủ. Thử trên máy thì thêm `,http://localhost:8000` |
-
-Đổi model rẻ hơn hay tăng giới hạn lượt là quyết định của anh. Mỗi lượt hỏi tính tiền theo token ở Claude Console.
-
-## Bước 4. Điền địa chỉ Worker vào next.html
-
-Gửi em địa chỉ `https://atlas-academy.<tên>.workers.dev` (địa chỉ này công khai, gửi chat được), em điền và đẩy code. Hoặc anh tự sửa khối `atlas-config` đầu `next.html`:
-
-```js
-var ATLAS_CONFIG = {
-  apiBase: 'https://atlas-academy.<tên>.workers.dev'
-};
-```
+Lần sau em sửa code Worker, Cloudflare tự cập nhật, anh không phải làm lại.
 
 ## Thử
 
@@ -94,7 +71,7 @@ var ATLAS_CONFIG = {
 | "AI Mentor chưa bật" | Bước 4 |
 | "Email này chưa được mở đăng ký" | Bước 3, đặt lại `SIGNUP_EMAILS` |
 | "Khoá Claude trên máy chủ chưa đúng" | Bước 1 và 3, đặt lại `ANTHROPIC_API_KEY` |
-| "Không kết nối được máy chủ" | Worker chưa lên, hoặc trang không có trong `ALLOWED_ORIGINS`. Xem log bằng `npx wrangler tail` |
+| "Không kết nối được máy chủ" | Worker chưa lên (bước 2), hoặc chụp màn hình gửi em |
 | "Hôm nay đã dùng hết … lượt" | Chờ sang ngày (giờ VN) hoặc tăng `MENTOR_DAILY_LIMIT` |
 
 Log chỉ ghi chế độ, model, số token và lý do dừng. Không ghi khoá, email, mật khẩu hay nội dung câu hỏi.
@@ -107,3 +84,7 @@ Báo em để:
 - làm tiếp đồng bộ dữ liệu học lên D1 (có sao lưu và test trước).
 
 `supabase/migrations/20261125_academy_state.sql` là bản viết sẵn cho Supabase, chưa từng chạy; khi làm đồng bộ trên D1 sẽ thay bằng migration D1.
+
+## Phụ lục: cách dùng Terminal (không bắt buộc)
+
+Trong thư mục `atlas/worker`: `npm install`, `npx wrangler login`, `npx wrangler deploy`, rồi `npx wrangler secret put ANTHROPIC_API_KEY` và `npx wrangler secret put SIGNUP_EMAILS`.
