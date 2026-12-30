@@ -1,0 +1,267 @@
+{
+"life-1": {
+ "title": "What does success mean?",
+ "summary": "Decide for yourself what you value.",
+ "why": "If you don't define success yourself, you will chase other people's yardsticks. Knowing what you value gives direction to every goal and choice that follows.",
+ "objectives": ["Identify the 3 values that matter most to you at this stage of life.", "Turn an abstract value into a specific, scheduled, observable behaviour."],
+ "prereq": ["No prior knowledge needed."],
+ "explain": [
+  {"title": "Many measures of success", "body": ["Goals can include wealth, health, family, freedom and contribution. Each person may prioritise them differently."]},
+  {"title": "From values to behaviour", "body": ["Turn an abstract value into observable behaviour: spending time with loved ones, keeping your word, or choosing a useful project.", "Revisit your goals when circumstances change. Your answer may mature along with your experience."]}
+ ],
+ "simple": "Write down what you want to have and how you want to live once you have it.",
+ "example": {"intro": "If you value family, you can put time present with your loved ones into your calendar.", "steps": [
+  "Value: \"Family matters.\"",
+  "Observable behaviour: have dinner with family at least 4 evenings a week, with no phones at the table.",
+  "Put it in the calendar: keep 18:30–19:30 Monday to Thursday.",
+  "Review at the weekend: how many evenings you managed, what got in the way, how to adjust next week."]},
+ "diagram": {"title": "From value to your calendar", "caption": "A value is only real when it shows up in your calendar and your actions.", "items": ["Value", "Specific behaviour", "Time in the calendar", "Weekly review"]},
+ "mistakes": ["Adopting someone else's definition of success as your own.", "Stopping at a slogan, with no specific behaviour.", "Not revisiting it when circumstances change."],
+ "practice": [{"prompt": "Write down three things you want to protect on the journey of building wealth.", "answer": "Sample: (1) Health: sleep 7 hours, exercise 3 times a week. (2) Family: be present at dinners. (3) Trustworthiness: keep every commitment to customers, even when it costs me."}],
+ "quiz": [
+  {"q": "When does a personal value become more real?", "options": ["When it is tied to specific behaviour", "When it is only a slogan", "When someone else chooses it for you"], "explain": "Behaviour lets you see whether the value really shows up in your life."},
+  {"q": "An opportunity to raise your income requires giving up all your family time for years. What do you need to clarify?", "options": ["Your goals, values and the price you are willing to pay", "Only the highest possible income", "How much others will admire you"], "explain": "The right choice depends on what you want to build and protect. Look at both the benefits and the trade-offs that matter to you."}
+ ],
+ "explainCheck": {"prompt": "Explain why a personal value needs to be turned into specific behaviour, with an example of your own.", "rubric": ["States the difference between a slogan and observable behaviour.", "The example has specific behaviour, frequency or timing.", "Mentions revisiting it when circumstances change."]},
+ "apply": {"prompt": "Pick 1 of your 3 values. Write a goal for the next 4 weeks: specific behaviour, frequency, how you'll record it and a review date. Do the first week and record the result.", "rubric": ["The goal has specific behaviour and measurable frequency.", "Has a way of recording and a review date.", "Has the first week's result, even if it fell short."]},
+ "recap": ["Success can include wealth, health, family, freedom and contribution; everyone's priorities differ.", "A value becomes real when tied to observable behaviour with a place in your calendar.", "Revisit your goals when circumstances change."],
+ "cards": [{"q": "When does a personal value become more real?", "a": "When it is tied to specific, scheduled, observable behaviour."}, {"q": "An income opportunity requires trading away something you value: what must you clarify?", "a": "Your goals, values and the price you are willing to pay."}],
+ "terms": [{"term": "Personal value", "def": "What you hold important and want to protect when making choices."}, {"term": "Observable behaviour", "def": "A specific action others can see or record."}]
+},
+"lead-f1-01": {
+ "title": "Writing measurable goals",
+ "summary": "From a vague wish to concrete tasks for this week.",
+ "why": "Vague goals are hard to start and you never know when they are done. Measurable goals tell you what to do today, how far you've come this week and when to adjust. This is the foundation of managing yourself, and later of delegating clearly to others.",
+ "objectives": ["Rewrite a vague goal into one with a measurable result, a deadline and completion criteria.", "Break the goal into concrete tasks doable this week and schedule a review."],
+ "prereq": ["Best taken after \"What does success mean?\" so your goals connect to what you value."],
+ "explain": [
+  {"title": "Intuition: from \"get fitter\" to \"run 5 km\"", "body": ["\"Get fitter\" is a wish. \"Run 5 km without stopping within the next 10 weeks, training 3 times a week\" is a goal: it has a number, a deadline, and you know exactly when you have reached it.", "A good goal answers four questions: what will be achieved, how it is measured, by when, and what the first step is."]},
+  {"title": "The essence: outcomes, actions and the review loop", "body": ["An outcome goal (running 5 km) also depends on factors outside your control. An action goal (training 3 times a week) is up to you. Combine both: the outcome tells you the destination, the action tells you today's task.", "The SMART framework (specific, measurable, achievable, relevant, time-bound) is a popular checklist. Break it down in layers: the goal, monthly milestones, this week's tasks; the first task should be small enough to do today.", "Review every week: compare real progress with the milestone, find the cause when you are behind and adjust the plan, instead of abandoning the goal after one bad week. Keep few goals, around 1 to 3 at a time, so you don't spread yourself thin."]}
+ ],
+ "simple": "A good goal has a number, a deadline and concrete tasks for this week; look back once a week to adjust the plan.",
+ "example": {"intro": "The initial wish: \"Earn some extra income.\"", "steps": [
+  "Clarify the outcome: earn an extra 3,000,000 VND a month designing images for small shops.",
+  "Set a deadline and completion criteria: within the next 3 months, 2 consecutive months of 3,000,000 VND or more.",
+  "Add action goals: each week, send a service introduction to 5 shops and make 1 more design sample for the portfolio.",
+  "This week's tasks: Monday list 15 shops, Wednesday make 1 design sample, Friday send 5 introductions.",
+  "Weekend review: 5 introductions sent, no replies yet. Next week, rework the introduction and add samples from each shop's own industry; keep the goal."]},
+ "diagram": {"title": "The weekly goal loop", "caption": "Keep the goal; change the approach when evidence shows the old one isn't working.", "items": ["Write a measurable goal", "Break it into this week's tasks", "Do and record", "Review at the end of the week", "Adjust the plan"]},
+ "mistakes": ["Setting goals without a number or deadline, so you never know when they are done.", "Setting too many goals at once.", "Having only an outcome goal, with no concrete tasks for this week.", "Abandoning the goal after one bad week instead of adjusting the plan."],
+ "practice": [{"prompt": "Rewrite the wish \"Read more books\" into a measurable goal with a deadline and completion criteria, plus 3 tasks for this week.", "answer": "Sample: \"Finish 6 books on personal finance and business within the next 6 months, writing 5 key points for each.\" This week: choose the list of 6 books; read 20 pages on Monday, Wednesday and Friday evenings; write 5 key points after the first 50 pages."}],
+ "quiz": [
+  {"q": "Which goal is measurable and time-bound?", "options": ["Live more healthily", "Walk 8,000 steps a day, at least 5 days a week, for the next 8 weeks", "Try to exercise when free"], "explain": "Only this option has a clear number, frequency and deadline."},
+  {"q": "After 2 weeks you have done only half the planned tasks. What is the best response?", "options": ["Drop the goal because it doesn't suit you", "Review the causes, adjust the workload or approach, and keep the goal if it still matters", "Double next week's workload to catch up"], "explain": "The review loop uses evidence to adjust the plan; doubling up usually leads to falling short again."},
+  {"q": "Why have an action goal alongside an outcome goal?", "options": ["Because outcomes also depend on factors outside your control, while actions are up to you", "Because outcome goals don't matter", "Because actions are always easier than outcomes"], "explain": "Action goals give you a concrete task each day, even before the outcome arrives."}
+ ],
+ "explainCheck": {"prompt": "Explain the difference between a wish, an outcome goal and an action goal, with an example of your own.", "rubric": ["Correctly distinguishes the three concepts.", "The example has a number, a deadline and completion criteria.", "States the role of the weekly review."]},
+ "apply": {"prompt": "Pick a real goal for the next 3 months. Write the measurable goal, deadline and completion criteria; list this week's tasks with dates and schedule an end-of-week review. After 1 week, record what you did and what you adjusted.", "rubric": ["The goal has a clear number, deadline and completion criteria.", "At least 3 concrete tasks for this week, each with a date.", "Has a review note after 1 week and one reasoned adjustment."]},
+ "recap": ["A good goal has a number, a deadline, completion criteria and a first step.", "Combine outcome goals (the destination) with action goals (what you control).", "Review every week: adjust the plan based on evidence, and keep few goals at once."],
+ "cards": [{"q": "The four questions a good goal must answer?", "a": "What will be achieved, how it is measured, by when, and what the first step is."}, {"q": "How does an outcome goal differ from an action goal?", "a": "An outcome is the destination and depends on outside factors too; an action is what you decide to do yourself."}, {"q": "What to do after a week that misses the plan?", "a": "Review the causes and adjust the approach; don't drop the goal right away."}],
+ "terms": [{"term": "Completion criteria", "def": "Specific conditions that show a goal has been reached."}, {"term": "Action goal", "def": "A regular activity under your control that moves you towards an outcome."}, {"term": "SMART", "def": "A goal checklist: specific, measurable, achievable, relevant, time-bound."}]
+},
+"life-2": {
+ "title": "Designing a sustainable rhythm",
+ "summary": "Choose small things you can keep doing.",
+ "why": "Study or work plans usually fail not because of laziness but because they are too much for real life. A manageable rhythm with a way to review it helps you keep going for the long term.",
+ "objectives": ["Track your time and energy for a week to find which hours work best.", "Design a manageable study or work rhythm, with a plan for interruptions."],
+ "prereq": ["Best taken after \"Writing measurable goals\"."],
+ "explain": [
+  {"title": "Small steps with a place in real life", "body": ["A big goal needs to be broken into actions that fit into your real life. Choose a small step, when you'll do it and how you'll review it."]},
+  {"title": "Track energy, adjust the rhythm", "body": ["Observe your energy levels, workload and rest. Adjust the rhythm instead of judging yourself only by how many tasks you completed.", "When you miss a day, identify the obstacle and choose a suitable next step."]}
+ ],
+ "simple": "Create a manageable schedule and improve it through experience.",
+ "example": {"intro": "Reading one lesson, writing two sentences on how to apply it and trying one thing is a study session with a clear result.", "steps": [
+  "For 7 days, record for each 2-hour block what you did and your energy on a 1–5 scale.",
+  "Finding: 6:00–7:00 am has energy 4/5 and few interruptions; after 21:00 it's only 2/5.",
+  "Design: study 30 minutes at 6:15 Monday to Friday; in the evening only review cards for 10 minutes.",
+  "Plan for misses: if you skip a session, do a short 10-minute session the next day instead of doubling up."]},
+ "diagram": {"title": "A sustainable rhythm is adjusted gradually", "caption": "A sustainable rhythm is improved through experience, not fixed from the start.", "items": ["Track time and energy", "Choose good hours", "Small, regular steps", "Review at the weekend", "Adjust"]},
+ "mistakes": ["Making an ideal schedule that ignores the unexpected.", "Missing one day and then abandoning the whole plan.", "Judging yourself only by tasks done, ignoring energy levels."],
+ "practice": [{"prompt": "Pick a time slot you can give to study and write down the small action you will take.", "answer": "Sample: 6:15–6:45 am Monday to Friday. Action: study 1 lesson and answer the check questions. If missed: 10 minutes of card review before bed."}],
+ "quiz": [
+  {"q": "When a study schedule is too heavy and keeps getting missed, you should?", "options": ["Double it right away", "Look at the obstacles and adjust to a manageable level", "Conclude you can't study"], "explain": "A rhythm that fits your circumstances gives you a chance to keep going and learn from reality."},
+  {"q": "You keep missing your plan of studying 3 hours every evening. What is a realistic adjustment?", "options": ["Raise it to 5 hours to catch up", "Choose a short, manageable slot, do it, then adjust", "Conclude you can't study"], "explain": "A small rhythm you can carry out and evaluate builds consistency. A plan should fit real conditions, not just look good on paper."}
+ ],
+ "explainCheck": {"prompt": "Explain why a small, regular rhythm usually works better than a big plan, and how to handle missing a session.", "rubric": ["States that overambitious plans are easily abandoned.", "Mentions tracking energy and choosing suitable hours.", "Has a specific way of handling a missed session."]},
+ "apply": {"prompt": "Track your time and energy level (1–5) for 7 days. Identify 2 specific changes for the following week, carry them out and record the results.", "rubric": ["Has a tracking table covering all 7 days.", "Has 2 specific changes drawn from the data.", "Has results after making the changes."]},
+ "recap": ["Break big goals into small steps with a time to do them and a way to review.", "Observe energy and workload; adjust the rhythm instead of blaming yourself.", "When you miss a day, find the obstacle and choose a manageable next step."],
+ "cards": [{"q": "What to do when a study schedule is too heavy and keeps getting missed?", "a": "Look at the obstacles and adjust to a manageable level, rather than adding more."}, {"q": "Missed a study session: what's a good way to continue?", "a": "Do a short session the next day; don't double up."}],
+ "terms": [{"term": "Sustainable rhythm", "def": "A way of arranging study and work that can be maintained long-term alongside real life."}, {"term": "Energy tracking", "def": "Recording alertness and focus by time of day to choose when to do hard work."}]
+},
+"life-3": {
+ "title": "Wealth and responsibility",
+ "summary": "See who is affected by a decision.",
+ "why": "Every business and financial decision touches other people. Seeing clearly who benefits and who bears the costs helps you build lasting value and keep people's trust.",
+ "objectives": ["List the groups affected by a decision, including those rarely mentioned.", "Evaluate an option by its benefits, costs, risks and responsibilities towards each group."],
+ "prereq": ["No prior knowledge needed."],
+ "explain": [
+  {"title": "Who is affected by a decision?", "body": ["Business and financial decisions can affect customers, employees, families and communities.", "When weighing benefits, also note who bears the costs or risks. Consider their interests, the promises made to them and how they respond."]},
+  {"title": "A legacy built from how you work every day", "body": ["A legacy can be built from how you work every day: the skills you pass on, the opportunities you create and the organisations you help grow."]}
+ ],
+ "simple": "Ask: who does this help, who might it make things hard for, and how must I take responsibility?",
+ "example": {"intro": "Choosing a cheaper supplier means also considering quality, working conditions and commitments to customers.", "steps": [
+  "Decision: switch to an ingredient supplier that is 15% cheaper (hypothetical figure).",
+  "List the affected groups: customers (quality), employees (new processes), the old supplier (losing the contract), the community (working conditions at the new supplier).",
+  "For each group: benefits, costs, risks, and what you have promised them.",
+  "A responsible approach: test a small batch, check quality and production conditions, and give the old supplier advance notice."]},
+ "diagram": {"title": "Two ways to look at a decision", "caption": "Profit alone doesn't prove something is worth doing.",
+  "left": {"title": "Only your own benefit", "points": ["Costs down 15%", "Profit up this quarter"]},
+  "right": {"title": "Every stakeholder", "points": ["Customers: does quality change?", "Employees: processes, workload", "Partners: promises and notice period", "Community: working conditions, environment"]}},
+ "mistakes": ["Counting only your own benefit and ignoring those who bear the costs.", "Forgetting groups that aren't present when the decision is made.", "Treating legality as enough, without considering promises and trust."],
+ "practice": [{"prompt": "Pick a business idea. Write down three groups of people affected and one thing you need to learn from them.", "answer": "Sample: Idea: an office lunch delivery service. Affected groups: customers (food safety), delivery riders (income, road safety), the kitchen's neighbours (noise, rubbish). To learn: what working conditions the riders want."}],
+ "quiz": [
+  {"q": "Evaluating a decision responsibly means looking at?", "options": ["Only your own benefit", "Benefits, costs and the people affected", "Only outward appearances"], "explain": "Considering those affected makes a decision more complete and responsible."},
+  {"q": "A product can make a profit but causes harm customers can't easily detect. What must be considered?", "options": ["Only this quarter's profit", "Only the ability to sell more", "The impact on customers, responsibility and how to fix the model"], "explain": "Creating lasting value means looking at who is affected and which costs are shifted onto them. Profit alone doesn't prove something is worth doing."}
+ ],
+ "explainCheck": {"prompt": "Explain why a profitable decision isn't necessarily a responsible one, with an example.", "rubric": ["States that costs can be shifted onto others.", "The example has at least 3 affected groups.", "Proposes a specific way to reduce impact or take responsibility."]},
+ "apply": {"prompt": "Pick a real decision (at work, in business or in the family). Build a stakeholder table: benefits, costs, risks and your responsibility towards each party. State one thing you would do differently after making the table.", "rubric": ["Has at least 3 stakeholders, including one rarely mentioned.", "Each has benefits, costs and risks.", "Has one specific change to the decision or how it is carried out."]},
+ "recap": ["Business and financial decisions can affect customers, employees, families and communities.", "Note who bears the costs or risks, and the promises made to them.", "A legacy is built from how you work every day."],
+ "cards": [{"q": "What must a responsible evaluation of a decision consider?", "a": "Benefits, costs, risks and the people affected."}, {"q": "Does profit alone prove something is worth doing?", "a": "No. Check whether costs are being shifted onto others."}],
+ "terms": [{"term": "Stakeholder", "def": "A person or group affected by a decision or activity."}, {"term": "External cost", "def": "A cost caused by an activity but borne by others."}]
+},
+"leadership-1": {
+ "title": "Listening to understand",
+ "summary": "Check whether you heard correctly.",
+ "why": "Many misunderstandings at work come from listening to reply instead of listening to understand. One short confirming sentence can save hours of solving the wrong problem.",
+ "objectives": ["Summarise someone's point correctly before responding.", "Distinguish the real need from the solution someone is proposing."],
+ "prereq": ["No prior knowledge needed."],
+ "explain": [
+  {"title": "Listen to understand, not to reply", "body": ["Listening includes paying attention to the content, asking clarifying questions and checking your understanding. Avoid rushing to guess other people's motives."]},
+  {"title": "Summarise, confirm and keep your word", "body": ["Summarise in one sentence and ask \"have I understood that correctly?\". Distinguish their need from the solution they are proposing.", "Keeping small commitments is part of building trust over time."]}
+ ],
+ "simple": "After listening, restate the main point and let the other person correct you if you got it wrong.",
+ "example": {"intro": "\"So you need an earlier work schedule to manage things at home, is that right?\" helps clarify the specific need.", "steps": [
+  "A teammate says: \"I'd like to work the morning shift.\" This is the solution they are proposing.",
+  "Clarify: \"What would the morning shift help you with?\" Answer: \"I need to pick up my child at 17:00.\" This is the need.",
+  "Summarise: \"So you need to finish before 16:30 to pick up your child, is that right?\"",
+  "Once the need is clear, there are many solutions: the morning shift, swapping shifts with someone, partly working remotely."]},
+ "diagram": {"title": "Five steps of listening to understand", "caption": "Confirming before responding helps you solve the right problem.", "items": ["Listen fully, don't interrupt", "Ask clarifying questions", "Summarise in one sentence", "Ask: have I understood correctly?", "Find options together"]},
+ "mistakes": ["Thinking of your reply while the other person is still talking.", "Guessing other people's motives instead of asking.", "Jumping to solutions before understanding the need."],
+ "practice": [{"prompt": "Recall a difficult conversation. Write a clarifying question you could have used.", "answer": "Sample clarifying questions: \"Which part of this worries you most?\", \"If you could choose, what would a good outcome look like for you?\""}],
+ "quiz": [
+  {"q": "When someone's point isn't clear, what should you do?", "options": ["Guess their motive", "Ask clarifying questions and confirm", "Interrupt to give your conclusion"], "explain": "Confirming reduces misunderstanding before deciding."},
+  {"q": "A teammate says they are overloaded. Which opening response helps you understand better?", "options": ["Ask which parts are taking the time and restate what you heard", "Assert that they manage their time poorly", "Offer a solution before they finish"], "explain": "Asking specifically and checking your understanding avoids solving the wrong problem. Then agree on priorities and options together."}
+ ],
+ "explainCheck": {"prompt": "Explain the summarise-and-confirm technique in listening, and why needs must be distinguished from solutions.", "rubric": ["Describes the steps: listen fully, clarify, summarise, confirm.", "Distinguishes need from solution, with an example.", "Mentions avoiding guessing motives."]},
+ "apply": {"prompt": "In a real conversation this week, before responding, summarise the other person's point and ask whether you understood correctly. Record: your summary, what they corrected, and what the real need was.", "rubric": ["A real conversation, with a date.", "Records your summary and the other person's response.", "Identifies the real need, distinct from the initial solution if there was one."]},
+ "recap": ["Listening includes attending to content, asking clarifying questions and checking your understanding.", "Summarise in one sentence then ask \"have I understood that correctly?\".", "Distinguish needs from proposed solutions; keep small commitments to build trust."],
+ "cards": [{"q": "When someone's point isn't clear, what should you do?", "a": "Ask clarifying questions and summarise to confirm; don't guess motives."}, {"q": "How does a need differ from a proposed solution?", "a": "A need is what they must achieve; a solution is one way they thought of to achieve it."}],
+ "terms": [{"term": "Active listening", "def": "Listening attentively, asking clarifying questions and confirming your understanding."}, {"term": "Confirming summary", "def": "Restating the main point in your own words so the speaker can correct it if needed."}]
+},
+"leadership-2": {
+ "title": "Delegating clearly",
+ "summary": "Agree on the result, authority and checkpoints.",
+ "why": "Vague delegation leads to rework, delays and lost trust on both sides. A clear brief saves time for both the person delegating and the person receiving.",
+ "objectives": ["Write a brief with all 5 parts: owner, result, deadline, resources, decision rights.", "Set suitable checkpoints without micromanaging."],
+ "prereq": ["Best taken after \"Listening to understand\"."],
+ "explain": [
+  {"title": "Result, deadline and standard", "body": ["A delegated task needs an owner, a desired result, a deadline and a standard for completion."]},
+  {"title": "Decision rights, checkpoints and feedback", "body": ["Say clearly what the person may decide on their own and when they need to check in. Check progress at suitable points.", "Feedback should be based on specific behaviour and results, while listening to the obstacles the person faces."]}
+ ],
+ "simple": "Say clearly what result is needed, by when, and how far the person's authority goes.",
+ "example": {"intro": "\"Find three suppliers and compare prices and delivery times by Friday; don't place an order yet\" is clearer than \"sort out the sourcing\".", "steps": [
+  "Vague brief: \"Can you sort out the sourcing?\"",
+  "Rewrite. Owner: Minh. Result: a comparison of 3 suppliers on price, delivery time and samples. Deadline: 17:00 Friday.",
+  "Resources: the old supplier list and a sample budget of 500,000 VND. Decision rights: may order samples; may not sign a contract.",
+  "Checkpoint: Wednesday, a 10-minute discussion of the first 2 suppliers."]},
+ "diagram": {"title": "The five parts of a delegated task", "caption": "Whatever part is missing, the receiver has to guess.", "items": ["Owner", "Result and completion standard", "Deadline and checkpoints", "Resources", "Decision rights: what they may do alone, when to ask"]},
+ "mistakes": ["Naming the task without stating the expected result.", "Not stating decision rights, so the person asks about every small thing or decides beyond their remit.", "Setting no checkpoints, so you only discover at the deadline that it went the wrong way."],
+ "practice": [{"prompt": "Rewrite a task you need to delegate using four parts: owner, result, deadline, decision rights.", "answer": "Sample: Owner: Lan. Result: a summary of 5 customer responses, with sources, naming 3 main issues. Deadline: Friday. Resources: last month's customer list. Rights: may choose which customers to ask; may not promise discounts."}],
+ "quiz": [
+  {"q": "What does good delegation need to make clear?", "options": ["Only the task name", "The result, deadline and authority", "Just \"do it quickly\""], "explain": "That information tells the receiver the goal and the scope of their action."},
+  {"q": "Which brief is clearer?", "options": ["Do a good job", "By Friday, send a summary of 5 customer responses, with sources and 3 main issues", "Do it like a professional"], "explain": "A clear expected result, deadline and checking criteria let the person work proactively. Resources and decision rights should also be agreed."}
+ ],
+ "explainCheck": {"prompt": "Explain why decision rights must be stated when delegating, and what happens when they are missing.", "rubric": ["Names the parts of a clear brief.", "Explains the consequences of missing decision rights: asking too much or overstepping.", "Mentions checkpoints and feedback based on specific results."]},
+ "apply": {"prompt": "Delegate a real task (at work, in the family or a group) using all 5 parts. When it's done, record: did the person ask anything back, did the result meet expectations, and how will you delegate differently next time?", "rubric": ["The brief has all 5 parts.", "Has a midway checkpoint.", "Records the result and what will be adjusted."]},
+ "recap": ["A delegated task needs an owner, a desired result, a deadline and a completion standard.", "Say clearly what the person may decide alone and when they need to check in.", "Check at suitable points; give feedback based on specific behaviour and results."],
+ "cards": [{"q": "What parts does a clear brief need?", "a": "Owner, result and standard, deadline, resources, decision rights."}, {"q": "Why set a checkpoint midway?", "a": "To catch early if it's going the wrong way, instead of finding out at the deadline."}],
+ "terms": [{"term": "Decision rights", "def": "The scope within which the receiver may decide without asking."}, {"term": "Completion standard", "def": "Specific conditions for considering a task done."}]
+},
+"leadership-3": {
+ "title": "Incentives",
+ "summary": "What gets rewarded can steer behaviour.",
+ "why": "People do what gets measured and rewarded, which is often different from what you really want. Wrong incentives can make a whole team optimise for the wrong target.",
+ "objectives": ["Predict the unintended behaviour a reward metric may create.", "Design an evaluation that combines quantity, quality and long-term impact."],
+ "prereq": ["Best taken after \"Delegating clearly\"."],
+ "explain": [
+  {"title": "What gets rewarded gets done", "body": ["Metrics and rewards signal what the organisation values. If only quantity is rewarded, quality may be neglected."]},
+  {"title": "Designing metrics that are hard to game", "body": ["When designing an evaluation, look at how participants could optimise the metric without achieving the real goal.", "Combine feedback, results and long-term impact; explain the criteria transparently to those involved."]}
+ ],
+ "simple": "Ask: if everyone tried to hit this metric, would customers and the team really be better off?",
+ "example": {"intro": "Rewarding only the number of calls can lead to many unhelpful calls. Quality and suitable outcomes also need to be considered.", "steps": [
+  "A shop rewards staff by the number of orders sold each day.",
+  "Likely behaviour: rushed advice, selling products that don't suit the customer, a rising return rate.",
+  "Fix the incentive: reward orders sold minus orders returned within 30 days, plus customer ratings.",
+  "Check again after 1 month: how did orders, the return rate and customer ratings change; is there a new way to game it?"]},
+ "diagram": {"title": "The feedback loop of a reward metric", "caption": "When a metric becomes a target, it easily stops measuring what you care about.", "items": ["Set the metric and reward", "People optimise for the metric", "Intended and unintended effects", "Observe, measure again", "Adjust the metric"]},
+ "mistakes": ["Rewarding only quantity and neglecting quality.", "Not asking in advance: how could people hit the metric without hitting the goal?", "Changing criteria without explaining to those involved."],
+ "practice": [{"prompt": "Pick a hypothetical reward metric. Write down one unintended behaviour it might create.", "answer": "Sample: Metric: number of articles published per week. Unintended behaviour: short, copied articles with falling quality. Addition: average reading time and returning readers."}],
+ "quiz": [
+  {"q": "Why shouldn't you look only at quantity?", "options": ["Because quality and consequences may be missed", "Because every metric is useless", "Because results don't need measuring"], "explain": "A single metric may not fully reflect the goal."},
+  {"q": "A support team is rewarded only for closing many tickets. Which risk should be checked?", "options": ["Everyone will certainly be happier", "No risk because the metric is clear", "Tickets may be closed quickly while the customer's problem isn't solved"], "explain": "Incentives can make people optimise the metric rather than the goal. Also compare resolution quality and customer feedback."}
+ ],
+ "explainCheck": {"prompt": "Explain why a single reward metric can create unintended behaviour, and how to design a better one.", "rubric": ["States that participants optimise the metric rather than the real goal.", "Has a specific example of unintended behaviour.", "Proposes combining several criteria or periodic checks."]},
+ "apply": {"prompt": "Pick a metric used to evaluate or reward people where you work, study or in the family. Write: the real goal behind it, 2 ways the metric could be hit without hitting the goal, and one adjustment you propose.", "rubric": ["States the metric and the real goal clearly.", "Has 2 specific, plausible ways to game it.", "Proposes an adjustment with a way to check it again."]},
+ "recap": ["Metrics and rewards show what an organisation values; people will optimise accordingly.", "When designing, ask: how could the metric be hit without hitting the goal?", "Combine quantity, quality and long-term impact, and explain criteria transparently."],
+ "cards": [{"q": "Why not reward by quantity alone?", "a": "Because quality and consequences may be missed; people optimise exactly what is measured."}, {"q": "The question to ask when designing a reward metric?", "a": "How could people hit this metric without achieving the real goal?"}],
+ "terms": [{"term": "Incentive", "def": "A way of rewarding, penalising or recognising that steers people's behaviour."}, {"term": "Goodhart's law", "def": "When a measure becomes a target, it ceases to be a good measure."}]
+},
+"decisions-2": {
+ "title": "Thinking in scenarios",
+ "summary": "Prepare for uncertainty.",
+ "why": "A plan based on a single prediction breaks when reality turns out differently. Preparing several scenarios helps you decide better with incomplete information and react quickly when things change.",
+ "objectives": ["Write favourable, base and unfavourable scenarios for a decision, with their assumptions.", "Choose signals to watch and the action to take when a signal appears."],
+ "prereq": ["Best taken after \"Opportunity cost\"."],
+ "explain": [
+  {"title": "Three scenarios and their assumptions", "body": ["Predictions about the future have errors. Describe at least three scenarios: favourable, base and unfavourable, along with the assumptions that produce them.", "Look at how each scenario affects money, time and the people involved. Don't treat a percentage you set yourself as a proven probability."]},
+  {"title": "Signals to watch and points to adjust", "body": ["Identify the signals to watch and the steps you can adjust when new information appears."]}
+ ],
+ "simple": "Ask both \"what if it goes well?\" and \"what will I do if it doesn't go as expected?\".",
+ "example": {"intro": "When testing a product, work out the case where you sell less than expected and check whether you have enough money to keep the test going.", "steps": [
+  "Decision: launch a trial online course with fixed costs of 6 million VND a month (hypothetical figure).",
+  "Unfavourable: 10 students × 300,000 VND = 3 million, a loss of 3 million a month. Base: 25 students = 7.5 million, a profit of 1.5 million. Favourable: 50 students = 15 million, a profit of 9 million.",
+  "Check your tolerance: if the unfavourable scenario lasts 3 months in a row, you lose 9 million. Can you bear that?",
+  "Signal to watch: trial sign-ups after 2 weeks. Fewer than 15 and you change your approach before spending more."]},
+ "diagram": {"title": "Three scenarios for one decision", "caption": "Each scenario needs its own assumptions, not just a number.", "items": ["Favourable: what conditions would make it happen?", "Base: what you think is most likely", "Unfavourable: can you bear it?"]},
+ "mistakes": ["Writing only the optimistic scenario and calling it a plan.", "Assigning a self-set percentage as if it were proven.", "Having scenarios but no signals to watch or actions attached."],
+ "practice": [{"prompt": "Write three scenarios for a decision and one signal that would make you reconsider.", "answer": "Sample for a job change. Favourable: 20% pay rise, fast learning. Base: 10% pay rise, a tough first 3 months. Unfavourable: the new company makes cuts after 6 months. Signal: the new company's results next quarter; prepare an emergency fund covering 6 months of spending."}],
+ "quiz": [
+  {"q": "What should a self-set forecast figure be called?", "options": ["A certain outcome", "An assumption to be tested", "A fact that has happened"], "explain": "Naming an assumption correctly stops you mistaking it for evidence."},
+  {"q": "A plan only makes a profit if sales rise very strongly. What else do you need to look at?", "options": ["Only a more optimistic scenario", "Low, medium and high scenarios and the conditions that would cause each", "One figure that is certain to be right in the future"], "explain": "Several scenarios show how much depends on assumptions and whether you can bear bad outcomes. Scenarios don't become forecasts on their own."}
+ ],
+ "explainCheck": {"prompt": "Explain why you should build several scenarios instead of a single forecast, and the role of signals to watch.", "rubric": ["States that a single forecast has errors and is easily treated as certain.", "Each scenario needs its own assumptions and impact on money, time and people.", "Explains that signals to watch allow early adjustment."]},
+ "apply": {"prompt": "Pick a real decision in the next 3 months. Write 3 scenarios, each with assumptions and impact; choose 1 signal to watch and the action you will take when it appears.", "rubric": ["Has 3 scenarios with their own assumptions.", "Assesses tolerance for the unfavourable scenario.", "Has a measurable signal with a specific action attached."]},
+ "recap": ["Predictions always have errors; write favourable, base and unfavourable scenarios with assumptions.", "Look at each scenario's impact on money, time and people; a self-set percentage is only an assumption.", "Choose signals to watch and steps to adjust when new information appears."],
+ "cards": [{"q": "The three basic scenarios when planning?", "a": "Favourable, base and unfavourable, each with its own assumptions."}, {"q": "What should a self-set forecast figure be treated as?", "a": "An assumption to be tested, not a certain outcome."}],
+ "terms": [{"term": "Scenario", "def": "A conditional description of what could happen, with the assumptions that produce it."}, {"term": "Signal to watch", "def": "A metric or event that indicates which scenario is unfolding."}]
+},
+"decisions-3": {
+ "title": "A decision journal",
+ "summary": "Learn from both the process and the outcome.",
+ "why": "If you only look at outcomes, you learn the wrong lessons: good decisions can still be unlucky, bad decisions can still be lucky. A decision journal keeps your thinking at the moment of choice so you can learn honestly later.",
+ "objectives": ["Record a decision with the choice, evidence, assumptions, prediction and review date.", "Evaluate the quality of the decision process separately from the outcome."],
+ "prereq": ["Best taken after \"Thinking in scenarios\"."],
+ "explain": [
+  {"title": "Record it before you know the outcome", "body": ["Before acting, save the choice, evidence, assumptions and review date. Also write down what could make you change your mind."]},
+  {"title": "Separate process from outcome", "body": ["Afterwards, compare the outcome with your original expectations. A good outcome may have been influenced by luck; a bad one doesn't prove every step of your thinking was wrong.", "Look for something specific to improve: data sources, questions, how you tested or how you tracked."]}
+ ],
+ "simple": "Write down what you thought before knowing the outcome, so you can learn more honestly later.",
+ "example": {"intro": "Writing \"I predict customers will come back because of X; I'll check in two weeks\" gives the review something to stand on.", "steps": [
+  "1 March: decide to run a 2-million-VND trial ad for an online class.",
+  "Record the reason: last month 30% of page visitors signed up for a trial. Assumption: the ad will bring similarly interested people.",
+  "Record the prediction: \"I'm 60% confident at least 10 people will sign up.\" Review date: 15 March. What would change my mind: a cost per sign-up above 200,000 VND.",
+  "15 March, compare: 6 people signed up. Ask: which assumption was wrong, what data is needed next time, was the process flawed or just unlucky?"]},
+ "diagram": {"title": "The loop of learning from decisions", "caption": "A journal helps you learn from the process, not just lucky or unlucky outcomes.", "items": ["Record the decision, reasons, prediction", "Act", "Watch the signals", "Review on the set date", "Draw one thing to improve"]},
+ "mistakes": ["Writing the reasons after knowing the outcome, unintentionally rewriting them to fit.", "Judging a decision only by its outcome.", "Not setting a review date, so the journal never gets used."],
+ "practice": [{"prompt": "Write a decision entry: the decision, the reason, what is still uncertain and the review date.", "answer": "Sample: Decision: sign up for a 3-month course. Reason: I need data analysis skills for work. Uncertain: whether I'll have 5 hours a week. Prediction: 70% I'll finish. Review date: in 4 weeks."}],
+ "quiz": [
+  {"q": "When should you record the reasons for a decision?", "options": ["After knowing the outcome, to make them sound good", "Before knowing the outcome", "No need to record them"], "explain": "Recording beforehand avoids adjusting your memory to match what happened."},
+  {"q": "A lucky decision led to a good outcome. To learn from it, what should you review?", "options": ["Only the money earned", "Only the feeling of winning", "The information and reasons you had at the time of the decision, then compare with the outcome"], "explain": "Outcomes are also shaped by chance. A dated journal helps tell a sound process apart from luck or selective memory."}
+ ],
+ "explainCheck": {"prompt": "Explain why a good outcome doesn't prove a good decision, and how a decision journal helps.", "rubric": ["Distinguishes decision quality from outcome, mentioning luck.", "Names the parts to record: choice, reasons, assumptions, prediction, review date.", "Explains why it must be written before the outcome is known."]},
+ "apply": {"prompt": "Record a real decision in your notebook or notes: the choice, evidence, assumptions, a percentage prediction, what would change your mind and the review date. On that date, come back and compare.", "rubric": ["Has all parts: choice, evidence, assumptions, prediction, review date.", "The prediction is specific and checkable (a number or degree).", "Written before the outcome is known, with a date."]},
+ "recap": ["Before acting, save the choice, evidence, assumptions, prediction and review date.", "A good outcome may be luck; a bad outcome doesn't prove every step of thinking was wrong.", "At each review, find one specific thing to improve in the process."],
+ "cards": [{"q": "When should you record the reasons for a decision?", "a": "Before knowing the outcome, to avoid rewriting your memory to fit."}, {"q": "What parts does a decision journal entry need?", "a": "Choice, evidence, assumptions, prediction, what would change your mind and the review date."}],
+ "terms": [{"term": "Decision journal", "def": "A record of a decision made at the time of choosing, to compare with the outcome later."}, {"term": "Outcome bias", "def": "Judging a decision only by its outcome, ignoring the information available when it was made."}]
+}
+}

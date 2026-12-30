@@ -1,0 +1,186 @@
+{
+"thinking-1": {
+ "title": "Knowing what you don't know",
+ "summary": "Separate what you know from what you are guessing.",
+ "why": "Every day you read news, hear advice and form judgements. If you can't separate what has been verified from what is guesswork, you will make decisions on a foundation you can't see.",
+ "objectives": ["Classify a statement as fact, inference or opinion.", "Turn a vague point into a specific question you can go and answer."],
+ "prereq": ["No prior knowledge needed."],
+ "explain": [
+  {"title": "Facts, inferences and opinions", "body": ["A statement can contain facts, inferences and opinions. A fact needs a way to be checked. An inference needs its assumptions spelled out. An opinion expresses a judgement or a preference."]},
+  {"title": "Turn vagueness into questions", "body": ["When you don't know, turn the vagueness into specific questions: which word do I need to understand, what data is missing, who could help verify it?", "Deep understanding starts with recognising the limits of what you currently know."]}
+ ],
+ "simple": "Make two columns: what has been checked and what is still a guess. Don't let the two columns mix.",
+ "example": {"intro": "\"Three friends liked the idea\" is a small observation. \"The whole market will buy\" is an unverified inference.", "steps": [
+  "Original statement: \"The new café at the end of the alley is busy, so it must be making a big profit.\"",
+  "Fact (checkable): the café is busy at the times you walk past.",
+  "Inference: busy means profitable. Hidden assumptions: prices cover costs, rent isn't too high.",
+  "Questions to verify: how many cups does it sell a day, at what average price, and how much do rent and ingredients cost?"]},
+ "diagram": {"title": "Reading a statement with a clear head", "caption": "A small sample supports only a correspondingly small conclusion.", "items": ["The statement", "Separate facts, inferences, opinions", "Write down the assumptions behind the inference", "Ask questions to verify"]},
+ "mistakes": ["Treating what many people say as fact.", "Treating a plausible inference as proven.", "Dismissing an opinion just because it is an opinion: opinions still have value when their criteria are stated."],
+ "practice": [{"prompt": "Write down something you currently believe about making money. Point out which part is fact and which part is assumption.", "answer": "Example: \"Learning to code will help me earn extra money.\" Fact: some people earn money from coding (checkable through job ads). Assumptions: I will learn fast enough, someone will pay for my skill level, I have time to take on work."}],
+ "quiz": [
+  {"q": "What do three people liking a product prove?", "options": ["The whole market will buy it", "Those three people expressed that they liked it", "The product will definitely be profitable"], "explain": "A small sample supports only a correspondingly limited conclusion."},
+  {"q": "You read a very persuasive article about a field you don't yet understand. What is a sensible first step?", "options": ["Separate what has evidence from what you still don't know", "Believe it because the author writes confidently", "Ignore all other views to stay focused"], "explain": "Knowing the limits of your understanding tells you which questions to check. A confident tone does not replace data."}
+ ],
+ "explainCheck": {"prompt": "Explain the difference between fact, inference and opinion, with an example of your own for each.", "rubric": ["Correct definitions: facts are checkable, inferences rest on assumptions, opinions are judgements or preferences.", "Each type has a specific example, not repeating the lesson's examples.", "States the assumption behind the inference example."]},
+ "apply": {"prompt": "Pick a news article or post you read today. Copy 3 sentences and label each as fact, inference or opinion; for the inference, write its hidden assumption and one question to verify it.", "rubric": ["Includes the article's source (name, date).", "All 3 sentences are labelled correctly, with reasons.", "The inference has a hidden assumption and a specific verification question."]},
+ "recap": ["Facts can be checked; inferences rest on assumptions; opinions are judgements or preferences.", "A small sample supports only a correspondingly small conclusion.", "Turn vagueness into specific questions: what data is missing, who can verify it."],
+ "cards": [{"q": "How does a fact differ from an inference?", "a": "A fact can be checked directly; an inference goes from facts to a conclusion via assumptions."}, {"q": "What do three people liking a product prove?", "a": "Only that those three liked it; nothing yet about the whole market or profit."}],
+ "terms": [{"term": "Fact", "def": "Information that can be checked by observation, measurement or a reliable source."}, {"term": "Inference", "def": "A conclusion drawn from facts through assumptions."}, {"term": "Opinion", "def": "A person's judgement or preference, best stated with its criteria."}]
+},
+"thinking-2": {
+ "title": "Learn so you can explain",
+ "summary": "Putting it in your own words reveals what you don't yet understand.",
+ "why": "The feeling that something \"looks familiar\" is easily mistaken for understanding. Explaining it yourself is the fastest way to know whether you truly understand or just recognise the words; it is also how ATLAS records your competence.",
+ "objectives": ["Tell the feeling of familiarity apart from usable understanding.", "Test your understanding by explaining it again and working a new example."],
+ "prereq": ["No prior knowledge needed."],
+ "explain": [
+  {"title": "Familiar is not the same as understood", "body": ["Reading a passage many times can make it feel familiar. To test your understanding, close the material and try to explain it in your own words."]},
+  {"title": "Explain, try a new example, review", "body": ["Wherever you get stuck, go back to that part. Then work a different example, changing the numbers or the context.", "Reviewing after some time and getting feedback gives your learning more chances to correct mistakes."]}
+ ],
+ "simple": "After learning, try to explain it to a beginner. Whatever you can't explain is what you need to study more.",
+ "example": {"intro": "After the lesson on profit, set yourself a new sales situation and calculate it. Don't just remember the answer to the old example.", "steps": [
+  "Having just finished \"Revenue is not profit\", you close the material.",
+  "Write it again in 3 sentences: what profit is, how it differs from revenue, and why you can be profitable yet short of cash.",
+  "Set a new example: a bakery sells 200 pastries at 15,000 VND with costs of 2,400,000 VND. Profit = 3,000,000 − 2,400,000 = 600,000 VND.",
+  "Reopen the lesson and mark where you were wrong or left something out. That is what you need to review."]},
+ "diagram": {"title": "The self-check loop for understanding", "caption": "Each loop reveals something you haven't understood yet.", "items": ["Learn", "Close the material, explain it yourself", "Work a new example", "Compare, find the mistakes", "Review again after a few days"]},
+ "mistakes": ["Rereading many times and treating familiarity as understanding.", "Remembering the answer to the old example instead of trying a new one.", "Cramming once instead of spacing out reviews."],
+ "practice": [{"prompt": "Explain \"profit\" in two sentences as if talking to someone who has never run a business.", "answer": "Sample: \"Profit is the money left after you take your sales and subtract every cost of making those sales in the same period. Selling a lot doesn't guarantee a profit, because costs can be even larger.\""}],
+ "quiz": [
+  {"q": "Which is a better way to test whether you can apply something?", "options": ["Rereading a familiar answer", "Solving a new example yourself and then comparing", "Just marking it as read"], "explain": "A new example forces you to apply the idea and helps reveal misunderstandings."},
+  {"q": "You finish reading a concept and it feels very familiar. Which is a better way to check that you understand it?", "options": ["Read more headings", "Close the material, explain it in your own words and give an example", "Highlight every sentence in the lesson"], "explain": "Explaining without looking reveals gaps. When you get stuck, go back to exactly that part and try again with a different example."}
+ ],
+ "explainCheck": {"prompt": "Explain why rereading many times is usually less effective than explaining it yourself and working new examples.", "rubric": ["States that familiarity is easily mistaken for understanding.", "Explains that putting it in your own words and new examples reveal gaps.", "Mentions reviewing again after some time."]},
+ "apply": {"prompt": "Pick a lesson you have studied. Without reopening it, write a 5-sentence explanation and a new example of your own. Then open the lesson and note 1–2 places where you were wrong or incomplete.", "rubric": ["The explanation is written before reopening the lesson.", "Has a new example, different from the lesson's.", "Notes specific mistakes or gaps after comparing."]},
+ "recap": ["Rereading makes content feel familiar, but familiar is not understood.", "Close the material, explain in your own words and work a new example to check.", "Reviewing after a few days and fixing mistakes helps you remember longer."],
+ "cards": [{"q": "How do you check you have understood a concept?", "a": "Close the material, explain it in your own words, work a new example, then compare."}, {"q": "Why not just reread?", "a": "Rereading creates a feeling of familiarity that is easily mistaken for real understanding."}],
+ "terms": [{"term": "Self-explanation", "def": "Restating an idea in your own words to check how well you understand it."}, {"term": "Spaced repetition", "def": "Reviewing at gradually increasing intervals instead of all at once."}]
+},
+"thinking-3": {
+ "title": "Look for contrary evidence",
+ "summary": "Try being your own critic.",
+ "why": "Once we like an idea, we tend to see only what supports it. Actively looking for contrary evidence helps you find mistakes while they are still cheap to fix.",
+ "objectives": ["Recognise the tendency to seek only information that supports what you believe.", "Write down in advance your criteria for changing your mind about an idea or plan."],
+ "prereq": ["Best taken after \"Knowing what you don't know\"."],
+ "explain": [
+  {"title": "Why we see only what we want to see", "body": ["When we like an idea, we may pay more attention to supporting information and ignore warning signs."]},
+  {"title": "Set your change-of-mind criteria in advance", "body": ["Actively ask: in what cases would the idea fail, who has tried it without success, what data would make me change?", "Writing down change-of-mind criteria before knowing the result makes the evaluation clearer."]}
+ ],
+ "simple": "For every reason that says \"do it\", find one credible reason that says \"reconsider\".",
+ "example": {"intro": "If you believe customers want low prices, also ask people who chose a more expensive service. They may prioritise reliability.", "steps": [
+  "Belief: \"My customers mainly care about low prices.\"",
+  "Supporting evidence so far: a few customers asked for discounts.",
+  "Look for contrary evidence: ask 3 customers who chose a competitor's more expensive service why they chose it.",
+  "Change-of-mind criterion written in advance: if 2 of 3 say the main reason is reliability or on-time delivery, I will revisit my pricing strategy."]},
+ "diagram": {"title": "Searching to confirm or searching to test", "caption": "Contrary information is data for revisiting assumptions, not an attack.",
+  "left": {"title": "Searching to confirm", "points": ["Ask people who already agree", "Read sources with the same view", "Ignore uncomfortable feedback"]},
+  "right": {"title": "Searching to test", "points": ["Ask people who said no", "Look for similar cases that failed", "Write down in advance what would change your mind"]}},
+ "mistakes": ["Only asking people who will certainly agree.", "Setting success criteria after seeing the results.", "Treating one piece of negative feedback as proof that everything is broken."],
+ "practice": [{"prompt": "Pick an idea. Write down what evidence would make you stop trying it.", "answer": "Sample: Idea: opening an online tutoring class. Evidence that would make me stop: after 2 weeks of introducing it to 30 parents, fewer than 3 sign up for a free trial lesson."}],
+ "quiz": [
+  {"q": "How should credible negative feedback be handled?", "options": ["Ignore it to stay motivated", "Check which assumption it changes", "Conclude that everything has failed"], "explain": "Feedback is data for revisiting assumptions; it doesn't automatically invalidate the whole project."},
+  {"q": "Your friends all praise your idea. Which information helps test it further?", "options": ["More praise from similar people", "How many times you have thought about the idea", "Why a suitable customer still declined to try it"], "explain": "Contrary feedback helps find wrong assumptions. Look into the specific reason, without automatically treating one refusal as proof the idea has failed."}
+ ],
+ "explainCheck": {"prompt": "Explain why change-of-mind criteria should be written before knowing the results, with an example.", "rubric": ["States the tendency to interpret results the way you want.", "Has an example of a specific, measurable criterion.", "Distinguishes credible negative feedback from concluding that everything has failed."]},
+ "apply": {"prompt": "Pick an important belief or plan of yours. Find at least one source or person with the opposite view, write down their strongest argument and your criteria for changing your mind.", "rubric": ["Has a specific source or person with a contrary view.", "Presents the contrary argument fairly, in its strongest form.", "Has measurable change-of-mind criteria written before testing."]},
+ "recap": ["We easily notice information that supports what we believe and ignore warning signs.", "Actively ask: when would the idea fail, who tried it without success.", "Write your change-of-mind criteria before you know the results."],
+ "cards": [{"q": "What is confirmation bias?", "a": "The tendency to seek and believe information that supports what you already think, ignoring contrary information."}, {"q": "Why write change-of-mind criteria in advance?", "a": "So you don't reinterpret the results the way you want after seeing the data."}],
+ "terms": [{"term": "Confirmation bias", "def": "The tendency to favour information that confirms existing beliefs."}, {"term": "Change-of-mind criteria", "def": "Conditions written in advance which, if met, make you revisit or drop a belief or plan."}]
+},
+"ct-f2-01": {
+ "title": "Premises, conclusions and hidden assumptions",
+ "summary": "Break an argument into parts to see whether it stands up.",
+ "why": "Every day you meet many arguments: ads, posts, meetings, advice from acquaintances. Breaking an argument into premises and a conclusion shows you exactly what you are being asked to believe, on what basis, and what is missing.",
+ "objectives": ["Identify the premises and conclusion of an argument, even when they are out of order.", "Point out the hidden assumption the argument needs in order to hold.", "Distinguish an argument with a sound structure from one with true premises."],
+ "prereq": ["Best taken after \"Knowing what you don't know\"."],
+ "explain": [
+  {"title": "Intuition: a conclusion plus reasons", "body": ["An argument consists of a conclusion (what the speaker wants you to believe or do) and premises (the reasons given to support it). Words that often come before a conclusion: \"therefore\", \"so\", \"hence\"; words that often come before a premise: \"because\", \"since\", \"as\", \"shows that\".", "The conclusion is not always at the end. \"You should buy health insurance, because hospital costs are very high\" puts the conclusion first and the premise after."]},
+  {"title": "The essence: hidden assumptions, structure and true premises", "body": ["Between the premises and the conclusion there is often a gap filled by a hidden assumption: something the speaker doesn't write but that must be true for the conclusion to stand. \"This restaurant is busy, so the food must be good\" assumes that it is busy because the food is good, not because it is cheap or conveniently located.", "Test an argument with two separate questions. One: if the premises were all true, would the conclusion necessarily or very likely be true (structure)? Two: are the premises actually true (evidence)? An argument can be sound in structure with false premises, or have true premises from which the conclusion doesn't follow.", "How to find a hidden assumption: write the missing sentence needed to get from the premises to the conclusion, then ask whether that sentence is true."]}
+ ],
+ "simple": "Find what they want you to believe (the conclusion), the reasons they give (the premises), then write out the sentence they didn't say but that must be true (the hidden assumption).",
+ "example": {"intro": "Argument: \"Sales fell 20% this month. The new sales team started at the beginning of the month. So the new team is performing poorly.\"", "steps": [
+  "Conclusion: the new sales team is performing poorly.",
+  "Premises: (1) sales fell 20% this month; (2) the new team started at the beginning of the month.",
+  "Hidden assumption: the fall in sales is due to the sales team, not to seasonality, pricing, competitors or stock running out.",
+  "Check: the premises may be true, but the hidden assumption hasn't been shown. Compare with the same period last year, consider other factors and look at the team's own metrics such as customers contacted and close rate.",
+  "Careful rewrite: \"Sales fell 20% in the month the new team started; other causes should be checked before drawing conclusions about the team's performance.\""]},
+ "diagram": {"title": "The structure of an argument", "caption": "Check two things: are the premises true, and does the conclusion really follow.", "items": ["Premise 1: a reason or fact", "Premise 2: a reason or fact", "Hidden assumption: unstated but must be true", "Conclusion: what you are asked to believe or do"]},
+ "mistakes": ["Mistaking a prominent premise for the conclusion.", "Rejecting the whole argument just because you dislike the conclusion, without pointing to a weak premise or assumption.", "Not writing out the hidden assumption, so you miss that the weakness is right there.", "Assuming that true premises guarantee a true conclusion."],
+ "practice": [{"prompt": "Analyse: \"Students today use phones more than before. Reading comprehension scores this year are lower than last year. Therefore phones are making students worse readers.\" Identify the conclusion, the premises and at least 2 hidden assumptions.", "answer": "Conclusion: phones are making students worse readers. Premises: students use phones more; reading scores this year are lower. Hidden assumptions: (1) the students with lower scores are the ones using phones more; (2) the tests in the two years were of similar difficulty; (3) no other cause, such as a curriculum change or school closures, explains the drop."}],
+ "quiz": [
+  {"q": "In \"You should sleep before 11pm, because enough sleep helps you concentrate better\", what is the conclusion?", "options": ["Enough sleep helps you concentrate better", "You should sleep before 11pm", "Good concentration is important"], "explain": "\"Because\" introduces the premise; the conclusion is the advice: sleep before 11pm."},
+  {"q": "\"Many celebrities use this product, so it must be good quality.\" What is the hidden assumption?", "options": ["Celebrities choose the product for its quality, not because they are paid to advertise it", "The product is expensive", "Celebrities have many followers"], "explain": "The conclusion only stands if celebrities using it reflects quality; that hasn't been shown."},
+  {"q": "\"All birds can fly. Penguins are birds. So penguins can fly.\" Which assessment is correct?", "options": ["The structure is sound but the first premise is false, so the conclusion is false", "The structure is flawed but both premises are true", "The argument is entirely correct"], "explain": "If both premises were true the conclusion would have to be true, so the structure is sound. But not every bird can fly, so the first premise is false."}
+ ],
+ "explainCheck": {"prompt": "Explain how you break an argument into premises, conclusion and hidden assumptions, and why structure and the truth of premises must be checked separately.", "rubric": ["Correctly defines premise, conclusion and hidden assumption.", "Distinguishes checking structure from checking premises.", "Has an example of your own pointing out a hidden assumption."]},
+ "apply": {"prompt": "Pick an opinion article, a post or a proposal at work. Rewrite the main argument as numbered premises, hidden assumptions and a conclusion. Assess which premises have evidence and which assumption is weakest, then write a more careful version of the conclusion.", "rubric": ["Has a real source (name, date) and the argument is rewritten with the correct structure.", "Identifies at least 2 hidden assumptions and the weakest one.", "The rewritten conclusion matches the evidence."]},
+ "recap": ["Argument = conclusion + premises; the conclusion isn't necessarily at the end.", "A hidden assumption is unstated but must be true; write it out to check it.", "Check two things separately: is the structure sound, are the premises true."],
+ "cards": [{"q": "What parts make up an argument?", "a": "Premises (reasons), a conclusion (what you are asked to believe) and often a hidden assumption."}, {"q": "How do you find a hidden assumption?", "a": "Write the missing sentence needed to get from premises to conclusion, then ask whether it is true."}, {"q": "Two questions to test an argument?", "a": "If the premises are true, does the conclusion follow? Are the premises actually true?"}],
+ "terms": [{"term": "Premise", "def": "A reason or fact given to support a conclusion."}, {"term": "Conclusion", "def": "What an argument wants the listener to believe or do."}, {"term": "Hidden assumption", "def": "Something unstated that must be true for the conclusion to stand."}]
+},
+"ct-f2-02": {
+ "title": "Ten common fallacies",
+ "summary": "Name the reasons that sound plausible but don't really support the conclusion.",
+ "why": "Fallacies appear in ads, online arguments, meetings and in your own thinking. Recognising them keeps you from being led by emotion or the crowd, and helps you fix your own arguments before persuading others.",
+ "objectives": ["Recognise and name 10 common fallacies in everyday examples.", "Bring the conversation back to the question of evidence after spotting a fallacy."],
+ "prereq": ["Best taken after \"Premises, conclusions and hidden assumptions\"."],
+ "explain": [
+  {"title": "Intuition: shortcuts that sound convincing", "body": ["A fallacy is a reasoning error that makes a conclusion seem supported when the reasons given don't really support it. Many fallacies work because they play on emotion, faith in the majority or haste.", "Naming a fallacy helps you calmly separate the valuable reasons from those that merely impress. But an argument containing a fallacy doesn't necessarily have a false conclusion; it only shows that the reason isn't enough."]},
+  {"title": "Group 1: aiming at the wrong target", "body": ["Ad hominem: rejecting a view by attacking the speaker instead of the reasoning. Straw man: distorting someone's point into an easier version and rejecting that version. Red herring: bringing up something else to avoid answering the main question.", "Bandwagon: assuming something is right because many people believe or do it. Inappropriate authority: citing a celebrity, or an expert in a different field, as evidence."]},
+  {"title": "Group 2: reasoning that goes too far", "body": ["False dilemma: presenting only two options when there are others. Slippery slope: claiming a small step will inevitably lead to a chain of bad consequences without showing each step.", "Hasty generalisation: drawing a general conclusion from a few cases. Post hoc: assuming that because A happened before B, A caused B. Circular reasoning: using the conclusion itself, reworded, as a premise."]}
+ ],
+ "simple": "A fallacy is a reason that sounds plausible but doesn't really support the conclusion. Name it, then ask: what is the real evidence for the conclusion?",
+ "example": {"intro": "An online debate about building dedicated bike lanes in the city.", "steps": [
+  "A: \"We should have dedicated bike lanes to reduce accidents for cyclists.\"",
+  "B: \"So you want to ban all cars?\" This is a straw man: A never proposed banning cars.",
+  "C: \"The person proposing it doesn't even own a car, what would they know.\" This is ad hominem: the reasons about accidents are not considered.",
+  "D: \"Either we build bike lanes or the city stays gridlocked forever.\" This is a false dilemma: there are many other solutions, and they can be combined.",
+  "A question that brings the discussion back to evidence: how many cyclist accidents are there now, and in places that built dedicated lanes, how did that number change?"]},
+ "diagram": {"title": "Two groups of fallacies", "caption": "Once named, ask next: what is the real evidence for the conclusion?",
+  "left": {"title": "Aiming at the wrong target", "points": ["Ad hominem", "Straw man", "Red herring", "Bandwagon", "Inappropriate authority"]},
+  "right": {"title": "Reasoning that goes too far", "points": ["False dilemma", "Slippery slope", "Hasty generalisation", "Post hoc", "Circular reasoning"]}},
+ "mistakes": ["Spotting a fallacy and immediately concluding the other person's conclusion is false; that is a reasoning error too.", "Calling every disagreement a fallacy to avoid engaging with the reasoning.", "Only checking other people's fallacies, never your own arguments.", "Confusing citing an expert in the relevant field with inappropriate authority."],
+ "practice": [{"prompt": "Name the fallacy in each: (a) \"Everyone is using this app, you're behind if you don't.\" (b) \"Since we changed coach, the team has lost 2 matches; the new coach is the cause.\" (c) \"If we let staff work remotely 1 day, they'll demand the whole week, and then the company will collapse.\"", "answer": "(a) Bandwagon. (b) Post hoc; concluding from only 2 matches is also a hasty generalisation. (c) Slippery slope."}],
+ "quiz": [
+  {"q": "\"You want to reduce overtime? So you don't want the company to grow.\" Which fallacy is this?", "options": ["Straw man", "Circular reasoning", "Inappropriate authority"], "explain": "The proposal to reduce overtime is distorted into \"not wanting the company to grow\" so it is easier to reject."},
+  {"q": "\"This medicine is effective because it has a curative effect.\" Which fallacy is this?", "options": ["Circular reasoning", "Slippery slope", "Bandwagon"], "explain": "\"Has a curative effect\" is just another way of saying \"effective\": the conclusion is used as the premise."},
+  {"q": "A famous singer recommends a supplement to cure heart disease. What is the best response?", "options": ["Believe it because the singer is very famous", "Recognise inappropriate authority, then look for medical evidence from expert sources", "Reject it immediately because a singer can't be right"], "explain": "The singer is not a medical expert, but rejecting a claim just because of who said it is also an error; look for evidence."},
+  {"q": "\"I met 3 ride-hailing drivers who drove recklessly, so ride-hailing drivers all drive recklessly.\" Which fallacy is this?", "options": ["Hasty generalisation", "Red herring", "False dilemma"], "explain": "A conclusion about a very large group is drawn from 3 cases."}
+ ],
+ "explainCheck": {"prompt": "Pick 3 fallacies from the lesson, explain each in your own words with a new example, and say why an argument containing a fallacy doesn't necessarily have a false conclusion.", "rubric": ["Correctly explains 3 fallacies, each with a suitable new example.", "States that a fallacy makes the reasons insufficient but doesn't prove the conclusion false.", "Proposes a question that brings the discussion back to evidence."]},
+ "apply": {"prompt": "Over 1 week, collect 5 real examples of fallacies from ads, comments, group chats or meetings, hiding the speakers' names. For each: quote it verbatim, name the fallacy, explain why, and rewrite it as an evidence-based argument.", "rubric": ["Has 5 real examples with context and date, anonymised.", "Correctly names and explains at least 4 of the 5.", "Each example has an evidence-based rewrite."]},
+ "recap": ["A fallacy: a reason that sounds plausible but doesn't really support the conclusion.", "Wrong-target group: ad hominem, straw man, red herring, bandwagon, inappropriate authority.", "Too-far group: false dilemma, slippery slope, hasty generalisation, post hoc, circular reasoning."],
+ "cards": [{"q": "What is a straw man?", "a": "Distorting someone's point into an easier version to reject, then rejecting that version."}, {"q": "What is a slippery slope?", "a": "Claiming a small step will inevitably lead to a chain of bad consequences without showing each step."}, {"q": "What is post hoc reasoning?", "a": "Assuming that because A happened before B, A caused B."}, {"q": "What is circular reasoning?", "a": "Using the conclusion itself, reworded, as a premise."}, {"q": "If an argument contains a fallacy, is its conclusion definitely false?", "a": "No. A fallacy only shows the reasons are insufficient; look for real evidence."}],
+ "terms": [{"term": "Fallacy", "def": "A reasoning error that makes a conclusion seem supported when the reasons are insufficient."}, {"term": "Straw man", "def": "Distorting someone else's argument to make it easier to reject."}, {"term": "False dilemma", "def": "Presenting things as if there are only two options when others exist."}]
+},
+"decisions-1": {
+ "title": "Opportunity cost",
+ "summary": "Every choice uses limited resources.",
+ "why": "Every choice uses limited time, money and attention. If you don't see the option you are giving up, you will overvalue things that look \"free\".",
+ "objectives": ["Identify the best option given up in a decision.", "Separate sunk costs from the costs and benefits still ahead.", "Write a decision as an argument and point out the missing premise."],
+ "prereq": ["No prior knowledge needed."],
+ "explain": [
+  {"title": "The price of the option given up", "body": ["Opportunity cost is the value of the best option given up when you choose another.", "Time, money and attention are all limited. Compare options against the same goal and time frame."]},
+  {"title": "Look ahead, not at money already spent", "body": ["Information you already have and resources already spent are not automatically reasons to continue. Look at the benefits and costs still ahead."]}
+ ],
+ "simple": "Spending an hour on this means you can't use that same hour for something else.",
+ "example": {"intro": "Choosing an unnecessary meeting can cost you the time to finish something more important.", "steps": [
+  "You have 2 hours on Saturday evening. Option A: extra work earning 300,000 VND. Option B: finishing a product prototype.",
+  "Choose A and the opportunity cost is the value of B: the prototype slips a week and waiting customers may lose interest.",
+  "Choose B and the opportunity cost is the 300,000 VND not earned.",
+  "The full argument: \"I choose B because (1) customers are waiting for the prototype, (2) a week's delay may lose them, (3) the 300,000 VND can be earned next week.\" Point (3) is an assumption to check."]},
+ "diagram": {"title": "The real cost of a choice", "caption": "Compare options against the same goal and the same time frame.", "parts": ["Money paid: the cost that shows up on the bill", "The best option given up: opportunity cost", "Money already spent (sunk cost): not counted in the next decision"]},
+ "mistakes": ["Treating something that costs no money as free, forgetting time and attention.", "Adding up every option given up; only count the best one.", "Continuing something only because you've already put in a lot of effort (sunk cost)."],
+ "practice": [{"prompt": "Write down something you plan to do this week and the best option you will have to give up.", "answer": "Sample: This week I plan to spend 5 hours reworking my logo. The best option given up: 5 hours calling 10 potential customers, which directly tests demand."}],
+ "quiz": [
+  {"q": "What does opportunity cost relate to?", "options": ["Only money already spent", "The best option given up", "Every unrelated choice"], "explain": "Resources used for one choice are no longer available for another."},
+  {"q": "You have 2 free hours and choose to watch a film instead of finishing your prototype. What is the opportunity cost?", "options": ["The value of the best option you gave up", "Every imaginable option added together", "Always the price of the cinema ticket"], "explain": "Opportunity cost is the value of the best alternative given up. Resting may still be the right choice depending on your goals and state."}
+ ],
+ "explainCheck": {"prompt": "Explain opportunity cost and sunk cost, each with an example from your own life.", "rubric": ["Correctly defines opportunity cost: the value of the best option given up.", "Correctly defines sunk cost and why decisions shouldn't rely on it.", "Specific examples that mention the resources used (money, time, attention)."]},
+ "apply": {"prompt": "Write a decision you are about to make as an argument: the reasons (premises) leading to the choice (conclusion). Add the missing premise about the best option you will give up, and mark which assumption is uncertain.", "rubric": ["The argument has at least 2 premises and 1 clear conclusion.", "Names the best option given up and its value.", "Marks at least one hidden assumption to check."]},
+ "recap": ["Opportunity cost is the value of the best option given up.", "Compare options against the same goal and the same time frame.", "Money already spent is not automatically a reason to continue; look at the benefits and costs still ahead."],
+ "cards": [{"q": "What is opportunity cost?", "a": "The value of the best option given up when you choose another."}, {"q": "Should a sunk cost affect the next decision?", "a": "No. It can't be recovered; consider only the benefits and costs still ahead."}],
+ "terms": [{"term": "Opportunity cost", "def": "The value of the best option given up."}, {"term": "Sunk cost", "def": "Resources already spent that can't be recovered, whatever is decided next."}]
+}
+}
