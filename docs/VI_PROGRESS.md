@@ -7,12 +7,12 @@ Từ 30/12/2026 khoảng 17:50, khi các phiên Claude Code hết giới hạn, 
 | Môn | Mục đã dịch | Mục lục | Trạng thái |
 |---|---|---|---|
 | python-programming | 115/115 | có | xong |
-| precalculus | 48/87 | có | Claude Duet đang dịch |
+| precalculus | 49/87 | có | Claude Duet đang dịch |
 | calculus-1 | 52/55 | có | Claude Duet đang dịch |
 | college-algebra | 40/69 | có | Claude Duet đang dịch |
-| data-science | 44/59 | có | Claude Duet đang dịch |
-| intro-business | 106/153 | có | Claude Duet đang dịch |
-| marketing | 91/132 | có | Claude Duet đang dịch |
+| data-science | 46/59 | có | Claude Duet đang dịch |
+| intro-business | 107/153 | có | Claude Duet đang dịch |
+| marketing | 92/132 | có | Claude Duet đang dịch |
 | entrepreneurship | 42/79 | có | Claude Duet đang dịch |
 | business-ethics | 28/61 | có | Claude Duet đang dịch |
 | business-law | 47/47 | có | xong |
