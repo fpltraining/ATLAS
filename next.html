@@ -864,7 +864,7 @@ var ATLAS_CONFIG = {
     {"id": "academy-pages", "name": "Trang học viện và lộ trình theo cấp", "status": "live", "phase": 3},
     {"id": "lesson-reader", "name": "Trình đọc bài học", "status": "live", "phase": 3},
     {"id": "daily-mission", "name": "Daily Mission", "status": "live", "phase": 3},
-    {"id": "cloud-sync", "name": "Đăng nhập và đồng bộ đám mây", "status": "planned", "phase": 3},
+    {"id": "cloud-sync", "name": "Đăng nhập và đồng bộ dữ liệu học lên Cloudflare D1", "status": "live", "phase": 3},
     {"id": "assessment", "name": "Đánh giá đầu vào", "status": "live", "phase": 4},
     {"id": "quiz", "name": "Quiz và bài tập", "status": "live", "phase": 4},
     {"id": "spaced-repetition", "name": "Ôn tập ngắt quãng", "status": "live", "phase": 4},
@@ -989,7 +989,7 @@ var ATLAS_CONFIG = {
   ATLAS.CORE_VERSION = '0.1.0';
   /* Khoá lưu trên trình duyệt. Mọi app trên fpltraining.github.io dùng chung bộ nhớ,
      nên Đại học Tương lai chỉ đọc/ghi đúng các khoá của mình và không bao giờ xoá khoá nào. */
-  ATLAS.KEYS = { state: 'atlas_academy_state_v1', legacy: 'atlas_local_state_v1' };
+  ATLAS.KEYS = { state: 'atlas_academy_state_v1', legacy: 'atlas_local_state_v1', sync: 'atlas_academy_sync_v1' };
   ATLAS.STATE_SCHEMA = 'atlas-academy-state';
   ATLAS.STATE_VERSION = 1;
   ATLAS.LEGACY = { format: 'atlas-export', version: 3 };
@@ -1828,6 +1828,38 @@ var ATLAS_CONFIG = {
       return { ok: true, kind: 'legacy', state: ATLAS.migrateLegacy({ data: data, updatedAt: typeof o.exported_at === 'string' ? o.exported_at : null }, content, nowMs), problems: [] };
     }
     return { ok: false, error: 'Tệp này không phải bản sao lưu ATLAS.' };
+  };
+
+  /* ================= đồng bộ lên máy chủ (Cloudflare D1) =================
+     Mỗi tài khoản một bản. Máy nhớ rev đã đồng bộ + "có sửa chưa gửi" ở khoá atlas_academy_sync_v1.
+     Không tự trộn hai bản khác nhau: khi cả hai cùng đổi thì hỏi người dùng, bản không chọn vẫn được giữ trên máy chủ. */
+  ATLAS.stateWeight = function (s) {
+    if (!isObj(s) || !isObj(s.learning)) return 0;
+    var L = s.learning;
+    return arr(L.completions).length + arr(L.attempts).length + arr(L.courseLogs).length + keys(obj(L.answers)).length +
+      arr(s.projects).length + arr(isObj(s.vault) ? s.vault.notes : null).length + keys(obj(s.journal)).length;
+  };
+  ATLAS.syncSummary = function (s) {
+    var j = obj(s && s.journal), m = 0, logs = arr(s && s.learning && s.learning.courseLogs), h = 0, i, ks = keys(j);
+    for (i = 0; i < ks.length; i++) m += Number(obj(j[ks[i]]).minutes) || 0;
+    for (i = 0; i < logs.length; i++) h += Number(logs[i].minutes) || 0;
+    return { lessons: arr(s && s.learning && s.learning.completions).length, minutes: m, courseHours: Math.round(h / 6) / 10,
+      notes: arr(s && s.vault && s.vault.notes).length, projects: arr(s && s.projects).length, updatedAt: s && s.meta ? s.meta.updatedAt : null };
+  };
+  ATLAS.readSyncMeta = function (raw) {
+    var o = null;
+    try { o = raw ? JSON.parse(raw) : null; } catch (e) { o = null; }
+    if (!isObj(o)) return { email: '', rev: 0, dirty: false, at: null };
+    return { email: typeof o.email === 'string' ? o.email : '', rev: typeof o.rev === 'number' && o.rev >= 0 ? Math.floor(o.rev) : 0, dirty: o.dirty === true, at: typeof o.at === 'string' ? o.at : null };
+  };
+  /* Việc cần làm: 'none' | 'push' (gửi bản máy này) | 'pull' (lấy bản máy chủ) | 'conflict' (hỏi người dùng) */
+  ATLAS.syncDecide = function (meta, email, serverRev, localWeight) {
+    var known = meta.email === email && meta.rev > 0;
+    if (!serverRev) return localWeight > 0 || meta.dirty ? 'push' : 'none';
+    if (!known) return localWeight > 0 ? 'conflict' : 'pull';
+    if (serverRev === meta.rev) return meta.dirty ? 'push' : 'none';
+    if (serverRev > meta.rev) return meta.dirty ? 'conflict' : 'pull';
+    return 'push'; /* máy chủ có rev nhỏ hơn: bản trên máy chủ đã bị xoá rồi tạo lại */
   };
 
   ATLAS.completionsByAcademy = function (state, content, lessonAcademy) {
@@ -3692,10 +3724,13 @@ var ATLAS_CONFIG = {
     } else {
       if (L.present && L.error) nodes.push(UI.note('warn', 'Có dữ liệu ATLAS cũ nhưng không đọc được: ' + L.error + ' Dữ liệu đó được giữ nguyên.'));
       nodes.push(UI.card(h('div', { 'class': 'stack' }, [h('h2', { text: 'Bắt đầu' }),
-        h('p', { 'class': 'muted', text: 'Dữ liệu học lưu trên trình duyệt của máy này. Đồng bộ đám mây sẽ có ở bản sau.' }),
+        h('p', { 'class': 'muted', text: 'Dữ liệu học lưu trên trình duyệt của máy này. Đăng nhập (ở Hồ sơ) thì dữ liệu tự đồng bộ lên máy chủ để học tiếp trên máy khác.' }),
         h('div', { 'class': 'row' }, [UI.btn('Bắt đầu học', { icon: 'arrow-right', onClick: startFresh }),
           UI.btn('Khôi phục từ file sao lưu', { kind: 'secondary', icon: 'upload', onClick: function () { UI.importBackup(false, function () { UI.go('start'); }); } })])])));
     }
+    if (UI.api && UI.api.configured()) nodes.push(UI.section('Đã học trên máy khác?', UI.card(h('div', { 'class': 'stack' }, [
+      h('p', { 'class': 'muted', text: 'Đăng nhập để lấy dữ liệu học đã đồng bộ từ máy khác về máy này.' }),
+      UI.auth.get() ? h('p', { 'class': 'caption', text: 'Đang đăng nhập ' + (UI.auth.get().email || '') + '. Nếu máy chủ có dữ liệu, app sẽ tự lấy về; nếu chưa có, hãy bấm Bắt đầu học.' }) : UI.accountBox()]))));
     nodes.push(h('div', { 'class': 'section' }, [I.hero(UI.content)]));
     return h('div', null, nodes);
   }
@@ -4791,6 +4826,16 @@ var ATLAS_CONFIG = {
   /* Gọi máy chủ bằng phiên đăng nhập: dùng cho bài thi môn học */
   UI.api = {
     configured: configured,
+    send: function (method, path, body, cb) {
+      Auth.token(function (t) {
+        if (!t) { cb(401, { error: 'Chưa đăng nhập.' }); return; }
+        request(method, base() + path, Auth.headers(t), body, function (st, d) {
+          if (st === 401) Auth.forget();
+          if (st === 0) d = { error: 'Không kết nối được máy chủ.' };
+          cb(st, d);
+        });
+      });
+    },
     post: function (path, body, cb) {
       Auth.token(function (t) {
         if (!t) { cb(401, { error: 'Phiên đăng nhập hết hạn. Hãy đăng nhập lại.' }); return; }
@@ -4809,8 +4854,8 @@ var ATLAS_CONFIG = {
       h('p', { 'class': 'muted', text: 'Đăng nhập chưa bật: cần điền địa chỉ máy chủ Đại học Tương lai (Cloudflare Worker) vào khối atlas-config, xem docs/PHASE5_SETUP.md. Dữ liệu học vẫn lưu trên máy này.' })]);
     var s = Auth.get();
     if (s) return h('div', { 'class': 'stack' }, [h('p', null, ['Đang đăng nhập: ', h('b', { text: s.email || 'tài khoản Đại học Tương lai' })]),
-      h('p', { 'class': 'caption', text: 'Đăng nhập dùng cho AI Mentor. Đồng bộ dữ liệu học lên mây chưa triển khai: dữ liệu học vẫn chỉ nằm trên máy này.' }),
-      UI.btn('Đăng xuất', { kind: 'secondary', onClick: function () { Auth.signOut(function () { UI.toast('Đã đăng xuất.'); if (onChange) onChange(); else UI.render(); }); } })]);
+      UI.syncPanel ? UI.syncPanel() : null,
+      UI.btn('Đăng xuất', { kind: 'secondary', onClick: function () { Auth.signOut(function () { if (UI.sync) UI.sync.reset(); UI.toast('Đã đăng xuất. Dữ liệu học vẫn ở trên máy này.'); if (onChange) onChange(); else UI.render(); }); } })]);
     var f = { email: '', pw: '' }, err = h('p', { 'class': 'err', role: 'alert' }), busy = false;
     function go(isNew) {
       if (busy) return;
@@ -4822,6 +4867,7 @@ var ATLAS_CONFIG = {
         if (e) { err.textContent = e; return; }
         UI.toast('Đã đăng nhập.');
         if (onChange) onChange(); else UI.render();
+        if (UI.sync) UI.sync.run('login');
       });
     }
     return h('div', { 'class': 'stack' }, [
@@ -4933,6 +4979,144 @@ var ATLAS_CONFIG = {
   }
 
   UI.route('mentor', pageMentor, { title: 'AI Mentor', nav: 'mentor', narrow: true });
+})(window);
+</script>
+<script id="atlas-ui-sync">
+/* atlas-ui-sync: đồng bộ dữ liệu học lên máy chủ (Cloudflare Worker + D1) khi đã đăng nhập. ES5.
+   Máy chủ lấy tài khoản từ token phiên. Gửi cả bản dữ liệu (giống file sao lưu), kèm rev đang có để không ghi đè bản mới hơn.
+   Hai bên cùng đổi thì hỏi người dùng; bản không chọn vẫn được giữ trong các bản lưu trên máy chủ. Không xoá khoá nào trên máy. */
+(function (root) {
+  'use strict';
+  var UI = root.UI, A = root.ATLAS, h = UI.h, doc = root.document;
+  var busy = false, again = false, timer = null, applying = false, asking = false, lastErr = '';
+
+  function meta() { return A.readSyncMeta(UI.store ? UI.store.get(A.KEYS.sync) : null); }
+  function setMeta(m) { if (UI.store) UI.store.set(A.KEYS.sync, JSON.stringify(m)); }
+  function on() { return !!(UI.api && UI.api.configured() && UI.auth && UI.auth.get()); }
+  function hhmm(iso) { return iso ? iso.slice(11, 16) : ''; }
+  function chip() {
+    if (!UI.api || !UI.api.configured() || !UI.auth || !UI.auth.get()) { UI.setSync('Lưu trên máy này'); return; }
+    var m = meta();
+    if (asking) UI.setSync('Cần chọn bản dữ liệu');
+    else if (busy) UI.setSync('Đang đồng bộ…');
+    else if (lastErr) UI.setSync('Chưa đồng bộ được');
+    else if (m.dirty) UI.setSync('Chờ đồng bộ');
+    else if (m.at) UI.setSync('Đã đồng bộ ' + hhmm(m.at));
+    else UI.setSync('Đã đăng nhập');
+  }
+  function payload() { return A.exportJson(UI.state, Date.now()); }
+  function done(err) {
+    busy = false; lastErr = err || '';
+    chip();
+    if (again) { again = false; schedule(1500); }
+  }
+  function push(serverRev, email, override) {
+    UI.api.send('PUT', '/sync', { baseRev: serverRev, data: payload(), override: !!override }, function (st, d) {
+      if (st === 200 && d) { setMeta({ email: email, rev: d.rev, dirty: false, at: d.updated_at || A.vnIso(Date.now()) }); done(); return; }
+      if (st === 409) { again = true; done(); return; }
+      done(d && d.error ? d.error : 'Lỗi ' + st);
+    });
+  }
+  function apply(d, email) {
+    var r = A.readBackup(d.data, UI.content, Date.now());
+    if (!r.ok || r.kind !== 'new') { done('Bản trên máy chủ không đọc được'); return; }
+    applying = true;
+    var w = A.saveState(UI.store, r.state, Date.now());
+    applying = false;
+    if (!w.ok) { done(w.error); return; }
+    UI.startState(r.state);
+    setMeta({ email: email, rev: d.rev, dirty: false, at: d.updated_at || A.vnIso(Date.now()) });
+    done();
+    if (UI.current && (UI.current.path === 'welcome' || UI.current.path === 'start')) UI.go(''); else UI.render();
+    UI.toast('Đã lấy dữ liệu học mới nhất từ máy chủ.');
+  }
+  function row(label, a, b) { return h('tr', null, [h('th', { scope: 'row', text: label }), h('td', { 'class': 'num', text: String(a) }), h('td', { 'class': 'num', text: String(b) })]); }
+  function ask(d, email) {
+    var r = A.readBackup(d.data, UI.content, Date.now());
+    if (!r.ok) { done('Bản trên máy chủ không đọc được'); return; }
+    var L = A.syncSummary(UI.state), S = A.syncSummary(r.state);
+    asking = true; busy = false; chip();
+    function close() { asking = false; chip(); }
+    UI.modal('Máy này và máy chủ có hai bản khác nhau', h('div', { 'class': 'stack' }, [
+      h('p', { text: 'Chọn bản dùng tiếp. Bản không chọn KHÔNG bị mất: máy chủ giữ lại trong các bản lưu (tối đa 10 bản).' }),
+      h('table', { 'class': 'kv' }, [h('thead', null, [h('tr', null, [h('th', { text: '' }), h('th', { text: 'Máy này' }), h('th', { text: 'Máy chủ' })])]),
+        h('tbody', null, [row('Bài đã học', L.lessons, S.lessons), row('Phút học (nhật ký)', L.minutes, S.minutes), row('Giờ môn đại học', L.courseHours, S.courseHours),
+          row('Ghi chép', L.notes, S.notes), row('Dự án', L.projects, S.projects), row('Sửa lần cuối', L.updatedAt ? A.vnLabel(L.updatedAt) : '—', S.updatedAt ? A.vnLabel(S.updatedAt) : '—')])])
+    ]), [
+      { label: 'Để sau', onClick: function () { close(); } },
+      { label: 'Dùng bản trên máy chủ', kind: 'secondary', onClick: function () {
+        close(); busy = true; chip();
+        UI.api.send('POST', '/sync/backup', { baseRev: 0, data: payload() }, function (st, b) {
+          if (st !== 200) { done(b && b.error ? b.error : 'Không giữ được bản trên máy này, chưa đổi gì'); return; }
+          apply(d, email);
+        });
+      } },
+      { label: 'Dùng bản trên máy này', kind: 'primary', onClick: function () { close(); busy = true; chip(); push(d.rev, email, true); } }
+    ], function () { if (asking) close(); });
+  }
+  function run(reason) {
+    if (!on()) { chip(); return; }
+    if (asking) return;
+    if (busy) { again = true; return; }
+    busy = true; chip();
+    var email = UI.auth.get().email || '';
+    UI.api.send('GET', '/sync', null, function (st, d) {
+      if (st !== 200 || !d) { done(d && d.error ? d.error : 'Lỗi ' + st); return; }
+      var m = meta(), act = A.syncDecide(m, email, d.rev || 0, A.stateWeight(UI.state));
+      if (!UI.state) act = d.rev ? 'pull' : 'none'; /* máy mới chưa có dữ liệu: chỉ lấy về */
+      if (act === 'none') { if (m.email !== email || m.rev !== d.rev) setMeta({ email: email, rev: d.rev || 0, dirty: false, at: A.vnIso(Date.now()) }); else { m.at = A.vnIso(Date.now()); setMeta(m); } done(); }
+      else if (act === 'push') push(d.rev || 0, email, false);
+      else if (act === 'pull') apply(d, email);
+      else ask(d, email);
+    });
+  }
+  function schedule(ms) {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function () { timer = null; run('save'); }, ms);
+  }
+
+  UI.sync = {
+    run: run,
+    reset: function () { setMeta({ email: '', rev: 0, dirty: false, at: null }); lastErr = ''; chip(); },
+    chip: chip
+  };
+  /* Mỗi lần lưu trên máy: đánh dấu có sửa, gửi sau 15 giây yên lặng */
+  var prevSaved = UI.onSaved;
+  UI.onSaved = function () {
+    if (prevSaved) prevSaved();
+    if (applying || !on() || !UI.state) return;
+    var m = meta();
+    if (!m.dirty) { m.dirty = true; setMeta(m); }
+    chip();
+    schedule(15000);
+  };
+  var prevBoot = UI.onBoot;
+  UI.onBoot = function () {
+    if (prevBoot) prevBoot();
+    setTimeout(function () { chip(); run('boot'); }, 600);
+  };
+  doc.addEventListener('visibilitychange', function () { if (!doc.hidden) run('focus'); else if (timer && on()) { clearTimeout(timer); timer = null; run('hide'); } });
+  root.addEventListener('online', function () { run('online'); });
+
+  /* Ô đồng bộ trong Hồ sơ (hộp tài khoản) */
+  UI.syncPanel = function () {
+    var m = meta();
+    return h('div', { 'class': 'stack' }, [
+      h('p', { 'class': 'caption', text: 'Dữ liệu học tự đồng bộ lên máy chủ của Đại học Tương lai (Cloudflare D1) khi đăng nhập: học trên iPad, mở iPhone vẫn thấy. Chỉ tài khoản này đọc được. ' +
+        (m.at ? 'Lần đồng bộ gần nhất: ' + A.vnLabel(m.at) + '.' : 'Chưa đồng bộ lần nào.') + (lastErr ? ' Lỗi gần nhất: ' + lastErr + '.' : '') }),
+      h('div', { 'class': 'row' }, [
+        UI.btn('Đồng bộ ngay', { kind: 'secondary', icon: 'cloud', onClick: function () { run('manual'); UI.toast('Đang đồng bộ…'); } }),
+        UI.btn('Xoá dữ liệu trên máy chủ', { kind: 'ghost', icon: 'trash', onClick: function () {
+          UI.confirm('Xoá dữ liệu học trên máy chủ', 'Xoá bản dữ liệu học và các bản lưu của tài khoản này trên máy chủ. Dữ liệu trên máy này giữ nguyên. Lần đồng bộ sau sẽ gửi lại bản trên máy này.', 'Xoá trên máy chủ', function () {
+            UI.api.send('DELETE', '/sync', null, function (st, d) {
+              if (st !== 200) { UI.toast(d && d.error ? d.error : 'Chưa xoá được.'); return; }
+              UI.sync.reset();
+              UI.toast('Đã xoá dữ liệu học trên máy chủ.');
+              UI.render();
+            });
+          }, true);
+        } })])]);
+  };
 })(window);
 </script>
 <script id="atlas-ui-program">
@@ -5121,7 +5305,7 @@ var ATLAS_CONFIG = {
         UI.check('Giảm chuyển động', s.settings.reduceMotion, function (v) { UI.mutate(function (st) { st.settings.reduceMotion = v; }); UI.applyPrefs(); })]))),
       UI.section('Tài khoản', UI.card(UI.accountBox())),
       UI.section('Sao lưu và khôi phục', UI.card(h('div', { 'class': 'stack' }, [
-        h('p', { 'class': 'muted', text: 'Dữ liệu học đang lưu trên trình duyệt của máy này' + (raw ? ' (' + UI.kb(raw.length * 2) + ')' : '') + '. Đồng bộ đám mây chưa triển khai: hãy tải file sao lưu định kỳ.' }),
+        h('p', { 'class': 'muted', text: 'Dữ liệu học đang lưu trên trình duyệt của máy này' + (raw ? ' (' + UI.kb(raw.length * 2) + ')' : '') + '. Khi đăng nhập, dữ liệu tự đồng bộ lên máy chủ (mục Tài khoản ở trên); vẫn nên tải file sao lưu định kỳ.' }),
         h('div', { 'class': 'row' }, [UI.btn('Tải file sao lưu', { icon: 'download', onClick: function () { var t = Date.now(); UI.download(A.exportName(t), A.exportJson(UI.state, t)); } }),
           UI.btn('Khôi phục từ file', { kind: 'secondary', icon: 'upload', onClick: function () { UI.importBackup(true, function () { UI.render(); }); } })]),
         h('p', { 'class': 'caption', text: 'Khôi phục nhận file của Đại học Tương lai hoặc ATLAS cũ, luôn hỏi trước khi thay dữ liệu.' }),

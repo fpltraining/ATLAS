@@ -88,3 +88,27 @@ Báo em để:
 ## Phụ lục: cách dùng Terminal (không bắt buộc)
 
 Trong thư mục `atlas/worker`: `npm install`, `npx wrangler login`, `npx wrangler deploy`, rồi `npx wrangler secret put ANTHROPIC_API_KEY` và `npx wrangler secret put SIGNUP_EMAILS`.
+
+## Đồng bộ dữ liệu học (30/12/2026)
+
+Bảng mới: `worker/migrations/0002_sync.sql` (`learning_state`: mỗi tài khoản một bản; `learning_backups`: tối đa 10 bản cũ).
+Chỉ thêm bảng, không đổi bảng cũ. Gỡ: `worker/rollback/0002_sync_down.sql`.
+
+Sao lưu D1 trước khi gỡ hoặc sửa:
+
+```bash
+npx wrangler d1 export atlas-academy --remote --output=sao-luu.sql
+```
+
+Chạy bảng mới (đã chạy trên D1 thật ngày 30/12/2026):
+
+```bash
+npx wrangler d1 execute atlas-academy --remote --file=migrations/0002_sync.sql
+```
+
+Địa chỉ (đều cần token phiên; tài khoản lấy từ token, không từ dữ liệu gửi lên):
+- `GET /sync`: bản hiện có `{ rev, data, updated_at }` hoặc `{ rev: 0, data: null }`.
+- `PUT /sync` `{ baseRev, data, override? }`: ghi nếu `baseRev` đúng bản đang có, lệch thì 409. Bản bị thay được giữ lại mỗi 6 giờ một lần, hoặc ngay khi người dùng chọn "Dùng bản trên máy này".
+- `POST /sync/backup` `{ baseRev: 0, data }`: giữ bản trên máy trước khi người dùng chọn lấy bản máy chủ.
+- `DELETE /sync`: xoá dữ liệu học và các bản lưu của tài khoản (nút trong Hồ sơ).
+Giới hạn 1,5 MB mỗi bản.

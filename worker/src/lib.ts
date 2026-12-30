@@ -131,7 +131,7 @@ export function readResult(msg: { stop_reason?: string | null; content?: { type:
 export function corsHeaders(origin: string | null, allowed: string[]): Record<string, string> {
   const h: Record<string, string> = {
     'Access-Control-Allow-Headers': 'authorization, content-type',
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
     'Vary': 'Origin'
   };
   if (origin && allowed.indexOf(origin) !== -1) h['Access-Control-Allow-Origin'] = origin;

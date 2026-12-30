@@ -167,5 +167,67 @@ export async function handle(req: Request, env: Env, deps: Deps): Promise<Respon
     }
   }
 
+  /* Đồng bộ dữ liệu học: mỗi tài khoản một bản. Ghi kèm rev đang có; lệch rev thì trả 409 để máy hỏi người dùng. */
+  if (path === '/sync' || path === '/sync/backup') {
+    const u = await currentUser(req, db, now);
+    if (!u) return reply(401, { error: 'Phiên đăng nhập hết hạn, hãy đăng nhập lại.' });
+    if (path === '/sync' && req.method === 'GET') {
+      const r = await db.prepare('SELECT rev, data, bytes, updated_at FROM learning_state WHERE user_id = ?').bind(u.id).first<{ rev: number; data: string; bytes: number; updated_at: string }>();
+      return reply(200, r ? { rev: r.rev, data: r.data, bytes: r.bytes, updated_at: r.updated_at } : { rev: 0, data: null });
+    }
+    if (path === '/sync' && req.method === 'DELETE') {
+      await db.prepare('DELETE FROM learning_backups WHERE user_id = ?').bind(u.id).run();
+      await db.prepare('DELETE FROM learning_state WHERE user_id = ?').bind(u.id).run();
+      return reply(200, { ok: true });
+    }
+    if (req.method !== 'PUT' && req.method !== 'POST') return reply(405, { error: 'Không hỗ trợ.' });
+    const b = await readSync(req);
+    if (!b.ok) return reply(b.status, { error: b.error });
+    if (path === '/sync/backup' && req.method === 'POST') {
+      await keepBackup(db, u.id, 0, b.data, 'device', now);
+      return reply(200, { ok: true });
+    }
+    if (path === '/sync' && req.method === 'PUT') {
+      const base = b.baseRev;
+      const cur = await db.prepare('SELECT rev, data, updated_ms FROM learning_state WHERE user_id = ?').bind(u.id).first<{ rev: number; data: string; updated_ms: number }>();
+      if ((cur ? cur.rev : 0) !== base) return reply(409, { error: 'Máy chủ có bản mới hơn.', rev: cur ? cur.rev : 0 });
+      if (cur) {
+        const last = await db.prepare('SELECT MAX(saved_ms) AS t FROM learning_backups WHERE user_id = ?').bind(u.id).first<{ t: number | null }>();
+        if (b.override || !last || last.t === null || now - last.t >= BACKUP_EVERY) await keepBackup(db, u.id, cur.rev, cur.data, b.override ? 'override' : 'periodic', now);
+        const w = await db.prepare('UPDATE learning_state SET rev = rev + 1, data = ?, bytes = ?, updated_at = ?, updated_ms = ? WHERE user_id = ? AND rev = ? RETURNING rev')
+          .bind(b.data, b.data.length, vnIso(now), now, u.id, base).first<{ rev: number }>();
+        if (!w) return reply(409, { error: 'Máy chủ có bản mới hơn.' });
+        return reply(200, { rev: w.rev, updated_at: vnIso(now) });
+      }
+      const w = await db.prepare('INSERT INTO learning_state (user_id, rev, data, bytes, updated_at, updated_ms) VALUES (?, 1, ?, ?, ?, ?) ON CONFLICT(user_id) DO NOTHING RETURNING rev')
+        .bind(u.id, b.data, b.data.length, vnIso(now), now).first<{ rev: number }>();
+      if (!w) return reply(409, { error: 'Máy chủ có bản mới hơn.' });
+      return reply(200, { rev: w.rev, updated_at: vnIso(now) });
+    }
+    return reply(405, { error: 'Không hỗ trợ.' });
+  }
+
   return reply(404, { error: 'Không có địa chỉ này.' });
+}
+
+const SYNC_MAX = 1500000, BACKUP_EVERY = 6 * 3600000, BACKUPS_KEPT = 10;
+/* Thân yêu cầu đồng bộ: { baseRev, data, override? }. data là chuỗi JSON đúng định dạng sao lưu của app. */
+async function readSync(req: Request): Promise<{ ok: true; data: string; baseRev: number; override: boolean } | { ok: false; status: number; error: string }> {
+  if (Number(req.headers.get('Content-Length') || 0) > SYNC_MAX + 2000) return { ok: false, status: 413, error: 'Dữ liệu quá lớn để đồng bộ.' };
+  let text = '';
+  try { text = await req.text(); } catch { return { ok: false, status: 400, error: 'Không đọc được dữ liệu.' }; }
+  if (text.length > SYNC_MAX + 2000) return { ok: false, status: 413, error: 'Dữ liệu quá lớn để đồng bộ.' };
+  let b: Record<string, unknown>;
+  try { b = JSON.parse(text); } catch { return { ok: false, status: 400, error: 'Dữ liệu không đúng định dạng.' }; }
+  const data = b && b.data, base = b && b.baseRev;
+  if (typeof data !== 'string' || !data || data.length > SYNC_MAX) return { ok: false, status: 400, error: 'Thiếu dữ liệu hoặc dữ liệu quá lớn.' };
+  if (typeof base !== 'number' || !Number.isInteger(base) || base < 0) return { ok: false, status: 400, error: 'Thiếu số phiên bản.' };
+  let o: Record<string, unknown>;
+  try { o = JSON.parse(data); } catch { return { ok: false, status: 400, error: 'Dữ liệu học không phải JSON.' }; }
+  if (!o || typeof o !== 'object' || o.format !== 'atlas-academy-export' || !o.state || typeof o.state !== 'object') return { ok: false, status: 400, error: 'Dữ liệu học không đúng định dạng sao lưu.' };
+  return { ok: true, data, baseRev: base, override: b.override === true };
+}
+async function keepBackup(db: D1Like, userId: string, rev: number, data: string, reason: string, now: number): Promise<void> {
+  await db.prepare('INSERT INTO learning_backups (user_id, rev, data, bytes, reason, saved_at, saved_ms) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(userId, rev, data, data.length, reason, vnIso(now), now).run();
+  await db.prepare('DELETE FROM learning_backups WHERE user_id = ?1 AND id NOT IN (SELECT id FROM learning_backups WHERE user_id = ?1 ORDER BY id DESC LIMIT ?2)').bind(userId, BACKUPS_KEPT).run();
 }

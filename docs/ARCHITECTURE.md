@@ -28,6 +28,7 @@ next.html                  ATLAS mới đang xây
   <script id="atlas-ui-progress"> Sổ lỗi, đánh giá đầu vào, Tiến độ
   <script id="atlas-ui-build">    Project Lab, Knowledge Vault, đồ thị tri thức
   <script id="atlas-ui-mentor">   đăng nhập (email + mật khẩu qua Worker, XMLHttpRequest), trang AI Mentor
+  <script id="atlas-ui-sync">     đồng bộ dữ liệu học lên D1 (GET/PUT /sync, hỏi khi hai bên cùng sửa)
   <script id="atlas-ui-settings"> hồ sơ học, giao diện, sao lưu / khôi phục
   <script id="atlas-ui-boot"> khởi động
 brand/                     logo, icon (SVG + PNG) — xem docs/DESIGN_SYSTEM.md

@@ -13,6 +13,8 @@ const skip = DatabaseSync ? false : 'Node chưa có node:sqlite';
 const { handle } = await import(path.join(ROOT, 'worker/src/app.ts'));
 const UP = fs.readFileSync(path.join(ROOT, 'worker/migrations/0001_init.sql'), 'utf8');
 const DOWN = fs.readFileSync(path.join(ROOT, 'worker/rollback/0001_init_down.sql'), 'utf8');
+const UP2 = fs.readFileSync(path.join(ROOT, 'worker/migrations/0002_sync.sql'), 'utf8');
+const DOWN2 = fs.readFileSync(path.join(ROOT, 'worker/rollback/0002_sync_down.sql'), 'utf8');
 
 function d1(db) {
   return {
@@ -26,7 +28,7 @@ function d1(db) {
 const ORIGIN = 'https://fpltraining.github.io';
 function setup(extraEnv = {}) {
   const raw = new DatabaseSync(':memory:');
-  raw.exec('PRAGMA foreign_keys = ON;'); raw.exec(UP); raw.exec(UP);
+  raw.exec('PRAGMA foreign_keys = ON;'); raw.exec(UP); raw.exec(UP); raw.exec(UP2); raw.exec(UP2);
   const env = Object.assign({ DB: d1(raw), SIGNUP_EMAILS: 'han@vi.du', MENTOR_DAILY_LIMIT: '2' }, extraEnv);
   const clock = { t: Date.parse('2026-12-30T16:30:00Z') }; // 23:30 giờ VN
   const calls = [];
@@ -104,7 +106,7 @@ test('Worker: CORS chỉ mở cho trang được phép; gỡ migration sạch', 
   const bad = await w.call('GET', '/health', null, null, { Origin: 'https://evil.example' });
   assert.equal(bad.headers.get('Access-Control-Allow-Origin'), null);
   assert.equal((await w.call('GET', '/khong-co')).status, 404);
-  w.raw.exec(DOWN);
+  w.raw.exec(DOWN2); w.raw.exec(DOWN);
   assert.equal(w.raw.prepare("SELECT count(*) AS n FROM sqlite_master WHERE type = 'table'").get().n, 0);
 });
 
@@ -142,4 +144,38 @@ test('Worker: bài thi ra đề và chấm theo lược đồ, tính điểm ở
   w.setClaude(async (p) => ({ stop_reason: 'schema_enforcement_failed', model: p.model, content: [] }));
   assert.equal((await w.call('POST', '/exam', { action: 'grade', course: COURSE, questions: QS, answers: ANS }, tok)).status, 502);
   assert.equal(w.raw.prepare('SELECT requests FROM mentor_usage').get().requests, before, 'đã hoàn lượt');
+});
+
+const doc = (n) => JSON.stringify({ format: 'atlas-academy-export', version: 1, exportedAt: '2026-12-30T23:30:00+07:00', state: { n } });
+test('Worker: đồng bộ dữ liệu học theo tài khoản, chống ghi đè bản mới hơn, giữ bản cũ', { skip }, async () => {
+  const w = setup({ SIGNUP_EMAILS: 'han@vi.du,la@vi.du' });
+  assert.equal((await w.call('GET', '/sync')).status, 401, 'cần đăng nhập');
+  const a = (await w.call('POST', '/auth/signup', { email: 'han@vi.du', password: 'matkhau123' })).body.token;
+  const b = (await w.call('POST', '/auth/signup', { email: 'la@vi.du', password: 'matkhau123' })).body.token;
+  assert.deepEqual((await w.call('GET', '/sync', null, a)).body, { rev: 0, data: null });
+  assert.equal((await w.call('PUT', '/sync', { baseRev: 0, data: '{"x":1}' }, a)).status, 400, 'chỉ nhận đúng định dạng sao lưu');
+  assert.equal((await w.call('PUT', '/sync', { baseRev: 0, data: doc(1), user_id: 'khac' }, a)).body.rev, 1);
+  assert.equal((await w.call('PUT', '/sync', { baseRev: 0, data: doc(9) }, a)).status, 409, 'rev cũ thì không ghi đè');
+  const g = (await w.call('GET', '/sync', null, a)).body;
+  assert.equal(g.rev, 1); assert.equal(JSON.parse(g.data).state.n, 1); assert.match(g.updated_at, /\+07:00$/);
+  assert.deepEqual((await w.call('GET', '/sync', null, b)).body, { rev: 0, data: null }, 'tài khoản khác không thấy dữ liệu của nhau');
+  assert.equal((await w.call('PUT', '/sync', { baseRev: 1, data: doc(2) }, a)).body.rev, 2);
+  assert.equal(w.raw.prepare('SELECT COUNT(*) AS c FROM learning_backups').get().c, 1, 'lần thay đầu tiên giữ bản cũ');
+  assert.equal((await w.call('PUT', '/sync', { baseRev: 2, data: doc(3) }, a)).body.rev, 3);
+  assert.equal(w.raw.prepare('SELECT COUNT(*) AS c FROM learning_backups').get().c, 1, 'chưa đủ 6 giờ thì không giữ thêm');
+  assert.equal((await w.call('PUT', '/sync', { baseRev: 3, data: doc(4), override: true }, a)).body.rev, 4);
+  assert.equal((await w.call('POST', '/sync/backup', { baseRev: 0, data: doc(5) }, a)).status, 200);
+  assert.deepEqual(w.raw.prepare('SELECT reason FROM learning_backups ORDER BY id').all().map((r) => r.reason), ['periodic', 'override', 'device']);
+  for (let i = 0; i < 12; i++) await w.call('POST', '/sync/backup', { baseRev: 0, data: doc(10 + i) }, a);
+  assert.equal(w.raw.prepare("SELECT COUNT(*) AS c FROM learning_backups WHERE user_id = (SELECT id FROM users WHERE email = 'han@vi.du')").get().c, 10, 'giữ tối đa 10 bản');
+  const big = 'x'.repeat(1600000);
+  assert.equal((await w.call('PUT', '/sync', { baseRev: 4, data: big }, a)).status, 413);
+  const opt = await w.call('OPTIONS', '/sync');
+  assert.match(opt.headers.get('Access-Control-Allow-Methods'), /PUT/);
+  assert.equal((await w.call('DELETE', '/sync', null, a)).status, 200);
+  assert.deepEqual((await w.call('GET', '/sync', null, a)).body, { rev: 0, data: null }, 'xoá được dữ liệu trên máy chủ');
+  assert.equal(w.raw.prepare('SELECT COUNT(*) AS c FROM learning_backups').get().c, 0);
+  w.raw.exec(DOWN2);
+  assert.equal(w.raw.prepare("SELECT COUNT(*) AS c FROM sqlite_master WHERE name LIKE 'learning%'").get().c, 0, 'gỡ sạch bảng đồng bộ');
+  assert.equal(w.raw.prepare('SELECT COUNT(*) AS c FROM users').get().c, 2, 'gỡ đồng bộ không đụng tài khoản');
 });

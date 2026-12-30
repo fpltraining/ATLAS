@@ -223,18 +223,32 @@ try {
       const src = fs.readFileSync(path.join(ROOT, 'next.html'), 'utf8');
       const withApi = (v) => src.replace(/apiBase: '[^']*'/, `apiBase: '${v}'`);
       const sent = [];
+      const srv = { rev: 0, data: null, bodies: [] };
       await ctx.route((u) => u.pathname === '/next.html', (r) => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: withApi(new URL(r.request().url()).search === '?cfg=1' ? SB : '') }));
-      await ctx.route(`${SB}/**`, async (r) => {
+      const sbHandler = async (r) => {
         const req = r.request(), u = new URL(req.url());
         const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' };
         if (req.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
         if (u.pathname === '/auth/login') return r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ token: 'tok-1', email: 'hoc@vi.du', expires_at: Date.now() + 86400000 }) });
+        if (u.pathname === '/sync') {
+          const auth = req.headers()['authorization'];
+          if (auth !== 'Bearer tok-1') return r.fulfill({ status: 401, headers: cors, contentType: 'application/json', body: '{"error":"x"}' });
+          if (req.method() === 'GET') return r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify(srv.rev ? { rev: srv.rev, data: srv.data, updated_at: '2026-12-30T21:00:00+07:00' } : { rev: 0, data: null }) });
+          if (req.method() === 'PUT') {
+            const b = req.postDataJSON();
+            srv.bodies.push(b);
+            if (b.baseRev !== srv.rev) return r.fulfill({ status: 409, headers: cors, contentType: 'application/json', body: JSON.stringify({ rev: srv.rev }) });
+            srv.rev++; srv.data = b.data;
+            return r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ rev: srv.rev, updated_at: '2026-12-30T21:00:00+07:00' }) });
+          }
+        }
         if (u.pathname === '/mentor') {
           sent.push({ auth: req.headers()['authorization'], body: req.postDataJSON() });
           return r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ text: 'Thử nghĩ xem: sau 10 năm, phần lãi sinh ra từ lãi lớn cỡ nào?', remaining: 29, limit: 30 }) });
         }
         return r.fulfill({ status: 204, headers: cors });
-      });
+      };
+      await ctx.route(`${SB}/**`, sbHandler);
       await page.goto(`${BASE}/next.html`);
       await page.getByRole('button', { name: 'Bắt đầu học' }).click();
       await page.waitForFunction(() => (document.querySelector('h1') || {}).textContent === 'Thiết lập lộ trình');
@@ -261,8 +275,24 @@ try {
       if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `mentor-${name}.png`) });
       await page.getByRole('button', { name: 'Lưu vào Vault' }).click();
       check(await page.evaluate((k) => JSON.parse(localStorage.getItem(k)).state.vault.notes.some((n) => n.tags.indexOf('ai-mentor') !== -1), NEW_KEY), `${l2}: lưu câu trả lời vào Vault`);
-      check(JSON.stringify((await facts(page)).keys) === JSON.stringify(['atlas_academy_auth_v1', NEW_KEY].sort()), `${l2}: chỉ thêm khoá dữ liệu và khoá phiên của ATLAS mới`);
       await page.goto(`${BASE}/next.html?cfg=1#/settings`);
+      await page.getByRole('button', { name: 'Đồng bộ ngay' }).click();
+      await page.waitForFunction(() => /Đã đồng bộ/.test((document.getElementById('sync-chip') || document.getElementById('sync-chip-top') || {}).textContent || ''), null, { timeout: 10000 }).catch(() => {});
+      const up = srv.bodies[srv.bodies.length - 1] || {};
+      check(srv.rev >= 1 && typeof up.data === 'string' && JSON.parse(up.data).state.vault.notes.length > 0 && !('user_id' in up) && !up.data.includes('tok-1'), `${l2}: đồng bộ gửi bản dữ liệu (có ghi chép), không gửi user_id hay token trong dữ liệu`);
+      check(JSON.stringify((await facts(page)).keys) === JSON.stringify(['atlas_academy_auth_v1', 'atlas_academy_sync_v1', NEW_KEY].sort()), `${l2}: chỉ thêm khoá dữ liệu, khoá phiên và khoá đồng bộ của Đại học Tương lai`);
+      /* Máy thứ hai: đăng nhập ở trang chào mừng thì lấy dữ liệu về */
+      const ctx2 = await browser.newContext({ ...opts, colorScheme: scheme });
+      await ctx2.route((u) => u.pathname === '/next.html', (r) => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: withApi(SB) }));
+      await ctx2.route(`${SB}/**`, sbHandler);
+      const p2 = await ctx2.newPage();
+      await p2.goto(`${BASE}/next.html?cfg=1`);
+      await p2.getByLabel('Email').fill('hoc@vi.du');
+      await p2.getByLabel('Mật khẩu').fill('matkhau123');
+      await p2.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
+      await p2.waitForSelector('ol.tsteps', { timeout: 10000 }).catch(() => {});
+      check(await p2.evaluate((k) => { const v = localStorage.getItem(k); return !!v && JSON.parse(v).state.vault.notes.length > 0; }, NEW_KEY), `${l2}: máy thứ hai đăng nhập ở trang chào mừng thì lấy được dữ liệu học`);
+      await ctx2.close();
       await page.getByRole('button', { name: 'Đăng xuất' }).click();
       check(await page.evaluate(() => localStorage.getItem('atlas_academy_auth_v1')) === '', `${l2}: đăng xuất xoá phiên trên máy`);
       check(errors.length === 0, `${l2}: không lỗi console${errors.length ? ' → ' + errors.join(' | ') : ''}`);

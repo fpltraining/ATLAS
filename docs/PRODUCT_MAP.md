@@ -106,7 +106,7 @@ Bài cũ đều ở mức Foundation và dài khoảng 5 phút. AI & Engineering
 | `academy-pages` | Trang học viện và lộ trình theo cấp | Chưa triển khai | 3 |
 | `lesson-reader` | Trình đọc bài học | Chưa triển khai | 3 |
 | `daily-mission` | Daily Mission | Hoạt động thật | 3 |
-| `cloud-sync` | Đăng nhập và đồng bộ đám mây (Cloudflare D1) | Chưa triển khai | 3 |
+| `cloud-sync` | Đăng nhập và đồng bộ dữ liệu học lên Cloudflare D1 | Hoạt động thật (tự đồng bộ khi đăng nhập; hai bên cùng sửa thì hỏi, bản không chọn được giữ trên máy chủ) | 3 |
 | `assessment` | Đánh giá đầu vào | Chưa triển khai | 4 |
 | `quiz` | Quiz và bài tập | Chưa triển khai | 4 |
 | `spaced-repetition` | Ôn tập ngắt quãng | Chưa triển khai | 4 |
