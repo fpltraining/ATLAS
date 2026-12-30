@@ -334,7 +334,7 @@ a.tt:hover{text-decoration:underline}
 .bi-pair{display:block;margin-top:10px}.bi-pair.first{margin-top:0}.vi-line{display:block}
 .says{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle;font-style:normal}
 .say{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:28px;padding:0 8px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-2);font:600 12px/1 var(--font, inherit);cursor:pointer}
-.say:hover{color:var(--text);border-color:var(--text-2)}.say[aria-pressed="true"]{background:var(--primary);color:var(--on-primary,#fff);border-color:var(--primary)}
+.say:hover{color:var(--text);border-color:var(--text-2)}.say[aria-busy="true"]{opacity:.6;cursor:progress}.say[aria-pressed="true"]{background:var(--primary);color:var(--on-primary,#fff);border-color:var(--primary)}
 .opt-row{display:flex;align-items:center;gap:6px}.opt-row>.opt{flex:1;min-width:0}
 .quiz-q .en-line,.opt .en-line{font-weight:400}
 .term{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:var(--s3);padding:10px 0;border-top:1px solid var(--border);font-size:var(--fs-small)}
@@ -871,7 +871,7 @@ var ATLAS_CONFIG = {
     {"id": "academy-pages", "name": "Trang học viện và lộ trình theo cấp", "status": "live", "phase": 3},
     {"id": "lesson-reader", "name": "Trình đọc bài học", "status": "live", "phase": 3},
     {"id": "daily-mission", "name": "Daily Mission", "status": "live", "phase": 3},
-    {"id": "listen-en", "name": "Loa đọc dòng song ngữ của bài (giọng thường và chậm, giọng có sẵn trong máy)", "status": "live", "phase": 3},
+    {"id": "listen-en", "name": "Loa đọc dòng song ngữ của bài bằng giọng Kokoro (thường và chậm), dự phòng giọng trong máy", "status": "live", "phase": 3},
     {"id": "course-bridges", "name": "Bài cầu nối cho 32 môn đại học", "status": "live", "phase": 3},
     {"id": "cloud-sync", "name": "Đăng nhập và đồng bộ dữ liệu học lên Cloudflare D1", "status": "live", "phase": 3},
     {"id": "assessment", "name": "Đánh giá đầu vào", "status": "live", "phase": 4},
@@ -1260,6 +1260,7 @@ var ATLAS_CONFIG = {
   /* ---------- dữ liệu ATLAS mới (atlas-academy-state v1) ---------- */
   ATLAS.THEMES = ['auto', 'light', 'dark'];
   var COURSE_RE = /^[a-z0-9][a-z0-9-]{1,40}$/;
+  ATLAS.VOICES = ['af_heart', 'af_bella', 'am_michael', 'bf_emma', 'system']; /* giọng đọc: Kokoro (4 giọng) hoặc giọng trong máy (anh Han chốt 30/12/2026) */
   ATLAS.LESSON_LANGS = ['vi', 'en', 'both']; /* bài học: chỉ tiếng Việt, chỉ tiếng Anh, song ngữ (anh Han chốt 30/12/2026) */
   ATLAS.EXPERIENCE = ['none', 'some', 'solid'];
   ATLAS.EVIDENCE_KINDS = ['recall', 'explain', 'apply', 'build'];
@@ -1279,7 +1280,7 @@ var ATLAS_CONFIG = {
       meta: { createdAt: now, updatedAt: now, migratedFrom: null, onboardedAt: null },
       profile: { name: '', minutesPerDay: 30, goal: '', priorities: [], experience: {} },
       plan: { focusAcademy: null, legacyFocus: null, outcome: '', reviewDate: '', evidence: {} },
-      settings: { theme: 'auto', textSize: 'normal', reduceMotion: false, lessonLang: 'both' },
+      settings: { theme: 'auto', textSize: 'normal', reduceMotion: false, lessonLang: 'both', voice: 'af_heart' },
       learning: { completions: [], reviews: [], attempts: [], entryAssessment: null, reads: {}, answers: {}, cards: [], mistakes: [], evidence: [], courseLogs: [], courseSummaries: {}, courseExams: {}, examDrafts: {} },
       daily: {},
       evidence: { commitments: [] },
@@ -1393,7 +1394,7 @@ var ATLAS_CONFIG = {
       evidence: isObj(pl.evidence) ? copy(pl.evidence) : {}
     };
     var st = obj(src.settings);
-    out.settings = { theme: pick(ATLAS.THEMES, st.theme, 'auto'), textSize: st.textSize === 'large' ? 'large' : 'normal', reduceMotion: st.reduceMotion === true, lessonLang: pick(ATLAS.LESSON_LANGS, st.lessonLang, 'both') };
+    out.settings = { theme: pick(ATLAS.THEMES, st.theme, 'auto'), textSize: st.textSize === 'large' ? 'large' : 'normal', reduceMotion: st.reduceMotion === true, lessonLang: pick(ATLAS.LESSON_LANGS, st.lessonLang, 'both'), voice: pick(ATLAS.VOICES, st.voice, 'af_heart') };
 
     var L = obj(src.learning), nowIso = ATLAS.vnIso(nowMs);
     seen = {};
@@ -4064,23 +4065,109 @@ var ATLAS_CONFIG = {
     voice = best;
   }
   if (synth) { pickVoice(); if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice); else synth.onvoiceschanged = pickVoice; }
-  function stopSay() { if (synth) synth.cancel(); if (playing) { playing.setAttribute('aria-pressed', 'false'); playing = null; } }
+  /* Giọng Kokoro (mô hình AI mở Kokoro-82M, giấy phép Apache-2.0) chạy ngay trong trình duyệt bằng thư viện kokoro-js.
+     Lần đầu tải mô hình từ Hugging Face (WebGPU: bản fp32 khoảng 330 MB; không có WebGPU: bản q8 khoảng 90 MB), trình duyệt lưu lại cho lần sau.
+     Chữ trong bài không gửi đi đâu: máy tự đọc. Tải hoặc đọc lỗi thì dùng giọng trong máy và báo cho người học. */
+  var KOKORO_LIB = 'https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js', KOKORO_MODEL = 'onnx-community/Kokoro-82M-v1.0-ONNX';
+  var kk = { state: 'idle', tts: null, waits: [], err: '', pct: 0 }, actx = null, src = null, clips = {}, clipKeys = [], token = 0;
+  function voiceSetting() { return (UI.state && UI.state.settings && UI.state.settings.voice) || 'af_heart'; }
+  function useKokoro() { return voiceSetting() !== 'system' && !!(root.AudioContext || root.webkitAudioContext) && typeof root.WebAssembly === 'object'; }
+  function kkDone(err) { var w = kk.waits; kk.waits = []; for (var i = 0; i < w.length; i++) w[i](err); }
+  function kkStatus(msg) { var el = doc.getElementById('kokoro-status'); if (el) el.textContent = msg; }
+  function loadKokoro(cb) {
+    if (kk.state === 'ready') { cb(null); return; }
+    if (kk.state === 'failed') { cb(kk.err); return; }
+    kk.waits.push(cb);
+    if (kk.state === 'loading') return;
+    kk.state = 'loading';
+    root.__atlasacademyKokoro = function (Lib, err) {
+      if (err || !Lib) { kk.state = 'failed'; kk.err = 'Không tải được thư viện giọng Kokoro'; kkDone(kk.err); return; }
+      var gpu = !!root.navigator.gpu, files = {};
+      function progress(p) {
+        if (!p || p.status !== 'progress' || !p.total) return;
+        files[p.file] = [p.loaded, p.total];
+        var a = 0, b = 0, k;
+        for (k in files) if (Object.prototype.hasOwnProperty.call(files, k)) { a += files[k][0]; b += files[k][1]; }
+        kk.pct = b ? Math.round(a * 100 / b) : 0;
+        kkStatus('Đang tải giọng Kokoro lần đầu: ' + kk.pct + '% (' + Math.round(b / 1048576) + ' MB).');
+      }
+      function start(device, dtype, next) {
+        Lib.KokoroTTS.from_pretrained(KOKORO_MODEL, { dtype: dtype, device: device, progress_callback: progress }).then(function (tts) {
+          kk.tts = tts; kk.state = 'ready'; kkStatus('Giọng Kokoro đã sẵn sàng (' + (device === 'webgpu' ? 'WebGPU' : 'WASM') + ').'); kkDone(null);
+        }, function (e) {
+          if (next) { next(); return; }
+          kk.state = 'failed'; kk.err = 'Không tải được mô hình Kokoro (' + String(e && e.message || e).slice(0, 80) + ')'; kkStatus(kk.err + '.'); kkDone(kk.err);
+        });
+      }
+      kkStatus('Đang tải giọng Kokoro lần đầu…');
+      if (gpu) start('webgpu', 'fp32', function () { start('wasm', 'q8', null); });
+      else start('wasm', 'q8', null);
+    };
+    var sc = doc.createElement('script');
+    sc.type = 'module';
+    sc.text = "import('" + KOKORO_LIB + "').then(function (m) { window.__atlasacademyKokoro(m, null); }, function (e) { window.__atlasacademyKokoro(null, e); });";
+    doc.head.appendChild(sc);
+  }
+  function audioCtx() {
+    if (!actx) { var C = root.AudioContext || root.webkitAudioContext; actx = new C(); }
+    if (actx.state === 'suspended' && actx.resume) actx.resume();
+    return actx;
+  }
+  function playClip(buf, btn, my) {
+    if (my !== token) return;
+    var c = audioCtx(), node = c.createBufferSource();
+    node.buffer = buf; node.connect(c.destination);
+    node.onended = function () { if (src === node) src = null; if (playing === btn && my === token) { btn.setAttribute('aria-pressed', 'false'); btn.removeAttribute('aria-busy'); playing = null; } };
+    src = node; btn.removeAttribute('aria-busy');
+    node.start(0);
+  }
+  function kokoroSay(text, rate, btn, my) {
+    var key = voiceSetting() + '|' + rate + '|' + text;
+    audioCtx(); /* mở khoá âm thanh ngay trong lần bấm (Safari iOS cần) */
+    if (clips[key]) { playClip(clips[key], btn, my); return; }
+    btn.setAttribute('aria-busy', 'true');
+    loadKokoro(function (err) {
+      if (my !== token) return;
+      if (err) { btn.removeAttribute('aria-busy'); UI.toast(err + '. Tạm dùng giọng trong máy.', { ms: 5000 }); systemSay(text, rate, btn); return; }
+      kk.tts.generate(text, { voice: voiceSetting(), speed: rate }).then(function (audio) {
+        var c = audioCtx(), data = audio.audio, buf = c.createBuffer(1, data.length, audio.sampling_rate || 24000);
+        if (buf.copyToChannel) buf.copyToChannel(data, 0); else buf.getChannelData(0).set(data);
+        clips[key] = buf; clipKeys.push(key);
+        if (clipKeys.length > 60) delete clips[clipKeys.shift()];
+        playClip(buf, btn, my);
+      }, function () {
+        if (my !== token) return;
+        btn.removeAttribute('aria-busy'); UI.toast('Giọng Kokoro đọc lỗi câu này. Tạm dùng giọng trong máy.'); systemSay(text, rate, btn);
+      });
+    });
+  }
+  function stopSay() {
+    token++;
+    if (synth) synth.cancel();
+    if (src) { try { src.stop(0); } catch (e) { /* đã dừng */ } src = null; }
+    if (playing) { playing.setAttribute('aria-pressed', 'false'); playing.removeAttribute('aria-busy'); playing = null; }
+  }
   function say(text, rate, btn) {
-    if (!synth) return;
     var again = playing === btn;
     stopSay();
     if (again) return;
+    btn.setAttribute('aria-pressed', 'true'); playing = btn;
+    if (useKokoro()) kokoroSay(text, rate === 0.6 ? 0.7 : 1, btn, token);
+    else systemSay(text, rate, btn);
+  }
+  UI.kokoro = { load: function (cb) { loadKokoro(cb || function () {}); }, info: function () { return { state: kk.state, err: kk.err, pct: kk.pct }; } };
+  function systemSay(text, rate, btn) {
+    if (!synth) { btn.setAttribute('aria-pressed', 'false'); if (playing === btn) playing = null; return; }
     var u = new root.SpeechSynthesisUtterance(text);
     if (!voice) pickVoice();
     if (voice) u.voice = voice;
     u.lang = voice ? voice.lang : 'en-US';
     u.rate = rate;
     u.onend = u.onerror = function () { if (playing === btn) { btn.setAttribute('aria-pressed', 'false'); playing = null; } };
-    btn.setAttribute('aria-pressed', 'true'); playing = btn;
     synth.speak(u);
   }
   function sayBtns(text) {
-    if (!synth || !text) return null;
+    if ((!synth && !useKokoro()) || !text) return null;
     function b(label, rate, kids, cls) {
       var el = h('button', { 'class': 'say' + (cls ? ' ' + cls : ''), type: 'button', 'aria-label': label, title: label, 'aria-pressed': 'false', onclick: function (e) { e.stopPropagation(); e.preventDefault(); say(text, rate, el); } }, kids);
       return el;
@@ -5406,6 +5493,12 @@ var ATLAS_CONFIG = {
           UI.mutate(function (st) { st.settings.textSize = v; }); UI.applyPrefs(); }, 'Cỡ chữ')]),
         h('div', { 'class': 'field' }, [h('span', { 'class': 'label', text: 'Ngôn ngữ bài học' }), UI.seg([{ value: 'both', label: 'Song ngữ' }, { value: 'vi', label: 'Tiếng Việt' }, { value: 'en', label: 'English' }], s.settings.lessonLang, function (v) {
           UI.mutate(function (st) { st.settings.lessonLang = v; }); }, 'Ngôn ngữ bài học')]),
+        h('div', { 'class': 'field' }, [h('span', { 'class': 'label', text: 'Giọng đọc tiếng Anh (nút loa)' }),
+          UI.seg([{ value: 'af_heart', label: 'Heart (nữ, Mỹ)' }, { value: 'af_bella', label: 'Bella (nữ, Mỹ)' }, { value: 'am_michael', label: 'Michael (nam, Mỹ)' }, { value: 'bf_emma', label: 'Emma (nữ, Anh)' }, { value: 'system', label: 'Giọng trong máy' }], s.settings.voice, function (v) {
+            if (UI.stopSay) UI.stopSay(); UI.mutate(function (st) { st.settings.voice = v; }); }, 'Giọng đọc'),
+          h('p', { 'class': 'caption', text: 'Kokoro là giọng AI chạy ngay trên máy: lần đầu tải khoảng 90–330 MB từ Hugging Face (nên dùng Wi‑Fi), sau đó lưu trong trình duyệt, đọc không cần mạng. Chữ trong bài không gửi đi đâu. Tải lỗi thì tự dùng giọng trong máy.' }),
+          h('p', { 'class': 'caption', id: 'kokoro-status', role: 'status', text: UI.kokoro && UI.kokoro.info().state === 'ready' ? 'Giọng Kokoro đã sẵn sàng.' : '' }),
+          s.settings.voice !== 'system' && UI.kokoro ? UI.btn('Tải trước giọng Kokoro', { kind: 'secondary', icon: 'download', onClick: function () { UI.kokoro.load(function (e) { UI.toast(e ? e + '.' : 'Giọng Kokoro đã sẵn sàng.'); }); } }) : null]),
         UI.check('Giảm chuyển động', s.settings.reduceMotion, function (v) { UI.mutate(function (st) { st.settings.reduceMotion = v; }); UI.applyPrefs(); })]))),
       UI.section('Tài khoản', UI.card(UI.accountBox())),
       UI.section('Sao lưu và khôi phục', UI.card(h('div', { 'class': 'stack' }, [
