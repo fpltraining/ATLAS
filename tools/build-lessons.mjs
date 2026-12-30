@@ -5,6 +5,7 @@
      enrich-*.json        phần bổ sung cho bài cũ theo khung 13 mục (object theo id bài)
      new-*.json           bài mới đầy đủ (mảng)
      modules.json         lộ trình: module → bài; học viện và cấp của bài lấy từ module
+     en-*.json            bản tiếng Anh (object theo id bài), ghép vào lesson.en; cấu trúc phải khớp bản tiếng Việt
      sources-checked.json ngày kiểm tra liên kết (từ workflow Liên kết nguồn); nguồn nào chưa kiểm thì không build
    Dùng: node tools/build-lessons.mjs          ghi vào next.html
          node tools/build-lessons.mjs --check  chỉ soát: khối trong next.html khớp nguồn và nội dung hợp lệ */
@@ -61,6 +62,11 @@ export function buildDoc() {
     return l;
   }
 
+  const en = {};
+  for (const f of files.filter((x) => /^en-.*\.json$/.test(x))) {
+    const d = read(f);
+    for (const id of Object.keys(d)) { if (en[id]) errors.push(`Bản tiếng Anh trùng: ${id}`); en[id] = d[id]; }
+  }
   const lessons = [], modules = [], used = {};
   for (const m of mods.modules) {
     modules.push({ id: m.id, academy: m.academy, level: m.level, no: m.no, title: m.title, summary: m.summary, lessons: m.lessons });
@@ -82,12 +88,38 @@ export function buildDoc() {
         if (c && c.ok) s.accessed = c.date;
         else errors.push(`Bài ${id}: nguồn chưa kiểm tra liên kết: ${s.url || s.title}`);
       }
+      if (en[id]) { for (const e of checkEn(out, en[id])) errors.push(`Bài ${id} (tiếng Anh): ${e}`); out.en = en[id]; }
       lessons.push(out);
     }
   }
+  for (const id of Object.keys(en)) if (!used[id]) errors.push(`Bản tiếng Anh ${id} không khớp bài nào.`);
   for (const id of Object.keys(fresh)) if (!used[id]) errors.push(`Bài mới ${id} chưa nằm trong module nào.`);
   for (const id of Object.keys(base.lessons)) if (!used[id]) errors.push(`Bài cũ ${id} chưa nằm trong module nào.`);
   return { doc: { schema: 'atlas-lessons', version: mods.version, updated: mods.updated, modules, lessons }, errors };
+}
+
+/* Bản tiếng Anh phải dịch đủ và đúng hình dạng bản tiếng Việt (cùng số đoạn, số câu, số lựa chọn) */
+const EN_TEXT = ['title', 'summary', 'why', 'simple'];
+const EN_LIST = ['objectives', 'prereq', 'mistakes', 'recap'];
+export function checkEn(vi, e) {
+  const errs = [], len = (x) => (Array.isArray(x) ? x.length : -1), s = (x) => typeof x === 'string' && x.trim().length > 0;
+  for (const k of EN_TEXT) if (!s(e[k])) errs.push(`thiếu ${k}`);
+  for (const k of EN_LIST) if (len(e[k]) !== len(vi[k]) || !e[k].every(s)) errs.push(`${k} phải có ${len(vi[k])} mục`);
+  if (len(e.explain) !== len(vi.explain)) errs.push(`explain phải có ${len(vi.explain)} phần`);
+  else vi.explain.forEach((p, i) => { if (len(e.explain[i].body) !== len(p.body)) errs.push(`explain[${i}].body phải có ${len(p.body)} đoạn`); });
+  if (!e.example || len(e.example.steps) !== len(vi.example.steps) || (vi.example.intro && !s(e.example.intro))) errs.push('example chưa khớp');
+  const d = e.diagram || {}, vd = vi.diagram;
+  if (vd.title && !s(d.title)) errs.push('diagram.title');
+  if (vd.items && len(d.items) !== len(vd.items)) errs.push('diagram.items');
+  if (vd.left && (!d.left || len(d.left.points) !== len(vd.left.points) || !d.right || len(d.right.points) !== len(vd.right.points))) errs.push('diagram.left/right');
+  if (vd.parts && len(d.parts) !== len(vd.parts)) errs.push('diagram.parts');
+  if (len(e.practice) !== len(vi.practice)) errs.push('practice');
+  if (len(e.quiz) !== len(vi.quiz)) errs.push('quiz');
+  else vi.quiz.forEach((q, i) => { const x = e.quiz[i]; if (!s(x.q) || !s(x.explain) || len(x.options) !== q.options.length) errs.push(`quiz[${i}]`); });
+  for (const k of ['explainCheck', 'apply']) if (!e[k] || !s(e[k].prompt) || len(e[k].rubric) !== len(vi[k].rubric)) errs.push(k);
+  if (len(e.cards) !== len(vi.cards)) errs.push('cards');
+  if (len(e.terms) !== len(vi.terms)) errs.push('terms');
+  return errs;
 }
 
 /* Mỗi module/bài một dòng để diff dễ đọc; "<" thành \u003c để không bao giờ đóng thẻ script */

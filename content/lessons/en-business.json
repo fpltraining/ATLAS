@@ -1,0 +1,92 @@
+{
+  "money-1": {
+    "title": "Where does money come from?",
+    "summary": "Start with value and exchange.",
+    "why": "Every business, product or personal project lives on an exchange of value. Getting this starting point right keeps you from spending money building something nobody needs.",
+    "objectives": [
+      "Tell apart creating value, earning revenue and making a profit.",
+      "Describe a real problem in three parts: who has it, when it happens, and how they handle it today."
+    ],
+    "prereq": ["No prior knowledge needed."],
+    "explain": [
+      {
+        "title": "Start from a familiar transaction",
+        "body": ["In a transaction, the buyer usually pays to receive a benefit: saving time, solving a problem, or getting an experience they want."]
+      },
+      {
+        "title": "Useful does not automatically mean revenue",
+        "body": [
+          "Creating value means doing something useful for someone. To earn revenue, that person also has to know about the solution, be able to pay, and decide to buy. Being useful does not automatically mean being profitable.",
+          "A founder's first step is to observe: who is struggling, how are they coping today, and where could you help them do better?"
+        ]
+      }
+    ],
+    "simple": "You help someone with something they need. If they agree to pay, that exchange creates revenue for you.",
+    "example": {
+      "intro": "A hypothetical example: a busy person pays 50,000 VND to have a meal delivered. They are buying both the food and the time they save. The seller still has to subtract ingredients, delivery and other costs.",
+      "steps": [
+        "A busy person orders a meal delivery for 50,000 VND.",
+        "What they buy has two parts: the food, and the time they don't spend cooking or picking it up.",
+        "The seller receives 50,000 VND but must subtract ingredients, cooking labour, the delivery fee and other costs.",
+        "The right question to start with: who needs to save time at lunch, how do they manage now, and would they pay for a better way?"
+      ]
+    },
+    "diagram": {
+      "title": "The value exchange chain",
+      "items": ["Someone has a problem", "A solution helps them", "They hear about it and trust it", "They pay", "Revenue minus costs"],
+      "caption": "Break one link and even a useful solution may not make money."
+    },
+    "mistakes": [
+      "Starting from the product you enjoy building instead of a problem other people actually have.",
+      "Treating the compliment \"that's a great idea\" as proof that someone will pay.",
+      "Forgetting that you can have revenue and still lose money if costs are higher."
+    ],
+    "practice": [
+      {
+        "prompt": "Write down a problem you see around you, who has it, and how they deal with it now.",
+        "answer": "A good answer covers all three parts, for example: \"The stallholders at the market (who) spend about 30 minutes at the end of each day adding up their books (when); right now they write by hand in a notebook and use a calculator (how they cope).\""
+      }
+    ],
+    "quiz": [
+      {
+        "q": "What should you check first when you have a business idea?",
+        "options": ["Is the logo nice enough?", "Does anyone have this problem and want it solved?", "How many staff can you hire?"],
+        "explain": "Real demand is the starting point. A logo and a team don't prove that anyone needs the solution."
+      },
+      {
+        "q": "A restaurant spends 2 hours a day compiling orders. Before building software, what do you need to know?",
+        "options": ["Whether the restaurant would pay to cut this work", "Which name sounds like a big company", "How to pack in as many features as possible"],
+        "explain": "Value starts with a problem worth solving for a specific person. Check the need and how they handle it today first."
+      }
+    ],
+    "explainCheck": {
+      "prompt": "Explain in your own words: why might a useful solution still bring in no revenue?",
+      "rubric": [
+        "Distinguishes \"useful\" from \"someone pays for it\".",
+        "Names at least one missing link: users don't know about it, can't afford it, or don't decide to buy.",
+        "Includes a concrete example of your own."
+      ]
+    },
+    "apply": {
+      "prompt": "Watch someone around you who has a recurring difficulty. Write down word for word what they say about it and how they currently deal with it. Don't suggest any solution yet.",
+      "rubric": [
+        "Names a specific person or group.",
+        "Quotes at least one sentence they said, word for word.",
+        "Describes how they handle it now, without inserting your own solution."
+      ]
+    },
+    "recap": [
+      "Buyers pay to receive a benefit: saving time, solving a problem, or getting an experience they want.",
+      "Creating value is not enough: people also have to know about it, be able to pay, and decide to buy.",
+      "The first step is to observe a real problem and how people are coping with it."
+    ],
+    "cards": [
+      { "q": "What three conditions does a useful solution need to generate revenue?", "a": "People need to know about it, be able to pay, and decide to buy." },
+      { "q": "When you have a business idea, what should you verify first?", "a": "That real people have this problem and want it solved." }
+    ],
+    "terms": [
+      { "term": "Value", "def": "The benefit a person receives: saving time, solving a problem, or getting an experience they want." },
+      { "term": "Revenue", "def": "Total sales recorded in a period." }
+    ]
+  }
+}

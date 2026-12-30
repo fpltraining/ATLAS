@@ -301,7 +301,7 @@ test('sao lưu mới: xuất rồi đọc lại ra cùng dữ liệu; nhận c�
 
 test('chuẩn hoá các phần mới: cài đặt, ưu tiên, thẻ ôn, sổ lỗi, bằng chứng, dự án, ghi chép', () => {
   const r = A.normalizeState({
-    settings: { theme: 'tím', textSize: 'large', reduceMotion: 'có' },
+    settings: { theme: 'tím', textSize: 'large', reduceMotion: 'có', lessonLang: 'fr' },
     profile: { priorities: ['finance', 'english', 'finance', 'science', 'leadership', 'business'], experience: { finance: 'some', science: 'chuyên gia', english: 'solid' } },
     learning: {
       cards: [{ id: 'c1', front: 'Lãi kép là gì?', ease: 9, interval: -3 }, { id: 'c1', front: 'trùng' }, { back: 'không có mặt trước' }],
@@ -315,7 +315,7 @@ test('chuẩn hoá các phần mới: cài đặt, ưu tiên, thẻ ôn, sổ l�
     daily: { '2026-11-25': { lessonId: 'money-1' }, 'ngày-sai': {} }
   }, NOW);
   const s = plain(r.state);
-  assert.deepEqual(s.settings, { theme: 'auto', textSize: 'large', reduceMotion: false });
+  assert.deepEqual(s.settings, { theme: 'auto', textSize: 'large', reduceMotion: false, lessonLang: 'both' });
   assert.deepEqual(s.profile.priorities, ['finance', 'science']);
   assert.deepEqual(s.profile.experience, { finance: 'some' });
   assert.equal(s.learning.cards.length, 1);
@@ -352,4 +352,8 @@ test('dự án và ghi chép cũ được chuyển thành dạng mới, giữ ng
   assert.equal(n.body, 'Chọn A là bỏ B.');
   assert.deepEqual(n.tags, ['atlas-cu']);
   assert.deepEqual(s.profile.priorities, ['ai-engineering']);
+});
+
+test('song ngữ: giữ lựa chọn ngôn ngữ bài học hợp lệ', () => {
+  for (const v of ['vi', 'en', 'both']) assert.equal(A.normalizeState({ settings: { lessonLang: v } }, NOW).state.settings.lessonLang, v);
 });
