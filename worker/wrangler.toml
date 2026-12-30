@@ -1,4 +1,5 @@
 # ATLAS: máy chủ đăng nhập + AI Mentor trên Cloudflare Workers. Hướng dẫn: docs/PHASE5_SETUP.md
+# Cloudflare tự build khi có code mới ở nhánh claude/happy-allen-qm16ke (Root directory: worker).
 name = "atlas-academy"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
