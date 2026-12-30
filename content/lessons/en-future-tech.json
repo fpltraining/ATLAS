@@ -1,0 +1,93 @@
+{
+"technology-1": {
+ "title": "How does technology create value?",
+ "summary": "Start from the job that needs doing.",
+ "why": "Every year a wave of new technologies is promoted as a breakthrough. Judging them by measurable results helps you pick the right tool instead of chasing names.",
+ "objectives": ["Evaluate a technology on four criteria: benefit, cost, maturity and risk.", "Design a before-and-after measurement for a tool in your own work."],
+ "prereq": ["No prior knowledge needed."],
+ "explain": [
+  {"title": "Start from the job to be done", "body": ["Technology is a tool or method that helps get a job done. The benefit might be less time, fewer errors, or being able to do something that used to be hard."]},
+  {"title": "Measure before and after, count every cost", "body": ["Judge a tool by results before and after using it, including the cost of rolling it out and the time it takes to learn.", "A new tool only matters for your goals when it solves a specific need."]}
+ ],
+ "simple": "Ask \"which job gets better?\", then run a small measured trial before deciding to use it widely.",
+ "example": {"intro": "Example: a form template cuts order entry from 4 minutes to 2. You still need to check errors and maintenance effort.", "steps": [
+  "Repetitive job: copying orders from chat messages into a ledger, about 4 minutes per order, 30 orders a day (assumed numbers).",
+  "Measure before: 30 × 4 = 120 minutes a day, with an average of 2 wrongly recorded orders a day.",
+  "Trial a form template for 1 week: 2 minutes per order = 60 minutes a day, 1 error left. Learning and setup time: 3 hours.",
+  "Count everything: it saves 60 minutes a day and pays back the setup time after 3 days. Still to watch: who maintains the template, and what happens if it breaks."]},
+ "diagram": {"title": "Promises versus evidence", "caption": "Four basic criteria: benefit, cost, maturity, risk.",
+  "left": {"title": "Names and promises", "points": ["\"Breakthrough\", \"smart\"", "Lots of features", "A slick demo"]},
+  "right": {"title": "Evidence to evaluate", "points": ["Benefit measured before and after", "Cost: money, learning time, maintenance", "Maturity: where it already runs reliably", "Risk: what happens when it fails"]}},
+ "mistakes": ["Choosing a tool for its name or because other people use it.", "Counting only the time saved and forgetting learning, setup and fixing time.", "Rolling it out widely straight away without a small trial first."],
+ "practice": [{"prompt": "Pick a repetitive task. Write down how long it takes now and how you would measure an improvement.", "answer": "Sample: Repetitive task: compiling the weekly report. It takes 90 minutes now and figures often get missed. How to measure: record time spent and errors found over 2 weeks, then compare with 2 weeks using the new tool."}],
+ "quiz": [
+  {"q": "What is the most useful measure for an order-entry tool?", "options": ["A modern-sounding name", "Time, errors and cost before/after", "The number of nice visual effects"], "explain": "Measuring results is how you judge the tool's real benefit."},
+  {"q": "A tool saves 30 minutes of work but creates 45 extra minutes of fixing errors each day. How should you judge it?", "options": ["Count both the time saved and the cost of fixing errors", "Count only the 30 minutes saved", "Use it now because new technology is always more efficient"], "explain": "Efficiency must be judged across the whole process. Here total time goes up by 15 minutes, before counting other costs."}
+ ],
+ "explainCheck": {"prompt": "Explain how you would evaluate a new technology before using it widely, using the four criteria.", "rubric": ["Names all four criteria: benefit, cost, maturity, risk.", "Includes a before-and-after measurement with numbers.", "Mentions hidden costs: learning time, maintenance, handling errors."]},
+ "apply": {"prompt": "Pick a tool you are considering (an app, software, a device). Build an evaluation table on the 4 criteria and a small 1–2 week trial plan with measurable indicators.", "rubric": ["Names the tool and the specific job it solves.", "Covers all 4 criteria with data or sources.", "Has a small trial plan with before-and-after indicators."]},
+ "recap": ["Technology is a tool that helps get a job done: less time, fewer errors, or doing something that used to be hard.", "Judge it by results before and after, including the cost of rollout, learning and maintenance.", "Four criteria: benefit, cost, maturity and risk."],
+ "cards": [{"q": "The four basic criteria for evaluating a new technology?", "a": "Benefit, cost, maturity and risk."}, {"q": "A tool saves 30 minutes but adds 45 minutes of fixing errors each day. So?", "a": "A net loss of 15 minutes a day; the cost of fixing errors has to be counted."}],
+ "terms": [{"term": "Technology maturity", "def": "How far a technology has been proven and runs reliably in real use."}, {"term": "Rollout cost", "def": "The money and time needed to put a tool into use: setup, learning, moving data."}]
+},
+"ft-f1-01": {
+ "title": "Robots sense, decide and act",
+ "summary": "Sensors, a controller and actuators in one loop.",
+ "why": "Robot vacuums, factory robot arms, self-driving cars and delivery drones all run on the same loop: sense, decide, act. Understanding it helps you judge what a robot product can really do and where its limits are.",
+ "objectives": ["Tell apart the roles of sensors, the controller and actuators.", "Describe the sense–decide–act loop of a specific robot, including where it can go wrong."],
+ "prereq": ["Best taken after \"How does technology create value?\"."],
+ "explain": [
+  {"title": "Intuition: a robot vacuum in the living room", "body": ["A robot vacuum bumps into a chair leg, backs up, turns and carries on. It does not \"see\" the room like a person: it receives signals from bump sensors and infrared cliff sensors at the stairs, and some models use laser sensors or cameras to build a map.", "Many times a second the robot repeats: read the sensors, work out what to do, then drive the wheels and brushes."]},
+  {"title": "The essence: three blocks and a feedback loop", "body": ["Sensors turn the real world into signals: distance, light, force, temperature, position. The controller (a processor running software) processes the signals and decides. Actuators turn decisions into movement or action: motors, wheels, joints, valves.", "Because actions change what the sensors measure next time, a robot works in a feedback loop. A good robot keeps comparing the state it wants with the state it measures, and corrects itself.", "Limits come from all three blocks: sensors have noise and blind spots (clear glass, dark carpet), software only handles well the situations it was designed for or has learned, and actuators are limited in force, speed and battery."]}
+ ],
+ "simple": "A robot is a loop: sensors measure, the controller decides, actuators act, then it measures again.",
+ "example": {"intro": "Analysing a robot arm picking products off a conveyor belt.", "steps": [
+  "Sensors: a camera finds each product's position and orientation; a force sensor in the gripper measures how hard it squeezes.",
+  "Controller: plans the path for each joint and times the pick to match the conveyor speed.",
+  "Actuators: motors in each joint move the arm, and the gripper closes until the force sensor reports a firm enough grip.",
+  "Feedback and limits: if the product slips, the force sensor notices the change and the controller tightens the grip; if the product is very shiny, the camera may misjudge its position."]},
+ "diagram": {"title": "The sense–decide–act loop", "caption": "The loop runs continuously, many times a second.", "items": ["Sensors measure the environment", "The controller processes and decides", "Actuators act", "The environment changes", "Sensors measure again"]},
+ "mistakes": ["Thinking a robot \"understands\" its surroundings like a human does.", "Looking only at the moving parts and ignoring sensors and software.", "Judging a robot from a demo video in ideal conditions without asking about blind spots and unusual situations."],
+ "practice": [{"prompt": "Pick an automatic device near you (washing machine, automatic door, air conditioner). List its sensors, controller and actuators.", "answer": "Sample for an automatic door: a motion or infrared sensor detects people; the controller decides to open and how long to hold the door; a motor pulls the door panel. Feedback: a safety sensor on the door edge stops the door if something is in the way."}],
+ "quiz": [
+  {"q": "In a robot, what is an actuator?", "options": ["The part that measures the environment", "The part that turns decisions into movement or action, such as a motor", "The planning software"], "explain": "Sensors measure, the controller decides, actuators (motors, joints, valves) carry it out."},
+  {"q": "A robot vacuum keeps falling down a step tiled in dark colours. Where is the problem most likely?", "options": ["The actuators are too strong", "The cliff sensor misreads dark surfaces (a sensor blind spot)", "The battery is too full"], "explain": "Infrared sensors can misread dark surfaces, so the robot fails to notice the edge of the step."},
+  {"q": "Why is it called a feedback loop?", "options": ["Because the robot only runs once", "Because actions change what the sensors measure next, and the robot uses that measurement to adjust", "Because the robot always needs a human operator"], "explain": "The result of an action comes back as input for the next decision."}
+ ],
+ "explainCheck": {"prompt": "Explain to someone non-technical how a robot senses, decides and acts, and why it can still get things wrong.", "rubric": ["States the roles of sensors, the controller and actuators correctly.", "Explains the feedback loop.", "Names at least 2 sources of limits: sensor noise or blind spots, situations the software did not anticipate, mechanical or battery limits."]},
+ "apply": {"prompt": "Pick a real robot or automatic device (robot vacuum, self-driving car, automatic coffee machine…). Draw or describe its sense–decide–act loop and list 3 situations that could make it malfunction.", "rubric": ["A specific device with a clear name or type.", "The loop correctly describes the three blocks and the feedback.", "3 plausible failure situations, each tied to a specific block."]},
+ "recap": ["Robots work in a sense, decide, act loop.", "Sensors measure, the controller processes and decides, actuators create movement.", "Limits lie in all three blocks: sensor noise and blind spots, software, mechanics and battery."],
+ "cards": [{"q": "The three main blocks of a robot?", "a": "Sensors, controller, actuators."}, {"q": "What is a feedback loop in a robot?", "a": "The result of an action is measured again and used to adjust the next decision."}, {"q": "An example of a sensor blind spot?", "a": "Clear glass or dark surfaces that make optical sensors misread."}],
+ "terms": [{"term": "Sensor", "def": "A device that turns a physical quantity into a measurable signal."}, {"term": "Actuator", "def": "A part that creates movement or action, such as a motor, cylinder or valve."}, {"term": "Feedback loop", "def": "Using measured results to adjust the next action."}]
+},
+"ft-f1-02": {
+ "title": "Solar panels, batteries and the grid",
+ "summary": "How three components work together in a home.",
+ "why": "Rooftop solar and home batteries are increasingly common. Understanding how they work with the grid helps you read sales pitches correctly, estimate the benefit and ask the right questions before investing.",
+ "objectives": ["Explain the roles of solar panels, the inverter, battery storage and the grid.", "Tell apart power (kW) and energy (kWh) and use them correctly in an estimate."],
+ "prereq": ["Best taken after \"How does technology create value?\".", "Basic multiplication and division."],
+ "explain": [
+  {"title": "Intuition: a tap, a tank and a shared pipe", "body": ["A solar panel is like a tap that only runs when the sun shines. A battery is like a tank: it catches the daytime surplus for use in the evening. The grid is like the neighbourhood's shared pipe: draw from it when short, and in some places at some times you may sell the surplus.", "Household demand is usually highest in the evening, while solar output peaks at midday. A battery helps bridge that gap."]},
+  {"title": "The essence: where the electricity flows", "body": ["Solar panels produce direct current (DC). The inverter converts it to alternating current (AC), which household appliances and the grid use. Batteries usually come with a charge controller or a hybrid inverter.", "Power (kW) is the rate of producing or using electricity at a moment; energy (kWh) is the amount accumulated over time. A 0.01 kW bulb left on for 10 hours uses 0.1 kWh.", "Real output depends on sun hours, roof direction and tilt, shading, temperature and system losses. Grid connection and selling rules depend on the regulations in force at the time; check the current documents."]}
+ ],
+ "simple": "Panels make electricity when it is sunny, the inverter converts it for the home, the battery stores the surplus for the evening, and the grid fills the gap.",
+ "example": {"intro": "A rough estimate for one roof; every number is assumed so you can practise the method.", "steps": [
+  "A 5 kWp system (the panels' rated power). Assume an average of 4 peak sun hours a day.",
+  "Theoretical output: 5 kW × 4 hours = 20 kWh a day.",
+  "Allow for losses (inverter, heat, dust): assume 80% system efficiency, leaving about 16 kWh a day.",
+  "Compare with demand: the home uses 15 kWh a day, 9 kWh of it in the evening. Without a battery, evening power still comes from the grid, while the daytime has about 10 kWh to spare."]},
+ "diagram": {"title": "How electricity flows through a home", "caption": "Solar output peaks at midday; household demand is usually highest in the evening.", "items": ["Solar panels (DC)", "Inverter (DC → AC)", "Household appliances", "Battery: stores the surplus", "Grid: fills the gap"]},
+ "mistakes": ["Confusing kW (power) with kWh (energy).", "Estimating output as rated power × 12 daylight hours, forgetting peak sun hours and losses.", "Trusting the savings figure in a sales pitch without asking about its assumptions and current regulations."],
+ "practice": [{"prompt": "Your home runs a 1.2 kW air conditioner for 8 hours every night. How many kWh does it use per night? Is a 5 kWh battery enough?", "answer": "1.2 kW × 8 hours = 9.6 kWh per night. A 5 kWh battery is not enough for the air conditioner alone; in practice the usable capacity is often lower than the rated figure."}],
+ "quiz": [
+  {"q": "What does the inverter in a solar system do?", "options": ["Increases the sun hours", "Converts direct current (DC) from the panels into alternating current (AC) for the home", "Stores power for the evening"], "explain": "Panels produce DC; household appliances and the grid use AC, so an inverter is needed."},
+  {"q": "Which sentence uses the units correctly?", "options": ["The kettle has an energy of 2 kWh", "The kettle is rated 2 kW; boiling for 15 minutes uses 0.5 kWh", "The battery has a power of 10 kWh"], "explain": "kW is power; kWh is energy = power × time: 2 kW × 0.25 hours = 0.5 kWh."},
+  {"q": "A 3 kWp system, assuming 4 peak sun hours a day and 80% system efficiency. What is the estimated daily output?", "options": ["36 kWh", "About 9.6 kWh", "3 kWh"], "explain": "3 × 4 = 12 kWh in theory; × 0.8 ≈ 9.6 kWh. This is an estimate based on assumptions; real output depends on weather and installation."}
+ ],
+ "explainCheck": {"prompt": "Explain to a family member how solar panels, the inverter, the battery and the grid work together over one day, from morning to night.", "rubric": ["States the roles of all 4 components correctly.", "Describes the flow of electricity through the day: surplus at noon, shortfall in the evening.", "Uses kW and kWh correctly, with at least one calculation."]},
+ "apply": {"prompt": "Take your home's latest electricity bill (or assumed figures if you don't have one). Work out the average daily energy use, estimate the evening share, and calculate how many kWp of solar would cover about half the demand, stating every assumption.", "rubric": ["Has consumption data (kWh) with a source, or clearly marked as assumed.", "The calculation uses kW, kWh, peak sun hours and efficiency correctly.", "Lists the assumptions and at least one factor that could change the result."]},
+ "recap": ["Panels produce DC when sunny; the inverter converts it to AC; the battery stores the surplus; the grid fills the gap.", "kW is power at a moment; kWh is energy over time.", "Real output depends on sun hours, roof direction, shading, temperature and losses; selling rules must be checked against current regulations."],
+ "cards": [{"q": "How does kW differ from kWh?", "a": "kW is power (a rate); kWh is energy (an amount) = power × time."}, {"q": "Why is an inverter needed?", "a": "Panels produce direct current; household appliances and the grid use alternating current."}, {"q": "What problem does a battery solve?", "a": "Solar output peaks at noon but demand is high in the evening; the battery stores the surplus for later."}],
+ "terms": [{"term": "kWp", "def": "The rated power of a solar panel under standard test conditions."}, {"term": "Inverter", "def": "A device that converts direct current into alternating current."}, {"term": "Peak sun hours", "def": "The equivalent number of hours of sunlight at standard intensity, used to estimate output."}]
+}
+}

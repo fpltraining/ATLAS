@@ -1,0 +1,125 @@
+{
+"sci-f1-01": {
+ "title": "Ratios, percentages and quick estimates",
+ "summary": "Three everyday maths tools for checking a number.",
+ "why": "Sale prices, interest rates, news statistics, recipes: ratios and percentages are everywhere. Calculating and estimating quickly helps you spot an absurd number before it fools you.",
+ "objectives": ["Calculate percentages, percentage change and percentage points correctly.", "Convert units and estimate quickly by order of magnitude to check a number."],
+ "prereq": ["Basic multiplication, division and fractions."],
+ "explain": [
+  {"title": "Intuition: per cent means \"out of 100\"", "body": ["20% means 20 parts out of 100, or 0.2. To find 20% of 350,000 VND: 350,000 × 0.2 = 70,000 VND.", "Percentage change = (new value − old value) ÷ old value × 100. A price rising from 80,000 to 100,000 VND is a 25% increase, but falling from 100,000 back to 80,000 VND is only a 20% decrease, because the base of comparison is different."]},
+  {"title": "The essence: ratios, units and orders of magnitude", "body": ["A ratio compares two quantities: 3 spoons of sugar for 2 litres of water means 6 spoons for 4 litres. Converting units means multiplying by a ratio equal to 1, for example 1 km = 1,000 m, 1 hour = 60 minutes.", "Percentage points are not the same as per cent: an interest rate going from 5% to 6% is a rise of 1 percentage point, but a 20% increase on the old level.", "Quick estimates: round the numbers, then calculate to know roughly what the answer should be. If the exact result is tens of times off your estimate, there is almost certainly a mistake."]}
+ ],
+ "simple": "A percentage compares with 100; always ask \"a percentage of what?\" and make your own estimate before trusting a number.",
+ "example": {"intro": "A shop takes 20% off, then another 10% off the reduced price. Is that 30% off in total?", "steps": [
+  "Original price 500,000 VND. 20% off: 500,000 × 0.8 = 400,000 VND.",
+  "Another 10% off 400,000: 400,000 × 0.9 = 360,000 VND.",
+  "Total discount: (500,000 − 360,000) ÷ 500,000 = 28%, not 30%.",
+  "Check another way: 0.8 × 0.9 = 0.72, so you pay 72% of the original price, a 28% discount. It matches."]},
+ "diagram": {"title": "Three formulas to remember", "caption": "Always ask: a percentage relative to what base?", "parts": ["A percentage of a number: number × (percentage ÷ 100)", "Successive cuts of a% then b%: multiply (1 − a) × (1 − b), don't add", "Percentage points: the difference between two percentages"]},
+ "mistakes": ["Adding successive discounts together.", "Confusing percentage points with percentage change.", "Calculating percentage change but dividing by the new value instead of the old one."],
+ "practice": [{"prompt": "Last month you spent 4,000,000 VND on food, this month 4,600,000 VND. By what percentage did it rise? If your income is 15,000,000 VND, what share of this month's income went on food?", "answer": "Rise: (4,600,000 − 4,000,000) ÷ 4,000,000 = 15%. Share: 4,600,000 ÷ 15,000,000 ≈ 30.7%. Estimate check: 4.6 ÷ 15 is close to 0.3."}],
+ "quiz": [
+  {"q": "An interest rate goes from 5% to 6%. Which statement is correct?", "options": ["It rose by 1%", "It rose by 1 percentage point, which is a 20% increase on the old level", "It rose by 6%"], "explain": "The difference between the two rates is 1 percentage point; relative to the old 5%, that is a rise of 1 ÷ 5 = 20%."},
+  {"q": "A price drops 20%, then a further 10% off the new price. What is the total discount on the original price?", "options": ["30%", "28%", "18%"], "explain": "You pay 0.8 × 0.9 = 72% of the original, a 28% discount."},
+  {"q": "An article says each person drinks on average 50,000 litres of bottled water a day. What does a quick estimate tell you?", "options": ["Plausible because it is hot", "Absurd: 50,000 litres is about 250 oil drums a day, almost certainly a unit error or a typo", "It cannot be checked"], "explain": "A person drinks a few litres a day; 50,000 litres is thousands of times off, a clear sign of a unit error or typo."}
+ ],
+ "explainCheck": {"prompt": "Explain the difference between percentage change and percentage points, and why two successive discounts cannot simply be added.", "rubric": ["Defines percentage change and percentage points correctly, with a numerical example.", "Explains that the second discount is taken off the already reduced price.", "Includes an estimation or checking step."]},
+ "apply": {"prompt": "Find 2 percentage figures in the news, an advert or one of your bills this week. For each: a percentage of what, and what is the base of comparison? Recalculate or estimate to check it.", "rubric": ["Has 2 real figures with sources (name, date).", "Correctly identifies the base of comparison for each.", "Includes a calculation or estimate, with a judgement on whether it is plausible."]},
+ "recap": ["A percentage compares with 100; percentage change divides by the old value.", "Percentage points are the difference between two rates; successive discounts multiply, they don't add.", "Estimate quickly before trusting a number: being tens of times off signals an error."],
+ "cards": [{"q": "Formula for percentage change?", "a": "(New − Old) ÷ Old × 100."}, {"q": "20% off then another 10% off: what is the total discount?", "a": "28%, because you pay 0.8 × 0.9 = 72% of the original."}, {"q": "An interest rate going from 5% to 6% rises by how much?", "a": "1 percentage point, which is a 20% increase on the old level."}],
+ "terms": [{"term": "Percentage", "def": "A way of expressing a ratio out of 100."}, {"term": "Percentage point", "def": "The difference between two percentages."}, {"term": "Order of magnitude", "def": "Whether a number is in the tens, hundreds, thousands…, used for quick estimates."}]
+},
+"sci-f1-02": {
+ "title": "Reading charts without being fooled",
+ "summary": "Axes, units, scales and what the chart leaves out.",
+ "why": "Charts make data easy to grasp, but they also mislead easily: cut axes, odd scales, missing sources. Reading charts correctly helps you draw the right conclusions from news, reports and your own data.",
+ "objectives": ["Read bar, line and scatter charts correctly: axes, units, time span, source.", "Recognise 3 common ways charts mislead."],
+ "prereq": ["Best taken after \"Ratios, percentages and quick estimates\"."],
+ "explain": [
+  {"title": "Intuition: each chart type answers one question", "body": ["A bar chart compares groups (revenue of 4 shops). A line chart shows change over time (petrol prices over 12 months). A scatter plot shows a relationship between two quantities (study hours and exam scores).", "Before looking at the shape, read the words: title, axis labels, units, time span and data source."]},
+  {"title": "The essence: scales and what is left out", "body": ["A vertical axis that does not start at 0 can make a small difference look huge: bars of 102 and 100 can look as if one is double the other.", "The choice of time span also changes the story: a line rising over 3 months may just be a small rebound within a 5-year decline.", "A scatter plot shows two quantities moving together, but does not prove one causes the other. And sometimes the most important thing is what the chart doesn't show: groups left out, hidden units, an unstated source."]}
+ ],
+ "simple": "Read the words first, then the shape: axes, units, time, source. Then ask: if the axis started at 0 or the time span were longer, would the story change?",
+ "example": {"intro": "An advert shows off a bar chart: \"Sales are soaring\".", "steps": [
+  "Read the vertical axis: it starts at 950 and ends at 1,000 (million VND).",
+  "Read the numbers: Q1 is 960, Q2 is 990. The real increase: (990 − 960) ÷ 960 ≈ 3.1%.",
+  "In the picture, the Q2 bar looks 4 times taller than Q1 because the axis is cut: 990 − 950 = 40 versus 960 − 950 = 10.",
+  "The correct conclusion: sales rose about 3%; we don't know how this compares with the same period last year; the data source is not given."]},
+ "diagram": {"title": "Misleading charts versus honest charts", "caption": "The shape only means something once you have read the axes and units correctly.",
+  "left": {"title": "Easily misleading", "points": ["Vertical axis cut without saying so", "A time span picked to flatter", "Missing units or source"]},
+  "right": {"title": "Honest", "points": ["Clear axes; bar charts start at 0", "A long enough time span with a comparison point", "States units, source and date"]}},
+ "mistakes": ["Looking at bar heights without reading the vertical axis.", "Concluding a trend from a very short time span.", "Seeing two lines move together and concluding one causes the other."],
+ "practice": [{"prompt": "A line chart of the gold price shows only the last 2 weeks and says \"Gold price surges\". What 3 questions should you ask before believing it?", "answer": "(1) Where does the vertical axis start, and what is the real percentage rise? (2) What is the trend over 1 year or 5 years? (3) What is the data source: buying or selling price, and in what unit?"}],
+ "quiz": [
+  {"q": "To show how electricity prices changed over 24 months, which chart fits best?", "options": ["A line chart", "A pie chart", "A scatter plot"], "explain": "Line charts suit data over time."},
+  {"q": "A bar chart has a vertical axis from 98 to 102; bar A is 99, bar B is 101. Which statement is correct?", "options": ["B is 3 times A", "B is about 2% larger than A; the gap looks big because the axis is cut", "They cannot be compared"], "explain": "From the real numbers, (101 − 99) ÷ 99 ≈ 2%. The axis starting at 98 makes bar B look 3 times as tall as bar A."},
+  {"q": "Before interpreting a chart's shape, what should you read?", "options": ["The colours", "The title, axes, units, time span and source", "Only the largest number"], "explain": "This information determines what the shape of the chart means."}
+ ],
+ "explainCheck": {"prompt": "Explain 3 ways a chart can mislead even when the data is not wrong, with an example for each.", "rubric": ["Names a cut axis and its effect.", "Names picking a time span or leaving out data.", "Names missing units or source, or mistaking correlation for causation."]},
+ "apply": {"prompt": "Find a chart in the news or a report this week. Note: chart type, axes and units, time span, source, the message it wants to convey, and one thing the chart doesn't tell you.", "rubric": ["A real chart with source and date.", "Reads the axes, units and time span correctly.", "Points out at least one limitation or missing piece."]},
+ "recap": ["Bars compare groups, lines show trends over time, scatter plots show relationships.", "Read the words first: title, axes, units, time span, source.", "Watch out for cut axes, cherry-picked time spans and treating correlation as causation."],
+ "cards": [{"q": "Which chart type suits data over time?", "a": "A line chart."}, {"q": "What does a cut vertical axis do?", "a": "It makes small differences look very large."}, {"q": "Five things to read before looking at a chart's shape?", "a": "Title, axes, units, time span, source."}],
+ "terms": [{"term": "Vertical axis", "def": "The up-and-down axis, usually showing the measured value."}, {"term": "Scatter plot", "def": "A chart of points, each one a pair of values of two quantities."}]
+},
+"technology-3": {
+ "title": "Testing a hypothesis",
+ "summary": "Ask questions that can be tested.",
+ "why": "Many decisions rest on \"I think that\". Turning a hunch into a testable hypothesis and designing a fair test is the foundation of science, and an everyday work skill too.",
+ "objectives": ["Write a hypothesis with a specific prediction and way of measuring.", "Explain why you should change only one factor at a time and record the limits of the test."],
+ "prereq": ["No prior knowledge needed."],
+ "explain": [
+  {"title": "A hypothesis must be testable", "body": ["A hypothesis is a statement that can be checked against observation. Write down the prediction and how you will measure it before you test."]},
+  {"title": "A fair test and its limits", "body": ["When comparing two options, try to keep the relevant conditions equal. If you change too many things, it is hard to know what caused the result.", "A small trial gives limited evidence. Record the sample size, duration and confounding factors as well."]}
+ ],
+ "simple": "Write \"if I do X, metric Y will change like this\", then measure it.",
+ "example": {"intro": "Comparing two ways of presenting a product at the same price and to similar customers is easier to interpret than changing price, product and channel all at once.", "steps": [
+  "Hunch: \"Nicer product photos will sell better.\"",
+  "Testable hypothesis: \"If we switch to photos taken in natural light, the share of viewers who click buy will rise from about 2% to at least 3% within 2 weeks.\"",
+  "Keep price, description and sales channel the same; change only the photos. Record the sample size: viewers per week.",
+  "Record the limits: the 2 weeks may overlap a holiday; a few hundred views is a small sample, so conclusions need caution."]},
+ "diagram": {"title": "The scientific method", "caption": "A good hypothesis says what result would prove it wrong.", "items": ["Observe", "Ask a question", "Hypothesis with a prediction", "Test and measure", "Analyse, conclude cautiously"]},
+ "mistakes": ["Writing a vague hypothesis that any result \"confirms\".", "Changing several factors at once so you can't tell which one produced the result.", "Drawing firm conclusions from a very small sample or a very short period."],
+ "practice": [{"prompt": "Write a small experiment with a hypothesis, a metric and a date to review it.", "answer": "Sample: Hypothesis: if we send an appointment reminder 1 day ahead, the share of customers who cancel will drop from 20% to under 10%. Metric: cancelled appointments divided by total appointments. Review after 4 weeks. Keep opening hours and prices the same."}],
+ "quiz": [
+  {"q": "What problem does changing several factors at once cause?", "options": ["It is hard to know which factor produced the result", "It always makes the experiment better", "It has no effect"], "explain": "Factors that change together can make conclusions about cause uncertain."},
+  {"q": "You changed the price, the advertising and the interface, and sales went up. What can you conclude?", "options": ["It was definitely the interface", "It was definitely the advertising", "The effect of each change cannot yet be separated"], "explain": "Many simultaneous changes make the cause hard to pin down. A clearly designed experiment helps tell competing explanations apart."}
+ ],
+ "explainCheck": {"prompt": "Explain the steps of the scientific method and why a hypothesis must be refutable.", "rubric": ["Names all the steps: observation, question, hypothesis, experiment, analysis.", "Explains that a hypothesis needs a specific prediction that could turn out wrong.", "Mentions controlling variables or the limits of a small sample."]},
+ "apply": {"prompt": "Design and run a small 1–2 week experiment in your work: hypothesis, one factor changed, metric, sample size and review date. Record the result with its limits.", "rubric": ["The hypothesis has a numerical prediction that could be wrong.", "Only one factor changes, with the factors held constant listed.", "Records sample size, duration and at least one confounding factor."]},
+ "recap": ["A hypothesis is a statement that can be checked against observation; write the prediction and measurement before testing.", "Keep the relevant conditions equal; changing too much hides the cause.", "A small test gives limited evidence: record sample size, duration and confounding factors."],
+ "cards": [{"q": "What does a good hypothesis need?", "a": "A specific prediction, a way to measure it, and the result that would prove it wrong."}, {"q": "You changed price, advertising and interface and sales rose: what can you conclude?", "a": "The effect of each change cannot yet be separated."}],
+ "terms": [{"term": "Hypothesis", "def": "A statement that can be tested by observation or experiment."}, {"term": "Controlled variable", "def": "A factor held constant to make the comparison fair."}, {"term": "Confounding factor", "def": "An unintended factor that can influence the measured result."}]
+},
+"sci-b1-01": {
+ "title": "Correlation is not causation",
+ "summary": "Two things moving together does not mean one causes the other.",
+ "why": "News stories often say \"eating X helps you live longer\" or \"early risers are richer\". Telling correlation from causation keeps you from changing your life, spending money or making decisions based on an unproven conclusion.",
+ "objectives": ["Distinguish correlation from causation.", "Give 3 alternative explanations for a correlation: a third variable, reverse causation, chance.", "Evaluate a news story by asking: what kind of evidence is this?"],
+ "prereq": ["Best taken after \"Reading charts without being fooled\" and \"Testing a hypothesis\"."],
+ "explain": [
+  {"title": "Intuition: ice cream and drowning", "body": ["In many places, the months with the most ice cream sales are also the months with the most drownings. The two numbers move together, but ice cream does not cause drowning. Both rise because of hot weather: more people eat ice cream and more people go swimming.", "Correlation means two quantities change together. Causation means changing one makes the other change."]},
+  {"title": "The essence: alternative explanations and how to test", "body": ["A correlation can come from: (1) a third variable affecting both, like hot weather; (2) reverse causation, such as healthy people being able to exercise more, not only exercise making people healthy; (3) chance, especially with little data or when looking at many pairs of numbers at once.", "A randomised controlled trial is a strong way to test causation: participants are randomly split into two groups that differ only in the factor being tested. When an experiment is not possible, observational studies must control for confounding factors and still call for more cautious conclusions.", "When reading the news, ask: is this an observational study or an experiment? How big is the sample? Is there another explanation? Does the author say \"linked to\" or \"causes\"?"]}
+ ],
+ "simple": "Two things rising together doesn't mean one causes the other; look for a third variable, consider the reverse direction, and ask whether the evidence comes from an experiment or just observation.",
+ "example": {"intro": "News story: \"Students who eat a proper breakfast get higher marks. Feed your children breakfast so they do well at school.\"", "steps": [
+  "Type of evidence: an observational study comparing students who do and don't eat breakfast.",
+  "A possible third variable: families with the means to look after their children both provide breakfast and support their studies more.",
+  "Reverse causation or a common cause: students who sleep enough and have routines get up in time for breakfast, and that same routine helps them study well.",
+  "Cautious conclusion: eating breakfast is linked to higher marks; to know whether breakfast causes higher marks you need an experiment or a study that controls well for confounding factors."]},
+ "diagram": {"title": "Correlation and causation", "caption": "\"Linked to\" and \"causes\" are very different strengths of claim.",
+  "left": {"title": "Correlation", "points": ["Two quantities change together", "Usually comes from observational data", "May be due to a third variable, reverse causation or chance"]},
+  "right": {"title": "Causation", "points": ["Changing A makes B change", "Strong evidence: a randomised controlled trial", "Other explanations must be ruled out"]}},
+ "mistakes": ["Seeing two lines rise together and concluding one causes the other.", "Forgetting to consider the reverse direction of the relationship.", "Believing a \"causes\" headline when the original study only says \"linked to\"."],
+ "practice": [{"prompt": "A survey finds that heavy users of a meditation app report lower stress. Give 3 explanations other than \"meditation reduces stress\".", "answer": "(1) Third variable: people with more free time both use the app more and feel less stressed. (2) Reverse causation: less-stressed people manage to keep up the meditation habit; very stressed people abandon the app. (3) Sampling: only people still using the app answered the survey."}],
+ "quiz": [
+  {"q": "What is the strongest way to test whether A causes B?", "options": ["Find more examples where A and B happen together", "A randomised controlled trial", "Ask for opinions on social media"], "explain": "Random assignment makes the two groups similar in other respects, so a difference in results can be attributed to the factor being tested."},
+  {"q": "Cities with more police officers also have more crime. Which explanation is most reasonable?", "options": ["Police cause crime", "Likely reverse causation and a third variable: populous, high-crime places are given more police", "This is definitely a causal relationship"], "explain": "Large, populous cities have more crime and more police; high-crime areas also get extra police."},
+  {"q": "A headline says \"Drinking coffee helps you live longer\" but the original study is an observational survey. What is a more accurate phrasing?", "options": ["Coffee extends life", "Coffee drinkers in the study lived longer; it has not been shown that coffee is the cause", "This study is worthless"], "explain": "Observational studies show an association; a causal conclusion needs more evidence."}
+ ],
+ "explainCheck": {"prompt": "Explain the difference between correlation and causation, and give 3 reasons two quantities can be correlated without a direct causal link.", "rubric": ["Defines correlation and causation correctly.", "Names all 3 reasons: a third variable, reverse causation, chance or sampling.", "Mentions controlled experiments as a way to test."]},
+ "apply": {"prompt": "Find 5 news stories or posts claiming \"A helps/causes B\". For each: the type of evidence (observational or experimental), an alternative explanation, and a more accurate phrasing.", "rubric": ["5 real stories with sources and dates.", "Correctly identifies the type of evidence for each.", "Each has at least one plausible alternative explanation and a cautious rephrasing."]},
+ "recap": ["Correlation: two quantities change together. Causation: changing one makes the other change.", "A correlation can be due to a third variable, reverse causation or chance.", "Randomised controlled trials are strong evidence; \"linked to\" is not the same as \"causes\"."],
+ "cards": [{"q": "Three reasons a correlation may not be causation?", "a": "A third variable, reverse causation, chance (or sampling)."}, {"q": "Why do ice cream sales and drownings rise together?", "a": "A third variable, hot weather, drives both."}, {"q": "What is strong evidence of causation?", "a": "A randomised controlled trial."}],
+ "terms": [{"term": "Correlation", "def": "A statistical relationship: two quantities change together."}, {"term": "Reverse causation", "def": "When B causes A, while we assume A causes B."}, {"term": "Randomised controlled trial", "def": "An experiment that randomly assigns participants to a treatment group and a control group."}]
+}
+}
