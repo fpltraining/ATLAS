@@ -1,4 +1,4 @@
-# ATLAS · Bộ nhận diện & design system
+# Đại học Tương lai (mã nội bộ ATLAS) · Bộ nhận diện & design system
 
 Cập nhật 25/11/2026 (Phase 2). Xem trực tiếp trong app: `next.html#/design`.
 
@@ -47,7 +47,8 @@ Dùng biến CSS, không đặt mã màu trực tiếp trong component.
 
 | Vai trò | Sáng | Tối |
 |---|---|---|
-| `--bg` nền | `#F7F7F2` | `#0F1220` |
+| `--bg` nền (ngà ấm) | `#F8F6F0` | `#0F1220` |
+| `--primary` nút chính | `#2F5A12` xanh lá đậm, chữ trắng (8,1:1) | `#C7E85B`, chữ mực |
 | `--surface` bề mặt | `#FFFFFF` | `#171B2E` |
 | `--text` chữ chính | `#171B2E` (15,9:1) | `#ECEDE6` |
 | `--text-2` chữ phụ | `#5F6676` (5,4:1) | `#A9AFBE` (8,4:1) |
@@ -58,6 +59,7 @@ Dùng biến CSS, không đặt mã màu trực tiếp trong component.
 - Lime chỉ làm nền nhấn có chữ mực đặt lên trên (12,3:1). Không dùng lime làm màu chữ trên nền sáng.
 - `#747B8C` trong brief chỉ đạt 3,9:1 trên nền ngà, không đủ cho chữ nhỏ. Màu này chỉ dùng cho viền và hình trang trí.
 - 7 học viện không có 7 màu riêng: phân biệt bằng icon và tên.
+- Đổi 30/12/2026 (tên mới "Đại học Tương lai"): nền ngà ấm hơn, nút chính từ xanh mực sang xanh lá đậm (một màu "đi tiếp" duy nhất trên mỗi màn hình), thẻ "Việc hôm nay" có nền xanh lá nhạt. Đỏ chỉ dùng cho lỗi. Chữ thương hiệu dùng font hệ thống để hiện đúng dấu tiếng Việt; biểu tượng la bàn giữ nguyên.
 - Giao diện tối tự theo máy. Người học chọn được Sáng / Tối / Theo máy trong Hồ sơ (`data-theme` trên `<html>`).
 
 ## Chữ

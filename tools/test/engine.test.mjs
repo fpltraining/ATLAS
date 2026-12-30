@@ -295,3 +295,42 @@ test('Knowledge Vault: lưu, liên kết, liên kết ngược, tìm không dấ
   const n = A.normalizeState(JSON.parse(JSON.stringify(s)), NOW).state;
   assert.deepEqual(plain(n.vault.notes), plain(s.vault.notes));
 });
+
+test('lộ trình: học hết cấp Nền tảng các học viện rồi mới lên cấp cao; trong cùng cấp ưu tiên trước', () => {
+  const doc = {
+    schema: 'atlas-lessons', version: 1, updated: '2026-12-30',
+    modules: [
+      { id: 'fa', academy: 'finance', level: 'foundation', no: 1, title: 'A', summary: 'x', lessons: ['fa1'] },
+      { id: 'fb', academy: 'finance', level: 'beginner', no: 1, title: 'B', summary: 'x', lessons: ['fb1'] },
+      { id: 'ba', academy: 'business', level: 'foundation', no: 1, title: 'C', summary: 'x', lessons: ['ba1', 'ba2'] },
+    ],
+    lessons: [
+      lesson('fa1', 'finance', 'foundation', 'fin-personal', ['fin.f1'], { module: 'fa' }),
+      lesson('fb1', 'finance', 'beginner', 'fin-personal', ['fin.f1'], { module: 'fb' }),
+      lesson('ba1', 'business', 'foundation', 'biz-models', ['biz.f1'], { module: 'ba' }),
+      lesson('ba2', 'business', 'foundation', 'biz-models', ['biz.f1'], { module: 'ba' }),
+    ],
+  };
+  const ix2 = A.indexLessons(content, doc);
+  const s = fresh();
+  assert.equal(A.nextLesson(s, ix2), 'fa1', 'học viện ưu tiên trước trong cùng cấp');
+  A.completeLesson(s, ix2, 'fa1', NOW);
+  assert.equal(A.nextLesson(s, ix2), 'ba1', 'Nền tảng của học viện khác trước Cơ bản của học viện ưu tiên');
+  assert.equal(A.nextLesson(s, ix2, null, 'ba1'), 'ba2', 'gợi ý học thêm bỏ qua bài hôm nay');
+  assert.equal(A.nextLesson(s, ix2, 'finance'), 'fb1', 'trong một học viện thì theo thứ tự');
+});
+
+test('môn đại học nên học: đang học dở trước, rồi năm thấp, học viện ưu tiên', () => {
+  const P = { courses: [
+    { id: 'c3', academy: 'finance', year: 2, credits: 3, hours: 135 },
+    { id: 'c1', academy: 'business', year: 1, credits: 3, hours: 135 },
+    { id: 'c2', academy: 'finance', year: 1, credits: 3, hours: 135 },
+  ] };
+  const s = fresh();
+  assert.equal(A.suggestCourse(s, P).id, 'c2');
+  A.logCourseStudy(s, P, 'c3', 30, '', NOW);
+  assert.equal(A.suggestCourse(s, P).id, 'c3');
+  const T = A.todayPlan(s, ix, P, NOW);
+  assert.deepEqual(plain([T.lessonsDone, T.lessonsTotal, T.course.id, T.lesson.id]), [0, 3, 'c3', 'l1']);
+  assert.equal(T.extraLesson.id, 'money-3');
+});

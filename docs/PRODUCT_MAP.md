@@ -102,10 +102,10 @@ Bài cũ đều ở mức Foundation và dài khoảng 5 phút. AI & Engineering
 | `academy-map` | Khung 7 học viện và chuẩn đầu ra | Hoạt động thật | 1 |
 | `migration` | Chuyển dữ liệu cũ sang ATLAS mới | Xem thử, chưa lưu | 3 |
 | `brand` | Logo, icon 7 học viện, design system | Hoạt động thật (chờ duyệt) | 2 |
-| `dashboard` | Trang tổng quan và Continue Learning | Chưa triển khai | 3 |
+| `dashboard` | Trang Hôm nay học gì: việc hôm nay (đầu vào, đầu ra của bài), học thêm, tiến độ gọn | Hoạt động thật | 3 |
 | `academy-pages` | Trang học viện và lộ trình theo cấp | Chưa triển khai | 3 |
 | `lesson-reader` | Trình đọc bài học | Chưa triển khai | 3 |
-| `daily-mission` | Daily Mission | Chưa triển khai | 3 |
+| `daily-mission` | Daily Mission | Hoạt động thật | 3 |
 | `cloud-sync` | Đăng nhập và đồng bộ đám mây (Cloudflare D1) | Chưa triển khai | 3 |
 | `assessment` | Đánh giá đầu vào | Chưa triển khai | 4 |
 | `quiz` | Quiz và bài tập | Chưa triển khai | 4 |

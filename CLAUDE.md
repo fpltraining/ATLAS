@@ -1,13 +1,15 @@
-# ATLAS · Personal Intelligence Academy
+# Đại học Tương lai (mã nội bộ ATLAS) · Personal Intelligence Academy
 
 Người phụ trách: anh Han. Trả lời bằng tiếng Việt, ngắn gọn, thực tế.
 Repo này **không liên quan** tới `ATLAS-Hoc` (ConnectLife, app học ngoại ngữ riêng của anh Han): không đụng tới repo đó.
 
 ## Sản phẩm (anh Han chốt 25/11/2026)
 
-- ATLAS là đại học cá nhân với **đúng 7 học viện**: AI & Engineering, Business, Finance, Science, Future Technology, Leadership, Critical Thinking. Không có học viện thứ 8.
+- Tên hiển thị: **Đại học Tương lai** (anh Han đổi 30/12/2026). Tên nội bộ vẫn là ATLAS: không đổi namespace `ATLAS.*`, khoá lưu, tên cache, đường dẫn repo. "ATLAS cũ" vẫn là tên của app cũ (`index.html`).
+- Đại học Tương lai là đại học cá nhân với **đúng 7 học viện**: AI & Engineering, Business, Finance, Science, Future Technology, Leadership, Critical Thinking. Không có học viện thứ 8.
 - **Không có tính năng học ngoại ngữ** (không học viện ngoại ngữ, không kho từ vựng, không luyện nghe nói). Giao diện tiếng Việt.
 - **Bài học song ngữ Việt – Anh** (anh Han chốt 30/12/2026): mỗi bài có bản tiếng Anh đầy đủ ở `content/lessons/en-*.json` (ghép vào `lesson.en`, `build-lessons.mjs` kiểm cấu trúc khớp bản Việt; đã đủ 40/40 bài ngày 30/12/2026). Người học chọn Song ngữ / Tiếng Việt / English ở Hồ sơ (`settings.lessonLang`, mặc định song ngữ).
+- Trang chính `#/` là "Hôm nay học gì": các bước đánh số (ôn → học bài, có đầu vào/đầu ra → luyện tập trong bài → ghi một câu), "Học thêm (không bắt buộc)" và 3 con số tiến độ. Thứ tự bài (`A.nextLesson`): hết cấp Nền tảng các học viện rồi mới lên cấp cao; cùng cấp thì học viện ưu tiên trước. Môn đại học gợi ý: `A.suggestCourse`.
 - Triết lý học: Learn → Recall → Explain → Apply → Build → Reflect → Master. Điểm năng lực chỉ tính từ bằng chứng (câu trả lời, bài tập, dự án), không tính lượt mở trang.
 - Mỗi tính năng ghi rõ trạng thái: hoạt động thật / xem thử / chưa triển khai (mục `features` trong khối `atlas-content`). Không nút giả, không số liệu giả, không trích dẫn bịa.
 - Finance chỉ mang tính giáo dục: không khuyên mua/bán cá nhân hoá, không cam kết lợi nhuận; số liệu ghi nguồn và ngày.
