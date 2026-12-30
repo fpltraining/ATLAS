@@ -1,10 +1,10 @@
-/* AI Mentor (Edge Function): kiểm tra phần logic thuần. Node 22.18+ chạy thẳng file .ts. */
+/* AI Mentor: phần logic thuần trong worker/src/lib.ts. Node 22.18+ chạy thẳng file .ts. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './helpers.mjs';
-const M = await import(path.join(ROOT, 'supabase/functions/mentor/lib.ts'));
+const M = await import(path.join(ROOT, 'worker/src/lib.ts'));
 
 const ok = (extra) => M.validateRequest(Object.assign({ mode: 'socratic', messages: [{ role: 'user', content: 'Lãi kép là gì?' }], context: {} }, extra));
 
@@ -54,7 +54,8 @@ test('Mentor: CORS chỉ mở cho nguồn được phép', () => {
   assert.equal(M.corsHeaders('https://evil.example', ['https://fpltraining.github.io'])['Access-Control-Allow-Origin'], undefined);
 });
 
-test('Mentor: không có khoá bí mật hay service_role trong mã gửi lên', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'supabase/functions/mentor/index.ts'), 'utf8') + fs.readFileSync(path.join(ROOT, 'supabase/functions/mentor/lib.ts'), 'utf8');
-  assert.ok(!/sk-ant-|service_role|SERVICE_ROLE/.test(src));
+test('Worker: không có khoá bí mật trong mã', () => {
+  const dir = path.join(ROOT, 'worker');
+  const files = ['src/index.ts', 'src/app.ts', 'src/auth.ts', 'src/lib.ts', 'wrangler.toml'].map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');
+  assert.ok(!/sk-ant-|service_role/.test(files));
 });

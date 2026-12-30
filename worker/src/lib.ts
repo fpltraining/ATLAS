@@ -1,4 +1,4 @@
-// ATLAS AI Mentor: phần logic thuần (không gọi mạng), dùng chung cho index.ts và test.
+// ATLAS AI Mentor: phần logic thuần (không gọi mạng), dùng chung cho Worker và test.
 // Chỉ dùng cú pháp TypeScript "xoá được kiểu" để Node chạy test trực tiếp.
 
 export type Mode = 'socratic' | 'eli10' | 'deep' | 'project' | 'examiner' | 'mistakes';
@@ -130,8 +130,8 @@ export function readResult(msg: { stop_reason?: string | null; content?: { type:
 
 export function corsHeaders(origin: string | null, allowed: string[]): Record<string, string> {
   const h: Record<string, string> = {
-    'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'authorization, content-type',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Vary': 'Origin'
   };
   if (origin && allowed.indexOf(origin) !== -1) h['Access-Control-Allow-Origin'] = origin;

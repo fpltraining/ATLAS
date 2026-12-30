@@ -215,22 +215,22 @@ try {
       check(errors.length === 0, `${l2}: không lỗi console${errors.length ? ' → ' + errors.join(' | ') : ''}`);
       await ctx.close();
     }
-    /* AI Mentor: chưa cấu hình thì báo chưa bật; có cấu hình thì đăng nhập → hỏi → lưu Vault (máy chủ Supabase giả lập) */
+    /* AI Mentor: chưa cấu hình thì báo chưa bật; có cấu hình thì đăng nhập → hỏi → lưu Vault (Worker giả lập) */
     {
       const { ctx, page, errors } = await open(browser, opts, scheme);
       const l2 = `${label} · mentor`;
-      const SB = 'https://demo.supabase.test';
+      const SB = 'https://api.atlas.test';
       const html = fs.readFileSync(path.join(ROOT, 'next.html'), 'utf8')
-        .replace("supabaseUrl: ''", `supabaseUrl: '${SB}'`).replace("supabaseAnonKey: ''", "supabaseAnonKey: 'anon-test'");
+        .replace("apiBase: ''", `apiBase: '${SB}'`);
       const sent = [];
       await ctx.route((u) => u.pathname === '/next.html' && u.search === '?cfg=1', (r) => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: html }));
       await ctx.route(`${SB}/**`, async (r) => {
         const req = r.request(), u = new URL(req.url());
         const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' };
         if (req.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
-        if (u.pathname === '/auth/v1/token') return r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ access_token: 'tok-1', refresh_token: 'ref-1', expires_in: 3600, user: { email: 'hoc@vi.du' } }) });
-        if (u.pathname === '/functions/v1/mentor') {
-          sent.push({ auth: req.headers()['authorization'], apikey: req.headers()['apikey'], body: req.postDataJSON() });
+        if (u.pathname === '/auth/login') return r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ token: 'tok-1', email: 'hoc@vi.du', expires_at: Date.now() + 86400000 }) });
+        if (u.pathname === '/mentor') {
+          sent.push({ auth: req.headers()['authorization'], body: req.postDataJSON() });
           return r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ text: 'Thử nghĩ xem: sau 10 năm, phần lãi sinh ra từ lãi lớn cỡ nào?', remaining: 29, limit: 30 }) });
         }
         return r.fulfill({ status: 204, headers: cors });
@@ -255,7 +255,7 @@ try {
       let f = await facts(page);
       check(f.text.includes('phần lãi sinh ra từ lãi') && f.text.includes('Còn 29 lượt'), `${l2}: hiện câu trả lời và số lượt còn lại`);
       const b = sent[0] || { body: {} };
-      check(b.auth === 'Bearer tok-1' && b.apikey === 'anon-test', `${l2}: gửi JWT người dùng và khoá anon, không gửi khoá nào khác`);
+      check(b.auth === 'Bearer tok-1', `${l2}: gửi token phiên của người dùng`);
       check(b.body.mode === 'socratic' && b.body.context && b.body.context.lessonTitle && !JSON.stringify(b.body).includes('hoc@vi.du'), `${l2}: gửi ngữ cảnh bài, không gửi email`);
       check(f.overflow <= 0, `${l2}: trang Mentor không tràn ngang (${f.overflow}px)`);
       if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `mentor-${name}.png`) });

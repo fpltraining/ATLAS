@@ -1,0 +1,18 @@
+# ATLAS: máy chủ đăng nhập + AI Mentor trên Cloudflare Workers. Hướng dẫn: docs/PHASE5_SETUP.md
+name = "atlas-academy"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# SIGNUP_EMAILS (email được tạo tài khoản) và ANTHROPIC_API_KEY đặt bằng `npx wrangler secret put`, không ghi ở đây.
+[vars]
+ALLOWED_ORIGINS = "https://fpltraining.github.io"
+MENTOR_DAILY_LIMIT = "30"
+MENTOR_MODEL = "claude-opus-5-6"
+MENTOR_MAX_TOKENS = "8000"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "atlas-academy"
+database_id = "5a9c2aea-331b-4520-991b-a7cfb56e1c63"   # D1 atlas-academy (APAC), tạo 30/12/2026, đã chạy 0001_init.sql
+migrations_dir = "migrations"

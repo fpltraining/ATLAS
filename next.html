@@ -443,12 +443,10 @@ details.qa{border-top:1px solid var(--border);padding:10px 0} details.qa summary
 
 <!-- ===================== CẤU HÌNH CÔNG KHAI (không chứa khoá bí mật) ===================== -->
 <script id="atlas-config">
-/* Điền để bật đăng nhập/đồng bộ và AI Mentor. Khoá anon/publishable của Supabase là khoá công khai (bảng đã bật RLS).
-   Không bao giờ điền khoá service_role hay khoá Claude ở đây. Để trống = chỉ lưu trên máy này. */
+/* Điền để bật đăng nhập và AI Mentor: địa chỉ Cloudflare Worker của ATLAS (thư mục worker/, xem docs/PHASE5_SETUP.md).
+   Đây là địa chỉ công khai. Không bao giờ điền khoá Claude hay khoá bí mật nào ở đây. Để trống = chỉ lưu trên máy này. */
 var ATLAS_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: '',
-  mentorFunction: 'mentor'
+  apiBase: ''
 };
 </script>
 
@@ -839,7 +837,7 @@ var ATLAS_CONFIG = {
     {"id": "academy-pages", "name": "Trang học viện và lộ trình theo cấp", "status": "live", "phase": 3},
     {"id": "lesson-reader", "name": "Trình đọc bài học", "status": "live", "phase": 3},
     {"id": "daily-mission", "name": "Daily Mission", "status": "live", "phase": 3},
-    {"id": "cloud-sync", "name": "Đăng nhập và đồng bộ Supabase", "status": "planned", "phase": 3},
+    {"id": "cloud-sync", "name": "Đăng nhập và đồng bộ đám mây", "status": "planned", "phase": 3},
     {"id": "assessment", "name": "Đánh giá đầu vào", "status": "live", "phase": 4},
     {"id": "quiz", "name": "Quiz và bài tập", "status": "live", "phase": 4},
     {"id": "spaced-repetition", "name": "Ôn tập ngắt quãng", "status": "live", "phase": 4},
@@ -4441,14 +4439,14 @@ var ATLAS_CONFIG = {
 
 </script>
 <script id="atlas-ui-mentor">
-/* atlas-ui-mentor: đăng nhập Supabase (email + mật khẩu) và AI Mentor. ES5, XMLHttpRequest.
-   Chỉ dùng khoá anon/publishable; khoá Claude nằm ở Edge Function. Không lưu hội thoại trên máy chủ. */
+/* atlas-ui-mentor: đăng nhập (email + mật khẩu, Cloudflare Worker + D1) và AI Mentor. ES5, XMLHttpRequest.
+   Trình duyệt chỉ giữ token phiên; khoá Claude nằm trong Worker Secrets. Không lưu hội thoại trên máy chủ. */
 (function (root) {
   'use strict';
   var UI = root.UI, A = root.ATLAS, h = UI.h, arr = A.util.arr, I = UI.illo;
   var CFG = root.ATLAS_CONFIG || {}, AUTH_KEY = 'atlas_academy_auth_v1';
-  function configured() { return !!(CFG.supabaseUrl && CFG.supabaseAnonKey); }
-  function base() { return String(CFG.supabaseUrl).replace(/\/+$/, ''); }
+  function configured() { return !!CFG.apiBase; }
+  function base() { return String(CFG.apiBase).replace(/\/+$/, ''); }
 
   function request(method, url, headers, body, cb) {
     var x = new XMLHttpRequest(), k;
@@ -4461,13 +4459,8 @@ var ATLAS_CONFIG = {
     x.send(body ? JSON.stringify(body) : null);
   }
   function authErr(status, d) {
-    var m = d ? String(d.error_description || d.msg || d.message || d.error || '') : '';
     if (status === 0) return 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.';
-    if (/invalid login|invalid_grant/i.test(m)) return 'Sai email hoặc mật khẩu.';
-    if (/not confirmed/i.test(m)) return 'Email chưa xác nhận: mở thư Supabase gửi và bấm liên kết xác nhận.';
-    if (/already registered|already exists/i.test(m)) return 'Email này đã có tài khoản, hãy đăng nhập.';
-    if (/password/i.test(m)) return 'Mật khẩu chưa đạt yêu cầu (ít nhất 8 ký tự).';
-    return 'Chưa đăng nhập được' + (m ? ': ' + m : '.');
+    return d && d.error ? String(d.error) : 'Chưa đăng nhập được (' + status + ').';
   }
 
   /* ---------- phiên đăng nhập (khoá riêng của ATLAS mới) ---------- */
@@ -4476,45 +4469,31 @@ var ATLAS_CONFIG = {
       var raw = UI.store.get(AUTH_KEY), s = null;
       if (!raw) return null;
       try { s = JSON.parse(raw); } catch (e) { return null; }
-      return s && s.access_token && s.refresh_token ? s : null;
+      return s && s.token && s.expires_at > Date.now() ? s : null;
     },
     keep: function (d) {
-      var s = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at || Math.floor(Date.now() / 1000) + (d.expires_in || 3600),
-        email: d.user && d.user.email ? d.user.email : '', savedAt: A.vnIso(Date.now()) };
+      var s = { token: d.token, expires_at: d.expires_at, email: d.email || '', savedAt: A.vnIso(Date.now()) };
       UI.store.set(AUTH_KEY, JSON.stringify(s));
       return s;
     },
     forget: function () { UI.store.set(AUTH_KEY, ''); },
     headers: function (token) {
-      var o = { apikey: CFG.supabaseAnonKey, 'Content-Type': 'application/json' };
+      var o = { 'Content-Type': 'application/json' };
       if (token) o.Authorization = 'Bearer ' + token;
       return o;
     },
-    signIn: function (email, pw, cb) {
-      request('POST', base() + '/auth/v1/token?grant_type=password', Auth.headers(), { email: email, password: pw }, function (st, d) {
-        if (st === 200 && d && d.access_token) { Auth.keep(d); cb(null); } else cb(authErr(st, d));
+    send: function (path, email, pw, cb) {
+      request('POST', base() + path, Auth.headers(), { email: email, password: pw }, function (st, d) {
+        if (st === 200 && d && d.token) { Auth.keep(d); cb(null); } else cb(authErr(st, d));
       });
     },
-    signUp: function (email, pw, cb) {
-      request('POST', base() + '/auth/v1/signup', Auth.headers(), { email: email, password: pw }, function (st, d) {
-        if (st === 200 && d && d.access_token) { Auth.keep(d); cb(null, false); }
-        else if (st === 200 && d) cb(null, true);
-        else cb(authErr(st, d));
-      });
-    },
-    token: function (cb) {
-      var s = Auth.get();
-      if (!s) { cb(null); return; }
-      if (s.expires_at - 60 > Date.now() / 1000) { cb(s.access_token); return; }
-      request('POST', base() + '/auth/v1/token?grant_type=refresh_token', Auth.headers(), { refresh_token: s.refresh_token }, function (st, d) {
-        if (st === 200 && d && d.access_token) cb(Auth.keep(d).access_token);
-        else { if (st >= 400 && st < 500) Auth.forget(); cb(null); }
-      });
-    },
+    signIn: function (email, pw, cb) { Auth.send('/auth/login', email, pw, cb); },
+    signUp: function (email, pw, cb) { Auth.send('/auth/signup', email, pw, cb); },
+    token: function (cb) { var s = Auth.get(); cb(s ? s.token : null); },
     signOut: function (cb) {
       var s = Auth.get();
       Auth.forget();
-      if (s) request('POST', base() + '/auth/v1/logout', Auth.headers(s.access_token), null, function () { /* phiên trên máy đã xoá, máy chủ chỉ là thêm */ });
+      if (s) request('POST', base() + '/auth/logout', Auth.headers(s.token), null, function () { /* phiên trên máy đã xoá, máy chủ chỉ là thêm */ });
       if (cb) cb();
     }
   };
@@ -4523,9 +4502,9 @@ var ATLAS_CONFIG = {
   /* Hộp tài khoản: dùng ở Hồ sơ & dữ liệu và trang Mentor */
   UI.accountBox = function (onChange) {
     if (!configured()) return h('div', { 'class': 'stack' }, [UI.statusBadge('planned'),
-      h('p', { 'class': 'muted', text: 'Đăng nhập chưa bật: anh Han cần điền địa chỉ Supabase và khoá anon/publishable vào khối atlas-config (xem docs/PHASE5_SETUP.md). Dữ liệu học vẫn lưu trên máy này.' })]);
+      h('p', { 'class': 'muted', text: 'Đăng nhập chưa bật: cần điền địa chỉ máy chủ ATLAS (Cloudflare Worker) vào khối atlas-config, xem docs/PHASE5_SETUP.md. Dữ liệu học vẫn lưu trên máy này.' })]);
     var s = Auth.get();
-    if (s) return h('div', { 'class': 'stack' }, [h('p', null, ['Đang đăng nhập: ', h('b', { text: s.email || 'tài khoản Supabase' })]),
+    if (s) return h('div', { 'class': 'stack' }, [h('p', null, ['Đang đăng nhập: ', h('b', { text: s.email || 'tài khoản ATLAS' })]),
       h('p', { 'class': 'caption', text: 'Đăng nhập dùng cho AI Mentor. Đồng bộ dữ liệu học lên mây chưa triển khai: dữ liệu học vẫn chỉ nằm trên máy này.' }),
       UI.btn('Đăng xuất', { kind: 'secondary', onClick: function () { Auth.signOut(function () { UI.toast('Đã đăng xuất.'); if (onChange) onChange(); else UI.render(); }); } })]);
     var f = { email: '', pw: '' }, err = h('p', { 'class': 'err', role: 'alert' }), busy = false;
@@ -4534,10 +4513,9 @@ var ATLAS_CONFIG = {
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim())) { err.textContent = 'Email chưa đúng.'; return; }
       if (f.pw.length < 8) { err.textContent = 'Mật khẩu ít nhất 8 ký tự.'; return; }
       busy = true; err.textContent = 'Đang gửi…';
-      (isNew ? Auth.signUp : Auth.signIn)(f.email.trim(), f.pw, function (e, needConfirm) {
+      (isNew ? Auth.signUp : Auth.signIn)(f.email.trim(), f.pw, function (e) {
         busy = false;
         if (e) { err.textContent = e; return; }
-        if (needConfirm) { err.textContent = 'Đã tạo tài khoản. Mở email để xác nhận, rồi quay lại đăng nhập.'; return; }
         UI.toast('Đã đăng nhập.');
         if (onChange) onChange(); else UI.render();
       });
@@ -4580,7 +4558,7 @@ var ATLAS_CONFIG = {
     var head = UI.pageHead('AI Mentor', { lead: 'Gia sư AI theo bài bạn đang học. Mentor gợi ý từng bước, nói rõ điều chưa chắc và không bịa nguồn.' });
     if (!configured()) {
       return h('div', null, [head, UI.card(h('div', { 'class': 'stack' }, [UI.statusBadge('planned'),
-        h('p', { text: 'AI Mentor chưa bật trên bản này. Cần cài phần máy chủ (Supabase: đăng nhập, bảng đếm lượt, Edge Function giữ khoá Claude) theo hướng dẫn docs/PHASE5_SETUP.md.' }),
+        h('p', { text: 'AI Mentor chưa bật trên bản này. Cần cài máy chủ ATLAS trên Cloudflare (Worker giữ khoá Claude, D1 lưu tài khoản và lượt hỏi) theo hướng dẫn docs/PHASE5_SETUP.md.' }),
         h('p', { 'class': 'caption', text: 'Không có câu trả lời giả lập: khi chưa cài, trang này chỉ hiện thông báo này.' })]), { cls: 'section' })]);
     }
     if (!Auth.get()) {
@@ -4616,7 +4594,7 @@ var ATLAS_CONFIG = {
       }
       Auth.token(function (t) {
         if (!t) { fail('Phiên đăng nhập hết hạn. Hãy đăng nhập lại.'); UI.render(); return; }
-        request('POST', base() + '/functions/v1/' + (CFG.mentorFunction || 'mentor'), Auth.headers(t), payload, function (st, d) {
+        request('POST', base() + '/mentor', Auth.headers(t), payload, function (st, d) {
           if (st === 200 && d && d.text) {
             conv.busy = false; sendBtn.disabled = false;
             conv.messages.push({ role: 'assistant', content: String(d.text), truncated: !!d.truncated, modeLabel: modeLabel, at: A.vnIso(Date.now()) });

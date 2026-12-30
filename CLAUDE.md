@@ -16,7 +16,7 @@ Repo này **không liên quan** tới `ATLAS-Hoc` (ConnectLife, app học ngoạ
 - Một file HTML, **ES5 thuần** (không arrow function, let/const, template literal, optional chaining), chạy được trên Safari iOS cũ.
 - Bản mới là `next.html` (anh Han đã duyệt 30/12/2026). `index.html` là ATLAS cũ, **giữ nguyên, không đổi thành legacy.html** (anh Han chốt 30/12/2026).
 - `next.html` gồm các khối: `atlas-config` (cấu hình công khai), `atlas-content` (JSON nội dung, sửa nội dung ở đây), `atlas-core` (logic thuần, không DOM, có test), `atlas-ui-kit` (component, khung app, router), `atlas-ui-illo` (minh hoạ), `atlas-ui-*` (các trang), `atlas-ui-boot` (khởi động). Sprite logo/icon nằm giữa `BRAND-SPRITE-BEGIN/END`, do `tools/build-brand.mjs` sinh ra.
-- Lưu dữ liệu: Supabase. Host: GitHub Pages (giữ nguyên, không chuyển nền tảng).
+- Host app: GitHub Pages (giữ nguyên). Máy chủ (đăng nhập, AI Mentor, sau này đồng bộ): Cloudflare Workers + D1 ở `worker/` (anh Han chốt 30/12/2026, thay Supabase). D1 `atlas-academy` đã tạo, đã chạy `0001_init.sql`.
 - Giờ luôn là giờ Việt Nam: lưu chuỗi ISO có `+07:00` (`ATLAS.vnIso`).
 - Chi tiết: `docs/PRODUCT_MAP.md`, `docs/ARCHITECTURE.md`, `docs/MIGRATION.md`.
 
@@ -25,12 +25,13 @@ Repo này **không liên quan** tới `ATLAS-Hoc` (ConnectLife, app học ngoạ
 - Khoá cũ `atlas_local_state_v1` **chỉ được đọc**: không sửa, không xoá. Dữ liệu mới ở `atlas_academy_state_v1`.
 - Mọi app GitHub Pages của anh Han dùng chung bộ nhớ trình duyệt (`fpltraining.github.io`): không gọi `localStorage.clear()`, không xoá khoá của app khác, không đặt tên cache bắt đầu bằng `atlas-` (service worker của ATLAS-Hoc xoá các cache đó). Cache của ATLAS mới dùng tiền tố `atlasacademy-`.
 - Giờ trong dữ liệu cũ là giờ VN nhưng gắn chữ `Z`: đổi bằng `ATLAS.fromLegacyTime`, không đọc thẳng bằng `new Date(x)`.
-- Không đổi schema Supabase khi chưa có SQL gỡ (rollback) và cách sao lưu.
+- Không đổi schema D1 khi chưa có SQL gỡ (`worker/rollback/`) và cách sao lưu.
 
 ## Bảo mật
 
-- Không để khoá bí mật trong app. Phía trình duyệt chỉ dùng khoá anon/publishable của Supabase, không bao giờ dùng `service_role`. Bảng nào cũng bật RLS; không tin `user_id` do trình duyệt gửi.
-- AI Mentor chạy trong Supabase Edge Function: bắt đăng nhập (JWT), giới hạn lượt và độ dài, khoá Claude để trong secrets.
+- Không để khoá bí mật trong app: trình duyệt chỉ có địa chỉ Worker (`apiBase`) và token phiên. Worker lấy người dùng từ token phiên, không tin `user_id` do trình duyệt gửi.
+- Mật khẩu chỉ lưu bản băm PBKDF2, token chỉ lưu SHA-256. Khoá Claude và `SIGNUP_EMAILS` nằm trong Worker Secrets.
+- AI Mentor: bắt đăng nhập, giới hạn lượt và độ dài, không lưu nội dung hỏi trên máy chủ.
 
 ## Soát trước khi đẩy code
 
@@ -55,9 +56,9 @@ GitHub Actions chạy y hệt mỗi lần đẩy code. Soát bằng trình duy�
 - Phase 2, bộ nhận diện và design system: xong, chờ anh Han duyệt (`next.html#/design`, `docs/DESIGN_SYSTEM.md`). Hình học logo/icon chỉ sửa trong `tools/build-brand.mjs`.
 - Phase 3a (nội dung): xong. 40 bài / 16 module ở khối `atlas-lessons`, sinh bằng `node tools/build-lessons.mjs` từ `content/lessons/*.json` (sửa nội dung ở đó, không sửa tay khối này). Liên kết nguồn soát bằng workflow "Liên kết nguồn".
 - Phase 3b (giao diện học): xong ở `next.html`, chờ anh Han duyệt. Có: chào mừng + chuyển dữ liệu cũ (hỏi trước, khoá cũ chỉ đọc), thiết lập lộ trình, Tổng quan, 7 trang học viện, trình đọc bài 13 mục (câu hỏi, tự giải thích, áp dụng, hoàn thành), Nhiệm vụ hôm nay, Ôn tập cơ bản, Hồ sơ & dữ liệu (sao lưu/khôi phục).
-- Còn của Phase 3: đăng nhập và đồng bộ Supabase. Không đổi `index.html`.
+- Còn của Phase 3: đồng bộ dữ liệu học lên D1. Không đổi `index.html`.
 - Phase 4 (đo năng lực): xong ở `next.html`, chờ anh Han duyệt. Sổ lỗi (`#/mistakes`: nguyên nhân, ghi chú, làm lại), đánh giá đầu vào (`#/assessment`: 2 câu mỗi học viện, gợi ý cấp bắt đầu, đặt học viện yếu làm ưu tiên; không tạo lỗi, không tính năng lực), Tiến độ (`#/progress`). Lõi: `updateMistake`, `buildAssessment`, `finishAssessment`, `weakestAcademies` có test.
 - Phase 6 (Project Lab + Knowledge Vault): xong ở `next.html`. Dự án theo 5 bước, gắn chuẩn đầu ra, hoàn thành ghi bằng chứng "Tạo ra" (tự chấm); Vault có tìm không dấu, liên kết, liên kết ngược, thẻ ôn từ ghi chép, đồ thị tri thức. Lõi có test.
-- Phase 5 (AI Mentor): code xong (Edge Function `supabase/functions/mentor`, logic thuần `lib.ts` có test; SQL đếm lượt + gỡ có test; trang `#/mentor`, đăng nhập ở `#/settings`). Chờ anh Han cài Supabase theo `docs/PHASE5_SETUP.md`; xong thì chuyển `ai-mentor` sang live. Supabase vướng thì được dùng Cloudflare Worker cho phần máy chủ (anh Han đồng ý 30/12/2026), GitHub Pages vẫn host app.
+- Phase 5 (AI Mentor + đăng nhập): code xong ở `worker/` (test `tools/test/worker.test.mjs` chạy trên node:sqlite, đã thử `wrangler dev`) và `next.html` (`#/mentor`, đăng nhập ở `#/settings`). Chờ anh Han đặt Secrets và `wrangler deploy` theo `docs/PHASE5_SETUP.md`, rồi điền `apiBase`; xong thì chuyển `ai-mentor` sang live.
 - Phiên đăng nhập lưu ở khoá `atlas_academy_auth_v1`; đăng xuất ghi rỗng (không dùng `removeItem`).
 - Sau mỗi phase báo: đã kiểm tra gì, tệp nào đổi, tính năng nào chạy thật, test nào đã chạy và kết quả, việc còn lại. Còn lỗi nghiêm trọng thì không sang phase sau.

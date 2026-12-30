@@ -4,8 +4,8 @@ Cập nhật 25/11/2026 (Phase 1).
 
 ## Nguyên tắc
 
-- Giữ stack đang chạy và quy ước của anh Han: **một file HTML, ES5 thuần, Supabase, GitHub Pages**. Không đưa React, Next.js hay TypeScript vào phía trình duyệt (brief gợi ý các công nghệ này nhưng cũng dặn không ép đổi stack).
-- Phần máy chủ duy nhất là Supabase: Postgres, Auth, và Edge Function viết TypeScript (Deno) cho AI Mentor.
+- Giữ stack đang chạy và quy ước của anh Han: **một file HTML, ES5 thuần, GitHub Pages**; máy chủ trên Cloudflare (anh Han chốt 30/12/2026, thay Supabase). Không đưa React, Next.js hay TypeScript vào phía trình duyệt (brief gợi ý các công nghệ này nhưng cũng dặn không ép đổi stack).
+- Phần máy chủ duy nhất là Cloudflare Worker `atlas-academy` (`worker/`, TypeScript) với D1 (SQLite): đăng nhập, AI Mentor, sau này đồng bộ.
 - Phase nào cũng phải chạy được ngay và không làm mất dữ liệu.
 
 ## Cấu trúc thư mục
@@ -14,7 +14,7 @@ Cập nhật 25/11/2026 (Phase 1).
 index.html                 ATLAS cũ (ES6), đang chạy. Thay ở Phase 3, bản cũ thành legacy.html
 next.html                  ATLAS mới đang xây
   <!-- BRAND-SPRITE -->       sprite SVG logo + icon (sinh bởi tools/build-brand.mjs)
-  <script id="atlas-config">  cấu hình công khai (URL Supabase, khoá anon) — không chứa khoá bí mật
+  <script id="atlas-config">  cấu hình công khai (`apiBase`: địa chỉ Worker) — không chứa khoá bí mật
   <script id="atlas-content" type="application/json">  nội dung có số phiên bản
   <script id="atlas-core">    logic thuần ES5 (window.ATLAS), không đụng DOM
   <script id="atlas-ui-kit">  component, khung app, router, lưu dữ liệu (window.UI)
@@ -27,7 +27,7 @@ next.html                  ATLAS mới đang xây
   <script id="atlas-ui-review">   ôn tập; trang "chưa triển khai" của Project Lab, Vault, Mentor, Tiến độ
   <script id="atlas-ui-progress"> Sổ lỗi, đánh giá đầu vào, Tiến độ
   <script id="atlas-ui-build">    Project Lab, Knowledge Vault, đồ thị tri thức
-  <script id="atlas-ui-mentor">   đăng nhập Supabase (email + mật khẩu, XMLHttpRequest), trang AI Mentor
+  <script id="atlas-ui-mentor">   đăng nhập (email + mật khẩu qua Worker, XMLHttpRequest), trang AI Mentor
   <script id="atlas-ui-settings"> hồ sơ học, giao diện, sao lưu / khôi phục
   <script id="atlas-ui-boot"> khởi động
 brand/                     logo, icon (SVG + PNG) — xem docs/DESIGN_SYSTEM.md
@@ -35,14 +35,14 @@ tools/build-brand.mjs      nguồn hình học duy nhất của logo và icon
 tools/es5-check.mjs        soát cú pháp ES5 và các hàm chỉ có trên iOS mới
 tools/test/*.test.mjs      kiểm thử lõi (Node, chạy khối atlas-core trong vm)
 tools/browser-check.mjs    soát bằng Chromium thật, cỡ iPad và iPhone (cần Playwright)
-supabase/migrations/       SQL tạo bảng (chưa chạy)
-supabase/rollback/         SQL gỡ tương ứng
+worker/                    Cloudflare Worker: src/ (app.ts, auth.ts, lib.ts, index.ts), migrations/ + rollback/ (D1)
+supabase/                  SQL Supabase viết từ Phase 1, chưa từng chạy; giữ làm tham khảo cho đồng bộ trên D1
 docs/                      PRODUCT_MAP, ARCHITECTURE, MIGRATION
 ```
 
 Vì sao chia khối trong một file: vẫn đúng một file để anh Han tải lên GitHub bằng tay, nhưng nội dung không nằm rải rác trong code (yêu cầu Phần 12) và lõi kiểm thử được bằng Node.
 
-Khi nội dung bài học lớn dần (ước chừng trên 1,5 MB), chuyển bài học sang bảng Supabase `academy_lessons` (id + version), app tải khi cần và lưu tạm trên máy. Chưa làm.
+Khi nội dung bài học lớn dần (ước chừng trên 1,5 MB), chuyển bài học sang bảng D1 hoặc file tĩnh (id + version), app tải khi cần và lưu tạm trên máy. Chưa làm.
 
 ## Bộ nhớ trình duyệt: dùng chung với các app khác
 
@@ -99,21 +99,19 @@ Phase 3 thêm `modules[]` và `lessons[]`:
 - Nguồn: `{title, author hoặc tổ chức, url, published nếu có, accessed, type}` với `type` là primary, secondary, opinion hoặc hypothesis. Thông tin chưa xác minh phải ghi rõ. Không bịa trích dẫn.
 - Nội dung dễ cũ (công cụ AI, công nghệ, luật, số liệu tài chính) ghi ngày cập nhật.
 
-## Supabase (viết sẵn, chưa chạy)
+## Máy chủ Cloudflare (Worker + D1)
 
-- Đề xuất dùng project riêng cho ATLAS vì đây là app khác ConnectLife. Anh Han quyết khi bật đồng bộ ở Phase 3; SQL chạy được trên project nào cũng được và không đụng bảng của app khác (`atlas_state`, `connectlife_save`, `app_events`…).
-- `supabase/migrations/20261125_academy_state.sql`:
-  - `academy_state`: một dòng mỗi người, gói JSON, bật RLS (đọc, thêm, sửa, xoá đúng dòng của mình).
-  - Trigger: máy gửi bản cũ hơn bản trên mây thì giữ bản trên mây; mỗi giờ cất một bản vào `academy_state_history`, giữ 60 bản gần nhất để lấy lại khi ghi nhầm.
-- Gỡ: `supabase/rollback/20261125_academy_state_down.sql` (xoá dữ liệu đã đồng bộ; chỉ chạy khi chưa dùng hoặc đã xuất dữ liệu).
-- Đăng nhập bằng email và mật khẩu. Không dùng đăng nhập ẩn danh như bản cũ: mất phiên là mất đường vào dữ liệu.
-- Phase 5 thêm `academy_mentor_usage` (`supabase/migrations/20261230_mentor_usage.sql`, gỡ bằng `supabase/rollback/20261230_mentor_usage_down.sql`): chỉ đếm lượt hỏi mỗi người mỗi ngày theo giờ VN, ghi qua hàm `mentor_take_quota` dùng `auth.uid()`. Không lưu nội dung hội thoại trên máy chủ.
+- D1 `atlas-academy` (APAC) đã tạo 30/12/2026, đã chạy `worker/migrations/0001_init.sql`: `users` (mật khẩu băm PBKDF2-SHA256 100.000 vòng), `sessions` (chỉ SHA-256 của token, hết hạn 30 ngày), `mentor_usage` (lượt theo ngày giờ VN), `auth_attempts` (chặn đoán mật khẩu: 10 lần/15 phút mỗi email; tạo tài khoản 5 lần/giờ mỗi IP).
+- Gỡ: `worker/rollback/0001_init_down.sql` (xoá mọi tài khoản).
+- Chỉ email trong Secret `SIGNUP_EMAILS` được tạo tài khoản (`*` = mở cho mọi người). Không có đăng nhập ẩn danh.
+- Đếm lượt nguyên tử: `INSERT … ON CONFLICT DO UPDATE … WHERE requests < limit RETURNING`; Claude lỗi thì hoàn lượt.
+- Đồng bộ dữ liệu học chưa làm; `supabase/migrations/20261125_academy_state.sql` là bản thiết kế cũ (một dòng JSON mỗi người, lịch sử 60 bản, bản cũ không ghi đè bản mới), sẽ viết lại cho D1.
 
-## AI Mentor (Phase 5: code xong, chờ anh Han cài Supabase theo `docs/PHASE5_SETUP.md`)
+## AI Mentor (Phase 5: code xong, chờ anh Han deploy Worker theo `docs/PHASE5_SETUP.md`)
 
-Luồng: app → Supabase Edge Function `mentor` (kèm JWT của người dùng) → kiểm tra JWT → kiểm tra hạn mức trong `academy_mentor_usage` → dựng ngữ cảnh từ dữ liệu của chính người đó (đọc bằng JWT của họ, RLS chặn dữ liệu người khác) → gọi nhà cung cấp AI → lưu tin nhắn → trả về dạng stream.
+Luồng: app → Worker `POST /mentor` (kèm token phiên) → tìm người dùng từ SHA-256 của token → lấy một lượt trong `mentor_usage` → dựng ngữ cảnh từ dữ liệu trình duyệt gửi (bài, ý chính, tối đa 5 lỗi sai; không gửi tên hay email) → gọi Claude (`worker/src/lib.ts`) → trả lời một lần (không stream). Không lưu hội thoại trên máy chủ.
 
-- **Lớp nhà cung cấp:** interface `generate({system, messages, mode, maxTokens})` trả về stream. Adapter đầu tiên dùng SDK chính thức `npm:@anthropic-ai/sdk`. Đổi nhà cung cấp thì thêm adapter, app không đổi.
+- **Lớp nhà cung cấp:** `app.ts` nhận hàm `callClaude(params)` từ `index.ts` (SDK chính thức `@anthropic-ai/sdk`), nên test thay bằng Claude giả được. Đổi nhà cung cấp thì thay hàm này, app không đổi.
 - **Model:** mặc định `claude-opus-5-6` (cần tài khoản Console lưu dữ liệu 30 ngày; tài khoản ZDR dùng `claude-opus-5-5`), đặt trong biến môi trường `MENTOR_MODEL` để đổi không cần sửa code. Đổi sang model rẻ hơn là quyết định của anh Han.
 - **Effort:** Opus 5.5 không tắt được thinking và effort mặc định là `medium`, nên đặt rõ theo chế độ (gợi ý ban đầu: hỏi nhanh và ELI10 `low`; Socratic, Review Mistakes `medium`; Deep Dive, Examiner, Project Coach `high`). Đo trên câu hỏi thật ở Phase 5 rồi mới chốt.
 - **An toàn khi model từ chối:** bật server-side fallback (`fallbacks: "default"`) như hàm `grade` của ATLAS-Hoc đang làm; luôn kiểm tra `stop_reason` trước khi đọc nội dung. Không prefill, không ép `tool_choice`.
@@ -128,7 +126,8 @@ Luồng: app → Supabase Edge Function `mentor` (kèm JWT của người dùng)
 
 - [x] Không có khoá bí mật phía trình duyệt (Phase 1 không gọi mạng nào).
 - [x] Trang Phase 1 chỉ đọc; test chặn hàm ghi và xoá trong `atlas-ui`.
-- [ ] Phase 3: Supabase Auth, RLS mọi bảng, không tin `user_id` từ trình duyệt, kiểm tra dữ liệu trước khi ghi.
+- [x] Phase 5: đăng nhập trên Worker, không tin `user_id` từ trình duyệt, mật khẩu và token chỉ lưu bản băm, khoá Claude trong Secrets.
+- [ ] Đồng bộ: mỗi người chỉ đọc/ghi dữ liệu của mình (lọc theo người dùng lấy từ token), kiểm tra dữ liệu trước khi ghi.
 - [ ] Phase 5: Edge Function kiểm tra JWT, rate limit, giới hạn độ dài, khoá Claude trong secrets, CORS chỉ cho phép địa chỉ của app.
 - [ ] Phase 7: soát bảo mật toàn bộ, xuất và xoá dữ liệu cá nhân, kế hoạch sao lưu và khôi phục.
 
