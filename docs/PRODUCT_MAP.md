@@ -106,6 +106,8 @@ Bài cũ đều ở mức Foundation và dài khoảng 5 phút. AI & Engineering
 | `academy-pages` | Trang học viện và lộ trình theo cấp | Chưa triển khai | 3 |
 | `lesson-reader` | Trình đọc bài học | Chưa triển khai | 3 |
 | `daily-mission` | Daily Mission | Hoạt động thật | 3 |
+| `listen-en` | Loa đọc dòng song ngữ của bài (giọng thường và chậm, giọng có sẵn trong máy) | Hoạt động thật (Web Speech API; máy không hỗ trợ thì không hiện nút) | 3 |
+| `course-bridges` | Bài cầu nối cho 32 môn đại học | Hoạt động thật (2–3 bài của trường mỗi môn, ở trang môn và mục Học thêm) | 3 |
 | `cloud-sync` | Đăng nhập và đồng bộ dữ liệu học lên Cloudflare D1 | Hoạt động thật (tự đồng bộ khi đăng nhập; hai bên cùng sửa thì hỏi, bản không chọn được giữ trên máy chủ) | 3 |
 | `assessment` | Đánh giá đầu vào | Chưa triển khai | 4 |
 | `quiz` | Quiz và bài tập | Chưa triển khai | 4 |

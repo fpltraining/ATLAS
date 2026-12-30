@@ -6,112 +6,543 @@
   "hoursPerCredit": 45,
   "totalCredits": 120,
   "years": [
-    { "no": 1, "vi": "Năm 1 · Đại cương", "en": "Year 1 · Foundations" },
-    { "no": 2, "vi": "Năm 2 · Cơ sở ngành", "en": "Year 2 · Core" },
-    { "no": 3, "vi": "Năm 3 · Chuyên sâu", "en": "Year 3 · Advanced" }
+    {
+      "no": 1,
+      "vi": "Năm 1 · Đại cương",
+      "en": "Year 1 · Foundations"
+    },
+    {
+      "no": 2,
+      "vi": "Năm 2 · Cơ sở ngành",
+      "en": "Year 2 · Core"
+    },
+    {
+      "no": 3,
+      "vi": "Năm 3 · Chuyên sâu",
+      "en": "Year 3 · Advanced"
+    }
   ],
   "courses": [
-    { "id": "cs50x", "academy": "ai-engineering", "year": 1, "credits": 6, "provider": "Harvard University", "url": "https://cs50.harvard.edu/x/",
-      "vi": "CS50: Nhập môn khoa học máy tính", "en": "CS50: Introduction to Computer Science",
-      "aboutVi": "Khoá nhập môn lập trình nổi tiếng của Harvard: tư duy thuật toán, C, Python, SQL, web.", "aboutEn": "Harvard's well-known introduction to programming: algorithmic thinking, C, Python, SQL and the web." },
-    { "id": "mit-6-0001", "academy": "ai-engineering", "year": 1, "credits": 4, "provider": "MIT OpenCourseWare", "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/",
-      "vi": "MIT 6.0001: Khoa học máy tính và lập trình Python", "en": "MIT 6.0001: Introduction to Computer Science and Programming in Python",
-      "aboutVi": "Lập trình Python để giải bài toán: hàm, vòng lặp, đệ quy, đối tượng, độ phức tạp.", "aboutEn": "Python programming for problem solving: functions, loops, recursion, objects and complexity." },
-    { "id": "calculus-1", "academy": "ai-engineering", "year": 1, "credits": 3, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/calculus-volume-1",
-      "vi": "Giải tích 1", "en": "Calculus Volume 1",
-      "aboutVi": "Giới hạn, đạo hàm và tích phân: nền toán cho học máy và khoa học.", "aboutEn": "Limits, derivatives and integrals: the maths foundation for machine learning and science." },
-    { "id": "mit-18-06", "academy": "ai-engineering", "year": 2, "credits": 3, "provider": "MIT OpenCourseWare", "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
-      "vi": "MIT 18.06: Đại số tuyến tính", "en": "MIT 18.06: Linear Algebra",
-      "aboutVi": "Ma trận, không gian vectơ, trị riêng: ngôn ngữ toán của AI.", "aboutEn": "Matrices, vector spaces and eigenvalues: the mathematical language of AI." },
-    { "id": "cs50-ai", "academy": "ai-engineering", "year": 2, "credits": 4, "provider": "Harvard University", "url": "https://cs50.harvard.edu/ai/",
-      "vi": "CS50 AI: Trí tuệ nhân tạo với Python", "en": "CS50's Introduction to Artificial Intelligence with Python",
-      "aboutVi": "Tìm kiếm, suy luận, xác suất, học máy, mạng nơ-ron và xử lý ngôn ngữ, có dự án lập trình.", "aboutEn": "Search, reasoning, probability, machine learning, neural networks and language, with programming projects." },
-
-    { "id": "intro-business", "academy": "business", "year": 1, "credits": 3, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/introduction-business",
-      "vi": "Nhập môn kinh doanh", "en": "Introduction to Business",
-      "aboutVi": "Toàn cảnh doanh nghiệp: kinh tế, đạo đức, khởi nghiệp, quản trị, marketing, tài chính.", "aboutEn": "A broad survey of business: economics, ethics, entrepreneurship, management, marketing and finance." },
-    { "id": "marketing", "academy": "business", "year": 2, "credits": 3, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/principles-marketing",
-      "vi": "Nguyên lý marketing", "en": "Principles of Marketing",
-      "aboutVi": "Hiểu khách hàng, định vị, sản phẩm, giá, kênh phân phối và truyền thông.", "aboutEn": "Understanding customers, positioning, product, pricing, distribution and promotion." },
-    { "id": "entrepreneurship", "academy": "business", "year": 2, "credits": 4, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/entrepreneurship",
-      "vi": "Khởi nghiệp", "en": "Entrepreneurship",
-      "aboutVi": "Từ ý tưởng tới mô hình kinh doanh: cơ hội, kiểm chứng, kế hoạch, gọi vốn.", "aboutEn": "From idea to business model: opportunity, validation, planning and funding." },
-    { "id": "business-ethics", "academy": "business", "year": 2, "credits": 3, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/business-ethics",
-      "vi": "Đạo đức kinh doanh", "en": "Business Ethics",
-      "aboutVi": "Ra quyết định đúng đắn với khách hàng, nhân viên, xã hội và môi trường.", "aboutEn": "Making sound decisions towards customers, employees, society and the environment." },
-    { "id": "business-law", "academy": "business", "year": 3, "credits": 3, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/business-law-i-essentials",
-      "vi": "Luật kinh doanh căn bản", "en": "Business Law I Essentials",
-      "aboutVi": "Hợp đồng, trách nhiệm, sở hữu trí tuệ, loại hình doanh nghiệp (theo luật Mỹ, dùng để hiểu khái niệm).", "aboutEn": "Contracts, liability, intellectual property and business entities (US law, used for the concepts)." },
-
-    { "id": "economics", "academy": "finance", "year": 1, "credits": 6, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/principles-economics-3e",
-      "vi": "Nguyên lý kinh tế học (vi mô và vĩ mô)", "en": "Principles of Economics (micro and macro)",
-      "aboutVi": "Cung cầu, thị trường, lạm phát, thất nghiệp, tiền tệ và chính sách.", "aboutEn": "Supply and demand, markets, inflation, unemployment, money and policy." },
-    { "id": "accounting", "academy": "finance", "year": 2, "credits": 4, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/principles-financial-accounting",
-      "vi": "Kế toán tài chính", "en": "Principles of Accounting, Volume 1: Financial Accounting",
-      "aboutVi": "Đọc và lập báo cáo tài chính: bảng cân đối, kết quả kinh doanh, dòng tiền.", "aboutEn": "Reading and preparing financial statements: balance sheet, income statement and cash flow." },
-    { "id": "finance-principles", "academy": "finance", "year": 2, "credits": 4, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/principles-finance",
-      "vi": "Nguyên lý tài chính", "en": "Principles of Finance",
-      "aboutVi": "Giá trị thời gian của tiền, rủi ro và lợi nhuận, định giá, tài chính cá nhân và doanh nghiệp.", "aboutEn": "Time value of money, risk and return, valuation, personal and corporate finance." },
-    { "id": "mit-15-401", "academy": "finance", "year": 3, "credits": 4, "provider": "MIT OpenCourseWare", "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/",
-      "vi": "MIT 15.401: Lý thuyết tài chính", "en": "MIT 15.401: Finance Theory I",
-      "aboutVi": "Định giá tài sản, danh mục đầu tư, rủi ro, quyền chọn ở mức nhập môn cao học.", "aboutEn": "Asset valuation, portfolios, risk and options at an introductory graduate level." },
-
-    { "id": "statistics", "academy": "science", "year": 1, "credits": 4, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/introductory-statistics-2e",
-      "vi": "Thống kê nhập môn", "en": "Introductory Statistics",
-      "aboutVi": "Dữ liệu, xác suất, phân phối, ước lượng, kiểm định giả thuyết, hồi quy.", "aboutEn": "Data, probability, distributions, estimation, hypothesis testing and regression." },
-    { "id": "biology", "academy": "science", "year": 1, "credits": 4, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/biology-2e",
-      "vi": "Sinh học", "en": "Biology",
-      "aboutVi": "Tế bào, di truyền, tiến hoá, cơ thể người và hệ sinh thái.", "aboutEn": "Cells, genetics, evolution, the human body and ecosystems." },
-    { "id": "physics", "academy": "science", "year": 2, "credits": 4, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/college-physics-2e",
-      "vi": "Vật lý đại cương", "en": "College Physics",
-      "aboutVi": "Chuyển động, năng lượng, nhiệt, điện từ, ánh sáng.", "aboutEn": "Motion, energy, heat, electromagnetism and light." },
-    { "id": "chemistry", "academy": "science", "year": 2, "credits": 4, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/chemistry-2e",
-      "vi": "Hoá học đại cương", "en": "Chemistry",
-      "aboutVi": "Nguyên tử, liên kết, phản ứng, năng lượng hoá học.", "aboutEn": "Atoms, bonding, reactions and chemical energy." },
-    { "id": "psychology", "academy": "science", "year": 2, "credits": 4, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/psychology-2e",
-      "vi": "Tâm lý học", "en": "Psychology",
-      "aboutVi": "Trí nhớ, học tập, động lực, cảm xúc, tính cách, hành vi xã hội.", "aboutEn": "Memory, learning, motivation, emotion, personality and social behaviour." },
-    { "id": "astronomy", "academy": "science", "year": 3, "credits": 4, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/astronomy-2e",
-      "vi": "Thiên văn học", "en": "Astronomy",
-      "aboutVi": "Hệ Mặt Trời, sao, thiên hà, vũ trụ học và cách khoa học đo những thứ rất xa.", "aboutEn": "The solar system, stars, galaxies, cosmology and how science measures distant things." },
-
-    { "id": "elements-ai", "academy": "future-tech", "year": 1, "credits": 2, "provider": "University of Helsinki & MinnaLearn", "url": "https://www.elementsofai.com/",
-      "vi": "Elements of AI: AI là gì", "en": "Elements of AI",
-      "aboutVi": "AI làm được gì, không làm được gì và tác động tới xã hội, không cần lập trình.", "aboutEn": "What AI can and cannot do and its impact on society, no programming required." },
-    { "id": "intro-cs-openstax", "academy": "future-tech", "year": 1, "credits": 2, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/introduction-computer-science",
-      "vi": "Nhập môn khoa học máy tính (OpenStax)", "en": "Introduction to Computer Science (OpenStax)",
-      "aboutVi": "Phần cứng, phần mềm, mạng, dữ liệu, bảo mật: toàn cảnh công nghệ số.", "aboutEn": "Hardware, software, networks, data and security: an overview of digital technology." },
-    { "id": "cs50-cyber", "academy": "future-tech", "year": 2, "credits": 2, "provider": "Harvard University", "url": "https://cs50.harvard.edu/cybersecurity/",
-      "vi": "CS50 An ninh mạng", "en": "CS50's Introduction to Cybersecurity",
-      "aboutVi": "Bảo vệ tài khoản, dữ liệu, hệ thống và quyền riêng tư.", "aboutEn": "Securing accounts, data, systems and privacy." },
-    { "id": "mit-22-081", "academy": "future-tech", "year": 2, "credits": 4, "provider": "MIT OpenCourseWare", "url": "https://ocw.mit.edu/courses/22-081j-introduction-to-sustainable-energy-fall-2010/",
-      "vi": "MIT 22.081J: Năng lượng bền vững", "en": "MIT 22.081J: Introduction to Sustainable Energy",
-      "aboutVi": "Các nguồn năng lượng, hiệu suất, chi phí và tác động môi trường.", "aboutEn": "Energy sources, efficiency, costs and environmental impact." },
-    { "id": "mit-2-12", "academy": "future-tech", "year": 3, "credits": 4, "provider": "MIT OpenCourseWare", "url": "https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/",
-      "vi": "MIT 2.12: Nhập môn robot", "en": "MIT 2.12: Introduction to Robotics",
-      "aboutVi": "Động học, điều khiển, cảm biến và lập kế hoạch chuyển động của robot.", "aboutEn": "Robot kinematics, control, sensing and motion planning." },
-
-    { "id": "org-behavior", "academy": "leadership", "year": 1, "credits": 4, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/organizational-behavior",
-      "vi": "Hành vi tổ chức", "en": "Organizational Behavior",
-      "aboutVi": "Động lực, nhóm, giao tiếp, xung đột, lãnh đạo và văn hoá tổ chức.", "aboutEn": "Motivation, teams, communication, conflict, leadership and organizational culture." },
-    { "id": "management", "academy": "leadership", "year": 2, "credits": 4, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/principles-management",
-      "vi": "Nguyên lý quản trị", "en": "Principles of Management",
-      "aboutVi": "Lập kế hoạch, tổ chức, lãnh đạo, kiểm soát; ra quyết định và chiến lược.", "aboutEn": "Planning, organizing, leading and controlling; decision-making and strategy." },
-    { "id": "writing", "academy": "leadership", "year": 1, "credits": 4, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/writing-guide",
-      "vi": "Viết và lập luận", "en": "Writing Guide with Handbook",
-      "aboutVi": "Viết rõ ràng, có lập luận, có dẫn chứng: kỹ năng giao tiếp của người dẫn dắt.", "aboutEn": "Clear, well-argued, evidence-based writing: a core communication skill for leaders." },
-    { "id": "sociology", "academy": "leadership", "year": 2, "credits": 4, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/introduction-sociology-3e",
-      "vi": "Xã hội học", "en": "Introduction to Sociology",
-      "aboutVi": "Nhóm, vai trò, văn hoá, bất bình đẳng: hiểu con người trong tập thể.", "aboutEn": "Groups, roles, culture and inequality: understanding people in society." },
-
-    { "id": "philosophy", "academy": "critical-thinking", "year": 1, "credits": 4, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/introduction-philosophy",
-      "vi": "Nhập môn triết học", "en": "Introduction to Philosophy",
-      "aboutVi": "Lập luận, tri thức, đạo đức, tâm trí: cách đặt câu hỏi đúng.", "aboutEn": "Argument, knowledge, ethics and mind: how to ask the right questions." },
-    { "id": "contemporary-math", "academy": "critical-thinking", "year": 1, "credits": 4, "provider": "OpenStax (Rice University)", "url": "https://openstax.org/details/books/contemporary-mathematics",
-      "vi": "Toán học ứng dụng đời sống", "en": "Contemporary Mathematics",
-      "aboutVi": "Logic, tập hợp, xác suất, tài chính cá nhân, bầu cử: toán để suy nghĩ chặt chẽ.", "aboutEn": "Logic, sets, probability, personal finance and voting: maths for rigorous thinking." },
-    { "id": "mit-24-241", "academy": "critical-thinking", "year": 2, "credits": 4, "provider": "MIT OpenCourseWare", "url": "https://ocw.mit.edu/courses/24-241-logic-i-fall-2009/",
-      "vi": "MIT 24.241: Logic I", "en": "MIT 24.241: Logic I",
-      "aboutVi": "Logic hình thức: mệnh đề, vị từ, chứng minh. Nền của lập luận chặt chẽ.", "aboutEn": "Formal logic: propositions, predicates and proofs. The basis of rigorous reasoning." }
+    {
+      "id": "cs50x",
+      "academy": "ai-engineering",
+      "year": 1,
+      "credits": 6,
+      "provider": "Harvard University",
+      "url": "https://cs50.harvard.edu/x/",
+      "vi": "CS50: Nhập môn khoa học máy tính",
+      "en": "CS50: Introduction to Computer Science",
+      "aboutVi": "Khoá nhập môn lập trình nổi tiếng của Harvard: tư duy thuật toán, C, Python, SQL, web.",
+      "aboutEn": "Harvard's well-known introduction to programming: algorithmic thinking, C, Python, SQL and the web.",
+      "bridges": [
+        "aie-f1-01",
+        "aie-f1-02"
+      ]
+    },
+    {
+      "id": "mit-6-0001",
+      "academy": "ai-engineering",
+      "year": 1,
+      "credits": 4,
+      "provider": "MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/",
+      "vi": "MIT 6.0001: Khoa học máy tính và lập trình Python",
+      "en": "MIT 6.0001: Introduction to Computer Science and Programming in Python",
+      "aboutVi": "Lập trình Python để giải bài toán: hàm, vòng lặp, đệ quy, đối tượng, độ phức tạp.",
+      "aboutEn": "Python programming for problem solving: functions, loops, recursion, objects and complexity.",
+      "bridges": [
+        "aie-f1-02",
+        "thinking-2"
+      ]
+    },
+    {
+      "id": "calculus-1",
+      "academy": "ai-engineering",
+      "year": 1,
+      "credits": 3,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/calculus-volume-1",
+      "vi": "Giải tích 1",
+      "en": "Calculus Volume 1",
+      "aboutVi": "Giới hạn, đạo hàm và tích phân: nền toán cho học máy và khoa học.",
+      "aboutEn": "Limits, derivatives and integrals: the maths foundation for machine learning and science.",
+      "bridges": [
+        "sci-f1-01",
+        "sci-f1-02"
+      ]
+    },
+    {
+      "id": "mit-18-06",
+      "academy": "ai-engineering",
+      "year": 2,
+      "credits": 3,
+      "provider": "MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+      "vi": "MIT 18.06: Đại số tuyến tính",
+      "en": "MIT 18.06: Linear Algebra",
+      "aboutVi": "Ma trận, không gian vectơ, trị riêng: ngôn ngữ toán của AI.",
+      "aboutEn": "Matrices, vector spaces and eigenvalues: the mathematical language of AI.",
+      "bridges": [
+        "sci-f1-01",
+        "aie-f1-02"
+      ]
+    },
+    {
+      "id": "cs50-ai",
+      "academy": "ai-engineering",
+      "year": 2,
+      "credits": 4,
+      "provider": "Harvard University",
+      "url": "https://cs50.harvard.edu/ai/",
+      "vi": "CS50 AI: Trí tuệ nhân tạo với Python",
+      "en": "CS50's Introduction to Artificial Intelligence with Python",
+      "aboutVi": "Tìm kiếm, suy luận, xác suất, học máy, mạng nơ-ron và xử lý ngôn ngữ, có dự án lập trình.",
+      "aboutEn": "Search, reasoning, probability, machine learning, neural networks and language, with programming projects.",
+      "bridges": [
+        "aie-f2-01",
+        "technology-2",
+        "aie-b1-01"
+      ]
+    },
+    {
+      "id": "intro-business",
+      "academy": "business",
+      "year": 1,
+      "credits": 3,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/introduction-business",
+      "vi": "Nhập môn kinh doanh",
+      "en": "Introduction to Business",
+      "aboutVi": "Toàn cảnh doanh nghiệp: kinh tế, đạo đức, khởi nghiệp, quản trị, marketing, tài chính.",
+      "aboutEn": "A broad survey of business: economics, ethics, entrepreneurship, management, marketing and finance.",
+      "bridges": [
+        "money-1",
+        "money-2",
+        "business-1"
+      ]
+    },
+    {
+      "id": "marketing",
+      "academy": "business",
+      "year": 2,
+      "credits": 3,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/principles-marketing",
+      "vi": "Nguyên lý marketing",
+      "en": "Principles of Marketing",
+      "aboutVi": "Hiểu khách hàng, định vị, sản phẩm, giá, kênh phân phối và truyền thông.",
+      "aboutEn": "Understanding customers, positioning, product, pricing, distribution and promotion.",
+      "bridges": [
+        "business-1",
+        "business-2",
+        "world-3"
+      ]
+    },
+    {
+      "id": "entrepreneurship",
+      "academy": "business",
+      "year": 2,
+      "credits": 4,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/entrepreneurship",
+      "vi": "Khởi nghiệp",
+      "en": "Entrepreneurship",
+      "aboutVi": "Từ ý tưởng tới mô hình kinh doanh: cơ hội, kiểm chứng, kế hoạch, gọi vốn.",
+      "aboutEn": "From idea to business model: opportunity, validation, planning and funding.",
+      "bridges": [
+        "business-2",
+        "business-3",
+        "case-amazon"
+      ]
+    },
+    {
+      "id": "business-ethics",
+      "academy": "business",
+      "year": 2,
+      "credits": 3,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/business-ethics",
+      "vi": "Đạo đức kinh doanh",
+      "en": "Business Ethics",
+      "aboutVi": "Ra quyết định đúng đắn với khách hàng, nhân viên, xã hội và môi trường.",
+      "aboutEn": "Making sound decisions towards customers, employees, society and the environment.",
+      "bridges": [
+        "leadership-3",
+        "ct-f2-01"
+      ]
+    },
+    {
+      "id": "business-law",
+      "academy": "business",
+      "year": 3,
+      "credits": 3,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/business-law-i-essentials",
+      "vi": "Luật kinh doanh căn bản",
+      "en": "Business Law I Essentials",
+      "aboutVi": "Hợp đồng, trách nhiệm, sở hữu trí tuệ, loại hình doanh nghiệp (theo luật Mỹ, dùng để hiểu khái niệm).",
+      "aboutEn": "Contracts, liability, intellectual property and business entities (US law, used for the concepts).",
+      "bridges": [
+        "life-3",
+        "ct-f2-01"
+      ]
+    },
+    {
+      "id": "economics",
+      "academy": "finance",
+      "year": 1,
+      "credits": 6,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/principles-economics-3e",
+      "vi": "Nguyên lý kinh tế học (vi mô và vĩ mô)",
+      "en": "Principles of Economics (micro and macro)",
+      "aboutVi": "Cung cầu, thị trường, lạm phát, thất nghiệp, tiền tệ và chính sách.",
+      "aboutEn": "Supply and demand, markets, inflation, unemployment, money and policy.",
+      "bridges": [
+        "world-1",
+        "world-2",
+        "decisions-1"
+      ]
+    },
+    {
+      "id": "accounting",
+      "academy": "finance",
+      "year": 2,
+      "credits": 4,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/principles-financial-accounting",
+      "vi": "Kế toán tài chính",
+      "en": "Principles of Accounting, Volume 1: Financial Accounting",
+      "aboutVi": "Đọc và lập báo cáo tài chính: bảng cân đối, kết quả kinh doanh, dòng tiền.",
+      "aboutEn": "Reading and preparing financial statements: balance sheet, income statement and cash flow.",
+      "bridges": [
+        "money-2",
+        "money-3"
+      ]
+    },
+    {
+      "id": "finance-principles",
+      "academy": "finance",
+      "year": 2,
+      "credits": 4,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/principles-finance",
+      "vi": "Nguyên lý tài chính",
+      "en": "Principles of Finance",
+      "aboutVi": "Giá trị thời gian của tiền, rủi ro và lợi nhuận, định giá, tài chính cá nhân và doanh nghiệp.",
+      "aboutEn": "Time value of money, risk and return, valuation, personal and corporate finance.",
+      "bridges": [
+        "fin-f1-01",
+        "fin-f1-02",
+        "money-3"
+      ]
+    },
+    {
+      "id": "mit-15-401",
+      "academy": "finance",
+      "year": 3,
+      "credits": 4,
+      "provider": "MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/",
+      "vi": "MIT 15.401: Lý thuyết tài chính",
+      "en": "MIT 15.401: Finance Theory I",
+      "aboutVi": "Định giá tài sản, danh mục đầu tư, rủi ro, quyền chọn ở mức nhập môn cao học.",
+      "aboutEn": "Asset valuation, portfolios, risk and options at an introductory graduate level.",
+      "bridges": [
+        "fin-f1-02",
+        "case-berkshire",
+        "decisions-2"
+      ]
+    },
+    {
+      "id": "statistics",
+      "academy": "science",
+      "year": 1,
+      "credits": 4,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/introductory-statistics-2e",
+      "vi": "Thống kê nhập môn",
+      "en": "Introductory Statistics",
+      "aboutVi": "Dữ liệu, xác suất, phân phối, ước lượng, kiểm định giả thuyết, hồi quy.",
+      "aboutEn": "Data, probability, distributions, estimation, hypothesis testing and regression.",
+      "bridges": [
+        "sci-f1-01",
+        "sci-f1-02",
+        "sci-b1-01"
+      ]
+    },
+    {
+      "id": "biology",
+      "academy": "science",
+      "year": 1,
+      "credits": 4,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/biology-2e",
+      "vi": "Sinh học",
+      "en": "Biology",
+      "aboutVi": "Tế bào, di truyền, tiến hoá, cơ thể người và hệ sinh thái.",
+      "aboutEn": "Cells, genetics, evolution, the human body and ecosystems.",
+      "bridges": [
+        "technology-3",
+        "thinking-3"
+      ]
+    },
+    {
+      "id": "physics",
+      "academy": "science",
+      "year": 2,
+      "credits": 4,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/college-physics-2e",
+      "vi": "Vật lý đại cương",
+      "en": "College Physics",
+      "aboutVi": "Chuyển động, năng lượng, nhiệt, điện từ, ánh sáng.",
+      "aboutEn": "Motion, energy, heat, electromagnetism and light.",
+      "bridges": [
+        "sci-f1-01",
+        "ft-f1-02"
+      ]
+    },
+    {
+      "id": "chemistry",
+      "academy": "science",
+      "year": 2,
+      "credits": 4,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/chemistry-2e",
+      "vi": "Hoá học đại cương",
+      "en": "Chemistry",
+      "aboutVi": "Nguyên tử, liên kết, phản ứng, năng lượng hoá học.",
+      "aboutEn": "Atoms, bonding, reactions and chemical energy.",
+      "bridges": [
+        "sci-f1-01",
+        "technology-3"
+      ]
+    },
+    {
+      "id": "psychology",
+      "academy": "science",
+      "year": 2,
+      "credits": 4,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/psychology-2e",
+      "vi": "Tâm lý học",
+      "en": "Psychology",
+      "aboutVi": "Trí nhớ, học tập, động lực, cảm xúc, tính cách, hành vi xã hội.",
+      "aboutEn": "Memory, learning, motivation, emotion, personality and social behaviour.",
+      "bridges": [
+        "sci-b1-01",
+        "thinking-1"
+      ]
+    },
+    {
+      "id": "astronomy",
+      "academy": "science",
+      "year": 3,
+      "credits": 4,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/astronomy-2e",
+      "vi": "Thiên văn học",
+      "en": "Astronomy",
+      "aboutVi": "Hệ Mặt Trời, sao, thiên hà, vũ trụ học và cách khoa học đo những thứ rất xa.",
+      "aboutEn": "The solar system, stars, galaxies, cosmology and how science measures distant things.",
+      "bridges": [
+        "sci-f1-01",
+        "technology-3"
+      ]
+    },
+    {
+      "id": "elements-ai",
+      "academy": "future-tech",
+      "year": 1,
+      "credits": 2,
+      "provider": "University of Helsinki & MinnaLearn",
+      "url": "https://www.elementsofai.com/",
+      "vi": "Elements of AI: AI là gì",
+      "en": "Elements of AI",
+      "aboutVi": "AI làm được gì, không làm được gì và tác động tới xã hội, không cần lập trình.",
+      "aboutEn": "What AI can and cannot do and its impact on society, no programming required.",
+      "bridges": [
+        "aie-f2-01",
+        "technology-2"
+      ]
+    },
+    {
+      "id": "intro-cs-openstax",
+      "academy": "future-tech",
+      "year": 1,
+      "credits": 2,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/introduction-computer-science",
+      "vi": "Nhập môn khoa học máy tính (OpenStax)",
+      "en": "Introduction to Computer Science (OpenStax)",
+      "aboutVi": "Phần cứng, phần mềm, mạng, dữ liệu, bảo mật: toàn cảnh công nghệ số.",
+      "aboutEn": "Hardware, software, networks, data and security: an overview of digital technology.",
+      "bridges": [
+        "aie-f1-01",
+        "aie-f1-02"
+      ]
+    },
+    {
+      "id": "cs50-cyber",
+      "academy": "future-tech",
+      "year": 2,
+      "credits": 2,
+      "provider": "Harvard University",
+      "url": "https://cs50.harvard.edu/cybersecurity/",
+      "vi": "CS50 An ninh mạng",
+      "en": "CS50's Introduction to Cybersecurity",
+      "aboutVi": "Bảo vệ tài khoản, dữ liệu, hệ thống và quyền riêng tư.",
+      "aboutEn": "Securing accounts, data, systems and privacy.",
+      "bridges": [
+        "aie-f1-01",
+        "ct-f2-02"
+      ]
+    },
+    {
+      "id": "mit-22-081",
+      "academy": "future-tech",
+      "year": 2,
+      "credits": 4,
+      "provider": "MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/22-081j-introduction-to-sustainable-energy-fall-2010/",
+      "vi": "MIT 22.081J: Năng lượng bền vững",
+      "en": "MIT 22.081J: Introduction to Sustainable Energy",
+      "aboutVi": "Các nguồn năng lượng, hiệu suất, chi phí và tác động môi trường.",
+      "aboutEn": "Energy sources, efficiency, costs and environmental impact.",
+      "bridges": [
+        "technology-1",
+        "ft-f1-02"
+      ]
+    },
+    {
+      "id": "mit-2-12",
+      "academy": "future-tech",
+      "year": 3,
+      "credits": 4,
+      "provider": "MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/",
+      "vi": "MIT 2.12: Nhập môn robot",
+      "en": "MIT 2.12: Introduction to Robotics",
+      "aboutVi": "Động học, điều khiển, cảm biến và lập kế hoạch chuyển động của robot.",
+      "aboutEn": "Robot kinematics, control, sensing and motion planning.",
+      "bridges": [
+        "ft-f1-01",
+        "aie-f1-02"
+      ]
+    },
+    {
+      "id": "org-behavior",
+      "academy": "leadership",
+      "year": 1,
+      "credits": 4,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/organizational-behavior",
+      "vi": "Hành vi tổ chức",
+      "en": "Organizational Behavior",
+      "aboutVi": "Động lực, nhóm, giao tiếp, xung đột, lãnh đạo và văn hoá tổ chức.",
+      "aboutEn": "Motivation, teams, communication, conflict, leadership and organizational culture.",
+      "bridges": [
+        "leadership-1",
+        "leadership-3"
+      ]
+    },
+    {
+      "id": "management",
+      "academy": "leadership",
+      "year": 2,
+      "credits": 4,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/principles-management",
+      "vi": "Nguyên lý quản trị",
+      "en": "Principles of Management",
+      "aboutVi": "Lập kế hoạch, tổ chức, lãnh đạo, kiểm soát; ra quyết định và chiến lược.",
+      "aboutEn": "Planning, organizing, leading and controlling; decision-making and strategy.",
+      "bridges": [
+        "lead-f1-01",
+        "leadership-2",
+        "decisions-3"
+      ]
+    },
+    {
+      "id": "writing",
+      "academy": "leadership",
+      "year": 1,
+      "credits": 4,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/writing-guide",
+      "vi": "Viết và lập luận",
+      "en": "Writing Guide with Handbook",
+      "aboutVi": "Viết rõ ràng, có lập luận, có dẫn chứng: kỹ năng giao tiếp của người dẫn dắt.",
+      "aboutEn": "Clear, well-argued, evidence-based writing: a core communication skill for leaders.",
+      "bridges": [
+        "thinking-2",
+        "ct-f2-01"
+      ]
+    },
+    {
+      "id": "sociology",
+      "academy": "leadership",
+      "year": 2,
+      "credits": 4,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/introduction-sociology-3e",
+      "vi": "Xã hội học",
+      "en": "Introduction to Sociology",
+      "aboutVi": "Nhóm, vai trò, văn hoá, bất bình đẳng: hiểu con người trong tập thể.",
+      "aboutEn": "Groups, roles, culture and inequality: understanding people in society.",
+      "bridges": [
+        "leadership-3",
+        "sci-b1-01"
+      ]
+    },
+    {
+      "id": "philosophy",
+      "academy": "critical-thinking",
+      "year": 1,
+      "credits": 4,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/introduction-philosophy",
+      "vi": "Nhập môn triết học",
+      "en": "Introduction to Philosophy",
+      "aboutVi": "Lập luận, tri thức, đạo đức, tâm trí: cách đặt câu hỏi đúng.",
+      "aboutEn": "Argument, knowledge, ethics and mind: how to ask the right questions.",
+      "bridges": [
+        "ct-f2-01",
+        "ct-f2-02"
+      ]
+    },
+    {
+      "id": "contemporary-math",
+      "academy": "critical-thinking",
+      "year": 1,
+      "credits": 4,
+      "provider": "OpenStax (Rice University)",
+      "url": "https://openstax.org/details/books/contemporary-mathematics",
+      "vi": "Toán học ứng dụng đời sống",
+      "en": "Contemporary Mathematics",
+      "aboutVi": "Logic, tập hợp, xác suất, tài chính cá nhân, bầu cử: toán để suy nghĩ chặt chẽ.",
+      "aboutEn": "Logic, sets, probability, personal finance and voting: maths for rigorous thinking.",
+      "bridges": [
+        "sci-f1-01",
+        "decisions-1"
+      ]
+    },
+    {
+      "id": "mit-24-241",
+      "academy": "critical-thinking",
+      "year": 2,
+      "credits": 4,
+      "provider": "MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/24-241-logic-i-fall-2009/",
+      "vi": "MIT 24.241: Logic I",
+      "en": "MIT 24.241: Logic I",
+      "aboutVi": "Logic hình thức: mệnh đề, vị từ, chứng minh. Nền của lập luận chặt chẽ.",
+      "aboutEn": "Formal logic: propositions, predicates and proofs. The basis of rigorous reasoning.",
+      "bridges": [
+        "ct-f2-01",
+        "ct-f2-02"
+      ]
+    }
   ]
 }

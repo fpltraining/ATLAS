@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadCore, plain, ROOT, NOW } from './helpers.mjs';
+import { loadCore, plain, ROOT, NOW, readBlocks } from './helpers.mjs';
 import { buildProgram } from '../build-program.mjs';
 
 const { A } = loadCore();
@@ -74,4 +74,18 @@ test('chương trình: chuẩn hoá giữ kết quả thi và đề đang làm h
   assert.equal(r.state.learning.courseExams.cs50x.best, 75);
   assert.deepEqual(Object.keys(r.state.learning.examDrafts), ['cs50x']);
   assert.equal(r.state.learning.courseExams.Sai, undefined);
+});
+
+test('chương trình: mỗi môn có bài cầu nối, gợi ý bài cầu nối chưa học', () => {
+  const b = readBlocks();
+  const ix = A.indexLessons(JSON.parse(b.content), JSON.parse(b.lessons));
+  for (const c of P.courses) {
+    assert.ok(c.bridges.length >= 1, c.id);
+    for (const b of c.bridges) assert.ok(ix.lessons[b], `${c.id}: ${b}`);
+  }
+  const s = A.emptyState(NOW), c = P.courses.find((x) => x.id === 'statistics');
+  assert.equal(A.nextBridge(s, ix, c).id, 'sci-f1-01');
+  s.learning.completions.push({ lessonId: 'sci-f1-01', completedAt: '2026-12-30T10:00:00+07:00' });
+  assert.deepEqual(plain(A.courseBridges(s, ix, c).map((x) => x.done)), [true, false, false]);
+  assert.equal(A.nextBridge(s, ix, c, 'sci-f1-02').id, 'sci-b1-01', 'bỏ qua bài đang là việc hôm nay');
 });

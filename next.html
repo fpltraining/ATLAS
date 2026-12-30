@@ -330,6 +330,12 @@ a.tt:hover{text-decoration:underline}
 .prog-stats{display:flex;gap:var(--s4);flex-wrap:wrap}.prog-stats>div{display:flex;flex-direction:column}.prog-stats b{font-size:1.6rem}
 .prog-course .prog-title{font-weight:600}
 .en-line{display:block;margin-top:4px;color:var(--text-2);font-style:italic}
+.en-title{margin:6px 0 0;font-size:1.15rem;font-style:italic;color:var(--text-2)}
+.bi-pair{display:block;margin-top:10px}.bi-pair.first{margin-top:0}.vi-line{display:block}
+.says{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle;font-style:normal}
+.say{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:28px;padding:0 8px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-2);font:600 12px/1 var(--font, inherit);cursor:pointer}
+.say:hover{color:var(--text);border-color:var(--text-2)}.say[aria-pressed="true"]{background:var(--primary);color:var(--on-primary,#fff);border-color:var(--primary)}
+.opt-row{display:flex;align-items:center;gap:6px}.opt-row>.opt{flex:1;min-width:0}
 .quiz-q .en-line,.opt .en-line{font-weight:400}
 .term{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:var(--s3);padding:10px 0;border-top:1px solid var(--border);font-size:var(--fs-small)}
 @media (max-width:520px){.term{grid-template-columns:1fr;gap:4px}}
@@ -446,6 +452,7 @@ details.qa{border-top:1px solid var(--border);padding:10px 0} details.qa summary
 <symbol id="u-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
 <symbol id="u-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 <symbol id="u-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+<symbol id="u-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4"/></symbol>
 <symbol id="u-book" viewBox="0 0 24 24"><path d="M12 6.5c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V20"/></symbol>
 <symbol id="u-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
 <symbol id="u-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></symbol>
@@ -864,6 +871,8 @@ var ATLAS_CONFIG = {
     {"id": "academy-pages", "name": "Trang học viện và lộ trình theo cấp", "status": "live", "phase": 3},
     {"id": "lesson-reader", "name": "Trình đọc bài học", "status": "live", "phase": 3},
     {"id": "daily-mission", "name": "Daily Mission", "status": "live", "phase": 3},
+    {"id": "listen-en", "name": "Loa đọc dòng song ngữ của bài (giọng thường và chậm, giọng có sẵn trong máy)", "status": "live", "phase": 3},
+    {"id": "course-bridges", "name": "Bài cầu nối cho 32 môn đại học", "status": "live", "phase": 3},
     {"id": "cloud-sync", "name": "Đăng nhập và đồng bộ dữ liệu học lên Cloudflare D1", "status": "live", "phase": 3},
     {"id": "assessment", "name": "Đánh giá đầu vào", "status": "live", "phase": 4},
     {"id": "quiz", "name": "Quiz và bài tập", "status": "live", "phase": 4},
@@ -944,38 +953,38 @@ var ATLAS_CONFIG = {
 <script id="atlas-program" type="application/json">
 {"schema":"atlas-program","version":1,"updated":"2026-12-30","note":"Chương trình 120 tín chỉ dựa trên giáo trình mở, miễn phí của các đại học và tổ chức giáo dục. 1 tín chỉ = 45 giờ (15 giờ học + 30 giờ tự học, làm bài). Liên kết được workflow Liên kết nguồn kiểm tra; giấy phép sử dụng xem ở trang nguồn.","hoursPerCredit":45,"totalCredits":120,"years":[{"no":1,"vi":"Năm 1 · Đại cương","en":"Year 1 · Foundations"},{"no":2,"vi":"Năm 2 · Cơ sở ngành","en":"Year 2 · Core"},{"no":3,"vi":"Năm 3 · Chuyên sâu","en":"Year 3 · Advanced"}],
 "courses":[
-{"id":"cs50x","academy":"ai-engineering","year":1,"credits":6,"provider":"Harvard University","url":"https://cs50.harvard.edu/x/","vi":"CS50: Nhập môn khoa học máy tính","en":"CS50: Introduction to Computer Science","aboutVi":"Khoá nhập môn lập trình nổi tiếng của Harvard: tư duy thuật toán, C, Python, SQL, web.","aboutEn":"Harvard's well-known introduction to programming: algorithmic thinking, C, Python, SQL and the web.","hours":270,"linkChecked":"2026-12-30"},
-{"id":"mit-6-0001","academy":"ai-engineering","year":1,"credits":4,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/","vi":"MIT 6.0001: Khoa học máy tính và lập trình Python","en":"MIT 6.0001: Introduction to Computer Science and Programming in Python","aboutVi":"Lập trình Python để giải bài toán: hàm, vòng lặp, đệ quy, đối tượng, độ phức tạp.","aboutEn":"Python programming for problem solving: functions, loops, recursion, objects and complexity.","hours":180,"linkChecked":"2026-12-30"},
-{"id":"calculus-1","academy":"ai-engineering","year":1,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/calculus-volume-1","vi":"Giải tích 1","en":"Calculus Volume 1","aboutVi":"Giới hạn, đạo hàm và tích phân: nền toán cho học máy và khoa học.","aboutEn":"Limits, derivatives and integrals: the maths foundation for machine learning and science.","hours":135,"linkChecked":"2026-12-30"},
-{"id":"mit-18-06","academy":"ai-engineering","year":2,"credits":3,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/","vi":"MIT 18.06: Đại số tuyến tính","en":"MIT 18.06: Linear Algebra","aboutVi":"Ma trận, không gian vectơ, trị riêng: ngôn ngữ toán của AI.","aboutEn":"Matrices, vector spaces and eigenvalues: the mathematical language of AI.","hours":135,"linkChecked":"2026-12-30"},
-{"id":"cs50-ai","academy":"ai-engineering","year":2,"credits":4,"provider":"Harvard University","url":"https://cs50.harvard.edu/ai/","vi":"CS50 AI: Trí tuệ nhân tạo với Python","en":"CS50's Introduction to Artificial Intelligence with Python","aboutVi":"Tìm kiếm, suy luận, xác suất, học máy, mạng nơ-ron và xử lý ngôn ngữ, có dự án lập trình.","aboutEn":"Search, reasoning, probability, machine learning, neural networks and language, with programming projects.","hours":180,"linkChecked":"2026-12-30"},
-{"id":"intro-business","academy":"business","year":1,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introduction-business","vi":"Nhập môn kinh doanh","en":"Introduction to Business","aboutVi":"Toàn cảnh doanh nghiệp: kinh tế, đạo đức, khởi nghiệp, quản trị, marketing, tài chính.","aboutEn":"A broad survey of business: economics, ethics, entrepreneurship, management, marketing and finance.","hours":135,"linkChecked":"2026-12-30"},
-{"id":"marketing","academy":"business","year":2,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-marketing","vi":"Nguyên lý marketing","en":"Principles of Marketing","aboutVi":"Hiểu khách hàng, định vị, sản phẩm, giá, kênh phân phối và truyền thông.","aboutEn":"Understanding customers, positioning, product, pricing, distribution and promotion.","hours":135,"linkChecked":"2026-12-30"},
-{"id":"entrepreneurship","academy":"business","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/entrepreneurship","vi":"Khởi nghiệp","en":"Entrepreneurship","aboutVi":"Từ ý tưởng tới mô hình kinh doanh: cơ hội, kiểm chứng, kế hoạch, gọi vốn.","aboutEn":"From idea to business model: opportunity, validation, planning and funding.","hours":180,"linkChecked":"2026-12-29"},
-{"id":"business-ethics","academy":"business","year":2,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/business-ethics","vi":"Đạo đức kinh doanh","en":"Business Ethics","aboutVi":"Ra quyết định đúng đắn với khách hàng, nhân viên, xã hội và môi trường.","aboutEn":"Making sound decisions towards customers, employees, society and the environment.","hours":135,"linkChecked":"2026-12-29"},
-{"id":"business-law","academy":"business","year":3,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/business-law-i-essentials","vi":"Luật kinh doanh căn bản","en":"Business Law I Essentials","aboutVi":"Hợp đồng, trách nhiệm, sở hữu trí tuệ, loại hình doanh nghiệp (theo luật Mỹ, dùng để hiểu khái niệm).","aboutEn":"Contracts, liability, intellectual property and business entities (US law, used for the concepts).","hours":135,"linkChecked":"2026-12-30"},
-{"id":"economics","academy":"finance","year":1,"credits":6,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-economics-3e","vi":"Nguyên lý kinh tế học (vi mô và vĩ mô)","en":"Principles of Economics (micro and macro)","aboutVi":"Cung cầu, thị trường, lạm phát, thất nghiệp, tiền tệ và chính sách.","aboutEn":"Supply and demand, markets, inflation, unemployment, money and policy.","hours":270,"linkChecked":"2026-12-29"},
-{"id":"accounting","academy":"finance","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-financial-accounting","vi":"Kế toán tài chính","en":"Principles of Accounting, Volume 1: Financial Accounting","aboutVi":"Đọc và lập báo cáo tài chính: bảng cân đối, kết quả kinh doanh, dòng tiền.","aboutEn":"Reading and preparing financial statements: balance sheet, income statement and cash flow.","hours":180,"linkChecked":"2026-12-30"},
-{"id":"finance-principles","academy":"finance","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-finance","vi":"Nguyên lý tài chính","en":"Principles of Finance","aboutVi":"Giá trị thời gian của tiền, rủi ro và lợi nhuận, định giá, tài chính cá nhân và doanh nghiệp.","aboutEn":"Time value of money, risk and return, valuation, personal and corporate finance.","hours":180,"linkChecked":"2026-12-29"},
-{"id":"mit-15-401","academy":"finance","year":3,"credits":4,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/","vi":"MIT 15.401: Lý thuyết tài chính","en":"MIT 15.401: Finance Theory I","aboutVi":"Định giá tài sản, danh mục đầu tư, rủi ro, quyền chọn ở mức nhập môn cao học.","aboutEn":"Asset valuation, portfolios, risk and options at an introductory graduate level.","hours":180,"linkChecked":"2026-12-30"},
-{"id":"statistics","academy":"science","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introductory-statistics-2e","vi":"Thống kê nhập môn","en":"Introductory Statistics","aboutVi":"Dữ liệu, xác suất, phân phối, ước lượng, kiểm định giả thuyết, hồi quy.","aboutEn":"Data, probability, distributions, estimation, hypothesis testing and regression.","hours":180,"linkChecked":"2026-12-29"},
-{"id":"biology","academy":"science","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/biology-2e","vi":"Sinh học","en":"Biology","aboutVi":"Tế bào, di truyền, tiến hoá, cơ thể người và hệ sinh thái.","aboutEn":"Cells, genetics, evolution, the human body and ecosystems.","hours":180,"linkChecked":"2026-12-30"},
-{"id":"physics","academy":"science","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/college-physics-2e","vi":"Vật lý đại cương","en":"College Physics","aboutVi":"Chuyển động, năng lượng, nhiệt, điện từ, ánh sáng.","aboutEn":"Motion, energy, heat, electromagnetism and light.","hours":180,"linkChecked":"2026-12-30"},
-{"id":"chemistry","academy":"science","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/chemistry-2e","vi":"Hoá học đại cương","en":"Chemistry","aboutVi":"Nguyên tử, liên kết, phản ứng, năng lượng hoá học.","aboutEn":"Atoms, bonding, reactions and chemical energy.","hours":180,"linkChecked":"2026-12-30"},
-{"id":"psychology","academy":"science","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/psychology-2e","vi":"Tâm lý học","en":"Psychology","aboutVi":"Trí nhớ, học tập, động lực, cảm xúc, tính cách, hành vi xã hội.","aboutEn":"Memory, learning, motivation, emotion, personality and social behaviour.","hours":180,"linkChecked":"2026-12-29"},
-{"id":"astronomy","academy":"science","year":3,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/astronomy-2e","vi":"Thiên văn học","en":"Astronomy","aboutVi":"Hệ Mặt Trời, sao, thiên hà, vũ trụ học và cách khoa học đo những thứ rất xa.","aboutEn":"The solar system, stars, galaxies, cosmology and how science measures distant things.","hours":180,"linkChecked":"2026-12-30"},
-{"id":"elements-ai","academy":"future-tech","year":1,"credits":2,"provider":"University of Helsinki & MinnaLearn","url":"https://www.elementsofai.com/","vi":"Elements of AI: AI là gì","en":"Elements of AI","aboutVi":"AI làm được gì, không làm được gì và tác động tới xã hội, không cần lập trình.","aboutEn":"What AI can and cannot do and its impact on society, no programming required.","hours":90,"linkChecked":"2026-12-30"},
-{"id":"intro-cs-openstax","academy":"future-tech","year":1,"credits":2,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introduction-computer-science","vi":"Nhập môn khoa học máy tính (OpenStax)","en":"Introduction to Computer Science (OpenStax)","aboutVi":"Phần cứng, phần mềm, mạng, dữ liệu, bảo mật: toàn cảnh công nghệ số.","aboutEn":"Hardware, software, networks, data and security: an overview of digital technology.","hours":90,"linkChecked":"2026-12-30"},
-{"id":"cs50-cyber","academy":"future-tech","year":2,"credits":2,"provider":"Harvard University","url":"https://cs50.harvard.edu/cybersecurity/","vi":"CS50 An ninh mạng","en":"CS50's Introduction to Cybersecurity","aboutVi":"Bảo vệ tài khoản, dữ liệu, hệ thống và quyền riêng tư.","aboutEn":"Securing accounts, data, systems and privacy.","hours":90,"linkChecked":"2026-12-30"},
-{"id":"mit-22-081","academy":"future-tech","year":2,"credits":4,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/22-081j-introduction-to-sustainable-energy-fall-2010/","vi":"MIT 22.081J: Năng lượng bền vững","en":"MIT 22.081J: Introduction to Sustainable Energy","aboutVi":"Các nguồn năng lượng, hiệu suất, chi phí và tác động môi trường.","aboutEn":"Energy sources, efficiency, costs and environmental impact.","hours":180,"linkChecked":"2026-12-30"},
-{"id":"mit-2-12","academy":"future-tech","year":3,"credits":4,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/","vi":"MIT 2.12: Nhập môn robot","en":"MIT 2.12: Introduction to Robotics","aboutVi":"Động học, điều khiển, cảm biến và lập kế hoạch chuyển động của robot.","aboutEn":"Robot kinematics, control, sensing and motion planning.","hours":180,"linkChecked":"2026-12-30"},
-{"id":"org-behavior","academy":"leadership","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/organizational-behavior","vi":"Hành vi tổ chức","en":"Organizational Behavior","aboutVi":"Động lực, nhóm, giao tiếp, xung đột, lãnh đạo và văn hoá tổ chức.","aboutEn":"Motivation, teams, communication, conflict, leadership and organizational culture.","hours":180,"linkChecked":"2026-12-29"},
-{"id":"management","academy":"leadership","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-management","vi":"Nguyên lý quản trị","en":"Principles of Management","aboutVi":"Lập kế hoạch, tổ chức, lãnh đạo, kiểm soát; ra quyết định và chiến lược.","aboutEn":"Planning, organizing, leading and controlling; decision-making and strategy.","hours":180,"linkChecked":"2026-12-29"},
-{"id":"writing","academy":"leadership","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/writing-guide","vi":"Viết và lập luận","en":"Writing Guide with Handbook","aboutVi":"Viết rõ ràng, có lập luận, có dẫn chứng: kỹ năng giao tiếp của người dẫn dắt.","aboutEn":"Clear, well-argued, evidence-based writing: a core communication skill for leaders.","hours":180,"linkChecked":"2026-12-30"},
-{"id":"sociology","academy":"leadership","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introduction-sociology-3e","vi":"Xã hội học","en":"Introduction to Sociology","aboutVi":"Nhóm, vai trò, văn hoá, bất bình đẳng: hiểu con người trong tập thể.","aboutEn":"Groups, roles, culture and inequality: understanding people in society.","hours":180,"linkChecked":"2026-12-30"},
-{"id":"philosophy","academy":"critical-thinking","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introduction-philosophy","vi":"Nhập môn triết học","en":"Introduction to Philosophy","aboutVi":"Lập luận, tri thức, đạo đức, tâm trí: cách đặt câu hỏi đúng.","aboutEn":"Argument, knowledge, ethics and mind: how to ask the right questions.","hours":180,"linkChecked":"2026-12-29"},
-{"id":"contemporary-math","academy":"critical-thinking","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/contemporary-mathematics","vi":"Toán học ứng dụng đời sống","en":"Contemporary Mathematics","aboutVi":"Logic, tập hợp, xác suất, tài chính cá nhân, bầu cử: toán để suy nghĩ chặt chẽ.","aboutEn":"Logic, sets, probability, personal finance and voting: maths for rigorous thinking.","hours":180,"linkChecked":"2026-12-30"},
-{"id":"mit-24-241","academy":"critical-thinking","year":2,"credits":4,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/24-241-logic-i-fall-2009/","vi":"MIT 24.241: Logic I","en":"MIT 24.241: Logic I","aboutVi":"Logic hình thức: mệnh đề, vị từ, chứng minh. Nền của lập luận chặt chẽ.","aboutEn":"Formal logic: propositions, predicates and proofs. The basis of rigorous reasoning.","hours":180,"linkChecked":"2026-12-30"}
+{"id":"cs50x","academy":"ai-engineering","year":1,"credits":6,"provider":"Harvard University","url":"https://cs50.harvard.edu/x/","vi":"CS50: Nhập môn khoa học máy tính","en":"CS50: Introduction to Computer Science","aboutVi":"Khoá nhập môn lập trình nổi tiếng của Harvard: tư duy thuật toán, C, Python, SQL, web.","aboutEn":"Harvard's well-known introduction to programming: algorithmic thinking, C, Python, SQL and the web.","bridges":["aie-f1-01","aie-f1-02"],"hours":270,"linkChecked":"2026-12-30"},
+{"id":"mit-6-0001","academy":"ai-engineering","year":1,"credits":4,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/","vi":"MIT 6.0001: Khoa học máy tính và lập trình Python","en":"MIT 6.0001: Introduction to Computer Science and Programming in Python","aboutVi":"Lập trình Python để giải bài toán: hàm, vòng lặp, đệ quy, đối tượng, độ phức tạp.","aboutEn":"Python programming for problem solving: functions, loops, recursion, objects and complexity.","bridges":["aie-f1-02","thinking-2"],"hours":180,"linkChecked":"2026-12-30"},
+{"id":"calculus-1","academy":"ai-engineering","year":1,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/calculus-volume-1","vi":"Giải tích 1","en":"Calculus Volume 1","aboutVi":"Giới hạn, đạo hàm và tích phân: nền toán cho học máy và khoa học.","aboutEn":"Limits, derivatives and integrals: the maths foundation for machine learning and science.","bridges":["sci-f1-01","sci-f1-02"],"hours":135,"linkChecked":"2026-12-30"},
+{"id":"mit-18-06","academy":"ai-engineering","year":2,"credits":3,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/","vi":"MIT 18.06: Đại số tuyến tính","en":"MIT 18.06: Linear Algebra","aboutVi":"Ma trận, không gian vectơ, trị riêng: ngôn ngữ toán của AI.","aboutEn":"Matrices, vector spaces and eigenvalues: the mathematical language of AI.","bridges":["sci-f1-01","aie-f1-02"],"hours":135,"linkChecked":"2026-12-30"},
+{"id":"cs50-ai","academy":"ai-engineering","year":2,"credits":4,"provider":"Harvard University","url":"https://cs50.harvard.edu/ai/","vi":"CS50 AI: Trí tuệ nhân tạo với Python","en":"CS50's Introduction to Artificial Intelligence with Python","aboutVi":"Tìm kiếm, suy luận, xác suất, học máy, mạng nơ-ron và xử lý ngôn ngữ, có dự án lập trình.","aboutEn":"Search, reasoning, probability, machine learning, neural networks and language, with programming projects.","bridges":["aie-f2-01","technology-2","aie-b1-01"],"hours":180,"linkChecked":"2026-12-30"},
+{"id":"intro-business","academy":"business","year":1,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introduction-business","vi":"Nhập môn kinh doanh","en":"Introduction to Business","aboutVi":"Toàn cảnh doanh nghiệp: kinh tế, đạo đức, khởi nghiệp, quản trị, marketing, tài chính.","aboutEn":"A broad survey of business: economics, ethics, entrepreneurship, management, marketing and finance.","bridges":["money-1","money-2","business-1"],"hours":135,"linkChecked":"2026-12-30"},
+{"id":"marketing","academy":"business","year":2,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-marketing","vi":"Nguyên lý marketing","en":"Principles of Marketing","aboutVi":"Hiểu khách hàng, định vị, sản phẩm, giá, kênh phân phối và truyền thông.","aboutEn":"Understanding customers, positioning, product, pricing, distribution and promotion.","bridges":["business-1","business-2","world-3"],"hours":135,"linkChecked":"2026-12-30"},
+{"id":"entrepreneurship","academy":"business","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/entrepreneurship","vi":"Khởi nghiệp","en":"Entrepreneurship","aboutVi":"Từ ý tưởng tới mô hình kinh doanh: cơ hội, kiểm chứng, kế hoạch, gọi vốn.","aboutEn":"From idea to business model: opportunity, validation, planning and funding.","bridges":["business-2","business-3","case-amazon"],"hours":180,"linkChecked":"2026-12-29"},
+{"id":"business-ethics","academy":"business","year":2,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/business-ethics","vi":"Đạo đức kinh doanh","en":"Business Ethics","aboutVi":"Ra quyết định đúng đắn với khách hàng, nhân viên, xã hội và môi trường.","aboutEn":"Making sound decisions towards customers, employees, society and the environment.","bridges":["leadership-3","ct-f2-01"],"hours":135,"linkChecked":"2026-12-29"},
+{"id":"business-law","academy":"business","year":3,"credits":3,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/business-law-i-essentials","vi":"Luật kinh doanh căn bản","en":"Business Law I Essentials","aboutVi":"Hợp đồng, trách nhiệm, sở hữu trí tuệ, loại hình doanh nghiệp (theo luật Mỹ, dùng để hiểu khái niệm).","aboutEn":"Contracts, liability, intellectual property and business entities (US law, used for the concepts).","bridges":["life-3","ct-f2-01"],"hours":135,"linkChecked":"2026-12-30"},
+{"id":"economics","academy":"finance","year":1,"credits":6,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-economics-3e","vi":"Nguyên lý kinh tế học (vi mô và vĩ mô)","en":"Principles of Economics (micro and macro)","aboutVi":"Cung cầu, thị trường, lạm phát, thất nghiệp, tiền tệ và chính sách.","aboutEn":"Supply and demand, markets, inflation, unemployment, money and policy.","bridges":["world-1","world-2","decisions-1"],"hours":270,"linkChecked":"2026-12-29"},
+{"id":"accounting","academy":"finance","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-financial-accounting","vi":"Kế toán tài chính","en":"Principles of Accounting, Volume 1: Financial Accounting","aboutVi":"Đọc và lập báo cáo tài chính: bảng cân đối, kết quả kinh doanh, dòng tiền.","aboutEn":"Reading and preparing financial statements: balance sheet, income statement and cash flow.","bridges":["money-2","money-3"],"hours":180,"linkChecked":"2026-12-30"},
+{"id":"finance-principles","academy":"finance","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-finance","vi":"Nguyên lý tài chính","en":"Principles of Finance","aboutVi":"Giá trị thời gian của tiền, rủi ro và lợi nhuận, định giá, tài chính cá nhân và doanh nghiệp.","aboutEn":"Time value of money, risk and return, valuation, personal and corporate finance.","bridges":["fin-f1-01","fin-f1-02","money-3"],"hours":180,"linkChecked":"2026-12-29"},
+{"id":"mit-15-401","academy":"finance","year":3,"credits":4,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/","vi":"MIT 15.401: Lý thuyết tài chính","en":"MIT 15.401: Finance Theory I","aboutVi":"Định giá tài sản, danh mục đầu tư, rủi ro, quyền chọn ở mức nhập môn cao học.","aboutEn":"Asset valuation, portfolios, risk and options at an introductory graduate level.","bridges":["fin-f1-02","case-berkshire","decisions-2"],"hours":180,"linkChecked":"2026-12-30"},
+{"id":"statistics","academy":"science","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introductory-statistics-2e","vi":"Thống kê nhập môn","en":"Introductory Statistics","aboutVi":"Dữ liệu, xác suất, phân phối, ước lượng, kiểm định giả thuyết, hồi quy.","aboutEn":"Data, probability, distributions, estimation, hypothesis testing and regression.","bridges":["sci-f1-01","sci-f1-02","sci-b1-01"],"hours":180,"linkChecked":"2026-12-29"},
+{"id":"biology","academy":"science","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/biology-2e","vi":"Sinh học","en":"Biology","aboutVi":"Tế bào, di truyền, tiến hoá, cơ thể người và hệ sinh thái.","aboutEn":"Cells, genetics, evolution, the human body and ecosystems.","bridges":["technology-3","thinking-3"],"hours":180,"linkChecked":"2026-12-30"},
+{"id":"physics","academy":"science","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/college-physics-2e","vi":"Vật lý đại cương","en":"College Physics","aboutVi":"Chuyển động, năng lượng, nhiệt, điện từ, ánh sáng.","aboutEn":"Motion, energy, heat, electromagnetism and light.","bridges":["sci-f1-01","ft-f1-02"],"hours":180,"linkChecked":"2026-12-30"},
+{"id":"chemistry","academy":"science","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/chemistry-2e","vi":"Hoá học đại cương","en":"Chemistry","aboutVi":"Nguyên tử, liên kết, phản ứng, năng lượng hoá học.","aboutEn":"Atoms, bonding, reactions and chemical energy.","bridges":["sci-f1-01","technology-3"],"hours":180,"linkChecked":"2026-12-30"},
+{"id":"psychology","academy":"science","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/psychology-2e","vi":"Tâm lý học","en":"Psychology","aboutVi":"Trí nhớ, học tập, động lực, cảm xúc, tính cách, hành vi xã hội.","aboutEn":"Memory, learning, motivation, emotion, personality and social behaviour.","bridges":["sci-b1-01","thinking-1"],"hours":180,"linkChecked":"2026-12-29"},
+{"id":"astronomy","academy":"science","year":3,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/astronomy-2e","vi":"Thiên văn học","en":"Astronomy","aboutVi":"Hệ Mặt Trời, sao, thiên hà, vũ trụ học và cách khoa học đo những thứ rất xa.","aboutEn":"The solar system, stars, galaxies, cosmology and how science measures distant things.","bridges":["sci-f1-01","technology-3"],"hours":180,"linkChecked":"2026-12-30"},
+{"id":"elements-ai","academy":"future-tech","year":1,"credits":2,"provider":"University of Helsinki & MinnaLearn","url":"https://www.elementsofai.com/","vi":"Elements of AI: AI là gì","en":"Elements of AI","aboutVi":"AI làm được gì, không làm được gì và tác động tới xã hội, không cần lập trình.","aboutEn":"What AI can and cannot do and its impact on society, no programming required.","bridges":["aie-f2-01","technology-2"],"hours":90,"linkChecked":"2026-12-30"},
+{"id":"intro-cs-openstax","academy":"future-tech","year":1,"credits":2,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introduction-computer-science","vi":"Nhập môn khoa học máy tính (OpenStax)","en":"Introduction to Computer Science (OpenStax)","aboutVi":"Phần cứng, phần mềm, mạng, dữ liệu, bảo mật: toàn cảnh công nghệ số.","aboutEn":"Hardware, software, networks, data and security: an overview of digital technology.","bridges":["aie-f1-01","aie-f1-02"],"hours":90,"linkChecked":"2026-12-30"},
+{"id":"cs50-cyber","academy":"future-tech","year":2,"credits":2,"provider":"Harvard University","url":"https://cs50.harvard.edu/cybersecurity/","vi":"CS50 An ninh mạng","en":"CS50's Introduction to Cybersecurity","aboutVi":"Bảo vệ tài khoản, dữ liệu, hệ thống và quyền riêng tư.","aboutEn":"Securing accounts, data, systems and privacy.","bridges":["aie-f1-01","ct-f2-02"],"hours":90,"linkChecked":"2026-12-30"},
+{"id":"mit-22-081","academy":"future-tech","year":2,"credits":4,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/22-081j-introduction-to-sustainable-energy-fall-2010/","vi":"MIT 22.081J: Năng lượng bền vững","en":"MIT 22.081J: Introduction to Sustainable Energy","aboutVi":"Các nguồn năng lượng, hiệu suất, chi phí và tác động môi trường.","aboutEn":"Energy sources, efficiency, costs and environmental impact.","bridges":["technology-1","ft-f1-02"],"hours":180,"linkChecked":"2026-12-30"},
+{"id":"mit-2-12","academy":"future-tech","year":3,"credits":4,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/","vi":"MIT 2.12: Nhập môn robot","en":"MIT 2.12: Introduction to Robotics","aboutVi":"Động học, điều khiển, cảm biến và lập kế hoạch chuyển động của robot.","aboutEn":"Robot kinematics, control, sensing and motion planning.","bridges":["ft-f1-01","aie-f1-02"],"hours":180,"linkChecked":"2026-12-30"},
+{"id":"org-behavior","academy":"leadership","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/organizational-behavior","vi":"Hành vi tổ chức","en":"Organizational Behavior","aboutVi":"Động lực, nhóm, giao tiếp, xung đột, lãnh đạo và văn hoá tổ chức.","aboutEn":"Motivation, teams, communication, conflict, leadership and organizational culture.","bridges":["leadership-1","leadership-3"],"hours":180,"linkChecked":"2026-12-29"},
+{"id":"management","academy":"leadership","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/principles-management","vi":"Nguyên lý quản trị","en":"Principles of Management","aboutVi":"Lập kế hoạch, tổ chức, lãnh đạo, kiểm soát; ra quyết định và chiến lược.","aboutEn":"Planning, organizing, leading and controlling; decision-making and strategy.","bridges":["lead-f1-01","leadership-2","decisions-3"],"hours":180,"linkChecked":"2026-12-29"},
+{"id":"writing","academy":"leadership","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/writing-guide","vi":"Viết và lập luận","en":"Writing Guide with Handbook","aboutVi":"Viết rõ ràng, có lập luận, có dẫn chứng: kỹ năng giao tiếp của người dẫn dắt.","aboutEn":"Clear, well-argued, evidence-based writing: a core communication skill for leaders.","bridges":["thinking-2","ct-f2-01"],"hours":180,"linkChecked":"2026-12-30"},
+{"id":"sociology","academy":"leadership","year":2,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introduction-sociology-3e","vi":"Xã hội học","en":"Introduction to Sociology","aboutVi":"Nhóm, vai trò, văn hoá, bất bình đẳng: hiểu con người trong tập thể.","aboutEn":"Groups, roles, culture and inequality: understanding people in society.","bridges":["leadership-3","sci-b1-01"],"hours":180,"linkChecked":"2026-12-30"},
+{"id":"philosophy","academy":"critical-thinking","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/introduction-philosophy","vi":"Nhập môn triết học","en":"Introduction to Philosophy","aboutVi":"Lập luận, tri thức, đạo đức, tâm trí: cách đặt câu hỏi đúng.","aboutEn":"Argument, knowledge, ethics and mind: how to ask the right questions.","bridges":["ct-f2-01","ct-f2-02"],"hours":180,"linkChecked":"2026-12-29"},
+{"id":"contemporary-math","academy":"critical-thinking","year":1,"credits":4,"provider":"OpenStax (Rice University)","url":"https://openstax.org/details/books/contemporary-mathematics","vi":"Toán học ứng dụng đời sống","en":"Contemporary Mathematics","aboutVi":"Logic, tập hợp, xác suất, tài chính cá nhân, bầu cử: toán để suy nghĩ chặt chẽ.","aboutEn":"Logic, sets, probability, personal finance and voting: maths for rigorous thinking.","bridges":["sci-f1-01","decisions-1"],"hours":180,"linkChecked":"2026-12-30"},
+{"id":"mit-24-241","academy":"critical-thinking","year":2,"credits":4,"provider":"MIT OpenCourseWare","url":"https://ocw.mit.edu/courses/24-241-logic-i-fall-2009/","vi":"MIT 24.241: Logic I","en":"MIT 24.241: Logic I","aboutVi":"Logic hình thức: mệnh đề, vị từ, chứng minh. Nền của lập luận chặt chẽ.","aboutEn":"Formal logic: propositions, predicates and proofs. The basis of rigorous reasoning.","bridges":["ct-f2-01","ct-f2-02"],"hours":180,"linkChecked":"2026-12-30"}
 ]}
 </script>
 
@@ -1830,6 +1839,23 @@ var ATLAS_CONFIG = {
     return { ok: false, error: 'Tệp này không phải bản sao lưu ATLAS.' };
   };
 
+  /* ================= song ngữ: chia câu để xen kẽ Việt – Anh =================
+     Đoạn dài: nếu số câu tiếng Việt bằng số câu tiếng Anh thì ghép từng cặp câu (Việt rồi Anh), mắt đọc theo kịp.
+     Không khớp số câu thì giữ nguyên cả đoạn (Việt rồi Anh), không đoán ghép sai. */
+  ATLAS.splitSentences = function (t) {
+    var parts = String(t || '').replace(/([.!?\u2026])\s+(?=["\u201C(0-9A-Z\u0110\u00C0-\u1EF8])/g, '$1\u0001').split('\u0001'), out = [], i;
+    for (i = 0; i < parts.length; i++) if (parts[i].replace(/\s+/g, '')) out.push(parts[i].trim());
+    return out;
+  };
+  ATLAS.PAIR_MIN = 120;
+  ATLAS.pairSentences = function (vi, en) {
+    if (!vi || !en || String(vi).length + String(en).length < ATLAS.PAIR_MIN * 2) return null;
+    var a = ATLAS.splitSentences(vi), b = ATLAS.splitSentences(en), out = [], i;
+    if (a.length < 2 || a.length !== b.length) return null;
+    for (i = 0; i < a.length; i++) out.push([a[i], b[i]]);
+    return out;
+  };
+
   /* ================= đồng bộ lên máy chủ (Cloudflare D1) =================
      Mỗi tài khoản một bản. Máy nhớ rev đã đồng bộ + "có sửa chưa gửi" ở khoá atlas_academy_sync_v1.
      Không tự trộn hai bản khác nhau: khi cả hai cùng đổi thì hỏi người dùng, bản không chọn vẫn được giữ trên máy chủ. */
@@ -2229,6 +2255,17 @@ var ATLAS_CONFIG = {
     }
     return best;
   };
+  /* Bài cầu nối của một môn: bài học của trường nên học trước khi vào giáo trình gốc */
+  A.courseBridges = function (state, ix, course) {
+    var out = [], ids = arr(course && course.bridges), i, L;
+    for (i = 0; i < ids.length; i++) { L = ix.lessons[ids[i]]; if (L) out.push({ lesson: L, done: !!completionOf(state, L.id) }); }
+    return out;
+  };
+  A.nextBridge = function (state, ix, course, skip) {
+    var b = A.courseBridges(state, ix, course), i;
+    for (i = 0; i < b.length; i++) if (!b[i].done && b[i].lesson.id !== skip) return b[i].lesson;
+    return null;
+  };
   /* Kế hoạch hôm nay gọn cho trang chính: việc bắt buộc + gợi ý học thêm (không bắt buộc) */
   A.todayPlan = function (state, ix, program, nowMs) {
     var mis = A.dailyMission(state, ix, nowMs), L = mis.lessonId ? ix.lessons[mis.lessonId] : null;
@@ -2236,6 +2273,7 @@ var ATLAS_CONFIG = {
     var course = A.suggestCourse(state, program, pr), done = 0, total = 0, k;
     for (k in ix.lessons) if (Object.prototype.hasOwnProperty.call(ix.lessons, k)) { total++; if (completionOf(state, k)) done++; }
     return { mission: mis, lesson: L, extraLesson: extraId ? ix.lessons[extraId] : null, course: course, courseProgress: course ? pr.courses[course.id] : null,
+      courseBridge: course ? A.nextBridge(state, ix, course, mis.lessonId) : null,
       lessonsDone: done, lessonsTotal: total, program: pr, due: A.dueCount(state, nowMs) };
   };
 
@@ -3158,7 +3196,8 @@ var ATLAS_CONFIG = {
     opts = opts || {};
     return h('div', { 'class': 'page-head' }, [
       h('div', { 'class': 'grow' }, [opts.eyebrow ? h('p', { 'class': 'eyebrow', text: opts.eyebrow }) : null, h('h1', { 'class': 'page-title', tabindex: '-1', text: title }),
-        opts.lead ? h('p', { 'class': 'muted', style: { margin: '8px 0 0', maxWidth: '68ch' }, text: opts.lead }) : null]),
+        opts.titleEn ? h('p', { 'class': 'en-title', lang: 'en' }, [opts.titleEn, UI.sayBtns ? UI.sayBtns(opts.titleEn) : null]) : null,
+        opts.lead ? h('p', { 'class': 'muted', style: { margin: '8px 0 0', maxWidth: '68ch' } }, opts.lead) : null]),
       opts.actions ? h('div', { 'class': 'row' }, opts.actions) : null
     ]);
   };
@@ -3866,6 +3905,12 @@ var ATLAS_CONFIG = {
         h('span', { 'class': 'grow' }, [h('span', { 'class': 't', text: 'Môn đại học: ' + c.vi }), h('br'),
           h('span', { 'class': 'sub', text: c.provider + ' · Năm ' + c.year + ' · đã ghi ' + Math.round(cp.minutes / 6) / 10 + '/' + c.hours + ' giờ' + (cp.minutes ? ' · đang học dở' : ' · môn nên học tiếp theo') })]), icon('arrow-right', { cls: 'sm' })])]));
     }
+    if (T.courseBridge && (!T.extraLesson || T.courseBridge.id !== T.extraLesson.id)) {
+      var BL = T.courseBridge;
+      extra.push(h('li', null, [h('a', { href: '#/lesson/' + BL.id }, [h('span', { 'class': 'mark', 'aria-hidden': 'true' }, ['+']),
+        h('span', { 'class': 'grow' }, [h('span', { 'class': 't', text: 'Bài cầu nối: ' + BL.title }), h('br'),
+          h('span', { 'class': 'sub', text: BL.minutes + ' phút · nên học trước khi vào môn ' + T.course.vi })]), icon('arrow-right', { cls: 'sm' })])]));
+    }
     if (extra.length) nodes.push(UI.section('Còn sức? Học thêm (không bắt buộc)', UI.card(h('div', { 'class': 'stack' }, [
       h('p', { 'class': 'muted small', style: { margin: 0 }, text: 'Chỉ làm sau khi xong việc hôm nay. Học thêm bài kế tiếp nếu còn 15–20 phút; học môn đại học nếu có từ 45 phút trở lên.' }),
       h('ul', { 'class': 'llist' }, extra)]))));
@@ -4002,11 +4047,58 @@ var ATLAS_CONFIG = {
   /* Song ngữ (anh Han chốt 30/12/2026): bài có bản tiếng Anh ở L.en. Chế độ ở settings.lessonLang: both | vi | en.
      Thiếu bản tiếng Anh thì luôn hiện tiếng Việt. Đây là bài học song ngữ, không phải tính năng học ngoại ngữ. */
   function mode() { return (UI.state && UI.state.settings && UI.state.settings.lessonLang) || 'both'; }
-  function tr(vi, en) {
-    var m = mode();
+
+  /* Loa đọc tiếng Anh: dùng giọng có sẵn trong máy (Web Speech API, chạy được trên Safari iOS, không cần mạng).
+     Chọn giọng tiếng Anh tốt nhất máy có (ưu tiên giọng Enhanced/Premium/Natural). Máy không hỗ trợ thì không hiện nút. */
+  var synth = root.speechSynthesis || null, voice = null, playing = null;
+  function pickVoice() {
+    if (!synth) return;
+    var vs = synth.getVoices() || [], best = null, bs = -1, i, v, sc;
+    for (i = 0; i < vs.length; i++) {
+      v = vs[i];
+      if (!/^en([-_]|$)/i.test(v.lang || '')) continue;
+      sc = (/en[-_]US/i.test(v.lang) ? 3 : /en[-_]GB/i.test(v.lang) ? 2 : 1) + (/enhanced|premium|natural|neural/i.test(v.name) ? 20 : 0) +
+        (/samantha|ava|allison|susan|zoe|evan|daniel|karen|serena|google us|google uk|aria|jenny|guy/i.test(v.name) ? 8 : 0) + (/compact|novelty|whisper|bells|organ|bad news|zarvox|trinoids|albert|jester|bubbles|boing|cellos|wobble/i.test(v.name) ? -30 : 0);
+      if (sc > bs) { bs = sc; best = v; }
+    }
+    voice = best;
+  }
+  if (synth) { pickVoice(); if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice); else synth.onvoiceschanged = pickVoice; }
+  function stopSay() { if (synth) synth.cancel(); if (playing) { playing.setAttribute('aria-pressed', 'false'); playing = null; } }
+  function say(text, rate, btn) {
+    if (!synth) return;
+    var again = playing === btn;
+    stopSay();
+    if (again) return;
+    var u = new root.SpeechSynthesisUtterance(text);
+    if (!voice) pickVoice();
+    if (voice) u.voice = voice;
+    u.lang = voice ? voice.lang : 'en-US';
+    u.rate = rate;
+    u.onend = u.onerror = function () { if (playing === btn) { btn.setAttribute('aria-pressed', 'false'); playing = null; } };
+    btn.setAttribute('aria-pressed', 'true'); playing = btn;
+    synth.speak(u);
+  }
+  function sayBtns(text) {
+    if (!synth || !text) return null;
+    function b(label, rate, kids, cls) {
+      var el = h('button', { 'class': 'say' + (cls ? ' ' + cls : ''), type: 'button', 'aria-label': label, title: label, 'aria-pressed': 'false', onclick: function (e) { e.stopPropagation(); e.preventDefault(); say(text, rate, el); } }, kids);
+      return el;
+    }
+    return h('span', { 'class': 'says', lang: 'vi' }, [b('Nghe tiếng Anh', 0.95, [icon('volume', { cls: 'sm' })]), b('Nghe chậm', 0.6, ['Chậm'], 'slow')]);
+  }
+  UI.sayBtns = sayBtns; UI.stopSay = stopSay;
+  root.addEventListener('hashchange', stopSay);
+  function enLine(en, noSay) { return h('span', { 'class': 'en-line', lang: 'en' }, [en, noSay ? null : sayBtns(en)]); }
+
+  /* noSay: chữ nằm trong một nút bấm (ví dụ lựa chọn câu hỏi) thì không đặt nút loa bên trong; trang tự đặt loa bên cạnh */
+  function tr(vi, en, noSay) {
+    var m = mode(), pairs;
     if (!en || m === 'vi') return vi;
-    if (m === 'en') return h('span', { lang: 'en', text: en });
-    return [vi, h('span', { 'class': 'en-line', lang: 'en', text: en })];
+    if (m === 'en') return h('span', { lang: 'en' }, [en, noSay ? null : sayBtns(en)]);
+    pairs = noSay ? null : A.pairSentences(vi, en);
+    if (pairs) return pairs.map(function (p, i) { return h('span', { 'class': 'bi-pair' + (i ? '' : ' first') }, [h('span', { 'class': 'vi-line', text: p[0] }), enLine(p[1])]); });
+    return [vi, enLine(en, noSay)];
   }
   function trText(vi, en) { var m = mode(); return !en || m === 'vi' ? vi : (m === 'en' ? en : vi + ' / ' + en); }
   function at(list, i) { return list ? list[i] : null; }
@@ -4088,13 +4180,15 @@ var ATLAS_CONFIG = {
         h('span', { 'class': 'caption', text: q.kind === 'apply' ? 'Câu áp dụng' : 'Câu nhớ lại' }),
         h('div', { role: 'group', 'aria-label': 'Các lựa chọn' }, q.options.map(function (o, i) {
           var cls = 'opt' + (answered ? (i === q.correct ? ' right' : (i === picked ? ' wrong' : '')) : '');
-          return h('button', { 'class': cls, type: 'button', disabled: answered, 'aria-pressed': answered ? String(i === picked) : null, onclick: function () {
+          var optBtn = h('button', { 'class': cls, type: 'button', disabled: answered, 'aria-pressed': answered ? String(i === picked) : null, onclick: function () {
             var res;
             UI.mutate(function (st) { res = A.answerQuestion(st, UI.ix, lessonId, q, i, Date.now(), opts.context || 'lesson'); });
             retry = false;
             if (opts.onAnswer) opts.onAnswer(res, i); else draw();
-          } }, [h('span', { 'class': 'key', 'aria-hidden': 'true', text: 'ABCDEF'.charAt(i) }), h('span', null, tr(o, at(eq.options, i))),
+          } }, [h('span', { 'class': 'key', 'aria-hidden': 'true', text: 'ABCDEF'.charAt(i) }), h('span', null, tr(o, at(eq.options, i), true)),
             answered && i === q.correct ? h('span', { 'class': 'sr-only', text: ' (đáp án đúng)' }) : null, answered && i === picked && i !== q.correct ? h('span', { 'class': 'sr-only', text: ' (bạn chọn)' }) : null]);
+          var eo = mode() !== 'vi' ? at(eq.options, i) : null, sb = eo ? sayBtns(eo) : null;
+          return sb ? h('div', { 'class': 'opt-row' }, [optBtn, sb]) : optBtn;
         })),
         answered ? h('div', { 'class': 'feedback', role: 'status' }, [UI.note(picked === q.correct ? 'ok' : 'warn', [h('b', { text: picked === q.correct ? 'Đúng. ' : 'Chưa đúng. ' }), tr(q.explain, eq.explain),
             picked !== q.correct ? h('span', { text: ' Câu này đã vào Sổ lỗi để làm lại sau 1 ngày.' }) : null]),
@@ -4219,7 +4313,7 @@ var ATLAS_CONFIG = {
     drawComplete();
 
     var head = h('div', null, [UI.crumbs([{ label: 'Học viện', href: '#/academies' }, { label: a ? UI.illo.shortName(a) : L.academy, href: '#/academy/' + L.academy }, { label: L.title }]),
-      UI.pageHead(trText(L.title, E.title), { eyebrow: (mod ? 'Module ' + mod.no + ' · ' + mod.title + ' · ' : '') + A.LEVEL_VI[L.level] + ' · ' + L.minutes + ' phút', lead: trText(L.summary, E.summary) }),
+      UI.pageHead(mode() === 'en' && E.title ? E.title : L.title, { titleEn: mode() === 'both' ? E.title : null, eyebrow: (mod ? 'Module ' + mod.no + ' · ' + mod.title + ' · ' : '') + A.LEVEL_VI[L.level] + ' · ' + L.minutes + ' phút', lead: tr(L.summary, E.summary) }),
       h('div', { 'class': 'row' }, [UI.badge(UI.STATUS_VI[st], st === 'done' ? 'ok' : (st === 'due' ? 'warn' : '')), L.origin === 'legacy' ? UI.badge('Bài từ ATLAS cũ, đã bổ sung') : null, UI.badge(L.en ? 'Song ngữ Việt – Anh' : 'Chưa có bản tiếng Anh')]),
       a && a.notice ? h('div', { style: { marginTop: '12px' } }, [UI.note('warn', a.notice)]) : null]);
     var lnav = h('nav', { 'class': 'lnav', 'aria-label': 'Bài trước và bài sau' }, [
@@ -5124,7 +5218,7 @@ var ATLAS_CONFIG = {
    Giờ học do người học tự khai và luôn ghi rõ là tự khai. Một môn qua khi đủ 80% giờ và có bài tổng kết ≥ 300 ký tự. */
 (function (root) {
   'use strict';
-  var UI = root.UI, A = root.ATLAS, h = UI.h, doc = root.document, U = A.util, arr = U.arr;
+  var UI = root.UI, A = root.ATLAS, h = UI.h, doc = root.document, U = A.util, arr = U.arr, icon = UI.icon;
   var PROGRAM = null;
   function program() {
     if (PROGRAM) return PROGRAM;
@@ -5263,18 +5357,28 @@ var ATLAS_CONFIG = {
       saved ? h('p', { 'class': 'caption', text: 'Lưu lần cuối lúc ' + A.vnLabel(saved.at) + '.' }) : null]));
 
     var examBox = UI.card(examView(c, p), { cls: 'section' });
+    var br = A.courseBridges(s, UI.ix || A.indexLessons(UI.content, UI.lessonDoc), c), brDone = br.filter(function (x) { return x.done; }).length;
+    var bridgeBox = br.length ? UI.section('Bài cầu nối (' + brDone + '/' + br.length + ' đã học)', UI.card(h('div', { 'class': 'stack' }, [
+      h('p', { 'class': 'muted small', style: { margin: 0 }, text: brDone === br.length ? 'Đã học đủ bài cầu nối. Vào giáo trình gốc được rồi.' :
+        'Bài ngắn bằng tiếng Việt của trường, học trước để vào giáo trình gốc (tiếng Anh) dễ hơn. Không bắt buộc để qua môn.' }),
+      h('ul', { 'class': 'llist' }, br.map(function (x) {
+        return h('li', null, [h('a', { href: '#/lesson/' + x.lesson.id }, [h('span', { 'class': 'mark', 'aria-hidden': 'true' }, [x.done ? '✓' : '+']),
+          h('span', { 'class': 'grow' }, [h('span', { 'class': 't', text: x.lesson.title }), h('br'),
+            h('span', { 'class': 'sub', text: x.lesson.minutes + ' phút · ' + (x.done ? 'đã học' : 'chưa học') })]), icon('arrow-right', { cls: 'sm' })])]);
+      }))]))) : null;
     var history = logs.length ? UI.card(h('ul', { 'class': 'bullets' }, logs.slice(0, 30).map(function (x) {
       return h('li', { text: A.vnLabel(x.at) + ' · ' + x.minutes + ' phút' + (x.note ? ' · ' + x.note : '') });
     }))) : UI.empty('Chưa ghi buổi học nào cho môn này.');
 
     return h('div', null, [
       UI.crumbs([{ label: 'Chương trình', href: '#/program' }, { label: c.vi }]),
-      UI.pageHead(both(c.vi, c.en), { eyebrow: (a ? UI.illo.shortName(a) + ' · ' : '') + (year ? both(year.vi, year.en) + ' · ' : '') + c.credits + ' tín chỉ · ' + c.hours + ' giờ', lead: both(c.aboutVi, c.aboutEn) }),
+      UI.pageHead(c.vi, { titleEn: UI.state.settings.lessonLang !== 'vi' ? c.en : null, eyebrow: (a ? UI.illo.shortName(a) + ' · ' : '') + (year ? both(year.vi, year.en) + ' · ' : '') + c.credits + ' tín chỉ · ' + c.hours + ' giờ', lead: UI.tr ? UI.tr(c.aboutVi, c.aboutEn) : c.aboutVi }),
       UI.card(h('div', { 'class': 'stack' }, [
         h('p', null, ['Giáo trình: ', h('b', { text: c.provider }), '. Miễn phí; điều kiện sử dụng xem ở trang nguồn. Nội dung gốc bằng tiếng Anh.']),
         h('div', { 'class': 'row' }, [extLink(c), UI.btn('Hỏi AI Mentor', { kind: 'secondary', icon: 'mentor', href: '#/mentor' })]),
         c.linkChecked ? h('p', { 'class': 'caption', text: 'Liên kết đã kiểm tra ngày ' + c.linkChecked + '.' }) : h('p', { 'class': 'caption', text: 'Liên kết đang chờ kiểm tra tự động.' }),
         h('div', null, [h('p', { 'class': 'caption', text: 'Đã học ' + hoursText(p.minutes) + ' / ' + c.hours + ' giờ (tự khai) · ' + (p.summary ? 'đã có bài tổng kết' : 'chưa có bài tổng kết') + ' · ' + (p.exam === null ? 'chưa thi' : 'thi ' + p.exam + '%') + (p.done ? ' · ĐÃ QUA MÔN' : '') }), bar(p.ratio, 'Tiến độ giờ học')])]), { cls: 'section' }),
+      bridgeBox,
       h('div', { 'class': 'section' }, [logBox]),
       h('div', { 'class': 'section' }, [sumBox]),
       examBox,

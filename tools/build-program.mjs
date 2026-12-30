@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Chương trình 120 tín chỉ (giáo trình mở): content/program.json → khối <script id="atlas-program"> trong next.html.
-   Kiểm: đủ tổng tín chỉ, mỗi môn có học viện hợp lệ, link https, tên Việt + Anh; ghi trạng thái kiểm link từ sources-checked.json.
+   Kiểm: đủ tổng tín chỉ, bài cầu nối có thật, mỗi môn có học viện hợp lệ, link https, tên Việt + Anh; ghi trạng thái kiểm link từ sources-checked.json.
    Chạy: node tools/build-program.mjs        (ghi)
          node tools/build-program.mjs --check (chỉ so khớp, dùng trong CI) */
 import fs from 'node:fs';
@@ -12,6 +12,10 @@ const ACADEMIES = ['ai-engineering', 'business', 'finance', 'science', 'future-t
 
 export function buildProgram() {
   const p = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/program.json'), 'utf8'));
+  const html0 = fs.readFileSync(path.join(ROOT, 'next.html'), 'utf8');
+  const lm = /<script id="atlas-lessons"[^>]*>([\s\S]*?)<\/script>/.exec(html0);
+  const lessonIds = {};
+  if (lm) for (const l of JSON.parse(lm[1]).lessons) lessonIds[l.id] = true;
   const checked = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/lessons/sources-checked.json'), 'utf8')).checked || {};
   const errors = [], seen = {};
   let total = 0;
@@ -23,6 +27,9 @@ export function buildProgram() {
     for (const k of ['vi', 'en', 'aboutVi', 'aboutEn', 'provider']) if (!c[k]) errors.push(`${c.id}: thiếu ${k}`);
     if (!(c.credits > 0) || c.credits !== Math.floor(c.credits)) errors.push(`${c.id}: tín chỉ phải là số nguyên dương`);
     if (!p.years.some((y) => y.no === c.year)) errors.push(`${c.id}: năm học không hợp lệ`);
+    /* Bài cầu nối: 1–4 bài học của trường nên học trước khi vào môn */
+    if (!Array.isArray(c.bridges) || c.bridges.length < 1 || c.bridges.length > 4) errors.push(`${c.id}: cần 1–4 bài cầu nối`);
+    else for (const b of c.bridges) if (!lessonIds[b]) errors.push(`${c.id}: bài cầu nối không tồn tại ${b}`);
     total += c.credits;
     const ck = checked[c.url];
     return { ...c, hours: c.credits * p.hoursPerCredit, linkChecked: ck && ck.ok ? ck.date : null };

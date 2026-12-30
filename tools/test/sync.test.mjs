@@ -34,3 +34,12 @@ test('đồng bộ: tóm tắt để so hai bản', () => {
   assert.deepEqual([sum.lessons, sum.minutes, sum.courseHours], [1, 25, 1.5]);
   assert.equal(A.stateWeight(s), 3);
 });
+
+test('song ngữ: chia câu và ghép cặp Việt – Anh khi khớp số câu', () => {
+  assert.deepEqual(plain(A.splitSentences('Một câu. Hai câu! "Ba" câu? Số 0,5 kW vẫn là một câu.')), ['Một câu.', 'Hai câu!', '"Ba" câu?', 'Số 0,5 kW vẫn là một câu.']);
+  const vi = 'Tấm pin mặt trời giống vòi nước chỉ chảy khi có nắng. Pin lưu trữ giống bể chứa, hứng phần dư ban ngày để dùng buổi tối cho cả nhà.';
+  const en = 'A solar panel is like a tap that only runs when the sun shines. A battery is like a tank that catches the daytime surplus for the evening.';
+  assert.equal(A.pairSentences(vi, en).length, 2);
+  assert.equal(A.pairSentences(vi, 'Only one sentence here, long enough to pass the threshold for pairing of course, really.'), null, 'lệch số câu thì không ghép');
+  assert.equal(A.pairSentences('Ngắn. Gọn.', 'Short. Brief.'), null, 'đoạn ngắn giữ nguyên');
+});
