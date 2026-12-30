@@ -1,92 +1,840 @@
 {
-  "money-1": {
-    "title": "Where does money come from?",
-    "summary": "Start with value and exchange.",
-    "why": "Every business, product or personal project lives on an exchange of value. Getting this starting point right keeps you from spending money building something nobody needs.",
-    "objectives": [
-      "Tell apart creating value, earning revenue and making a profit.",
-      "Describe a real problem in three parts: who has it, when it happens, and how they handle it today."
-    ],
-    "prereq": ["No prior knowledge needed."],
-    "explain": [
-      {
-        "title": "Start from a familiar transaction",
-        "body": ["In a transaction, the buyer usually pays to receive a benefit: saving time, solving a problem, or getting an experience they want."]
-      },
-      {
-        "title": "Useful does not automatically mean revenue",
-        "body": [
-          "Creating value means doing something useful for someone. To earn revenue, that person also has to know about the solution, be able to pay, and decide to buy. Being useful does not automatically mean being profitable.",
-          "A founder's first step is to observe: who is struggling, how are they coping today, and where could you help them do better?"
-        ]
-      }
-    ],
-    "simple": "You help someone with something they need. If they agree to pay, that exchange creates revenue for you.",
-    "example": {
-      "intro": "A hypothetical example: a busy person pays 50,000 VND to have a meal delivered. They are buying both the food and the time they save. The seller still has to subtract ingredients, delivery and other costs.",
-      "steps": [
-        "A busy person orders a meal delivery for 50,000 VND.",
-        "What they buy has two parts: the food, and the time they don't spend cooking or picking it up.",
-        "The seller receives 50,000 VND but must subtract ingredients, cooking labour, the delivery fee and other costs.",
-        "The right question to start with: who needs to save time at lunch, how do they manage now, and would they pay for a better way?"
-      ]
-    },
-    "diagram": {
-      "title": "The value exchange chain",
-      "items": ["Someone has a problem", "A solution helps them", "They hear about it and trust it", "They pay", "Revenue minus costs"],
-      "caption": "Break one link and even a useful solution may not make money."
-    },
-    "mistakes": [
-      "Starting from the product you enjoy building instead of a problem other people actually have.",
-      "Treating the compliment \"that's a great idea\" as proof that someone will pay.",
-      "Forgetting that you can have revenue and still lose money if costs are higher."
-    ],
-    "practice": [
-      {
-        "prompt": "Write down a problem you see around you, who has it, and how they deal with it now.",
-        "answer": "A good answer covers all three parts, for example: \"The stallholders at the market (who) spend about 30 minutes at the end of each day adding up their books (when); right now they write by hand in a notebook and use a calculator (how they cope).\""
-      }
-    ],
-    "quiz": [
-      {
-        "q": "What should you check first when you have a business idea?",
-        "options": ["Is the logo nice enough?", "Does anyone have this problem and want it solved?", "How many staff can you hire?"],
-        "explain": "Real demand is the starting point. A logo and a team don't prove that anyone needs the solution."
-      },
-      {
-        "q": "A restaurant spends 2 hours a day compiling orders. Before building software, what do you need to know?",
-        "options": ["Whether the restaurant would pay to cut this work", "Which name sounds like a big company", "How to pack in as many features as possible"],
-        "explain": "Value starts with a problem worth solving for a specific person. Check the need and how they handle it today first."
-      }
-    ],
-    "explainCheck": {
-      "prompt": "Explain in your own words: why might a useful solution still bring in no revenue?",
-      "rubric": [
-        "Distinguishes \"useful\" from \"someone pays for it\".",
-        "Names at least one missing link: users don't know about it, can't afford it, or don't decide to buy.",
-        "Includes a concrete example of your own."
-      ]
-    },
-    "apply": {
-      "prompt": "Watch someone around you who has a recurring difficulty. Write down word for word what they say about it and how they currently deal with it. Don't suggest any solution yet.",
-      "rubric": [
-        "Names a specific person or group.",
-        "Quotes at least one sentence they said, word for word.",
-        "Describes how they handle it now, without inserting your own solution."
-      ]
-    },
-    "recap": [
-      "Buyers pay to receive a benefit: saving time, solving a problem, or getting an experience they want.",
-      "Creating value is not enough: people also have to know about it, be able to pay, and decide to buy.",
-      "The first step is to observe a real problem and how people are coping with it."
-    ],
-    "cards": [
-      { "q": "What three conditions does a useful solution need to generate revenue?", "a": "People need to know about it, be able to pay, and decide to buy." },
-      { "q": "When you have a business idea, what should you verify first?", "a": "That real people have this problem and want it solved." }
-    ],
-    "terms": [
-      { "term": "Value", "def": "The benefit a person receives: saving time, solving a problem, or getting an experience they want." },
-      { "term": "Revenue", "def": "Total sales recorded in a period." }
+ "money-1": {
+  "title": "Where does money come from?",
+  "summary": "Start with value and exchange.",
+  "why": "Every business, product or personal project lives on an exchange of value. Getting this starting point right keeps you from spending money building something nobody needs.",
+  "objectives": [
+   "Tell apart creating value, earning revenue and making a profit.",
+   "Describe a real problem in three parts: who has it, when it happens, and how they handle it today."
+  ],
+  "prereq": [
+   "No prior knowledge needed."
+  ],
+  "explain": [
+   {
+    "title": "Start from a familiar transaction",
+    "body": [
+     "In a transaction, the buyer usually pays to receive a benefit: saving time, solving a problem, or getting an experience they want."
     ]
-  }
+   },
+   {
+    "title": "Useful does not automatically mean revenue",
+    "body": [
+     "Creating value means doing something useful for someone. To earn revenue, that person also has to know about the solution, be able to pay, and decide to buy. Being useful does not automatically mean being profitable.",
+     "A founder's first step is to observe: who is struggling, how are they coping today, and where could you help them do better?"
+    ]
+   }
+  ],
+  "simple": "You help someone with something they need. If they agree to pay, that exchange creates revenue for you.",
+  "example": {
+   "intro": "A hypothetical example: a busy person pays 50,000 VND to have a meal delivered. They are buying both the food and the time they save. The seller still has to subtract ingredients, delivery and other costs.",
+   "steps": [
+    "A busy person orders a meal delivery for 50,000 VND.",
+    "What they buy has two parts: the food, and the time they don't spend cooking or picking it up.",
+    "The seller receives 50,000 VND but must subtract ingredients, cooking labour, the delivery fee and other costs.",
+    "The right question to start with: who needs to save time at lunch, how do they manage now, and would they pay for a better way?"
+   ]
+  },
+  "diagram": {
+   "title": "The value exchange chain",
+   "items": [
+    "Someone has a problem",
+    "A solution helps them",
+    "They hear about it and trust it",
+    "They pay",
+    "Revenue minus costs"
+   ],
+   "caption": "Break one link and even a useful solution may not make money."
+  },
+  "mistakes": [
+   "Starting from the product you enjoy building instead of a problem other people actually have.",
+   "Treating the compliment \"that's a great idea\" as proof that someone will pay.",
+   "Forgetting that you can have revenue and still lose money if costs are higher."
+  ],
+  "practice": [
+   {
+    "prompt": "Write down a problem you see around you, who has it, and how they deal with it now.",
+    "answer": "A good answer covers all three parts, for example: \"The stallholders at the market (who) spend about 30 minutes at the end of each day adding up their books (when); right now they write by hand in a notebook and use a calculator (how they cope).\""
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What should you check first when you have a business idea?",
+    "options": [
+     "Is the logo nice enough?",
+     "Does anyone have this problem and want it solved?",
+     "How many staff can you hire?"
+    ],
+    "explain": "Real demand is the starting point. A logo and a team don't prove that anyone needs the solution."
+   },
+   {
+    "q": "A restaurant spends 2 hours a day compiling orders. Before building software, what do you need to know?",
+    "options": [
+     "Whether the restaurant would pay to cut this work",
+     "Which name sounds like a big company",
+     "How to pack in as many features as possible"
+    ],
+    "explain": "Value starts with a problem worth solving for a specific person. Check the need and how they handle it today first."
+   }
+  ],
+  "explainCheck": {
+   "prompt": "Explain in your own words: why might a useful solution still bring in no revenue?",
+   "rubric": [
+    "Distinguishes \"useful\" from \"someone pays for it\".",
+    "Names at least one missing link: users don't know about it, can't afford it, or don't decide to buy.",
+    "Includes a concrete example of your own."
+   ]
+  },
+  "apply": {
+   "prompt": "Watch someone around you who has a recurring difficulty. Write down word for word what they say about it and how they currently deal with it. Don't suggest any solution yet.",
+   "rubric": [
+    "Names a specific person or group.",
+    "Quotes at least one sentence they said, word for word.",
+    "Describes how they handle it now, without inserting your own solution."
+   ]
+  },
+  "recap": [
+   "Buyers pay to receive a benefit: saving time, solving a problem, or getting an experience they want.",
+   "Creating value is not enough: people also have to know about it, be able to pay, and decide to buy.",
+   "The first step is to observe a real problem and how people are coping with it."
+  ],
+  "cards": [
+   {
+    "q": "What three conditions does a useful solution need to generate revenue?",
+    "a": "People need to know about it, be able to pay, and decide to buy."
+   },
+   {
+    "q": "When you have a business idea, what should you verify first?",
+    "a": "That real people have this problem and want it solved."
+   }
+  ],
+  "terms": [
+   {
+    "term": "Value",
+    "def": "The benefit a person receives: saving time, solving a problem, or getting an experience they want."
+   },
+   {
+    "term": "Revenue",
+    "def": "Total sales recorded in a period."
+   }
+  ]
+ },
+ "money-2": {
+  "title": "Revenue is not profit",
+  "summary": "Tell apart three basic numbers.",
+  "why": "Many people in business think they are making money just because they sell a lot. Separating revenue, costs, profit and cash flow correctly is a survival skill before you expand or borrow.",
+  "objectives": [
+   "Calculate profit from the revenue and costs of the same period.",
+   "Explain why you can be profitable and still run short of cash."
+  ],
+  "prereq": [
+   "Basic addition, subtraction and percentages.",
+   "Best taken after \"Where does money come from?\"."
+  ],
+  "explain": [
+   {
+    "title": "Three basic numbers",
+    "body": [
+     "Revenue is the total sales recorded in a period. Costs are the resources used for that activity. Profit is revenue minus the corresponding costs."
+    ]
+   },
+   {
+    "title": "Profit and cash flow",
+    "body": [
+     "Cash flow is the money that actually comes in and goes out. A customer who has bought but not yet paid can create revenue on the books while your account has not received the money.",
+     "To understand a business, look at both profit and cash flow. State the time period and which costs were included."
+    ]
+   }
+  ],
+  "simple": "Selling a lot doesn't mean much money is left. Subtract all the costs and check whether the money has actually arrived.",
+  "example": {
+   "intro": "Example: selling 100 portions at 30,000 VND brings in 3,000,000 VND. If total costs for the period are 2,400,000 VND, profit is 600,000 VND. This is a simple example that assumes all costs are counted.",
+   "steps": [
+    "Sell 100 portions at 30,000 VND each: revenue = 100 × 30,000 = 3,000,000 VND.",
+    "List the costs for exactly that period: ingredients 1,500,000, packaging 300,000, delivery 400,000, utilities 200,000 VND, total 2,400,000 VND.",
+    "Profit = 3,000,000 − 2,400,000 = 600,000 VND.",
+    "Check cash flow: if customers haven't paid for 20 portions (600,000 VND), only 2,400,000 VND has actually come in, just enough to cover costs with nothing left."
+   ]
+  },
+  "diagram": {
+   "title": "Formulas to remember",
+   "caption": "Profit is about efficiency; cash flow is about being able to pay.",
+   "parts": [
+    "Revenue: sales recorded in the period",
+    "Costs: resources used to generate that revenue",
+    "Cash flow: real money in and out of the account"
+   ]
+  },
+  "mistakes": [
+   "Forgetting small but regular costs such as packaging, delivery fees, utilities and your own labour.",
+   "Subtracting one month's costs from another month's revenue.",
+   "Thinking profit on paper is money already in the account."
+  ],
+  "practice": [
+   {
+    "prompt": "Pick an imaginary product. Write down the price, the quantity and every cost you can think of.",
+    "answer": "Example: selling 50 drinks at 25,000 VND = 1,250,000 VND. Costs: ingredients 500,000, cups and straws 100,000, rent for the spot 300,000, total 900,000 VND. Profit 350,000 VND. Double-check: is there any cost not yet counted?"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Revenue is 5 million, total costs 4 million. What is the profit?",
+    "options": [
+     "5 million",
+     "4 million",
+     "1 million"
+    ],
+    "explain": "5 million minus 4 million is 1 million. Revenue is the starting input of the calculation."
+   },
+   {
+    "q": "A shop sells 12 million VND and its total costs this period are 10 million. What is the profit this period?",
+    "options": [
+     "12 million VND",
+     "2 million VND",
+     "22 million VND"
+    ],
+    "explain": "With the items given, profit = revenue 12 million − total costs 10 million = 2 million. This simple example ignores when the cash is collected."
+   }
+  ],
+  "explainCheck": {
+   "prompt": "Explain to someone who has never run a business how revenue, profit and cash flow differ.",
+   "rubric": [
+    "Defines revenue and profit correctly.",
+    "Gives a case where there is profit but no cash yet (unpaid customers, unsold stock).",
+    "Mentions comparing within the same time period."
+   ]
+  },
+  "apply": {
+   "prompt": "Pick an activity you know (a drinks stall, online shop, a service). Build a one-month table: estimated revenue, at least 5 cost items, profit, and one cash flow risk.",
+   "rubric": [
+    "Revenue is calculated from price × quantity.",
+    "Has at least 5 cost items, including small ones that are often forgotten.",
+    "Names a specific cash flow risk."
+   ]
+  },
+  "recap": [
+   "Revenue is recorded sales; profit is revenue minus the costs of the same period.",
+   "Cash flow is real money in and out; you can be profitable and still be short of cash.",
+   "Always state the time period and which costs were counted."
+  ],
+  "cards": [
+   {
+    "q": "How is profit calculated?",
+    "a": "Revenue minus the costs of the same period."
+   },
+   {
+    "q": "Why can you be profitable yet short of cash?",
+    "a": "Because revenue may not have been collected yet (unpaid customers) or cash is tied up in stock; cash flow differs from profit."
+   }
+  ],
+  "terms": [
+   {
+    "term": "Profit",
+    "def": "Revenue minus the corresponding costs in the same period."
+   },
+   {
+    "term": "Cash flow",
+    "def": "The money that actually flows in and out over a period."
+   }
+  ]
+ },
+ "world-3": {
+  "title": "Looking at a value chain",
+  "summary": "Find the links behind a product.",
+  "why": "Behind every product is a whole chain of activities. Seeing the value chain helps you find where the real problem is, and where the opportunity is, instead of looking only at the surface.",
+  "objectives": [
+   "Draw the chain of steps that brings a product to its user.",
+   "Ask the right questions at each link: who is the customer, where are the costs, what is slow."
+  ],
+  "prereq": [
+   "Best taken after \"Where does money come from?\"."
+  ],
+  "explain": [
+   {
+    "title": "A product passes through many hands",
+    "body": [
+     "A product usually passes through many activities: raw materials, production, transport, distribution and after-sales service."
+    ]
+   },
+   {
+    "title": "Opportunity lies at the weak link",
+    "body": [
+     "At each link, ask who the customer is, where the big costs are, and what is slow or wasteful.",
+     "An opportunity may lie in helping one link work better. A large industry alone does not prove the opportunity suits you."
+    ]
+   }
+  ],
+  "simple": "Trace a product from the start to the user's hands. Find the stretch that is struggling.",
+  "example": {
+   "intro": "An item may sell slowly because of late delivery or a confusing description. Those two problems need different solutions.",
+   "steps": [
+    "Pick a product: a bag of ground coffee sold online.",
+    "Draw the chain: growing and harvesting → processing, roasting → packaging → selling online → delivery → after-sales support.",
+    "At each step ask: who is this step's customer, what does it cost, where is it slow or failing.",
+    "Finding: customers mostly complain about slow delivery, not the taste of the coffee, so the right place to improve is delivery."
+   ]
+  },
+  "diagram": {
+   "title": "A product's value chain",
+   "caption": "At each link: who is the customer, where are the big costs, what is slow or wasteful.",
+   "items": [
+    "Raw materials",
+    "Production",
+    "Transport",
+    "Distribution, sales",
+    "After-sales service"
+   ]
+  },
+  "mistakes": [
+   "Looking only at production and ignoring distribution and service.",
+   "Assuming you have an opportunity because the industry is big.",
+   "Offering one generic solution for every problem in the chain."
+  ],
+  "practice": [
+   {
+    "prompt": "Describe in words the five steps that bring a familiar product to customers. Pick one step to investigate further.",
+    "answer": "Example with bread: flour and ingredients → baking → transport to the point of sale → selling to customers → handling unsold bread at the end of the day. A step worth investigating is the unsold bread: how much is left each day, and why."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Is knowing an industry is very large enough to decide to enter it?",
+    "options": [
+     "Yes",
+     "No, you need to understand the specific need and your ability to reach customers",
+     "You only need a logo"
+    ],
+    "explain": "A large market is background information. Customers, competition and your ability to deliver still have to be verified."
+   },
+   {
+    "q": "A product sells slowly even though the factory produces it very fast. Looking at the value chain, what should you check?",
+    "options": [
+     "Only factory speed",
+     "Only the logo colour",
+     "Distribution, ability to reach customers and customer demand"
+    ],
+    "explain": "Value reaches customers through many links. Optimising one link doesn't guarantee the whole system improves if the bottleneck is elsewhere."
+   }
+  ],
+  "explainCheck": {
+   "prompt": "Explain the value chain using a product you use every day, and point out one link that could be improved.",
+   "rubric": [
+    "Names at least 4 steps in the correct order.",
+    "Points out a specific problem at one step.",
+    "Explains why improving that step creates value, and for whom."
+   ]
+  },
+  "apply": {
+   "prompt": "Ask someone who runs a business (or read customer reviews of an online shop): which step causes the most complaints? Record the evidence and the corresponding link.",
+   "rubric": [
+    "Has a real source of information: a person's account or customer reviews.",
+    "Ties the problem to the correct link in the chain.",
+    "Proposes a question to investigate further, without jumping to a solution."
+   ]
+  },
+  "recap": [
+   "A product passes through raw materials, production, transport, distribution and after-sales service.",
+   "At each link ask: who is the customer, where are the costs, what is slow or wasteful.",
+   "A large industry doesn't prove the opportunity suits you; understand the specific need and your ability to reach customers."
+  ],
+  "cards": [
+   {
+    "q": "What groups of activities make up a value chain?",
+    "a": "Raw materials, production, transport, distribution/sales, after-sales service."
+   },
+   {
+    "q": "A product sells slowly although it is produced fast: what should you check?",
+    "a": "Distribution, ability to reach customers and real demand, not just production speed."
+   }
+  ],
+  "terms": [
+   {
+    "term": "Value chain",
+    "def": "The chain of activities that creates a product and brings it to users, each step adding value and cost."
+   }
+  ]
+ },
+ "business-1": {
+  "title": "Start from a problem",
+  "summary": "Meet people with the need before building a solution.",
+  "why": "Most products fail because they solve a problem nobody really has. Asking the right way lets you hear the truth before spending money and time.",
+  "objectives": [
+   "Write questions that ask about real experience instead of opinions.",
+   "Separate what customers said from your own interpretation when taking notes."
+  ],
+  "prereq": [
+   "Best taken after \"Where does money come from?\"."
+  ],
+  "explain": [
+   {
+    "title": "Describe customers by their situation",
+    "body": [
+     "Describe customers through a specific situation: what they are doing, when they struggle and what the consequences are."
+    ]
+   },
+   {
+    "title": "Ask about the last time, not for opinions",
+    "body": [
+     "Ask about the last time they hit the problem and how they dealt with it. Real stories are usually more useful than asking \"do you like the idea?\".",
+     "Record their responses verbatim, with the participant's consent. Keep what they said separate from your own interpretation."
+    ]
+   }
+  ],
+  "simple": "Find out what someone needs before guessing what they will buy.",
+  "example": {
+   "intro": "\"When was the last time you waited too long for a delivery?\" is more specific than \"Would you like better delivery?\".",
+   "steps": [
+    "Poor question: \"Would you like faster delivery?\". Everyone says yes, so the answer tells you nothing.",
+    "Good question: \"When was the last time you waited too long for a delivery?\"",
+    "Follow up: \"What did you do then? How much time or money did it cost you?\"",
+    "Write their answers verbatim in one column and your own thoughts in another."
+   ]
+  },
+  "diagram": {
+   "title": "Opinion questions versus experience questions",
+   "caption": "People easily say pleasant things about the future, but describe the past fairly accurately.",
+   "left": {
+    "title": "Avoid",
+    "points": [
+     "Do you think my idea is good?",
+     "Would you buy this product if it existed?",
+     "Would you like X to be better?"
+    ]
+   },
+   "right": {
+    "title": "Ask instead",
+    "points": [
+     "When did this last happen?",
+     "How did you deal with it?",
+     "How much time or money did it cost?"
+    ]
+   }
+  },
+  "mistakes": [
+   "Introducing your solution too early, so people only say polite things.",
+   "Asking leading questions with the answer you want built in.",
+   "Recording your own interpretation as if the customer had said it."
+  ],
+  "practice": [
+   {
+    "prompt": "Write three questions to understand the problem of a customer group you want to serve.",
+    "answer": "Three sample questions for small shop owners: (1) The last time you closed the books at the end of the day, how long did it take? (2) Has the cash ever not added up, and what did you do then? (3) What tool do you use now, and what annoys you most about it?"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Which question gathers real experience?",
+    "options": [
+     "Don't you think my idea is great?",
+     "The last time you had that problem, what did you do?",
+     "Could you praise the product?"
+    ],
+    "explain": "Asking about behaviour that actually happened reduces the risk of collecting only polite agreement."
+   },
+   {
+    "q": "You want to find real problems when talking to customers. Which question is most useful?",
+    "options": [
+     "The last time this happened, how did you deal with it?",
+     "Don't you think my idea is great?",
+     "If everything were perfect, would you buy?"
+    ],
+    "explain": "Past behaviour and how people cope today usually give more specific information than a hypothetical promise. You still need to check how common the problem is."
+   }
+  ],
+  "explainCheck": {
+   "prompt": "Explain why \"Do you like my idea?\" usually gives poor information, and what to ask instead.",
+   "rubric": [
+    "Gives the reason: people tend to answer politely, and talk about an uncertain future.",
+    "Offers at least 2 questions about real past experience.",
+    "Mentions recording verbatim, separate from interpretation."
+   ]
+  },
+  "apply": {
+   "prompt": "Talk to at least one person in the customer group you want to serve (in person or by phone), with their consent. Ask 3 questions about the last time they had the problem. Record at least 3 answers verbatim.",
+   "rubric": [
+    "Talked with a real person, with consent.",
+    "Questions ask about past experience and are not leading.",
+    "Has at least 3 verbatim answers, kept separate from your own opinions."
+   ]
+  },
+  "recap": [
+   "Describe customers by their situation: what they're doing, when they struggle, what the consequences are.",
+   "Ask about the last time they had the problem and how they dealt with it.",
+   "Record verbatim, with consent; keep what they said separate from your interpretation."
+  ],
+  "cards": [
+   {
+    "q": "Why ask about \"the last time\" rather than for opinions on an idea?",
+    "a": "People describe what happened fairly accurately but easily say polite things about the future and ideas."
+   },
+   {
+    "q": "When noting customer interviews, which two things must be kept apart?",
+    "a": "The customer's verbatim words and your own interpretation."
+   }
+  ],
+  "terms": [
+   {
+    "term": "Customer discovery",
+    "def": "The process of understanding customers and their real problems before building a solution."
+   }
+  ]
+ },
+ "business-2": {
+  "title": "The smallest solution to test",
+  "summary": "Pick one assumption to verify.",
+  "why": "Building a complete product before knowing whether anyone needs it is the most expensive way to learn. A small, cheap and honest test answers the most important question first.",
+  "objectives": [
+   "Pick the single most important assumption to verify.",
+   "Design a small test with a success signal decided in advance."
+  ],
+  "prereq": [
+   "Best taken after \"Start from a problem\"."
+  ],
+  "explain": [
+   {
+    "title": "A test answers one question",
+    "body": [
+     "A trial version should be just enough to answer one important question. It could be a prototype, a manually delivered service or a trial session."
+    ]
+   },
+   {
+    "title": "Pre-set signals and honesty",
+    "body": [
+     "Agree in advance what counts as a useful signal: repeat use, an order, or a specific amount of time saved.",
+     "Be clear that it is a trial and promise only what you can actually deliver."
+    ]
+   }
+  ],
+  "simple": "Build a small version that tells you whether to keep going.",
+  "example": {
+   "intro": "Before building a complex booking system, you could serve a few customers with a simple process, then measure time and feedback.",
+   "steps": [
+    "The riskiest assumption: \"Hair salons are willing to pay for customers to book online\".",
+    "Small test: instead of building software, take bookings manually by message for 3 salons over 2 weeks.",
+    "Signal set in advance: at least 2 of the 3 salons want to continue and agree to a specific fee.",
+    "Tell the salons clearly that it is a trial, and promise only what you can do."
+   ]
+  },
+  "diagram": {
+   "title": "The small-test loop",
+   "caption": "A good test answers one question, not every question.",
+   "items": [
+    "Pick the most important assumption",
+    "Design the cheapest test",
+    "Set the success signal first",
+    "Run it, measure",
+    "Decide: continue, change or stop"
+   ]
+  },
+  "mistakes": [
+   "Building every feature before meeting customers.",
+   "Not deciding in advance what success looks like, so every result seems \"fairly good\".",
+   "Promising more than you can deliver to get people to try it."
+  ],
+  "practice": [
+   {
+    "prompt": "Write the first test for one of your ideas: the assumption to verify, the smallest way to test it, and the success signal.",
+    "answer": "Sample: Assumption: office workers need lunch delivered before 11:30. Test: take orders by message for 1 week in 1 building. Signal: at least 15 orders a day by day 5. Commitment: deliver on time and warn in advance if a dish sells out."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What is the main goal of a trial version?",
+    "options": [
+     "To have every feature",
+     "To verify an important assumption",
+     "To look like a big company"
+    ],
+    "explain": "A trial reduces the unknowns with real feedback."
+   },
+   {
+    "q": "You don't know whether customers need a document-organising service. What is a sensible small test?",
+    "options": [
+     "Hire a big team right away",
+     "Serve a few suitable customers manually and measure their response",
+     "Build every feature before meeting customers"
+    ],
+    "explain": "A manual approach can test initial demand at lower cost. Decide in advance what you want to learn and the limits of the test."
+   }
+  ],
+  "explainCheck": {
+   "prompt": "Explain what \"the smallest solution to test\" is and why the success signal must be set before running the test.",
+   "rubric": [
+    "States that the goal is to verify an important assumption, not to build every feature.",
+    "Explains how setting the signal first prevents fooling yourself.",
+    "Gives an example of a cheap test (manual service, prototype, trial session)."
+   ]
+  },
+  "apply": {
+   "prompt": "Write a test plan for your idea: the assumption, how to test it in 1–2 weeks, a numerical success signal, and what you commit to participants.",
+   "rubric": [
+    "Only one main assumption, clearly written.",
+    "The test can be done in 1–2 weeks at low cost.",
+    "The success signal is a measurable number set before running."
+   ]
+  },
+  "recap": [
+   "A test is enough to answer one important question: a prototype, a manual service or a trial session.",
+   "Agree in advance what a good signal looks like: repeat use, orders, time saved.",
+   "Be clear it is a trial and commit only to what you can do."
+  ],
+  "cards": [
+   {
+    "q": "What is the main goal of a trial version?",
+    "a": "To verify an important assumption at the lowest cost."
+   },
+   {
+    "q": "Why set the success signal before testing?",
+    "a": "So you don't interpret the results the way you want after seeing the data."
+   }
+  ],
+  "terms": [
+   {
+    "term": "MVP (minimum viable product)",
+    "def": "The smallest version that lets you learn something important from real users."
+   },
+   {
+    "term": "Assumption",
+    "def": "Something you believe is true but have no evidence for yet."
+   }
+  ]
+ },
+ "business-3": {
+  "title": "When should you scale up?",
+  "summary": "Read the evidence before growing.",
+  "why": "Scaling at the wrong time can turn a working model into a big loss. Reading the evidence correctly tells you when to accelerate and when to fix things first.",
+  "objectives": [
+   "Name the signs you need before scaling up.",
+   "Explain why selling more can mean losing more."
+  ],
+  "prereq": [
+   "Understand revenue, costs and profit (lesson \"Revenue is not profit\")."
+  ],
+  "explain": [
+   {
+    "title": "Three signs to look at",
+    "body": [
+     "Returning customers, profit per order and the ability to deliver reliably are the data worth looking at when considering scaling up."
+    ]
+   },
+   {
+    "title": "Scale exposes limits",
+    "body": [
+     "Growing volume can expose limits in money, people and quality. Plan for the case where demand is lower than expected too.",
+     "Growing in size does not automatically make a model better. Define the conditions you need and a stopping point before committing more resources."
+    ]
+   }
+  ],
+  "simple": "Make sure something works well before trying to make it bigger, step by step with checks.",
+  "example": {
+   "intro": "If every order still loses money, selling more can increase total losses. Understand the cause and how to improve before scaling.",
+   "steps": [
+    "Each order sells for 100,000 VND with a direct cost of 110,000 VND: a loss of 10,000 VND per order.",
+    "Selling 100 orders a month: a loss of 1,000,000 VND. Selling 1,000 orders a month: a loss of 10,000,000 VND.",
+    "Scaling only makes sense once each unit is profitable: fix the price, cut the cost per order or choose different customers first.",
+    "Set scaling conditions: profit per order ≥ 15%, returning customers ≥ 30%, on-time delivery ≥ 95% for 2 months."
+   ]
+  },
+  "diagram": {
+   "title": "The order of things before scaling",
+   "caption": "Without the lower layer, the upper one isn't stable.",
+   "items": [
+    "Returning customers: real repeat demand",
+    "Profit on each order: the model stands up",
+    "Reliable delivery: quality is maintained",
+    "A worst-case plan and a stopping point"
+   ]
+  },
+  "mistakes": [
+   "Thinking that selling more will make losses disappear by itself.",
+   "Scaling on the basis of a few happy customers.",
+   "Not setting a stopping point before committing more money and people."
+  ],
+  "practice": [
+   {
+    "prompt": "Write three signs your project must reach before it is allowed to scale up.",
+    "answer": "Example: (1) 30% of customers return within 2 months; (2) gross profit per order ≥ 20%; (3) on-time delivery rate ≥ 95%. Plus a stopping point: if 2 of the 3 signs aren't reached after 3 months, don't scale."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What can adding customers to a model that loses money on each order do?",
+    "options": [
+     "Definitely end the losses",
+     "Possibly increase total losses",
+     "Automatically make a profit"
+    ],
+    "explain": "If the loss per order doesn't change, more orders mean bigger losses."
+   },
+   {
+    "q": "You have one happy customer. Before scaling hard, what should you check?",
+    "options": [
+     "Whether the logo is big enough",
+     "Whether you can raise money quickly",
+     "Repeat demand, cost to serve and the ability to maintain quality"
+    ],
+    "explain": "One customer is an early signal. Scaling needs more evidence that the way you create and deliver value can be repeated with suitable resources."
+   }
+  ],
+  "explainCheck": {
+   "prompt": "Explain why a model that loses money on each order should not scale, and what you need to see before scaling.",
+   "rubric": [
+    "Has a calculation or example showing total losses grow with the number of orders.",
+    "Names at least 2 required signs: returning customers, profit per order, reliable delivery.",
+    "Mentions a worst case or a stopping point."
+   ]
+  },
+  "apply": {
+   "prompt": "For an activity you run or want to run, write 3 numerical conditions that must be met before scaling up, and a stopping point if they are not.",
+   "rubric": [
+    "Has 3 conditions measurable in numbers.",
+    "At least one condition concerns profit per order or cost to serve.",
+    "Has a clear stopping point."
+   ]
+  },
+  "recap": [
+   "Look at returning customers, profit per order and reliable delivery before scaling.",
+   "Adding customers to a model that loses money per order can increase total losses.",
+   "Set the conditions you need and a stopping point before committing more resources."
+  ],
+  "cards": [
+   {
+    "q": "What can adding customers to a model losing money per order lead to?",
+    "a": "Total losses that grow with the number of orders."
+   },
+   {
+    "q": "Three signs to have before scaling?",
+    "a": "Returning customers, profit on each order, reliable delivery and quality."
+   }
+  ],
+  "terms": [
+   {
+    "term": "Profit per order",
+    "def": "The money left from one order after subtracting that order's direct costs."
+   },
+   {
+    "term": "Stopping point",
+    "def": "A condition set in advance which, if it occurs, makes you stop or change direction."
+   }
+  ]
+ },
+ "case-amazon": {
+  "title": "Case study: Amazon",
+  "summary": "From an online bookshop to many different businesses.",
+  "why": "Case studies train you to look at a real company: separate known facts from interpretation, and draw principles you can apply to your own work.",
+  "objectives": [
+   "Tell widely documented facts apart from hypothetical simulations.",
+   "Explain the idea of expanding on top of an existing foundation."
+  ],
+  "prereq": [
+   "Best taken after \"When should you scale up?\"."
+  ],
+  "explain": [
+   {
+    "title": "Widely documented facts",
+    "body": [
+     "Amazon was founded by Jeff Bezos in 1994, starting as an online bookshop. This is a widely documented fact, not speculation."
+    ]
+   },
+   {
+    "title": "Reading a case study honestly",
+    "body": [
+     "Over time, Amazon expanded into many other retail categories and later built Amazon Web Services (AWS), a cloud computing business. These are also widely published facts.",
+     "This lesson does not go into Amazon's specific financial figures because they have not been verified in this material. The exercise below uses assumed figures so you can practise analysis; they are not the company's real figures."
+    ]
+   }
+  ],
+  "simple": "Amazon started small (selling books), then gradually expanded into other areas once it had a base of customers and infrastructure.",
+  "example": {
+   "intro": "A simulation exercise (assumed figures): suppose an online shop with 1,000 customers a month adds a new product category. Try to estimate the cost and risks of this expansion.",
+   "steps": [
+    "Fact: Amazon started in 1994 as an online bookshop (public, widely available information).",
+    "Fact: the company expanded into many other retail categories and later built AWS, its cloud computing business.",
+    "Principle drawn (inference, needs further checking): each expansion step reused what already existed, such as customers, delivery infrastructure and technology capabilities.",
+    "Simulation exercise (assumed numbers): an online shop with 1,000 customers a month wants to add a category. Estimate the cost of stock, storage and advertising; list the risks around inventory and quality."
+   ]
+  },
+  "diagram": {
+   "title": "Expanding on a foundation",
+   "caption": "A principle drawn from the case, not a guaranteed formula for success.",
+   "items": [
+    "Start narrow: one product, one customer group",
+    "Build a foundation: customers, infrastructure, reputation",
+    "Expand into things that reuse that foundation",
+    "Have evidence at each step before moving on"
+   ]
+  },
+  "mistakes": [
+   "Mixing known facts with a story you inferred yourself.",
+   "Learning only from successful companies and ignoring those that did the same and failed (survivorship bias).",
+   "Using financial figures without a verifiable source."
+  ],
+  "practice": [
+   {
+    "prompt": "Write an example (real or hypothetical) of a business that started small and grew gradually. Point out which expansion step reused an existing foundation.",
+    "answer": "Sample: a small bakery whose regulars order birthday cakes → adds party decoration services for the same customers, reusing its reputation and existing customer list. Mark clearly what you know for sure and what is a guess."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What does Amazon's expansion from books into many other areas suggest about how to grow a business?",
+    "options": [
+     "Renaming the company is enough to expand",
+     "Expansion can reuse an existing base of customers/infrastructure",
+     "Every company should expand from day one"
+    ],
+    "explain": "Expansion is usually more effective when it reuses a foundation already built (customers, infrastructure, reputation) rather than starting from zero in each new area."
+   },
+   {
+    "q": "When analysing a case study, which approach is most honest?",
+    "options": [
+     "Retell the success story to make it exciting",
+     "Separate sourced facts, your own inferences and assumed figures",
+     "Use financial figures found anywhere, without citing sources"
+    ],
+    "explain": "Separating the three types of information tells the reader what has been verified and what is only inference."
+   }
+  ],
+  "explainCheck": {
+   "prompt": "From the Amazon case, draw one principle about growing a business and state the limits of learning from a single company.",
+   "rubric": [
+    "States the principle correctly: expand on a foundation already built.",
+    "Clearly separates documented facts from your inferences.",
+    "States the limits: one case doesn't prove a principle always holds; survivorship bias."
+   ]
+  },
+  "apply": {
+   "prompt": "Pick a Vietnamese business you know that expanded into a new area. Record 2 verifiable facts (with a link or source name and date) and 1 inference of your own, clearly marked as inference.",
+   "rubric": [
+    "Has 2 facts with sources and access dates.",
+    "The inference is clearly marked and not mixed with facts.",
+    "Names which foundation was reused in the expansion."
+   ]
+  },
+  "recap": [
+   "Amazon started as an online bookshop (1994), later expanded into many categories and built AWS: widely documented facts.",
+   "Principle: expansion is more effective when it reuses an existing foundation.",
+   "Read cases honestly: separate facts, inferences and assumptions."
+  ],
+  "cards": [
+   {
+    "q": "When reading a case study, which three types of information must be separated?",
+    "a": "Sourced facts, your own inferences, and hypothetical simulations."
+   },
+   {
+    "q": "What is survivorship bias?",
+    "a": "Looking only at successful examples and drawing wrong conclusions about the causes of success."
+   }
+  ],
+  "terms": [
+   {
+    "term": "Case study",
+    "def": "Analysing a real situation to draw principles, along with their limits."
+   },
+   {
+    "term": "Survivorship bias",
+    "def": "The distortion that comes from observing only the cases that survived or succeeded."
+   }
+  ]
+ }
 }

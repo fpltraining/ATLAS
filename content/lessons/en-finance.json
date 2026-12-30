@@ -1,0 +1,186 @@
+{
+"fin-f1-01": {
+ "title": "A monthly budget and an emergency fund",
+ "summary": "Decide in advance where each dong goes, and prepare for the unexpected.",
+ "why": "Without a plan, money often runs out before the month does, and a small shock like an illness or a broken motorbike can force you to borrow. A budget puts you in control; an emergency fund means you don't have to make financial decisions in a panic.",
+ "objectives": ["Build a monthly budget from real income and spending, separating essential and non-essential costs.", "Calculate a target emergency fund and how long it will take to reach it."],
+ "prereq": ["Basic arithmetic; rough figures for your own income and spending (a notebook or bank statements)."],
+ "explain": [
+  {"title": "Intuition: plan the money before you spend it", "body": ["A budget is not a ban on spending. It means deciding in advance where each dong will go, instead of asking at the end of the month \"where did all the money go?\".", "The first step is to face the facts: record your actual spending for at least a few weeks. Budgets built on guesses usually come out much lower than reality, especially for small recurring items."]},
+  {"title": "The essence: the order of cash flow and the emergency fund", "body": ["Start from net income (the money you actually receive after tax and insurance). Move your savings out as soon as you are paid, and only then spend. Essential costs are what you must pay to live and work: housing, basic food, utilities, transport, insurance, minimum debt payments. The rest is non-essential and can be cut when needed.", "Yearly expenses such as tuition, annual insurance and vehicle maintenance should be spread evenly across the months so they don't catch you by surprise. The 50/30/20 framework (needs, wants, savings) is a reference starting point, not a rule.", "An emergency fund is money set aside only for shocks such as losing income, illness or urgent repairs. Many financial education materials use a reference of 3 to 6 months of essential costs; the less stable your income, the more you should lean towards the higher end. Because the point is to be ready when needed, keep the fund somewhere safe and quick to withdraw from, not in assets whose prices swing widely."]}
+ ],
+ "simple": "Save first, spend after; separate what you must spend from what you want to spend; set aside a fund used only for emergencies.",
+ "example": {"intro": "Lan has a net income of 15,000,000 VND a month. The figures below are illustrative.", "steps": [
+  "One month of records: rent 4,000,000, food 3,500,000, transport 800,000, utilities and internet 700,000, insurance 500,000 VND. Total essential costs: 9,500,000 VND.",
+  "Non-essential spending (coffee, shopping, entertainment): 3,000,000 VND. What's left: 15,000,000 − 9,500,000 − 3,000,000 = 2,500,000 VND.",
+  "Save first: set up a transfer of 2,500,000 VND to a separate account on payday.",
+  "Minimum target emergency fund: 9,500,000 × 3 = 28,500,000 VND. At 2,500,000 a month, that takes about 12 months (28,500,000 ÷ 2,500,000 = 11.4).",
+  "Adjust: cut non-essential spending by 1,000,000 and save 3,500,000 a month, reaching the target in about 9 months (8.1 months)."]},
+ "diagram": {"title": "The order of cash flow each month", "caption": "Reference for an emergency fund: 3 to 6 months of essential costs.", "items": ["Net income", "Save first: emergency fund", "Essential costs", "Non-essential spending within a limit", "End of month: compare plan with reality"]},
+ "mistakes": ["Building a budget from guesses rather than real spending.", "Only saving whatever is left at the end of the month, which is usually nothing.", "Using the emergency fund for shopping, or keeping it in assets whose prices swing widely.", "Forgetting yearly costs such as tuition, annual insurance and vehicle repairs."],
+ "practice": [{"prompt": "Minh is a freelancer with irregular income and essential costs of 8,000,000 VND a month. Roughly how big should Minh's emergency fund be, and why? Saving 2,000,000 a month, how long until the minimum target?", "answer": "Irregular income suggests the higher end, e.g. 6 months: 8,000,000 × 6 = 48,000,000 VND. The 3-month minimum is 24,000,000 VND, reached after 12 months; the 6-month target after 24 months."}],
+ "quiz": [
+  {"q": "Which is an essential cost?", "options": ["Rent and utilities", "A streaming subscription", "A weekend restaurant meal"], "explain": "Essential costs are what you must pay to live and work; the other two can be cut when needed."},
+  {"q": "Your essential costs are 10,000,000 VND a month. Using the 3-to-6-month reference, what range should your emergency fund be?", "options": ["10 to 20 million VND", "30 to 60 million VND", "100 to 200 million VND"], "explain": "10 million × 3 = 30 million; 10 million × 6 = 60 million."},
+  {"q": "Where is the best place to keep an emergency fund, given its purpose?", "options": ["Somewhere safe and quick to withdraw from", "Assets with volatile prices so the money grows fast", "Lent to friends for interest"], "explain": "An emergency fund must be available exactly when a shock happens; its value should not drop just when you need it."}
+ ],
+ "explainCheck": {"prompt": "Explain to someone starting their first job why you should save before you spend, and how an emergency fund differs from money saved for shopping.", "rubric": ["Explains the save-first order and the reason for it.", "Distinguishes an emergency fund (only for shocks, quick to withdraw) from savings for goals.", "Has an example calculating the emergency fund from essential costs."]},
+ "apply": {"prompt": "Record your real spending for 2 weeks, or use last month's statement. Split it into essential and non-essential, build a budget for next month, and calculate your target emergency fund and the months needed to reach it. If you'd rather not write real figures, use percentages of income.", "rubric": ["Has real spending figures (or percentages) split correctly into two groups.", "The budget includes saving first and a limit on non-essential spending.", "Correctly calculates the target emergency fund and time to reach it, with a reason for choosing 3 or 6 months."]},
+ "recap": ["A budget starts from real spending, not guesses.", "Save first, separate essential and non-essential costs, and spread yearly costs evenly.", "Emergency fund: a reference of 3 to 6 months of essential costs, kept somewhere safe and quick to withdraw from."],
+ "cards": [{"q": "The order of cash flow on payday?", "a": "Save first, then essential costs, then non-essential spending within a limit."}, {"q": "Reference size for an emergency fund?", "a": "3 to 6 months of essential costs; the less stable the income, the more you should lean to the higher end."}, {"q": "Where should an emergency fund be kept?", "a": "Somewhere safe and quick to withdraw from; not in assets with volatile prices."}],
+ "terms": [{"term": "Net income", "def": "The money actually received after tax and insurance are deducted."}, {"term": "Essential costs", "def": "What you must pay to live and work: housing, basic food, utilities, transport, insurance, minimum debt payments."}, {"term": "Emergency fund", "def": "Money set aside and used only when a shock occurs."}]
+},
+"money-3": {
+ "title": "What is net worth?",
+ "summary": "A snapshot of your financial position.",
+ "why": "Net worth is a \"snapshot\" of your financial position. If you don't know where you stand, you can't plan where to go.",
+ "objectives": ["Calculate net worth from a list of assets and debts.", "Explain why a high net worth doesn't necessarily mean a lot of cash."],
+ "prereq": ["No prior knowledge needed."],
+ "explain": [
+  {"title": "A snapshot at a point in time", "body": ["Net worth equals the total value of assets minus total debts at a point in time. Use the same currency when adding up."]},
+  {"title": "Estimated values and liquidity", "body": ["Asset values may be estimates. Cash is easier to use right away than a house or a stake in a business that has no buyer yet.", "Tracking net worth shows where you stand now. Your ability to pay bills as they come due also depends on cash flow and on how easily assets can be turned into cash."]}
+ ],
+ "simple": "List what you own and subtract what you owe. What's left is your estimated net worth.",
+ "example": {"intro": "Example: 50 million in deposits, 150 million in other assets, 80 million in debt. Estimated net worth is 120 million; it doesn't mean you have 120 million in cash right now.", "steps": [
+  "List assets: deposits 50 million, a motorbike worth about 20 million, gold worth about 30 million, a stake in a shop worth about 100 million, total 200 million.",
+  "List debts: remaining motorbike loan 10 million, credit card balance 5 million, loan from relatives 65 million, total 80 million.",
+  "Net worth = 200 − 80 = 120 million.",
+  "Read the result: only 50 million is money you can use right away; the shop stake is hard to sell quickly, so it can't be treated as cash."]},
+ "diagram": {"title": "The two columns of net worth", "caption": "Net worth = total of the left column − total of the right column, on the same date.",
+  "left": {"title": "Assets (what you own)", "points": ["Cash, deposits", "Gold, shares, funds", "Vehicles, home, valuables", "Stakes in a business"]},
+  "right": {"title": "Debts (what you owe)", "points": ["Bank loans, instalments", "Credit card balances", "Loans from relatives, friends", "Other unpaid bills"]}},
+ "mistakes": ["Valuing assets at their purchase price instead of what they could sell for today.", "Forgetting small debts or interest-free loans from relatives.", "Treating net worth as money you can spend right away."],
+ "practice": [{"prompt": "List your assets and debts (or a hypothetical example) with the date, then calculate net worth.", "answer": "Start with 3–5 items whose value you are sure of (deposits, card debt). Note the date and how you estimated hard-to-value items such as a vehicle or gold."}],
+ "quiz": [
+  {"q": "With 200 million in assets and 80 million in debt, what is net worth?", "options": ["120 million", "200 million", "280 million"], "explain": "Net worth = 200 − 80 = 120 million."},
+  {"q": "You have 80 million VND in assets and still owe 30 million. What is your estimated net worth?", "options": ["110 million VND", "80 million VND", "50 million VND"], "explain": "Net worth is total assets minus total debts: 80 − 30 = 50 million. It doesn't mean you have 50 million in cash right now."}
+ ],
+ "explainCheck": {"prompt": "Explain net worth and why two people with the same net worth can be in very different financial positions.", "rubric": ["States the formula correctly: assets minus debts at a point in time.", "Mentions liquidity: cash differs from hard-to-sell assets.", "Mentions cash flow or debts coming due soon."]},
+ "apply": {"prompt": "Build a net worth table for yourself (or a hypothetical example) with the date, then mark which items could be turned into cash within 1 week.", "rubric": ["Has a date and at least 3 assets and 1 debt.", "Notes how non-cash items were valued.", "Marks which items can be used right away."]},
+ "recap": ["Net worth = total assets − total debts, at a point in time, in one currency.", "Many asset values are only estimates; cash is easier to use than hard-to-sell assets.", "The ability to pay debts as they come due also depends on cash flow."],
+ "cards": [{"q": "What is net worth?", "a": "The total value of assets minus total debts at a point in time."}, {"q": "Does a net worth of 120 million mean 120 million in cash?", "a": "No. Part of it may be assets that are hard to sell quickly; the money usable right away may be much less."}],
+ "terms": [{"term": "Net worth", "def": "Total assets minus total debts at a point in time."}, {"term": "Liquidity", "def": "How easily and quickly an asset can be turned into cash without losing much value."}]
+},
+"fin-f1-02": {
+ "title": "Compound interest and the time value of money",
+ "summary": "Why starting early matters, and how much purchasing power inflation takes away.",
+ "why": "Compound interest is why savings can grow substantially over many years, and also why high-interest debt left alone balloons quickly. Understanding the time value of money lets you compare choices correctly, such as getting money today or later, paying now or in instalments.",
+ "objectives": ["Calculate the future value of a sum with annual compound interest.", "Explain why 1 million VND today differs from 1 million VND in 10 years, including the effect of inflation."],
+ "prereq": ["Best taken after \"Ratios, percentages and quick estimates\".", "You need a calculator or spreadsheet that can do powers."],
+ "explain": [
+  {"title": "Intuition: a snowball", "body": ["With simple interest, only the principal earns interest. With compound interest, interest is added to the principal, and in the next period that interest earns interest too, like a snowball that grows faster the further it rolls.", "Deposit 10 million VND at an assumed 6% a year: after 10 years, simple interest gives 16 million VND, while compound interest gives about 17.9 million VND. The gap widens the longer the time."]},
+  {"title": "The essence: the formula, discounting and inflation", "body": ["Future value: FV = PV × (1 + r)ⁿ, where PV is the money today, r is the interest rate per period (in decimal form, 6% = 0.06), and n is the number of periods. Reversed, PV = FV ÷ (1 + r)ⁿ tells you what a future sum is worth today; this calculation is called discounting.", "The rule of 72 gives a quick estimate: the years needed for money to double are roughly 72 divided by the interest rate in percent. At 6%, about 12 years; the exact figure is 11.9 years.", "Inflation erodes purchasing power. The real interest rate is roughly the nominal rate minus inflation: 5% interest with 4% inflation means purchasing power grows only about 1% a year. So when comparing, ask how much the money will buy, not just how much money it is."]}
+ ],
+ "simple": "Compound interest is interest earning interest; the longer the time, the stronger the effect. A dong today is worth more than a dong tomorrow because it can earn interest, and because inflation erodes purchasing power.",
+ "example": {"intro": "An deposits 50 million VND once at age 25; Binh deposits 50 million VND at age 35. Assume 6% annual compound interest, no withdrawals, counted to age 55. These are illustrative figures, not a forecast or a promise of returns.", "steps": [
+  "Use the formula FV = PV × (1 + r)ⁿ with r = 0.06.",
+  "An saves for 30 years: 50 × 1.06³⁰ ≈ 50 × 5.74 ≈ 287 million VND.",
+  "Binh saves for 20 years: 50 × 1.06²⁰ ≈ 50 × 3.21 ≈ 160 million VND. Starting 10 years later, the result is only about 56%.",
+  "With assumed inflation of 4% a year: the purchasing power of 287 million VND after 30 years ≈ 287 ÷ 1.04³⁰ ≈ 287 ÷ 3.24 ≈ 88.5 million VND in today's prices.",
+  "Check with the rule of 72: at 6% money doubles in about 12 years; 30 years is about 2.5 doublings, i.e. 2^2.5 ≈ 5.7 times, consistent with 5.74."]},
+ "diagram": {"title": "Future value with compound interest", "caption": "Rule of 72: years to double ≈ 72 ÷ interest rate (%).", "parts": ["PV: the money today (present value)", "r: interest rate per period, in decimal (6% = 0.06)", "n: number of compounding periods", "Discounting: PV = FV ÷ (1 + r)ⁿ"]},
+ "mistakes": ["Putting 6 instead of 0.06 into the formula.", "Using simple interest when interest is actually added to the principal, or vice versa.", "Looking only at nominal amounts and forgetting that inflation erodes purchasing power.", "Treating the assumed rate in an example as a guaranteed return."],
+ "practice": [{"prompt": "You have 20 million VND and assume 5% annual compound interest. Calculate the amount after 10 years. Use the rule of 72 to estimate how long it takes to double.", "answer": "20 × 1.05¹⁰ ≈ 20 × 1.629 ≈ 32.6 million VND. Rule of 72: 72 ÷ 5 ≈ 14.4 years; the exact figure is about 14.2 years."}],
+ "quiz": [
+  {"q": "How does compound interest differ from simple interest?", "options": ["Compound interest also earns interest on interest added to the principal", "Compound interest always has a higher rate", "Compound interest only applies to loans"], "explain": "With compound interest, interest is added to the principal and keeps earning interest in later periods."},
+  {"q": "Deposit 10 million VND at 6% annual compound interest. Roughly how much after 10 years?", "options": ["16 million VND", "About 17.9 million VND", "60 million VND"], "explain": "10 × 1.06¹⁰ ≈ 17.9 million VND. 16 million is the result with simple interest."},
+  {"q": "Savings earn 5% a year and inflation is 4% a year. How does the savings' purchasing power change?", "options": ["Grows about 5% a year", "Grows about 1% a year", "Falls 4% a year"], "explain": "The real interest rate is roughly the nominal rate minus inflation: 5% − 4% ≈ 1%."}
+ ],
+ "explainCheck": {"prompt": "Explain compound interest, the time value of money and the effect of inflation with an example you calculate yourself.", "rubric": ["Correctly explains how compound interest differs from simple interest.", "Has a self-calculated example using FV = PV × (1 + r)ⁿ with a correct result.", "States the effect of inflation on purchasing power (real interest rate)."]},
+ "apply": {"prompt": "Pick one of your financial goals (education fund, buying a home, retirement…). Set your own assumptions for interest and inflation, citing a reference source with its date (e.g. a bank's published savings rate), then calculate the future value and the corresponding purchasing power after 5, 10 and 20 years. This is a calculation exercise, not investment advice.", "rubric": ["States every assumption (interest, inflation, years) with source and date.", "Correctly calculates future value and value in today's purchasing power.", "Comments on the effect of time and inflation on the results."]},
+ "recap": ["Compound interest: interest is added to the principal and keeps earning; time is the most powerful factor.", "FV = PV × (1 + r)ⁿ; the rule of 72 estimates doubling time.", "Real interest rate ≈ nominal rate − inflation; compare purchasing power, not just amounts."],
+ "cards": [{"q": "The future value formula with compound interest?", "a": "FV = PV × (1 + r)ⁿ."}, {"q": "What is the rule of 72 for?", "a": "Estimating the years for money to double: 72 ÷ interest rate (%)."}, {"q": "The real interest rate is roughly equal to what?", "a": "The nominal interest rate minus inflation."}],
+ "terms": [{"term": "Compound interest", "def": "Interest calculated so that interest is added to the principal and keeps earning interest."}, {"term": "Present value (PV)", "def": "Today's value of a sum to be received in the future."}, {"term": "Real interest rate", "def": "The interest rate after removing the effect of inflation."}]
+},
+"world-1": {
+ "title": "Supply, demand and prices",
+ "summary": "Understand a basic market mechanism.",
+ "why": "Prices around you (rent, holiday bus tickets, vegetable prices after a storm) are all shaped by supply and demand. Understanding this mechanism helps you read economic news and price products with a clearer head.",
+ "objectives": ["Describe supply and demand in your own words.", "Predict the direction of the effect on price when supply or demand changes, and state the conditions behind that prediction."],
+ "prereq": ["No prior knowledge needed."],
+ "explain": [
+  {"title": "Buyers and sellers", "body": ["Demand describes how much buyers want and are able to buy at different prices. Supply describes how much sellers are willing to provide at different prices."]},
+  {"title": "A model and its conditions", "body": ["When demand rises and other conditions stay the same, the equilibrium price tends to rise. In reality, inventory, competition, time and regulation also matter.", "A model helps you see a mechanism. When applying it, check the conditions the model assumes."]}
+ ],
+ "simple": "More people wanting to buy while the goods haven't increased usually puts upward pressure on price.",
+ "example": {"intro": "Hypothetical example: demand for rooms rises over a holiday, but the number of rooms doesn't change right away. Prices may rise; how much depends on competition and alternatives.", "steps": [
+  "Over a holiday, the number of people wanting rooms at the beach rises sharply (demand rises).",
+  "The number of rooms can't increase within a few days (supply is nearly fixed).",
+  "Guests compete for rooms, so prices tend to rise.",
+  "How much depends on: how many hotels compete, and whether guests can go elsewhere or on other days."]},
+ "diagram": {"title": "Two forces that set prices", "caption": "The model only gives the direction of the effect when other conditions stay the same.",
+  "left": {"title": "Demand rises (supply unchanged)", "points": ["More people want to buy", "Goods haven't increased yet", "Upward pressure on price"]},
+  "right": {"title": "Supply falls (demand unchanged)", "points": ["Fewer goods, e.g. vegetables after a storm", "Buyers still need them", "Upward pressure on price"]}},
+ "mistakes": ["Forgetting the \"other things equal\" condition and applying the model mechanically.", "Confusing \"demand\" with \"desire\": demand is wanting and being able to buy.", "Concluding the size of a price rise from its direction alone, ignoring competition and substitutes."],
+ "practice": [{"prompt": "Pick a familiar product. Write two things that could change demand for it.", "answer": "Example with coffee: (1) hot weather raises demand for cold drinks; (2) a new café nearby lowers demand at the old one. Make clear these are changes in demand, not in supply."}],
+ "quiz": [
+  {"q": "If demand rises and other conditions stay the same, price tends to?", "options": ["Rise", "Always be zero", "Definitely fall"], "explain": "In the basic supply and demand model, rising demand puts upward pressure on the equilibrium price."},
+  {"q": "A spell of rain reduces the vegetable supply while demand and other factors stay roughly the same. Which way does price tend to go?", "options": ["Upward pressure", "Definitely to zero", "Supply cannot affect it"], "explain": "Falling supply with unchanged demand can push prices up. The actual result also depends on substitutes, inventory and other factors."}
+ ],
+ "explainCheck": {"prompt": "Explain why bus tickets home usually cost more at Tết, using the two concepts of supply and demand.", "rubric": ["Points out that demand rises sharply at Tết.", "Points out that supply can't increase quickly (limited buses and trips).", "Mentions at least one factor that makes the rise vary: competition, regulation, alternative transport."]},
+ "apply": {"prompt": "Pick an item you buy regularly whose price changed recently. Write a hypothesis: did the price change because of supply or demand, what evidence supports it, and what more information would make you more certain?", "rubric": ["States the item and the specific price change.", "Has a hypothesis about supply or demand with evidence.", "Names the missing information needed to verify it."]},
+ "recap": ["Demand: how much people want and are able to buy at various prices. Supply: how much sellers are willing to provide.", "Rising demand or falling supply (other things equal) puts upward pressure on price.", "When applying the model, check the conditions it assumes."],
+ "cards": [{"q": "How does demand differ from \"desire\"?", "a": "Demand is how much people want AND are able to buy at each price."}, {"q": "Supply falls, demand unchanged: which way does price tend to go?", "a": "Upward pressure, with the size depending on competition and substitutes."}],
+ "terms": [{"term": "Demand", "def": "The quantity buyers want and are able to buy at various prices."}, {"term": "Supply", "def": "The quantity sellers are willing to provide at various prices."}, {"term": "Equilibrium price", "def": "The price at which quantity supplied equals quantity demanded in the model."}]
+},
+"world-2": {
+ "title": "Inflation and purchasing power",
+ "summary": "The same amount of money can buy less.",
+ "why": "Inflation quietly erodes the purchasing power of money. Understanding it helps you judge wages, savings and investment returns in real terms, without being fooled by nominal numbers.",
+ "objectives": ["Tell a single item's price rise apart from general inflation.", "Explain purchasing power and calculate the price increase of a basket of goods."],
+ "prereq": ["Knowing how to calculate percentages.", "Best taken after \"Supply, demand and prices\"."],
+ "explain": [
+  {"title": "The general price level rises over time", "body": ["Inflation is a rise in the general price level over time. One item getting more expensive is not enough to conclude anything about general inflation."]},
+  {"title": "Purchasing power and reading the figures", "body": ["Purchasing power is the amount of goods and services money can buy. If your income rises more slowly than the prices of what you buy, your purchasing power may fall.", "When reading a figure, check the country, the time period, the measurement method and the publishing source."]}
+ ],
+ "simple": "If your usual basket gets more expensive and your money doesn't rise to match, you can buy less.",
+ "example": {"intro": "Hypothetical example: a basket goes from 100,000 to 105,000 VND. The price of that basket rose 5%; one personal basket doesn't represent the whole economy.", "steps": [
+  "Your basket cost 100,000 VND last year and 105,000 VND this year.",
+  "Increase = (105,000 − 100,000) ÷ 100,000 = 5%.",
+  "If your salary rose 3%, the same salary buys slightly less than last year: purchasing power has fallen.",
+  "Your own basket doesn't represent the whole economy: to talk about national inflation you need an official price index (e.g. CPI) with its country, period and method."]},
+ "diagram": {"title": "Calculating a price increase", "caption": "Always ask: which country, which period, which basket, who published it.", "parts": ["Old price, new price: same basket, same method", "Purchasing power falls when income rises more slowly than prices", "National inflation: use an official price index with source and period"]},
+ "mistakes": ["Using one item's price rise as evidence of general inflation.", "Comparing nominal wages and forgetting to adjust for prices.", "Using inflation figures without a period and source."],
+ "practice": [{"prompt": "Write down three common expenses. What data would you need to compare them over time?", "answer": "Example: electricity, petrol, rice. You need: each item's price at two points in time, how much you use (to know its share of spending), and the data source (bills, notes)."}],
+ "quiz": [
+  {"q": "Is one dish getting more expensive enough to prove the national inflation rate?", "options": ["Yes", "No, you need a price index with a suitable scope", "Yes, if the dish is popular"], "explain": "General inflation is measured over a range of goods and services, not from a single item."},
+  {"q": "Your income stays the same but the same basket becomes more expensive. What happens?", "options": ["Purchasing power definitely rises", "The money buys fewer goods", "Nominal income rises with prices automatically"], "explain": "When the same basket costs more, the same money buys less. Distinguish the income figure from its purchasing power."}
+ ],
+ "explainCheck": {"prompt": "Explain inflation and purchasing power to a family member, with an example using real money.", "rubric": ["States correctly that inflation is a rise in the general price level over time.", "Explains that purchasing power falls when income rises more slowly than prices.", "Distinguishes a single item's price from a general price index."]},
+ "apply": {"prompt": "Take bills or notes for 3 familiar expenses at two points in time at least a few months apart. Calculate each item's increase and ask yourself: has your income kept up?", "rubric": ["Has prices at two points in time, with dates.", "Calculates the percentage change correctly.", "Compares with the change in income and draws a careful conclusion."]},
+ "recap": ["Inflation is a rise in the general price level over time; one item getting pricier is not enough to conclude it.", "Purchasing power falls when income rises more slowly than the prices of what you buy.", "Reading figures: country, period, method, publishing source."],
+ "cards": [{"q": "A basket goes from 100,000 to 105,000 VND: what percentage increase is that?", "a": "5%: (105,000 − 100,000) ÷ 100,000."}, {"q": "What is purchasing power?", "a": "The amount of goods and services a sum of money can buy."}],
+ "terms": [{"term": "Inflation", "def": "A rise in the general price level over time."}, {"term": "Purchasing power", "def": "The amount of goods and services a sum of money can buy."}]
+},
+"case-berkshire": {
+ "title": "Case study: Berkshire Hathaway",
+ "summary": "Investing with a value philosophy and a long-term view.",
+ "why": "Value investing is one of the most discussed approaches to long-term investing. Understanding its spirit helps you tell informed investing apart from chasing price swings.",
+ "objectives": ["Explain the spirit of value investing: understand the business, margin of safety, hold for the long term.", "List the information to check before treating a price drop as an opportunity."],
+ "prereq": ["Understand net worth (lesson \"What is net worth?\").", "This is educational content, not buy or sell advice."],
+ "explain": [
+  {"title": "Berkshire Hathaway and the value investing philosophy", "body": ["Berkshire Hathaway is a holding company (it owns shares in many other companies), run for many years by Warren Buffett together with Charlie Munger. This is widely known information."]},
+  {"title": "Learn the concepts, don't copy the trades", "body": ["The value investing philosophy usually emphasises understanding a business well, buying when the price is below its estimated intrinsic value, and holding for the long term, rather than trading short-term on price swings.", "This lesson gives no specific Berkshire financial figures (share price, profits…) because they have not been verified in this material. The exercise uses hypothetical examples."]}
+ ],
+ "simple": "Understand a business thoroughly before investing, and be ready to hold for the long term if you still believe in its value.",
+ "example": {"intro": "Simulation exercise (hypothetical): a company has stable profits but its share price is falling because of short-term market sentiment. Try listing the information you would check before concluding whether this is a good opportunity.", "steps": [
+  "Hypothetical situation: a company with stable profits for many years, but its share price has fallen 30% because of short-term market sentiment.",
+  "Question 1: does the reason for the fall change the company's long-term ability to make money?",
+  "Question 2: do you understand how the company makes money and what its competitive advantage is?",
+  "Question 3: how far below your estimated value is the current price (margin of safety), and which assumptions could be wrong?"]},
+ "diagram": {"title": "Two ways to look at a share", "caption": "Describes the general spirit, not a recommendation to buy or sell any specific share.",
+  "left": {"title": "Speculating on price", "points": ["Follows short-term news", "Buys because the price is rising", "Rarely asks what the business does"]},
+  "right": {"title": "Value investing", "points": ["Understands how the business makes money", "Estimates value, requires a margin of safety", "Ready to hold long-term if the value remains"]}},
+ "mistakes": ["Thinking value investing means buying every share whose price is falling.", "Copying a famous investor's portfolio without understanding the businesses.", "Using financial figures without a source and date."],
+ "practice": [{"prompt": "Pick a business you know. Write one thing you would research thoroughly before considering it a good investment, in the spirit of value investing.", "answer": "Example: \"Before considering dairy company X a good investment, I would read its last 5 years of financial statements to see whether profits are stable, and look into how competitors are taking its market share.\""}],
+ "quiz": [
+  {"q": "What does value investing emphasise?", "options": ["Constant trading on short-term news", "Understanding the business well and holding long-term while you still believe in its value", "Only buying shares whose price is rising fast"], "explain": "Value investing usually prioritises deep understanding of a business and patient long-term holding, rather than reacting to short-term price swings."},
+  {"q": "What does margin of safety mean in value investing?", "options": ["The gap between estimated value and purchase price, in case the estimate is wrong", "A guaranteed return", "The minimum amount needed to open an account"], "explain": "Every estimate can be wrong; buying well below the estimated value leaves room for error."}
+ ],
+ "explainCheck": {"prompt": "Explain how value investing differs from speculating on price, and what \"margin of safety\" means.", "rubric": ["States that the focus is on understanding the business and its long-term value.", "Explains margin of safety as the gap between estimated value and purchase price, leaving room for error.", "Mentions that this is educational and every estimate can be wrong."]},
+ "apply": {"prompt": "Pick a listed company you know. Write 5 questions you would need to answer before evaluating it, with where you would find each answer (financial statements, the company website, sourced news). Do not make a buy or sell decision.", "rubric": ["Has 5 questions about the business, not about short-term price.", "Each question has an intended source for the answer.", "No buy or sell conclusion; stays at the level of analysis."]},
+ "recap": ["Berkshire Hathaway is a holding company associated with Warren Buffett and Charlie Munger (widely known information).", "Value investing: understand the business, buy below estimated value, hold for the long term.", "A conceptual lesson, not buy or sell advice; real figures always need a source and date."],
+ "cards": [{"q": "What does value investing emphasise?", "a": "Understanding the business, buying below estimated value and holding long-term while the value remains."}, {"q": "What is a margin of safety?", "a": "The gap between estimated value and purchase price, in case the estimate is wrong."}],
+ "terms": [{"term": "Holding company", "def": "A company that owns shares in many other companies."}, {"term": "Margin of safety", "def": "The gap between estimated value and purchase price, as a buffer against error."}]
+}
+}
