@@ -5833,6 +5833,7 @@ var ATLAS_CONFIG = {
       box.appendChild(UI.card(h('div', { 'class': 'stack' }, [
         h('div', { 'class': 'row between' }, [h('b', { text: 'Đã đọc ' + bp.read + '/' + bp.total + ' mục' }), bp.next ? UI.btn(bp.read ? 'Đọc tiếp' : 'Bắt đầu đọc', { href: '#/read/' + c.id + '/' + bp.next, iconRight: 'arrow-right' }) : UI.badge('Đã đọc hết', 'ok')]),
         UI.progress(bp.read, bp.total, 'Tiến độ đọc giáo trình')])));
+      box.appendChild(langSwitch());
       if (!canTranslate() && mode() !== 'en') box.appendChild(loginNote(function () { UI.render(); }));
       box.appendChild(status);
       toc.chapters.forEach(function (ch, ci) {
@@ -5855,6 +5856,13 @@ var ATLAS_CONFIG = {
       UI.crumbs([{ label: 'Học viện', href: '#/academies' }, a ? { label: UI.illo.shortName(a), href: '#/academy/' + a.id } : null, { label: c.vi, href: '#/course/' + c.id }, { label: 'Giáo trình' }].filter(Boolean)),
       UI.pageHead('Giáo trình: ' + c.vi, { eyebrow: c.provider + ' · đọc trong app, song ngữ', lead: 'Đọc từng mục ngay tại đây. Xong mục nào thì đánh dấu đã đọc, nhớ ghi giờ học ở trang môn.' }),
       box]);
+  }
+
+  /* Đổi ngôn ngữ ngay trên trang đọc (cùng cài đặt với Hồ sơ: settings.lessonLang) */
+  function langSwitch() {
+    return h('div', { 'class': 'field bk-lang' }, [h('span', { 'class': 'label', text: 'Ngôn ngữ' }),
+      UI.seg([{ value: 'both', label: 'Song ngữ' }, { value: 'vi', label: 'Tiếng Việt' }, { value: 'en', label: 'English' }], UI.state.settings.lessonLang, function (v) {
+        UI.mutate(function (st) { st.settings.lessonLang = v; }); UI.render(); }, 'Ngôn ngữ giáo trình')]);
   }
 
   /* ---------- trang đọc một mục ---------- */
@@ -5886,6 +5894,7 @@ var ATLAS_CONFIG = {
         if (!mod) { body.appendChild(UI.note('warn', 'Chưa tải được mục này từ nguồn (GitHub). Kiểm tra mạng rồi mở lại.')); return; }
         var view = renderBlocks(mod), ens = mod.units.map(function (u) { return u.en; }).concat([title]);
         function refresh() { view.refresh(); fillUnit(titleEl, titleU); }
+        body.appendChild(langSwitch());
         if (!canTranslate() && mode() !== 'en') body.appendChild(loginNote(function () { UI.render(); }));
         body.appendChild(status);
         body.appendChild(view.el);
