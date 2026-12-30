@@ -244,3 +244,54 @@ test('đánh giá đầu vào: chấm theo học viện, đề xuất cấp, kh�
   const n = A.normalizeState(JSON.parse(JSON.stringify(s)), NOW).state;
   assert.deepEqual(plain(n.learning.entryAssessment), plain(ea));
 });
+
+test('Project Lab: tạo, sửa, mốc; hoàn thành cần đủ điều kiện và ghi bằng chứng "Tạo ra" tự chấm', () => {
+  const s = fresh();
+  assert.equal(A.newProject(s, { title: '  ' }, NOW).ok, false);
+  const p = A.newProject(s, { title: 'Ngân sách gia đình', academies: ['finance', 'finance', 'lạ'] }, NOW).project;
+  assert.deepEqual(plain(p.academies), ['finance']);
+  assert.equal(p.milestones.length, 4);
+  assert.match(p.createdAt, /\+07:00$/);
+  let r = A.finishProject(s, ix, p.id, [true, true, true, true, true], 4, NOW);
+  assert.equal(r.ok, false);
+  A.updateProject(s, p.id, { deliverables: 'Bảng tính ngân sách 3 tháng, link trong Drive, vợ đã dùng thử', reflection: 'Chi ăn uống vượt dự tính 20%, tháng sau đặt trần tuần.', outcomes: ['fin.f1', 'fin.f1'], status: 'done' }, NOW);
+  assert.equal(s.projects[0].status, 'active');
+  assert.deepEqual(plain(s.projects[0].outcomes), ['fin.f1']);
+  A.setMilestone(s, p.id, 'm0', true, NOW);
+  assert.deepEqual(plain(A.projectProgress(s.projects[0])), { done: 1, total: 4 });
+  const m = A.addMilestone(s, p.id, 'Đo lại sau 1 tháng', NOW);
+  assert.equal(m.id, 'm4');
+  assert.equal(A.removeMilestone(s, p.id, 'm4', NOW), true);
+  r = A.finishProject(s, ix, p.id, [true, true, true, true, false], 4, NOW);
+  assert.equal(r.ok, true);
+  assert.equal(r.evidence, 1);
+  const ev = s.learning.evidence.at(-1);
+  assert.deepEqual([ev.kind, ev.grader, ev.outcomeId, ev.score], ['build', 'self', 'fin.f1', 0.8]);
+  assert.equal(A.outcomeLevels(s, ix, 'fin.f1')[4], true);
+  assert.equal(A.finishProject(s, ix, p.id, [true], 4, NOW).ok, false);
+  const n = A.normalizeState(JSON.parse(JSON.stringify(s)), NOW).state;
+  assert.deepEqual(plain(n.projects), plain(s.projects));
+});
+
+test('Knowledge Vault: lưu, liên kết, liên kết ngược, tìm không dấu, đồ thị, xoá gỡ liên kết', () => {
+  const s = fresh();
+  assert.equal(A.saveNote(s, ix, { title: '' }, NOW).ok, false);
+  const a = A.saveNote(s, ix, { title: 'Lãi kép', body: 'Lãi nhập vào gốc', kind: 'concept', tags: '#Tài chính, lai-kep, Tài chính', lessonId: 'l1', academy: 'finance' }, NOW).note;
+  const b = A.saveNote(s, ix, { title: 'Quy tắc 72', kind: 'formula', links: [a.id, 'khong-co', 'x'], reviewDate: '2026-11-20' }, NOW).note;
+  assert.deepEqual(plain(a.tags), ['tài-chính', 'lai-kep']);
+  assert.deepEqual(plain(b.links), [a.id]);
+  assert.deepEqual(plain(A.backlinks(s, a.id).map((n) => n.id)), [b.id]);
+  assert.deepEqual(plain(A.searchNotes(s, 'lai kep').map((n) => n.id)), [a.id]);
+  assert.deepEqual(plain(A.searchNotes(s, '', { kind: 'formula' }).map((n) => n.id)), [b.id]);
+  assert.deepEqual(plain(A.dueNotes(s, NOW).map((n) => n.id)), [b.id]);
+  const g = A.noteGraph(s, ix, content);
+  assert.equal(g.nodes.length, 4);
+  assert.equal(g.edges.length, 3);
+  A.saveNote(s, ix, { id: b.id, title: 'Quy tắc 72', links: [b.id] }, NOW);
+  assert.deepEqual(plain(b.links), []);
+  A.saveNote(s, ix, { id: b.id, title: 'Quy tắc 72', links: [a.id] }, NOW);
+  assert.equal(A.deleteNote(s, a.id), true);
+  assert.deepEqual(plain(s.vault.notes[0].links), []);
+  const n = A.normalizeState(JSON.parse(JSON.stringify(s)), NOW).state;
+  assert.deepEqual(plain(n.vault.notes), plain(s.vault.notes));
+});

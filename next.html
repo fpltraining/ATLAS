@@ -841,8 +841,8 @@ var ATLAS_CONFIG = {
     {"id": "error-notebook", "name": "Sổ lỗi sai", "status": "live", "phase": 4},
     {"id": "mastery", "name": "Đo năng lực theo bằng chứng", "status": "live", "phase": 4},
     {"id": "ai-mentor", "name": "AI Mentor", "status": "planned", "phase": 5},
-    {"id": "project-lab", "name": "Project Lab", "status": "planned", "phase": 6},
-    {"id": "knowledge-vault", "name": "Knowledge Vault", "status": "planned", "phase": 6}
+    {"id": "project-lab", "name": "Project Lab", "status": "live", "phase": 6},
+    {"id": "knowledge-vault", "name": "Knowledge Vault", "status": "live", "phase": 6}
   ]
 }
 </script>
@@ -1265,7 +1265,7 @@ var ATLAS_CONFIG = {
     var sc = num(x.selfScore, null), academies = [], k, al = arr(x.academies);
     for (k = 0; k < al.length; k++) { if (inList(ATLAS.ACADEMY_IDS, al[k]) && !inList(academies, al[k])) academies.push(al[k]); }
     return {
-      id: id, title: str(x.title), academies: academies, template: str(x.template),
+      id: id, title: str(x.title), academies: academies, template: str(x.template), outcomes: strList(x.outcomes, 30),
       problem: str(x.problem), goal: str(x.goal), scope: str(x.scope), knowledge: str(x.knowledge),
       milestones: ms, checklist: cl, deliverables: str(x.deliverables), nextStep: str(x.nextStep), reflection: str(x.reflection),
       selfScore: (sc !== null && sc >= 1 && sc <= 5) ? Math.round(sc) : null,
@@ -2197,6 +2197,163 @@ var ATLAS_CONFIG = {
     return list.slice(0, n || 3).map(function (x) { return x.id; });
   };
 
+  /* ================= Project Lab ================= */
+  A.PROJECT_STEPS = ['Vấn đề', 'Mục tiêu', 'Mốc', 'Sản phẩm', 'Đánh giá'];
+  A.DEFAULT_MILESTONES = ['Nêu rõ vấn đề và người gặp vấn đề', 'Làm bản nháp đầu tiên', 'Thử với người thật hoặc dữ liệu thật', 'Hoàn thiện và trình bày kết quả'];
+  /* Tiêu chí tự chấm sản phẩm: bằng chứng loại "Tạo ra" (build) */
+  A.BUILD_RUBRIC = ['Sản phẩm dùng được hoặc người khác kiểm tra lại được', 'Giải quyết đúng vấn đề đã nêu ở bước 1', 'Dùng kiến thức từ bài học, ghi rõ bài nào',
+    'Có số liệu hoặc phản hồi thật để đánh giá', 'Rút ra điều sẽ làm khác ở lần sau'];
+  function findBy(list, id) { var i; for (i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  A.findProject = function (state, id) { return findBy(state.projects, id); };
+  A.newProject = function (state, opts, nowMs) {
+    var title = str(opts.title).replace(/\s+/g, ' ').trim().slice(0, 120), now = A.vnIso(nowMs), ms = arr(opts.milestones).length ? opts.milestones : A.DEFAULT_MILESTONES, i, acs = [];
+    if (!title) return { ok: false, error: 'Dự án cần có tên.' };
+    for (i = 0; i < arr(opts.academies).length; i++) if (inList(A.ACADEMY_IDS, opts.academies[i]) && !inList(acs, opts.academies[i])) acs.push(opts.academies[i]);
+    var p = { id: A.newId('prj', nowMs, state.projects.length), title: title, academies: acs, template: str(opts.template), outcomes: [],
+      problem: '', goal: '', scope: '', knowledge: '', milestones: [], checklist: [], deliverables: '', nextStep: '', reflection: '', selfScore: null,
+      status: 'active', createdAt: now, updatedAt: now, source: 'atlas', data: {} };
+    for (i = 0; i < ms.length; i++) p.milestones.push({ id: 'm' + i, title: ms[i], done: false, doneAt: null, note: '' });
+    state.projects.push(p);
+    return { ok: true, project: p };
+  };
+  var PROJECT_TEXT = ['title', 'problem', 'goal', 'scope', 'knowledge', 'deliverables', 'nextStep', 'reflection'];
+  A.updateProject = function (state, id, patch, nowMs) {
+    var p = findBy(state.projects, id), i, k;
+    if (!p) return null;
+    for (i = 0; i < PROJECT_TEXT.length; i++) { k = PROJECT_TEXT[i]; if (patch[k] !== undefined) p[k] = str(patch[k]).slice(0, k === 'title' ? 120 : 8000); }
+    if (patch.status !== undefined && inList(A.PROJECT_STATUS, patch.status) && patch.status !== 'done') p.status = patch.status;
+    if (patch.academies !== undefined) p.academies = arr(patch.academies).filter(function (a, j, all) { return inList(A.ACADEMY_IDS, a) && all.indexOf(a) === j; });
+    if (patch.outcomes !== undefined) p.outcomes = arr(patch.outcomes).filter(function (o, j, all) { return typeof o === 'string' && all.indexOf(o) === j; }).slice(0, 30);
+    p.updatedAt = A.vnIso(nowMs);
+    return p;
+  };
+  A.setMilestone = function (state, id, mid, done, nowMs) {
+    var p = findBy(state.projects, id), m = p ? findBy(p.milestones, mid) : null;
+    if (!m) return null;
+    m.done = !!done; m.doneAt = done ? A.vnIso(nowMs) : null; p.updatedAt = A.vnIso(nowMs);
+    return m;
+  };
+  A.addMilestone = function (state, id, title, nowMs) {
+    var p = findBy(state.projects, id), t = str(title).replace(/\s+/g, ' ').trim().slice(0, 200), n = 0;
+    if (!p || !t) return null;
+    while (findBy(p.milestones, 'm' + n)) n++;
+    var m = { id: 'm' + n, title: t, done: false, doneAt: null, note: '' };
+    p.milestones.push(m); p.updatedAt = A.vnIso(nowMs);
+    return m;
+  };
+  A.removeMilestone = function (state, id, mid, nowMs) {
+    var p = findBy(state.projects, id);
+    if (!p) return false;
+    var before = p.milestones.length;
+    p.milestones = p.milestones.filter(function (m) { return m.id !== mid; });
+    p.updatedAt = A.vnIso(nowMs);
+    return p.milestones.length < before;
+  };
+  A.projectProgress = function (p) { var d = 0, i; for (i = 0; i < p.milestones.length; i++) if (p.milestones[i].done) d++; return { done: d, total: p.milestones.length }; };
+  /* Hoàn thành dự án: cần sản phẩm, đánh giá, ít nhất một mốc xong, gắn chuẩn đầu ra. Ghi bằng chứng "Tạo ra" (tự chấm) cho từng chuẩn đầu ra. */
+  A.canFinishProject = function (p) {
+    var why = [];
+    if (str(p.deliverables).replace(/\s+/g, ' ').trim().length < 40) why.push('Mô tả sản phẩm ít nhất 40 ký tự (có gì, ở đâu, ai kiểm tra được).');
+    if (str(p.reflection).replace(/\s+/g, ' ').trim().length < 40) why.push('Viết đánh giá ít nhất 40 ký tự.');
+    if (!A.projectProgress(p).done) why.push('Xong ít nhất một mốc.');
+    if (!arr(p.outcomes).length) why.push('Gắn ít nhất một chuẩn đầu ra.');
+    return why;
+  };
+  A.finishProject = function (state, ix, id, rubric, selfScore, nowMs) {
+    var p = findBy(state.projects, id), checked = 0, i, om, added = 0;
+    if (!p) return { ok: false, error: 'Không thấy dự án.' };
+    if (p.status === 'done') return { ok: false, error: 'Dự án đã hoàn thành.' };
+    var why = A.canFinishProject(p);
+    if (why.length) return { ok: false, error: why.join(' ') };
+    for (i = 0; i < A.BUILD_RUBRIC.length; i++) if (rubric[i]) checked++;
+    for (i = 0; i < p.outcomes.length; i++) {
+      om = ix.outcomes[p.outcomes[i]];
+      if (!om) continue;
+      A.addEvidence(state, { kind: 'build', outcomeId: om.id, academy: om.academy, level: om.level, score: checked / A.BUILD_RUBRIC.length, grader: 'self', ref: p.id }, nowMs);
+      added++;
+    }
+    p.status = 'done';
+    p.selfScore = selfScore >= 1 && selfScore <= 5 ? Math.round(selfScore) : null;
+    p.data.finishedAt = A.vnIso(nowMs); p.data.rubric = rubric.slice(0, A.BUILD_RUBRIC.length).map(function (x) { return !!x; });
+    p.updatedAt = A.vnIso(nowMs);
+    return { ok: true, evidence: added, score: checked / A.BUILD_RUBRIC.length };
+  };
+  /* Mở lại dự án đã xong: giữ bằng chứng cũ (đã có thật), cho làm tiếp */
+  A.reopenProject = function (state, id, nowMs) { var p = findBy(state.projects, id); if (!p) return null; p.status = 'active'; p.updatedAt = A.vnIso(nowMs); return p; };
+  A.deleteProject = function (state, id) {
+    var before = state.projects.length;
+    state.projects = state.projects.filter(function (p) { return p.id !== id; });
+    return state.projects.length < before;
+  };
+
+  /* ================= Knowledge Vault ================= */
+  A.NOTE_KIND_VI = { note: 'Ghi chép', concept: 'Khái niệm', formula: 'Công thức', diagram: 'Sơ đồ', source: 'Nguồn' };
+  A.findNote = function (state, id) { return findBy(state.vault.notes, id); };
+  function cleanTags(x) {
+    var src = typeof x === 'string' ? x.split(',') : arr(x), out = [], i, v;
+    for (i = 0; i < src.length && out.length < 20; i++) {
+      v = str(src[i]).trim().replace(/^#/, '').trim().replace(/\s+/g, '-').toLowerCase().slice(0, 40);
+      if (v && !inList(out, v)) out.push(v);
+    }
+    return out;
+  }
+  A.cleanTags = cleanTags;
+  /* Tạo hoặc sửa ghi chép. Liên kết chỉ giữ id ghi chép đang có, bỏ liên kết tới chính nó. */
+  A.saveNote = function (state, ix, input, nowMs) {
+    var title = str(input.title).replace(/\s+/g, ' ').trim().slice(0, 160), now = A.vnIso(nowMs), notes = state.vault.notes, n = input.id ? findBy(notes, input.id) : null;
+    if (!title) return { ok: false, error: 'Ghi chép cần có tiêu đề.' };
+    if (input.id && !n) return { ok: false, error: 'Không thấy ghi chép.' };
+    if (!n) { n = { id: A.newId('note', nowMs, notes.length), createdAt: now, source: 'atlas', data: {}, links: [] }; notes.push(n); }
+    n.title = title;
+    n.body = str(input.body).slice(0, 20000);
+    n.kind = inList(A.NOTE_KINDS, input.kind) ? input.kind : 'note';
+    n.academy = inList(A.ACADEMY_IDS, input.academy) ? input.academy : null;
+    n.level = inList(A.LEVEL_IDS, input.level) ? input.level : null;
+    n.lessonId = input.lessonId && ix.lessons[input.lessonId] ? input.lessonId : null;
+    n.tags = cleanTags(input.tags);
+    n.links = arr(input.links).filter(function (id, j, all) { return id !== n.id && all.indexOf(id) === j && !!findBy(notes, id); }).slice(0, 50);
+    n.reviewDate = U.DAY_RE.test(str(input.reviewDate)) ? input.reviewDate : '';
+    n.status = input.status === 'solid' ? 'solid' : 'draft';
+    n.updatedAt = now;
+    return { ok: true, note: n };
+  };
+  A.deleteNote = function (state, id) {
+    var notes = state.vault.notes, before = notes.length, i;
+    state.vault.notes = notes.filter(function (n) { return n.id !== id; });
+    for (i = 0; i < state.vault.notes.length; i++) state.vault.notes[i].links = state.vault.notes[i].links.filter(function (l) { return l !== id; });
+    return state.vault.notes.length < before;
+  };
+  A.backlinks = function (state, id) { return state.vault.notes.filter(function (n) { return inList(n.links, id); }); };
+  /* Tìm theo chữ (không dấu cũng được), lọc theo loại, học viện, thẻ. Mới sửa trước. */
+  A.searchNotes = function (state, q, f) {
+    f = f || {};
+    var words = A.fold(q).split(/\s+/).filter(function (w) { return w; });
+    return state.vault.notes.filter(function (n) {
+      if (f.kind && n.kind !== f.kind) return false;
+      if (f.academy && n.academy !== f.academy) return false;
+      if (f.tag && !inList(n.tags, f.tag)) return false;
+      var hay = A.fold(n.title + ' ' + n.body + ' ' + n.tags.join(' ')), i;
+      for (i = 0; i < words.length; i++) if (hay.indexOf(words[i]) === -1) return false;
+      return true;
+    }).sort(function (a, b) { return Date.parse(b.updatedAt || b.createdAt || 0) - Date.parse(a.updatedAt || a.createdAt || 0); });
+  };
+  A.dueNotes = function (state, nowMs) { var day = A.vnDay(nowMs); return state.vault.notes.filter(function (n) { return n.reviewDate && n.reviewDate <= day; }); };
+  /* Đồ thị tri thức: ghi chép, bài học được gắn, học viện; cạnh không trùng */
+  A.noteGraph = function (state, ix, content) {
+    var nodes = [], edges = [], has = {}, seenE = {}, i, j, n;
+    function node(id, label, type, group) { if (!has[id]) { has[id] = true; nodes.push({ id: id, label: label, type: type, group: group }); } }
+    function edge(a, b) { var k = a < b ? a + '|' + b : b + '|' + a; if (a !== b && !seenE[k]) { seenE[k] = true; edges.push([a, b]); } }
+    for (i = 0; i < state.vault.notes.length; i++) { n = state.vault.notes[i]; node('n:' + n.id, n.title, 'note', n.academy || (n.lessonId && ix.lessons[n.lessonId] ? ix.lessons[n.lessonId].academy : null)); }
+    for (i = 0; i < state.vault.notes.length; i++) {
+      n = state.vault.notes[i];
+      for (j = 0; j < n.links.length; j++) if (has['n:' + n.links[j]]) edge('n:' + n.id, 'n:' + n.links[j]);
+      if (n.lessonId && ix.lessons[n.lessonId]) { node('l:' + n.lessonId, ix.lessons[n.lessonId].title, 'lesson', ix.lessons[n.lessonId].academy); edge('n:' + n.id, 'l:' + n.lessonId); }
+      var ac = n.academy || (n.lessonId && ix.lessons[n.lessonId] ? ix.lessons[n.lessonId].academy : null), a = ac ? A.academy(content, ac) : null;
+      if (a) { node('a:' + a.id, a.vi.replace(/^Học viện\s+/, ''), 'academy', a.id); edge(n.lessonId && ix.lessons[n.lessonId] ? 'l:' + n.lessonId : 'n:' + n.id, 'a:' + a.id); }
+    }
+    return { nodes: nodes, edges: edges };
+  };
+
   /* ================= nhiệm vụ hằng ngày ================= */
   function sameDay(iso, day) { return !!iso && A.dayOf(iso) === day; }
   /* Chốt bài học của hôm nay một lần, để nhiệm vụ không đổi giữa chừng */
@@ -2540,6 +2697,7 @@ var ATLAS_CONFIG = {
     var t = h('div', { 'class': 'toast' }, [h('span', { 'class': 'grow', text: msg }),
       opts.action ? h('button', { 'class': 'btn sm', type: 'button', text: opts.action.label, onclick: function () { opts.action.onClick(); remove(); } }) : null]);
     function remove() { if (t.parentNode) t.parentNode.removeChild(t); }
+    while (region.children.length >= 2) region.removeChild(region.firstChild);
     region.appendChild(t);
     setTimeout(remove, opts.ms || 3600);
   };
@@ -3488,8 +3646,10 @@ var ATLAS_CONFIG = {
     (ix.academyOrder[a.id] || []).forEach(function (id) { active[ix.lessons[id].branch] = true; });
     nodes.push(UI.section('Bản đồ nhánh học', UI.card([I.branchMap(a, U.keys(active)), h('p', { 'class': 'caption', text: 'Nhánh tô đậm là nhánh đã có bài.' })])));
     if (arr(a.projects).length) {
-      nodes.push(UI.section('Dự án của học viện', UI.card([h('ul', { 'class': 'bullets' }, a.projects.map(function (t) { return h('li', { text: t }); })),
-        h('p', { 'class': 'caption', text: 'Làm dự án trong Project Lab (chưa triển khai, Phase 6). Từ cấp Trung cấp, bậc Làm chủ cần bằng chứng từ dự án.' })])));
+      nodes.push(UI.section('Dự án của học viện', UI.card([h('ul', { 'class': 'llist' }, a.projects.map(function (t, k) {
+          return h('li', { 'class': 'row between', style: { padding: '8px 0' } }, [h('span', { 'class': 'grow', text: t }), UI.btn('Tạo dự án', { kind: 'secondary', size: 'sm', icon: 'plus', ariaLabel: 'Tạo dự án: ' + t, onClick: function () { UI.openNewProject(a.id + ':' + k); } })]);
+        })),
+        h('p', { 'class': 'caption', text: 'Từ cấp Trung cấp, bậc Làm chủ cần bằng chứng từ dự án (Project Lab).' })])));
     }
     return h('div', null, nodes);
   }
@@ -3690,6 +3850,7 @@ var ATLAS_CONFIG = {
     main.push(block('s13', 'Tóm tắt & thẻ ôn', h('div', { 'class': 'stack' }, [bullets(L.recap),
       h('div', null, [h('p', { 'class': 'eyebrow', text: 'Thẻ ôn (' + arr(L.cards).length + ')' }), arr(L.cards).map(function (c) { return h('details', { 'class': 'qa' }, [h('summary', { text: c.q }), h('p', { style: { margin: '6px 0 0' }, text: c.a })]); }),
         h('p', { 'class': 'caption', text: 'Thẻ được thêm vào lịch ôn khi bạn hoàn thành bài.' })]),
+      UI.btn('Ghi vào Knowledge Vault', { kind: 'secondary', icon: 'vault', href: '#/note/new?lesson=' + L.id }),
       arr(L.terms).length ? h('div', null, [h('p', { 'class': 'eyebrow', text: 'Thuật ngữ' }), L.terms.map(function (t) { return h('div', { 'class': 'term' }, [h('b', { text: t.term }), h('span', { text: t.def })]); })]) : null])));
     main.push(completeBox);
 
@@ -3804,8 +3965,6 @@ var ATLAS_CONFIG = {
           UI.btn('Về Tổng quan', { href: '#/', kind: 'secondary', icon: 'home' })]))]);
     }, { title: title, nav: id, narrow: true });
   }
-  soon('projects', 'Project Lab', 'project-lab', 'Dự án thật theo quy trình Vấn đề → Mục tiêu → Mốc → Sản phẩm → Đánh giá; là bằng chứng cho bậc Tạo ra và Làm chủ.');
-  soon('vault', 'Knowledge Vault', 'knowledge-vault', 'Kho ghi chép, khái niệm, công thức, nguồn; có liên kết và đồ thị tri thức.');
   soon('mentor', 'AI Mentor', 'ai-mentor', 'Gia sư AI 6 chế độ, chạy trên máy chủ (Supabase Edge Function), bắt đăng nhập, khoá AI không nằm trong app.');
 })(window);
 
@@ -3982,6 +4141,297 @@ var ATLAS_CONFIG = {
   UI.route('mistakes', pageMistakes, { title: 'Sổ lỗi sai', nav: 'review', narrow: true });
   UI.route('assessment', pageAssessment, { title: 'Đánh giá đầu vào', nav: 'progress', narrow: true });
   UI.route('progress', pageProgress, { title: 'Tiến độ', nav: 'progress' });
+})(window);
+
+</script>
+<script id="atlas-ui-build">
+/* atlas-ui-build: Project Lab, Knowledge Vault, đồ thị tri thức. ES5. */
+(function (root) {
+  'use strict';
+  var UI = root.UI, A = root.ATLAS, h = UI.h, U = A.util, arr = U.arr, str = U.str, icon = UI.icon, I = UI.illo;
+  var STATUS_VI = { active: 'Đang làm', paused: 'Tạm dừng', done: 'Hoàn thành' };
+
+  function academyChecks(selected, onChange) {
+    return h('div', { 'class': 'grid three' }, UI.content.academies.map(function (a) {
+      return UI.check(h('span', { 'class': 'row', style: { gap: '8px' } }, [icon('i-' + a.id, { cls: 'sm' }), I.shortName(a)]), selected.indexOf(a.id) !== -1, function (v) {
+        var i = selected.indexOf(a.id);
+        if (v && i === -1) selected.push(a.id); else if (!v && i !== -1) selected.splice(i, 1);
+        if (onChange) onChange(selected);
+      });
+    }));
+  }
+
+  /* ---------- Project Lab: danh sách + tạo mới ---------- */
+  function templates() {
+    var out = [{ value: '', label: 'Dự án của riêng tôi (trống)', title: '', academies: [] }];
+    UI.content.crossProjects.forEach(function (x) { out.push({ value: x.id, label: 'Liên học viện: ' + x.title, title: x.title, academies: x.academies.slice() }); });
+    UI.content.academies.forEach(function (a) {
+      arr(a.projects).forEach(function (t, i) { out.push({ value: a.id + ':' + i, label: I.shortName(a) + ': ' + t, title: t, academies: [a.id] }); });
+    });
+    return out;
+  }
+  function openNewProject(preset) {
+    var list = templates(), draft = { template: '', title: '', academies: [] }, err = h('p', { 'class': 'err', role: 'alert' });
+    var titleF = UI.field({ label: 'Tên dự án', maxlength: 120, onInput: function (v) { draft.title = v; } });
+    var acBox = h('div');
+    function drawAc() { UI.replace(acBox, academyChecks(draft.academies)); }
+    function applyTpl(v) {
+      var t = null;
+      list.forEach(function (x) { if (x.value === v) t = x; });
+      draft.template = v;
+      if (t && t.title) { draft.title = t.title; titleF.control.value = t.title; draft.academies = t.academies.slice(); drawAc(); }
+    }
+    drawAc();
+    var body = h('div', { 'class': 'stack' }, [UI.field({ label: 'Bắt đầu từ mẫu', options: list.map(function (x) { return { value: x.value, label: x.label }; }), value: '', onChange: applyTpl }),
+      titleF, h('div', { 'class': 'field' }, [h('span', { 'class': 'label', text: 'Học viện liên quan' }), acBox]), err]);
+    if (preset) applyTpl(preset);
+    UI.modal('Tạo dự án', body, [{ label: 'Huỷ' }, { label: 'Tạo dự án', kind: 'primary', onClick: function () {
+      var r;
+      UI.mutate(function (st) { r = A.newProject(st, draft, Date.now()); }, { immediate: true });
+      if (!r.ok) { err.textContent = r.error; return false; }
+      setTimeout(function () { UI.go('project/' + r.project.id); }, 0);
+    } }]);
+  }
+  UI.openNewProject = openNewProject;
+  function pageProjects() {
+    var ps = UI.state.projects.slice().sort(function (a, b) { return Date.parse(b.updatedAt || 0) - Date.parse(a.updatedAt || 0); });
+    var groups = ['active', 'paused', 'done'];
+    return h('div', null, [UI.pageHead('Project Lab', { lead: 'Biến kiến thức thành sản phẩm thật: Vấn đề → Mục tiêu → Mốc → Sản phẩm → Đánh giá. Hoàn thành dự án ghi bằng chứng "Tạo ra" cho chuẩn đầu ra đã gắn.',
+      actions: [UI.btn('Tạo dự án', { icon: 'plus', onClick: function () { openNewProject(); } })] }),
+      UI.card([I.flow(A.PROJECT_STEPS)], { cls: 'section' }),
+      ps.length ? h('div', null, groups.map(function (g) {
+        var list = ps.filter(function (p) { return p.status === g; });
+        if (!list.length) return null;
+        return UI.section(STATUS_VI[g] + ' (' + list.length + ')', h('div', { 'class': 'grid two' }, list.map(function (p) {
+          var pr = A.projectProgress(p);
+          return h('a', { 'class': 'card card-link', href: '#/project/' + p.id }, [h('h3', { style: { margin: 0 }, text: p.title }),
+            h('div', { 'class': 'row', style: { gap: '6px', margin: '8px 0' } }, p.academies.map(function (id) { return icon('i-' + id, { cls: 'sm', label: UI.academyName(id) }); })),
+            h('p', { 'class': 'caption', text: pr.done + '/' + pr.total + ' mốc · ' + p.outcomes.length + ' chuẩn đầu ra · sửa ' + A.vnLabel(p.updatedAt || p.createdAt) + (p.source === 'legacy' ? ' · từ ATLAS cũ' : '') }),
+            UI.progress(pr.done, pr.total, p.title + ': ' + pr.done + ' trên ' + pr.total + ' mốc')]);
+        })));
+      })) : h('div', { 'class': 'section' }, [UI.empty('Chưa có dự án', 'Chọn một mẫu dự án của học viện hoặc tự đặt vấn đề bạn muốn giải quyết.', UI.btn('Tạo dự án', { icon: 'plus', onClick: function () { openNewProject(); } }))])]);
+  }
+
+  /* ---------- Project Lab: một dự án ---------- */
+  function pageProject(params) {
+    var p = A.findProject(UI.state, params.id);
+    if (!p) return h('div', null, [UI.pageHead('Không thấy dự án'), UI.btn('Về Project Lab', { href: '#/projects' })]);
+    var done = p.status === 'done', saveNote = h('span', { 'class': 'caption', role: 'status', text: 'Tự lưu khi gõ.' });
+    function patch(obj) { UI.mutate(function (st) { A.updateProject(st, p.id, obj, Date.now()); }); saveNote.textContent = 'Đã lưu ' + A.vnLabel(A.vnIso(Date.now())).slice(-5) + '.'; }
+    function text(label, key, help, rows) {
+      return UI.field({ label: label, multiline: rows !== 1, rows: rows || 3, maxlength: 8000, value: p[key], help: help, disabled: done, onInput: function (v) { var o = {}; o[key] = v; patch(o); } });
+    }
+    /* Chuẩn đầu ra gắn với dự án (từ các học viện đã chọn) */
+    var outBox = h('div', { 'class': 'stack' });
+    function drawOutcomes() {
+      UI.replace(outBox, p.academies.length ? p.academies.map(function (aid) {
+        var a = A.academy(UI.content, aid);
+        return h('details', { 'class': 'qa', open: true }, [h('summary', { text: I.shortName(a) }), h('div', { 'class': 'stack', style: { marginTop: '6px' } }, A.LEVEL_IDS.map(function (lv) {
+          return arr(a.levels[lv]).map(function (o) {
+            return UI.check(h('span', null, [o.text, h('span', { 'class': 'caption', text: ' · ' + A.LEVEL_VI[lv] })]), p.outcomes.indexOf(o.id) !== -1, function (v) {
+              var list = p.outcomes.slice(), i = list.indexOf(o.id);
+              if (v && i === -1) list.push(o.id); else if (!v && i !== -1) list.splice(i, 1);
+              patch({ outcomes: list });
+            }, { disabled: done });
+          });
+        }))]);
+      }) : h('p', { 'class': 'muted', text: 'Chọn học viện liên quan ở trên để gắn chuẩn đầu ra.' }));
+    }
+    drawOutcomes();
+    var acSel = p.academies.slice();
+    /* Mốc */
+    var msBox = h('ul', { 'class': 'llist' });
+    function drawMs() {
+      UI.replace(msBox, p.milestones.map(function (m) {
+        return h('li', { 'class': 'row', style: { padding: '8px 0' } }, [h('div', { 'class': 'grow' }, [UI.check(m.title, m.done, function (v) {
+          UI.mutate(function (st) { A.setMilestone(st, p.id, m.id, v, Date.now()); }); drawMs(); drawFinish(); }, { disabled: done }),
+          m.done && m.doneAt ? h('span', { 'class': 'caption', text: 'Xong ' + A.vnLabel(m.doneAt) }) : null]),
+          done ? null : UI.iconBtn('trash', 'Xoá mốc ' + m.title, function () { UI.mutate(function (st) { A.removeMilestone(st, p.id, m.id, Date.now()); }); drawMs(); drawFinish(); })]);
+      }));
+    }
+    drawMs();
+    var newMs = UI.field({ label: 'Thêm mốc', maxlength: 200, placeholder: 'Ví dụ: phỏng vấn 3 người dùng', disabled: done });
+    /* Hoàn thành */
+    var finishBox = h('div');
+    var rubric = [], i, score = 3;
+    for (i = 0; i < A.BUILD_RUBRIC.length; i++) rubric.push(false);
+    function drawFinish() {
+      if (done) {
+        var r = arr(p.data.rubric), n = 0;
+        r.forEach(function (x) { if (x) n++; });
+        UI.replace(finishBox, h('div', { 'class': 'stack' }, [UI.note('ok', 'Hoàn thành lúc ' + A.vnLabel(p.data.finishedAt || p.updatedAt) + ' · tự chấm đạt ' + n + '/' + A.BUILD_RUBRIC.length + ' tiêu chí' + (p.selfScore ? ' · tự đánh giá ' + p.selfScore + '/5' : '') + '. Đã ghi bằng chứng "Tạo ra" cho ' + p.outcomes.length + ' chuẩn đầu ra.'),
+          UI.btn('Mở lại để làm tiếp', { kind: 'secondary', onClick: function () { UI.mutate(function (st) { A.reopenProject(st, p.id, Date.now()); }, { refresh: true }); } }),
+          h('p', { 'class': 'caption', text: 'Mở lại không xoá bằng chứng đã ghi. Hoàn thành lại sẽ ghi bằng chứng mới.' })]));
+        return;
+      }
+      var why = A.canFinishProject(p);
+      UI.replace(finishBox, h('div', { 'class': 'stack' }, [
+        h('fieldset', { style: { border: 0, padding: 0, margin: 0 } }, [h('legend', { 'class': 'label', text: 'Tự chấm sản phẩm theo tiêu chí' }),
+          h('ul', { 'class': 'rubric' }, A.BUILD_RUBRIC.map(function (r, k) { return h('li', null, [UI.check(r, rubric[k], function (v) { rubric[k] = v; })]); }))]),
+        h('div', { 'class': 'field' }, [h('span', { 'class': 'label', text: 'Tự đánh giá chung' }), UI.seg([1, 2, 3, 4, 5].map(function (x) { return { value: x, label: x + '/5' }; }), score, function (v) { score = v; }, 'Tự đánh giá chung')]),
+        why.length ? UI.note('warn', [h('b', { text: 'Còn thiếu: ' }), why.join(' ')]) : null,
+        UI.btn('Hoàn thành dự án', { icon: 'check', disabled: why.length > 0, onClick: function () {
+          var r;
+          UI.mutate(function (st) { r = A.finishProject(st, UI.ix, p.id, rubric, score, Date.now()); }, { immediate: true, refresh: true });
+          UI.toast(r.ok ? 'Đã hoàn thành dự án, ghi ' + r.evidence + ' bằng chứng "Tạo ra" (tự chấm).' : r.error, { ms: 5000 });
+        } }),
+        h('p', { 'class': 'caption', text: 'Bằng chứng ghi rõ là tự chấm. Bậc Làm chủ còn cần nhớ, giải thích, áp dụng đạt và bằng chứng cách nhau ít nhất 7 ngày.' })]));
+    }
+    drawFinish();
+    var pr = A.projectProgress(p);
+    return h('div', null, [UI.crumbs([{ label: 'Project Lab', href: '#/projects' }, { label: p.title }]),
+      UI.pageHead(p.title, { eyebrow: STATUS_VI[p.status] + ' · ' + pr.done + '/' + pr.total + ' mốc', actions: [UI.btn('Xoá dự án', { kind: 'ghost', icon: 'trash', onClick: function () {
+        UI.confirm('Xoá dự án', 'Xoá dự án "' + p.title + '"? Bằng chứng đã ghi từ dự án vẫn giữ lại. Nên tải file sao lưu trước nếu chưa chắc.', 'Xoá dự án', function () {
+          UI.mutate(function (st) { A.deleteProject(st, p.id); }, { immediate: true }); UI.go('projects'); UI.toast('Đã xoá dự án.'); }, true);
+      } })] }),
+      done ? null : h('div', { 'class': 'row' }, [UI.seg([{ value: 'active', label: 'Đang làm' }, { value: 'paused', label: 'Tạm dừng' }], p.status, function (v) { patch({ status: v }); }, 'Trạng thái'), saveNote]),
+      p.source === 'legacy' ? h('div', { style: { marginTop: '12px' } }, [UI.note('info', 'Dự án chuyển từ ATLAS cũ: các mốc là 5 giai đoạn của bản cũ, nội dung giữ nguyên.')]) : null,
+      UI.section('1. Vấn đề', UI.card(h('div', { 'class': 'stack' }, [text('Tên dự án', 'title', null, 1), text('Vấn đề cần giải quyết', 'problem', 'Ai gặp vấn đề, khi nào, tốn gì của họ.'),
+        h('div', { 'class': 'field' }, [h('span', { 'class': 'label', text: 'Học viện liên quan' }), done ? h('p', { text: p.academies.map(UI.academyName).join(', ') || '—' }) : academyChecks(acSel, function (list) { patch({ academies: list }); p.outcomes = p.outcomes.filter(function (o) { return UI.ix.outcomes[o] && list.indexOf(UI.ix.outcomes[o].academy) !== -1; }); patch({ outcomes: p.outcomes }); drawOutcomes(); drawFinish(); })])]))),
+      UI.section('2. Mục tiêu', UI.card(h('div', { 'class': 'stack' }, [text('Mục tiêu đo được', 'goal', 'Con số hoặc kết quả kiểm chứng được, có hạn.'), text('Phạm vi', 'scope', 'Làm gì, không làm gì trong lần này.'),
+        text('Kiến thức sẽ dùng', 'knowledge', 'Bài học, khái niệm, công thức nào.'),
+        h('div', { 'class': 'field' }, [h('span', { 'class': 'label', text: 'Chuẩn đầu ra dự án chứng minh (' + p.outcomes.length + ')' }), outBox])]))),
+      UI.section('3. Mốc', UI.card(h('div', { 'class': 'stack' }, [msBox, done ? null : h('div', { 'class': 'row', style: { alignItems: 'flex-end' } }, [h('div', { 'class': 'grow' }, [newMs]),
+        UI.btn('Thêm', { kind: 'secondary', icon: 'plus', onClick: function () { var v = newMs.control.value; if (!v.trim()) return; UI.mutate(function (st) { A.addMilestone(st, p.id, v, Date.now()); }); newMs.control.value = ''; drawMs(); drawFinish(); } })]),
+        text('Bước tiếp theo', 'nextStep', 'Một việc cụ thể làm được trong 1–2 ngày.', 2)]))),
+      UI.section('4. Sản phẩm', UI.card(text('Sản phẩm và bằng chứng', 'deliverables', 'Có gì, ở đâu (đường link, tệp), ai đã dùng thử hoặc kiểm tra.', 4))),
+      UI.section('5. Đánh giá', UI.card(h('div', { 'class': 'stack' }, [text('Kết quả và bài học rút ra', 'reflection', 'So với mục tiêu: đạt gì, chưa đạt gì, lần sau làm khác ra sao.', 4), finishBox])))]);
+  }
+
+  /* ---------- Knowledge Vault ---------- */
+  var vf = { q: '', kind: '', academy: '' };
+  function noteRow(n) {
+    return h('li', null, [h('a', { href: '#/note/' + n.id }, [h('span', { 'class': 'icon-tile', style: { width: '36px', height: '36px' } }, [icon('note', { cls: 'sm' })]),
+      h('span', { 'class': 'grow' }, [h('span', { 'class': 't', text: n.title }), h('br'), h('span', { 'class': 'sub', text: [A.NOTE_KIND_VI[n.kind], n.academy ? UI.academyName(n.academy) : '', n.links.length ? n.links.length + ' liên kết' : '',
+        n.status === 'solid' ? 'đã chắc' : 'nháp', n.tags.length ? '#' + n.tags.join(' #') : ''].filter(function (x) { return x; }).join(' · ') })]), icon('arrow-right', { cls: 'sm' })])]);
+  }
+  function pageVault() {
+    var listBox = h('div');
+    function draw() {
+      var res = A.searchNotes(UI.state, vf.q, { kind: vf.kind, academy: vf.academy });
+      UI.replace(listBox, UI.state.vault.notes.length ? (res.length ? [h('p', { 'class': 'caption', role: 'status', text: res.length + ' ghi chép' }), h('ul', { 'class': 'llist' }, res.map(noteRow))] : UI.empty('Không tìm thấy', 'Thử bỏ bớt bộ lọc hoặc gõ ít chữ hơn.'))
+        : UI.empty('Kho tri thức đang trống', 'Ghi lại khái niệm, công thức, nguồn bạn gặp khi học. Nút "Ghi vào Knowledge Vault" có ở cuối mỗi bài.', UI.btn('Ghi chép mới', { href: '#/note/new', icon: 'plus' })));
+    }
+    draw();
+    var due = A.dueNotes(UI.state, Date.now());
+    return h('div', null, [UI.pageHead('Knowledge Vault', { lead: 'Kho ghi chép của riêng bạn: khái niệm, công thức, sơ đồ, nguồn. Liên kết các ghi chép với nhau và với bài học để thấy bức tranh chung.',
+      actions: [UI.btn('Đồ thị', { href: '#/vault/graph', kind: 'secondary', icon: 'graph' }), UI.btn('Ghi chép mới', { href: '#/note/new', icon: 'plus' })] }),
+      due.length ? UI.note('warn', [h('b', { text: due.length + ' ghi chép đến ngày xem lại: ' }), due.map(function (n, i) { return [i ? ', ' : '', h('a', { href: '#/note/' + n.id, text: n.title })]; })]) : null,
+      UI.card(h('div', { 'class': 'stack' }, [UI.field({ label: 'Tìm (gõ không dấu cũng được)', type: 'search', value: vf.q, onInput: function (v) { vf.q = v; draw(); } }),
+        h('div', { 'class': 'grid two' }, [UI.field({ label: 'Loại', options: [{ value: '', label: 'Tất cả' }].concat(A.NOTE_KINDS.map(function (k) { return { value: k, label: A.NOTE_KIND_VI[k] }; })), value: vf.kind, onChange: function (v) { vf.kind = v; draw(); } }),
+          UI.field({ label: 'Học viện', options: [{ value: '', label: 'Tất cả' }].concat(UI.content.academies.map(function (a) { return { value: a.id, label: I.shortName(a) }; })), value: vf.academy, onChange: function (v) { vf.academy = v; draw(); } })])]), { cls: 'section' }),
+      h('div', { 'class': 'section' }, [listBox])]);
+  }
+
+  function pageNote(params, query) {
+    var isNew = params.id === undefined, n = isNew ? null : A.findNote(UI.state, params.id);
+    if (!isNew && !n) return h('div', null, [UI.pageHead('Không thấy ghi chép'), UI.btn('Về Knowledge Vault', { href: '#/vault' })]);
+    var L = query.lesson && UI.ix.lessons[query.lesson] ? UI.ix.lessons[query.lesson] : null;
+    var d = n ? { id: n.id, title: n.title, body: n.body, kind: n.kind, academy: n.academy || '', level: n.level || '', lessonId: n.lessonId || '', tags: n.tags.join(', '), links: n.links.slice(), reviewDate: n.reviewDate, status: n.status }
+      : { title: L ? L.title : '', body: L ? L.recap.map(function (x) { return '- ' + x; }).join('\n') : '', kind: 'note', academy: L ? L.academy : '', level: L ? L.level : '', lessonId: L ? L.id : '', tags: '', links: [], reviewDate: '', status: 'draft' };
+    var err = h('p', { 'class': 'err', role: 'alert' });
+    var lessonOpts = [{ value: '', label: 'Không gắn bài' }];
+    UI.ix.order.forEach(function (id) { var x = UI.ix.lessons[id]; lessonOpts.push({ value: id, label: UI.academyName(x.academy) + ': ' + x.title }); });
+    var others = UI.state.vault.notes.filter(function (x) { return !n || x.id !== n.id; });
+    var linkBox = h('div', { 'class': 'stack' }, others.length ? others.map(function (x) {
+      return UI.check(x.title, d.links.indexOf(x.id) !== -1, function (v) { var i = d.links.indexOf(x.id); if (v && i === -1) d.links.push(x.id); else if (!v && i !== -1) d.links.splice(i, 1); });
+    }) : [h('p', { 'class': 'caption', text: 'Chưa có ghi chép nào khác để liên kết.' })]);
+    function save() {
+      var r;
+      UI.mutate(function (st) { r = A.saveNote(st, UI.ix, d, Date.now()); }, { immediate: true });
+      if (!r.ok) { err.textContent = r.error; return; }
+      UI.toast('Đã lưu ghi chép.');
+      if (isNew) UI.go('note/' + r.note.id); else UI.refresh();
+    }
+    var back = n ? A.backlinks(UI.state, n.id) : [];
+    var nodes = [UI.crumbs([{ label: 'Knowledge Vault', href: '#/vault' }, { label: isNew ? 'Ghi chép mới' : n.title }]),
+      UI.pageHead(isNew ? 'Ghi chép mới' : n.title, { eyebrow: n ? A.NOTE_KIND_VI[n.kind] + ' · sửa ' + A.vnLabel(n.updatedAt || n.createdAt) + (n.source === 'legacy' ? ' · từ ATLAS cũ' : '') : null }),
+      UI.card(h('div', { 'class': 'stack' }, [
+        UI.field({ label: 'Tiêu đề', value: d.title, maxlength: 160, required: true, onInput: function (v) { d.title = v; } }),
+        h('div', { 'class': 'grid two' }, [UI.field({ label: 'Loại', options: A.NOTE_KINDS.map(function (k) { return { value: k, label: A.NOTE_KIND_VI[k] }; }), value: d.kind, onChange: function (v) { d.kind = v; } }),
+          UI.field({ label: 'Học viện', options: [{ value: '', label: 'Không chọn' }].concat(UI.content.academies.map(function (a) { return { value: a.id, label: I.shortName(a) }; })), value: d.academy, onChange: function (v) { d.academy = v; } }),
+          UI.field({ label: 'Cấp', options: [{ value: '', label: 'Không chọn' }].concat(A.LEVEL_IDS.map(function (l) { return { value: l, label: A.LEVEL_VI[l] }; })), value: d.level, onChange: function (v) { d.level = v; } }),
+          UI.field({ label: 'Gắn với bài học', options: lessonOpts, value: d.lessonId, onChange: function (v) { d.lessonId = v; } })]),
+        UI.field({ label: 'Nội dung', multiline: true, rows: 10, maxlength: 20000, value: d.body, onInput: function (v) { d.body = v; } }),
+        UI.field({ label: 'Thẻ (cách nhau bằng dấu phẩy)', value: d.tags, maxlength: 400, placeholder: 'lai-kep, dong-tien', onInput: function (v) { d.tags = v; } }),
+        h('div', { 'class': 'grid two' }, [UI.field({ label: 'Ngày xem lại (không bắt buộc)', type: 'date', value: d.reviewDate, onChange: function (v) { d.reviewDate = v; } }),
+          h('div', { 'class': 'field' }, [h('span', { 'class': 'label', text: 'Mức độ' }), UI.seg([{ value: 'draft', label: 'Nháp' }, { value: 'solid', label: 'Đã chắc' }], d.status, function (v) { d.status = v; }, 'Mức độ')])]),
+        h('details', { 'class': 'qa', open: d.links.length ? true : null }, [h('summary', { text: 'Liên kết tới ghi chép khác (' + d.links.length + ')' }), linkBox]),
+        err,
+        h('div', { 'class': 'row' }, [UI.btn('Lưu ghi chép', { icon: 'check', onClick: save }),
+          n ? UI.btn('Tạo thẻ ôn', { kind: 'secondary', icon: 'review', onClick: function () {
+            var r;
+            UI.mutate(function (st) { r = A.addCard(st, n.title, n.body.slice(0, 600), 'note', n.lessonId, Date.now()); }, { immediate: true });
+            UI.toast(r.ok ? 'Đã thêm thẻ ôn, ôn lần đầu sau 1 ngày.' : r.error);
+          } }) : null,
+          n ? UI.btn('Xoá', { kind: 'ghost', icon: 'trash', onClick: function () {
+            UI.confirm('Xoá ghi chép', 'Xoá "' + n.title + '"? Liên kết tới ghi chép này cũng được gỡ.', 'Xoá ghi chép', function () { UI.mutate(function (st) { A.deleteNote(st, n.id); }, { immediate: true }); UI.go('vault'); UI.toast('Đã xoá ghi chép.'); }, true);
+          } }) : null])]), { cls: 'section' })];
+    if (n && (back.length || n.links.length || n.lessonId)) {
+      nodes.push(UI.section('Liên quan', UI.card(h('ul', { 'class': 'llist' }, [n.lessonId ? UI.lessonRow(n.lessonId, { academy: true }) : null]
+        .concat(n.links.map(function (id) { var x = A.findNote(UI.state, id); return x ? noteRow(x) : null; }))
+        .concat(back.map(function (x) { return noteRow(x); }))), [back.length ? h('p', { 'class': 'caption', text: back.length + ' ghi chép liên kết tới ghi chép này.' }) : null])));
+    }
+    return h('div', null, nodes);
+  }
+
+  /* ---------- Đồ thị tri thức: bố trí lực đẩy/kéo đơn giản, cố định (cùng dữ liệu ra cùng hình) ---------- */
+  function layout(g, W, H) {
+    var n = g.nodes.length, pos = {}, i, j, it, k = Math.sqrt(W * H / Math.max(1, n)) * 0.7;
+    for (i = 0; i < n; i++) { var ang = i * 2.399963, r = 30 + 12 * Math.sqrt(i) * 6; pos[g.nodes[i].id] = { x: W / 2 + r * Math.cos(ang), y: H / 2 + r * Math.sin(ang) }; }
+    for (it = 0; it < 220; it++) {
+      var disp = {}, t = 12 * (1 - it / 220) + 0.5;
+      for (i = 0; i < n; i++) disp[g.nodes[i].id] = { x: 0, y: 0 };
+      for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
+        var a = pos[g.nodes[i].id], b = pos[g.nodes[j].id], dx = a.x - b.x, dy = a.y - b.y, d = Math.max(1, Math.sqrt(dx * dx + dy * dy)), f = k * k / d;
+        disp[g.nodes[i].id].x += dx / d * f; disp[g.nodes[i].id].y += dy / d * f; disp[g.nodes[j].id].x -= dx / d * f; disp[g.nodes[j].id].y -= dy / d * f;
+      }
+      for (i = 0; i < g.edges.length; i++) {
+        var p = pos[g.edges[i][0]], q = pos[g.edges[i][1]], ex = p.x - q.x, ey = p.y - q.y, ed = Math.max(1, Math.sqrt(ex * ex + ey * ey)), fa = ed * ed / k;
+        disp[g.edges[i][0]].x -= ex / ed * fa; disp[g.edges[i][0]].y -= ey / ed * fa; disp[g.edges[i][1]].x += ex / ed * fa; disp[g.edges[i][1]].y += ey / ed * fa;
+      }
+      for (i = 0; i < n; i++) {
+        var id = g.nodes[i].id, dd = disp[id], len = Math.max(0.01, Math.sqrt(dd.x * dd.x + dd.y * dd.y));
+        dd.x += (W / 2 - pos[id].x) * 0.02; dd.y += (H / 2 - pos[id].y) * 0.02;
+        pos[id].x = Math.max(60, Math.min(W - 60, pos[id].x + dd.x / len * Math.min(len, t)));
+        pos[id].y = Math.max(30, Math.min(H - 50, pos[id].y + dd.y / len * Math.min(len, t)));
+      }
+    }
+    return pos;
+  }
+  function pageGraph() {
+    var g = A.noteGraph(UI.state, UI.ix, UI.content), svg = UI.svg;
+    if (!g.nodes.length) return h('div', null, [UI.crumbs([{ label: 'Knowledge Vault', href: '#/vault' }, { label: 'Đồ thị' }]), UI.pageHead('Đồ thị tri thức'),
+      UI.empty('Chưa có gì để vẽ', 'Đồ thị vẽ từ ghi chép của bạn, bài học và học viện chúng gắn với.', UI.btn('Ghi chép mới', { href: '#/note/new', icon: 'plus' }))]);
+    var W = 900, H = Math.max(420, Math.min(900, 220 + g.nodes.length * 18)), pos = layout(g, W, H);
+    var s = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, 'class': 'illo', role: 'img', 'aria-label': 'Đồ thị tri thức: ' + g.nodes.length + ' nút, ' + g.edges.length + ' liên kết. Danh sách đầy đủ ở dưới.' });
+    g.edges.forEach(function (e) { s.appendChild(svg('line', { x1: pos[e[0]].x.toFixed(1), y1: pos[e[0]].y.toFixed(1), x2: pos[e[1]].x.toFixed(1), y2: pos[e[1]].y.toFixed(1), 'class': 'ln' })); });
+    g.nodes.forEach(function (nd) {
+      var p = pos[nd.id], href = nd.type === 'note' ? '#/note/' + nd.id.slice(2) : (nd.type === 'lesson' ? '#/lesson/' + nd.id.slice(2) : '#/academy/' + nd.id.slice(2));
+      var a = svg('a', { href: href });
+      a.setAttribute('aria-label', nd.label);
+      a.appendChild(svg('circle', { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: nd.type === 'academy' ? 16 : (nd.type === 'lesson' ? 10 : 8), 'class': 'node' + (nd.type === 'academy' ? ' on' : ''), 'stroke-dasharray': nd.type === 'lesson' ? '3 2' : null }));
+      var label = nd.label.length > 26 ? nd.label.slice(0, 25) + '…' : nd.label, tx = svg('text', { x: p.x.toFixed(1), y: (p.y + (nd.type === 'academy' ? 32 : 24)).toFixed(1), 'text-anchor': 'middle', 'class': nd.type === 'note' ? 't' : 't2' });
+      tx.textContent = label;
+      a.appendChild(tx);
+      s.appendChild(a);
+    });
+    var TYPE_VI = { note: 'Ghi chép', lesson: 'Bài học', academy: 'Học viện' };
+    return h('div', null, [UI.crumbs([{ label: 'Knowledge Vault', href: '#/vault' }, { label: 'Đồ thị' }]),
+      UI.pageHead('Đồ thị tri thức', { lead: 'Nút đặc: ghi chép · nút viền đứt: bài học · nút màu: học viện. Chạm vào nút để mở.' }),
+      UI.card([h('div', { style: { overflowX: 'auto' } }, [s])], { cls: 'section' }),
+      UI.section('Danh sách nút và liên kết', UI.card(h('ul', { 'class': 'bullets' }, g.nodes.map(function (nd) {
+        var deg = g.edges.filter(function (e) { return e[0] === nd.id || e[1] === nd.id; }).length;
+        return h('li', null, [TYPE_VI[nd.type] + ': ', h('a', { href: nd.type === 'note' ? '#/note/' + nd.id.slice(2) : (nd.type === 'lesson' ? '#/lesson/' + nd.id.slice(2) : '#/academy/' + nd.id.slice(2)), text: nd.label }), ' · ' + deg + ' liên kết']);
+      }))))]);
+  }
+
+  UI.route('projects', pageProjects, { title: 'Project Lab', nav: 'projects' });
+  UI.route('project/:id', pageProject, { title: function (p) { var x = UI.state && A.findProject(UI.state, p.id); return x ? x.title : 'Dự án'; }, nav: 'projects', narrow: true });
+  UI.route('vault', pageVault, { title: 'Knowledge Vault', nav: 'vault', narrow: true });
+  UI.route('vault/graph', pageGraph, { title: 'Đồ thị tri thức', nav: 'vault' });
+  UI.route('note/new', pageNote, { title: 'Ghi chép mới', nav: 'vault', narrow: true });
+  UI.route('note/:id', pageNote, { title: function (p) { var x = UI.state && A.findNote(UI.state, p.id); return x ? x.title : 'Ghi chép'; }, nav: 'vault', narrow: true });
 })(window);
 
 </script>
