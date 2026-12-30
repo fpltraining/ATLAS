@@ -906,7 +906,7 @@ var ATLAS_CONFIG = {
     {"id": "daily-mission", "name": "Daily Mission", "status": "live", "phase": 3},
     {"id": "listen-en", "name": "Loa đọc dòng song ngữ của bài bằng giọng trong máy (thường và chậm)", "status": "live", "phase": 3},
     {"id": "course-bridges", "name": "Bài cầu nối cho 32 môn đại học", "status": "live", "phase": 3},
-    {"id": "book-reader", "name": "Đọc giáo trình mở trong app, song ngữ, bản Việt dịch bằng máy (cả 32 môn, sách OpenStax)", "status": "live", "phase": 3},
+    {"id": "book-reader", "name": "Đọc giáo trình mở trong app, song ngữ (cả 32 môn, sách OpenStax); bản Việt dịch sẵn, miễn phí, đang làm dần từng cuốn", "status": "live", "phase": 3},
     {"id": "cloud-sync", "name": "Đăng nhập và đồng bộ dữ liệu học lên Cloudflare D1", "status": "live", "phase": 3},
     {"id": "assessment", "name": "Đánh giá đầu vào", "status": "live", "phase": 4},
     {"id": "quiz", "name": "Quiz và bài tập", "status": "live", "phase": 4},
@@ -5742,7 +5742,7 @@ var ATLAS_CONFIG = {
           h('span', { 'class': 'en-line', lang: 'en' }, rich(pr[1], u.holds).concat([UI.sayBtns ? UI.sayBtns(speakText(pr[1])) : null]))]);
       });
       /* chỉ báo "đang dịch" khi thật sự đang dịch (đã đăng nhập, đoạn chưa có kết quả); dịch hỏng hoặc chưa đăng nhập thì chỉ hiện tiếng Anh */
-      else kidsOut = (vi ? [h('span', { 'class': 'vi-line' }, rich(vi, u.holds))] : (canTranslate() && !VI.hasOwnProperty(u.en) ? [h('span', { 'class': 'bk-pending vi-line', text: 'Đang dịch đoạn này…' })] : []))
+      else kidsOut = (vi ? [h('span', { 'class': 'vi-line' }, rich(vi, u.holds))] : (!VI.hasOwnProperty(u.en) ? [h('span', { 'class': 'bk-pending vi-line', text: 'Đang tải bản dịch…' })] : []))
         .concat([h('span', { 'class': 'en-line', lang: 'en' }, rich(u.en, u.holds).concat([UI.sayBtns ? UI.sayBtns(speakText(u.en)) : null]))]);
     }
     kidsOut.forEach(function (x) { if (x) el.appendChild(x); });
@@ -5809,25 +5809,36 @@ var ATLAS_CONFIG = {
       '. Bản tiếng Việt do máy (Claude) dịch từ bản gốc, không phải bản dịch chính thức của OpenStax; có thể còn chỗ chưa chuẩn, đối chiếu dòng tiếng Anh khi cần. Ảnh và công thức giữ nguyên bản gốc.']);
   }
   function statusLine() { return h('p', { 'class': 'caption bk-status', role: 'status' }); }
-  function loginNote(onLogin) {
-    if (!UI.api || !UI.api.configured()) return UI.note('info', 'Bản dịch tiếng Việt cần máy chủ Đại học Tương lai đang bật. Đang hiện bản tiếng Anh gốc.');
-    return h('div', { 'class': 'stack' }, [UI.note('info', 'Đăng nhập để xem bản dịch tiếng Việt (dịch trên máy chủ, mỗi đoạn dịch một lần rồi dùng lại). Chưa đăng nhập vẫn đọc được bản tiếng Anh gốc.'), UI.accountBox(onLogin)]);
+  /* Bản dịch dịch sẵn (anh Han chốt 30/12/2026: không trả tiền dịch). Tệp tĩnh books-vi/<môn>/<mục>.json trên GitHub Pages,
+     dạng { sha, vi: { "đoạn tiếng Anh": "bản Việt" } }. Không cần đăng nhập. Mục chưa có tệp thì hiện tiếng Anh. */
+  var STATIC = {};
+  function loadStatic(c, moduleId, cb) {
+    var key = c.id + '/' + moduleId;
+    if (STATIC[key]) { cb(); return; }
+    get('books-vi/' + key + '.json', function (t) {
+      var d = null;
+      try { d = t ? JSON.parse(t) : null; } catch (e) { d = null; }
+      STATIC[key] = 1;
+      if (d && d.sha === c.book.sha && d.vi) for (var k in d.vi) if (d.vi.hasOwnProperty(k) && typeof d.vi[k] === 'string' && d.vi[k] && !VI[k]) VI[k] = d.vi[k];
+      cb();
+    });
   }
   function runTranslate(c, moduleId, ens, status, refresh) {
     if (mode() === 'en') { status.textContent = ''; return; }
-    if (!canTranslate()) return;
-    var left = 0;
-    ens.forEach(function (e) { if (!VI.hasOwnProperty(e)) left++; });
-    if (!left) { status.textContent = ''; return; }
-    status.textContent = 'Đang dịch ' + left + ' đoạn, hiện dần từ trên xuống. Lần sau mở lại là có ngay.';
-    translate(c, moduleId, ens, function (d, n) {
-      status.textContent = 'Đang dịch… ' + d + '/' + n + ' phần';
+    status.textContent = 'Đang tải bản dịch…';
+    loadStatic(c, moduleId, function () {
+      function finish() {
+        var miss = 0;
+        ens.forEach(function (e) { if (!VI[e]) { miss++; if (!VI.hasOwnProperty(e)) VI[e] = null; } });
+        refresh();
+        status.textContent = miss ? (miss === ens.length ? 'Mục này chưa có bản dịch sẵn, đang hiện tiếng Anh.' : 'Còn ' + miss + ' đoạn chưa có bản dịch sẵn, đang hiện tiếng Anh.') : '';
+      }
+      var left = 0;
+      ens.forEach(function (e) { if (!VI.hasOwnProperty(e)) left++; });
       refresh();
-    }, function (err) {
-      refresh();
-      var miss = 0;
-      ens.forEach(function (e) { if (!VI[e]) miss++; });
-      status.textContent = err ? err + (miss ? ' Còn ' + miss + ' đoạn chưa dịch, đang hiện tiếng Anh.' : '') : (miss ? 'Còn ' + miss + ' đoạn chưa dịch được, đang hiện tiếng Anh.' : '');
+      if (!left || !canTranslate()) { finish(); return; }
+      /* đã đăng nhập: tra thêm bản dịch cũ lưu trên máy chủ (không dịch mới, không tốn tiền) */
+      translate(c, moduleId, ens, function () { refresh(); }, function () { finish(); });
     });
   }
 
@@ -5844,7 +5855,6 @@ var ATLAS_CONFIG = {
       box.appendChild(UI.card(h('div', { 'class': 'stack' }, [
         h('div', { 'class': 'row between' }, [h('b', { text: 'Đã đọc ' + bp.read + '/' + bp.total + ' mục' }), bp.next ? UI.btn(bp.read ? 'Đọc tiếp' : 'Bắt đầu đọc', { href: '#/read/' + c.id + '/' + bp.next, iconRight: 'arrow-right' }) : UI.badge('Đã đọc hết', 'ok')]),
         UI.progress(bp.read, bp.total, 'Tiến độ đọc giáo trình')])));
-      if (!canTranslate() && mode() !== 'en') box.appendChild(loginNote(function () { UI.render(); }));
       box.appendChild(status);
       toc.chapters.forEach(function (ch, ci) {
         var read = 0;
@@ -5897,7 +5907,6 @@ var ATLAS_CONFIG = {
         if (!mod) { body.appendChild(UI.note('warn', 'Chưa tải được mục này từ nguồn (GitHub). Kiểm tra mạng rồi mở lại.')); return; }
         var view = renderBlocks(mod), ens = mod.units.map(function (u) { return u.en; }).concat([title]);
         function refresh() { view.refresh(); fillUnit(titleEl, titleU); }
-        if (!canTranslate() && mode() !== 'en') body.appendChild(loginNote(function () { UI.render(); }));
         body.appendChild(status);
         body.appendChild(view.el);
         body.appendChild(navRow());

@@ -15,6 +15,7 @@ export interface Env {
   MENTOR_MODEL?: string;
   MENTOR_MAX_TOKENS?: string;
   TRANSLATE_MODEL?: string;         // mô hình dịch giáo trình; trống thì dùng MENTOR_MODEL
+  BOOK_TRANSLATE?: string;          // 'on' mới gọi Claude dịch giáo trình (tốn tiền); mặc định tắt
   TRANSLATE_DAILY_LIMIT?: string;   // số lần gọi dịch mỗi tài khoản mỗi ngày
   BOOKS_BASE?: string;              // nơi app đặt books/<môn>.json (mục lục), để kiểm tên chương khi dịch mục lục
 }
@@ -190,6 +191,8 @@ export async function handle(req: Request, env: Env, deps: Deps): Promise<Respon
     }
     const missingIdx = vi.map((x, i) => (x === null ? i : -1)).filter((i) => i >= 0);
     if (!v.translate || !missingIdx.length) return reply(200, { vi, missing: missingIdx.length, translated: 0 });
+    /* Dịch bằng khoá API (trả tiền) mặc định TẮT (anh Han chốt 30/12/2026): chỉ trả bản dịch đã có. Bật lại bằng biến BOOK_TRANSLATE=on */
+    if (env.BOOK_TRANSLATE !== 'on') return reply(200, { vi, missing: missingIdx.length, translated: 0, off: true });
 
     const url = sourceUrl(v.course, v.module, env.BOOKS_BASE || 'https://fpltraining.github.io/ATLAS/books/');
     const raw = url && deps.fetchText ? await deps.fetchText(url) : null;
