@@ -1,6 +1,6 @@
 # Tiến độ dịch sẵn giáo trình (books-vi/)
 
-Cập nhật tự động mỗi lần đẩy code: **2026-12-31 03:11 (giờ VN)**.
+Cập nhật tự động mỗi lần đẩy code: **2026-12-31 03:12 (giờ VN)**.
 
 Từ 30/12/2026 khoảng 17:50, khi các phiên Claude Code hết giới hạn, Claude Duet (phiên trên đám mây, cùng gói Claude của anh Han) dịch tiếp 11 cuốn dưới đây song song, mỗi cuốn một luồng, đẩy lên `main` và nhánh `claude/project-thread-11ka20` từng đợt nhỏ (có gộp cả `claude/happy-allen-qm16ke`).
 
@@ -8,16 +8,16 @@ Từ 30/12/2026 khoảng 17:50, khi các phiên Claude Code hết giới hạn, 
 |---|---|---|---|
 | python-programming | 115/115 | có | xong |
 | precalculus | 40/87 | có | Claude Duet đang dịch |
-| calculus-1 | 45/55 | có | Claude Duet đang dịch |
+| calculus-1 | 46/55 | có | Claude Duet đang dịch |
 | college-algebra | 36/69 | có | Claude Duet đang dịch |
 | data-science | 40/59 | có | Claude Duet đang dịch |
-| intro-business | 79/153 | có | Claude Duet đang dịch |
-| marketing | 74/132 | có | Claude Duet đang dịch |
-| entrepreneurship | 34/79 | có | Claude Duet đang dịch |
+| intro-business | 80/153 | có | Claude Duet đang dịch |
+| marketing | 75/132 | có | Claude Duet đang dịch |
+| entrepreneurship | 36/79 | có | Claude Duet đang dịch |
 | business-ethics | 23/61 | có | Claude Duet đang dịch |
 | business-law | 47/47 | có | xong |
-| economics | 65/182 | có | Claude Duet đang dịch |
-| accounting | 36/104 | có | Claude Duet đang dịch |
+| economics | 68/182 | có | Claude Duet đang dịch |
+| accounting | 38/104 | có | Claude Duet đang dịch |
 | statistics | 9/102 | có | dở |
 | chemistry | 13/149 | có | dở |
 | astronomy | 12/199 | chưa | dở |
