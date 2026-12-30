@@ -1249,7 +1249,7 @@ var ATLAS_CONFIG = {
       profile: { name: '', minutesPerDay: 30, goal: '', priorities: [], experience: {} },
       plan: { focusAcademy: null, legacyFocus: null, outcome: '', reviewDate: '', evidence: {} },
       settings: { theme: 'auto', textSize: 'normal', reduceMotion: false, lessonLang: 'both' },
-      learning: { completions: [], reviews: [], attempts: [], entryAssessment: null, reads: {}, answers: {}, cards: [], mistakes: [], evidence: [], courseLogs: [], courseSummaries: {} },
+      learning: { completions: [], reviews: [], attempts: [], entryAssessment: null, reads: {}, answers: {}, cards: [], mistakes: [], evidence: [], courseLogs: [], courseSummaries: {}, courseExams: {}, examDrafts: {} },
       daily: {},
       evidence: { commitments: [] },
       projects: [],
@@ -1502,6 +1502,37 @@ var ATLAS_CONFIG = {
       x = csum[ks[i]];
       if (!COURSE_RE.test(ks[i]) || !isObj(x) || !validTime(x.at) || !str(x.text)) { problems.push('Bỏ một bài tổng kết môn không hợp lệ.'); continue; }
       out.learning.courseSummaries[ks[i]] = { text: str(x.text).slice(0, 8000), at: x.at };
+    }
+    function examQs(list) {
+      var qs = [], j, q;
+      list = arr(list);
+      for (j = 0; j < list.length && j < 4; j++) {
+        q = obj(list[j]);
+        if (str(q.q) && arr(q.rubric).length === 4) qs.push({ q: str(q.q).slice(0, 1200), rubric: arr(q.rubric).map(function (r) { return str(r).slice(0, 300); }) });
+      }
+      return qs.length === 4 ? qs : null;
+    }
+    var cex = obj(L.courseExams);
+    ks = keys(cex);
+    for (i = 0; i < ks.length; i++) {
+      x = obj(cex[ks[i]]);
+      var lastE = obj(x.last);
+      if (!COURSE_RE.test(ks[i]) || !validTime(lastE.at)) { problems.push('Bỏ một kết quả thi không hợp lệ.'); continue; }
+      var pctE = clampInt(num(lastE.pct, 0), 0, 100), bestE = Math.max(pctE, clampInt(num(x.best, 0), 0, 100));
+      out.learning.courseExams[ks[i]] = {
+        best: bestE, attempts: clampInt(num(x.attempts, 1), 1, 10000), passedAt: validTime(x.passedAt),
+        last: { at: lastE.at, pct: pctE, passed: lastE.passed === true, overall: str(lastE.overall).slice(0, 2000), questions: examQs(lastE.questions),
+          answers: arr(lastE.answers).slice(0, 4).map(function (a) { return str(a).slice(0, 3000); }),
+          results: arr(lastE.results).slice(0, 4).map(function (r) { r = obj(r); return { scores: arr(r.scores).slice(0, 4).map(function (n) { return clampInt(num(n, 0), 0, 2); }), feedback: str(r.feedback).slice(0, 2000) }; }) }
+      };
+    }
+    var exd = obj(L.examDrafts);
+    ks = keys(exd);
+    for (i = 0; i < ks.length; i++) {
+      x = obj(exd[ks[i]]);
+      var dq = examQs(x.questions);
+      if (!COURSE_RE.test(ks[i]) || !dq || !validTime(x.at)) { problems.push('Bỏ một đề thi đang làm không hợp lệ.'); continue; }
+      out.learning.examDrafts[ks[i]] = { at: x.at, questions: dq, answers: [0, 1, 2, 3].map(function (j) { return str(arr(x.answers)[j]).slice(0, 3000); }) };
     }
 
     var daily = obj(src.daily);
@@ -2066,12 +2097,39 @@ var ATLAS_CONFIG = {
     state.meta.updatedAt = at;
     return { ok: true, counted: textLen(clean) >= A.COURSE_SUMMARY_MIN };
   };
+  /* Bài thi môn do AI Mentor chấm (máy chủ tính điểm). Qua thi: điểm tốt nhất ≥ 70%. */
+  A.EXAM_PASS_PCT = 70;
+  A.startExam = function (state, program, courseId, questions, nowMs) {
+    if (!courseOf(program, courseId) || arr(questions).length !== 4) return { ok: false, error: 'Đề thi không hợp lệ.' };
+    state.learning.examDrafts[courseId] = { at: A.vnIso(nowMs), questions: arr(questions).map(function (q) { return { q: str(q.q), rubric: arr(q.rubric).map(str) }; }), answers: ['', '', '', ''] };
+    return { ok: true };
+  };
+  A.saveExamAnswer = function (state, courseId, i, text) {
+    var d = state.learning.examDrafts[courseId];
+    if (!d || i < 0 || i > 3) return { ok: false };
+    d.answers[i] = str(text).slice(0, 3000);
+    return { ok: true };
+  };
+  A.recordExam = function (state, program, courseId, graded, nowMs) {
+    var d = state.learning.examDrafts[courseId], at = A.vnIso(nowMs), prev = state.learning.courseExams[courseId];
+    if (!courseOf(program, courseId) || !d || !graded || typeof graded.pct !== 'number') return { ok: false, error: 'Chưa có bài thi để ghi.' };
+    var pct = Math.max(0, Math.min(100, Math.round(graded.pct))), passed = pct >= A.EXAM_PASS_PCT;
+    state.learning.courseExams[courseId] = {
+      best: Math.max(pct, prev ? prev.best : 0), attempts: (prev ? prev.attempts : 0) + 1,
+      passedAt: prev && prev.passedAt ? prev.passedAt : (passed ? at : null),
+      last: { at: at, pct: pct, passed: passed, overall: str(graded.overall), questions: d.questions, answers: d.answers.slice(),
+        results: arr(graded.results).map(function (r) { return { scores: arr(r.scores).slice(0, 4), feedback: str(r.feedback) }; }) }
+    };
+    delete state.learning.examDrafts[courseId];
+    state.meta.updatedAt = at;
+    return { ok: true, passed: passed, pct: pct };
+  };
   A.programProgress = function (state, program) {
     var out = { courses: {}, creditsEarned: 0, minutesLogged: 0, totalCredits: 0, totalHours: 0, byAcademy: {} };
     var cs = arr(program && program.courses), logs = arr(state.learning.courseLogs), sums = obj(state.learning.courseSummaries), i, c, p, a;
     for (i = 0; i < cs.length; i++) {
       c = cs[i];
-      out.courses[c.id] = { minutes: 0, hours: c.hours, ratio: 0, summary: false, done: false };
+      out.courses[c.id] = { minutes: 0, hours: c.hours, ratio: 0, summary: false, exam: null, examPassed: false, done: false };
       out.totalCredits += c.credits; out.totalHours += c.hours;
       a = out.byAcademy[c.academy] = out.byAcademy[c.academy] || { credits: 0, earned: 0, hours: 0, minutes: 0 };
       a.credits += c.credits; a.hours += c.hours;
@@ -2085,7 +2143,9 @@ var ATLAS_CONFIG = {
       c = cs[i]; p = out.courses[c.id]; a = out.byAcademy[c.academy];
       p.ratio = Math.min(1, p.minutes / (c.hours * 60));
       p.summary = !!(sums[c.id] && textLen(sums[c.id].text) >= A.COURSE_SUMMARY_MIN);
-      p.done = p.ratio >= A.COURSE_DONE_RATIO && p.summary;
+      p.exam = state.learning.courseExams && state.learning.courseExams[c.id] ? state.learning.courseExams[c.id].best : null;
+      p.examPassed = p.exam !== null && p.exam >= A.EXAM_PASS_PCT;
+      p.done = p.ratio >= A.COURSE_DONE_RATIO && p.summary && p.examPassed;
       a.minutes += p.minutes;
       if (p.done) { out.creditsEarned += c.credits; a.earned += c.credits; }
     }
@@ -4645,6 +4705,20 @@ var ATLAS_CONFIG = {
     }
   };
   UI.auth = Auth;
+  /* Gọi máy chủ bằng phiên đăng nhập: dùng cho bài thi môn học */
+  UI.api = {
+    configured: configured,
+    post: function (path, body, cb) {
+      Auth.token(function (t) {
+        if (!t) { cb(401, { error: 'Phiên đăng nhập hết hạn. Hãy đăng nhập lại.' }); return; }
+        request('POST', base() + path, Auth.headers(t), body, function (st, d) {
+          if (st === 401) Auth.forget();
+          if (st === 0) d = { error: 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.' };
+          cb(st, d);
+        });
+      });
+    }
+  };
 
   /* Hộp tài khoản: dùng ở Hồ sơ & dữ liệu và trang Mentor */
   UI.accountBox = function (onChange) {
@@ -4821,13 +4895,77 @@ var ATLAS_CONFIG = {
         h('div', null, [h('b', { 'class': 'num', text: pr.creditsEarned + ' / ' + P.totalCredits }), h('span', { 'class': 'caption', text: 'tín chỉ đã qua' })]),
         h('div', null, [h('b', { 'class': 'num', text: hoursText(pr.minutesLogged) }), h('span', { 'class': 'caption', text: 'đã học (tự khai) / ' + pr.totalHours.toLocaleString('vi-VN') + ' giờ' })])]),
       bar(pr.minutesLogged / (pr.totalHours * 60), 'Tổng giờ học'),
-      UI.note('info', 'Qua một môn khi: đủ 80% số giờ của môn và có bài tổng kết bằng lời của bạn (ít nhất 300 ký tự). Giờ học là tự khai. Bài thi do AI Mentor chấm sẽ được thêm sau.')]));
+      UI.note('info', 'Qua một môn khi đủ 3 điều: học đủ 80% số giờ (tự khai), có bài tổng kết bằng lời của bạn (ít nhất 300 ký tự), và bài thi cuối môn do AI Mentor chấm đạt từ 70%.')]));
     var sections = acs.map(function (a) {
       var cs = arr(P.courses).filter(function (c) { return c.academy === a.id; }).sort(function (x, y) { return x.year - y.year; });
       var ba = pr.byAcademy[a.id] || { credits: 0, earned: 0 };
       return UI.section(UI.illo.shortName(a) + ' · ' + ba.earned + '/' + ba.credits + ' tín chỉ', h('ul', { 'class': 'stack', style: { listStyle: 'none', padding: 0, margin: 0 } }, cs.map(function (c) { return courseRow(c, pr); })));
     });
     return h('div', null, [head, sum].concat(sections));
+  }
+
+  /* ---------- Bài thi cuối môn: Mentor ra đề 4 câu tự luận, chấm theo 4 tiêu chí mỗi câu ---------- */
+  var examBusy = {};
+  function courseForApi(c) { return { id: c.id, title: c.vi, titleEn: c.en, about: c.aboutVi, provider: c.provider, credits: c.credits }; }
+  function examView(c, p) {
+    var s = UI.state, P = program(), draft = s.learning.examDrafts[c.id], ex = s.learning.courseExams[c.id];
+    var status = h('p', { 'class': 'caption', role: 'status' });
+    var kids = [h('h2', { text: 'Bài thi cuối môn' }),
+      h('p', { 'class': 'muted', text: 'AI Mentor ra 4 câu tự luận mức đại học và chấm theo 4 tiêu chí mỗi câu. Đạt từ ' + A.EXAM_PASS_PCT + '% trở lên là qua thi. Làm lại bao nhiêu lần cũng được, tính điểm cao nhất. Mỗi lần ra đề hoặc chấm dùng 1 lượt Mentor.' })];
+    if (ex) kids.push(UI.note(ex.best >= A.EXAM_PASS_PCT ? 'ok' : 'warn', [h('b', { text: 'Điểm cao nhất: ' + ex.best + '%' + (ex.best >= A.EXAM_PASS_PCT ? ' · đã qua thi' : ' · chưa qua') }),
+      h('p', { 'class': 'caption', text: ex.attempts + ' lần thi · lần gần nhất ' + A.vnLabel(ex.last.at) + ': ' + ex.last.pct + '%' })]));
+    if (!UI.api || !UI.api.configured()) { kids.push(UI.note('info', 'Bài thi cần máy chủ ATLAS (AI Mentor) đang bật.')); return h('div', { 'class': 'stack' }, kids); }
+    if (!UI.auth.get()) { kids.push(h('p', { text: 'Đăng nhập để làm bài thi:' }), UI.accountBox(function () { UI.render(); })); return h('div', { 'class': 'stack' }, kids); }
+    function fail(st, d) { examBusy[c.id] = false; UI.render(); UI.toast(d && d.error ? String(d.error) : 'Mentor gặp lỗi (' + st + '), thử lại sau.', { ms: 6000 }); }
+    if (!draft) {
+      if (ex && ex.last.results.length) kids.push(lastResult(ex.last));
+      kids.push(UI.btn(examBusy[c.id] ? 'Mentor đang ra đề… (tới 1 phút)' : (ex ? 'Thi lại với đề mới' : 'Ra đề thi'), { icon: 'edit', disabled: !!examBusy[c.id], onClick: function () {
+        examBusy[c.id] = true; UI.render();
+        UI.api.post('/exam', { action: 'generate', course: courseForApi(c) }, function (st, d) {
+          if (st !== 200 || !d || !d.questions) return fail(st, d);
+          examBusy[c.id] = false;
+          UI.mutate(function (st2) { A.startExam(st2, P, c.id, d.questions, Date.now()); }, { immediate: true, refresh: true });
+        });
+      } }));
+      if (p.ratio < A.COURSE_DONE_RATIO) kids.push(h('p', { 'class': 'caption', text: 'Gợi ý: nên học gần đủ giờ của môn rồi hãy thi. Thi trước để thử sức cũng được.' }));
+      return h('div', { 'class': 'stack' }, kids);
+    }
+    kids.push(h('p', { 'class': 'caption', text: 'Đề ra lúc ' + A.vnLabel(draft.at) + '. Bài làm tự lưu trên máy. Tự làm, không chép: điểm chỉ có ý nghĩa khi là của bạn.' }));
+    draft.questions.forEach(function (q, i) {
+      var f = UI.field({ label: 'Câu ' + (i + 1) + '. ' + q.q, multiline: true, rows: 7, maxlength: 3000, value: draft.answers[i],
+        help: 'Mentor chấm: ' + q.rubric.join(' · '),
+        onInput: function (v) { UI.mutate(function (st) { A.saveExamAnswer(st, c.id, i, v); }); } });
+      kids.push(f);
+    });
+    kids.push(h('div', { 'class': 'row' }, [
+      UI.btn(examBusy[c.id] ? 'Mentor đang chấm… (tới 2 phút)' : 'Nộp bài cho Mentor chấm', { icon: 'check', disabled: !!examBusy[c.id], onClick: function () {
+        var d0 = UI.state.learning.examDrafts[c.id], i;
+        for (i = 0; i < 4; i++) if (d0.answers[i].replace(/\s+/g, ' ').trim().length < 40) { status.textContent = 'Câu ' + (i + 1) + ' cần ít nhất 40 ký tự.'; return; }
+        examBusy[c.id] = true; UI.save(true); UI.render();
+        UI.api.post('/exam', { action: 'grade', course: courseForApi(c), questions: d0.questions, answers: d0.answers }, function (st, d) {
+          if (st !== 200 || !d || typeof d.pct !== 'number') return fail(st, d);
+          examBusy[c.id] = false;
+          var res;
+          UI.mutate(function (st2) { res = A.recordExam(st2, P, c.id, d, Date.now()); }, { immediate: true, refresh: true });
+          UI.toast(res.passed ? 'Đạt ' + res.pct + '%: đã qua thi!' : 'Được ' + res.pct + '%: chưa qua, xem nhận xét để ôn lại.', { ms: 6000 });
+        });
+      } }),
+      UI.btn('Bỏ đề này', { kind: 'ghost', disabled: !!examBusy[c.id], onClick: function () {
+        UI.confirm('Bỏ đề thi', 'Bỏ đề và bài làm đang dở? Lượt Mentor đã dùng không được hoàn.', 'Bỏ đề', function () {
+          UI.mutate(function (st) { delete st.learning.examDrafts[c.id]; }, { immediate: true, refresh: true });
+        }, true);
+      } })]), status);
+    return h('div', { 'class': 'stack' }, kids);
+  }
+  function lastResult(last) {
+    return h('details', { 'class': 'card' }, [h('summary', { text: 'Xem bài chấm lần gần nhất (' + last.pct + '%)' }),
+      h('div', { 'class': 'stack', style: { marginTop: '12px' } }, [last.overall ? h('p', { text: last.overall }) : null].concat((last.questions || []).map(function (q, i) {
+        var r = last.results[i] || { scores: [], feedback: '' }, pts = 0;
+        r.scores.forEach(function (n) { pts += n; });
+        return h('div', { 'class': 'stack' }, [h('b', { text: 'Câu ' + (i + 1) + ' · ' + pts + '/8 điểm' }), h('p', { 'class': 'caption', text: q.q }),
+          h('ul', { 'class': 'bullets' }, q.rubric.map(function (rb, j) { return h('li', { text: rb + ': ' + (r.scores[j] === 2 ? 'đủ' : r.scores[j] === 1 ? 'chưa đủ' : 'thiếu') }); })),
+          h('p', { text: r.feedback })]);
+      })))]);
   }
 
   function pageCourse(params) {
@@ -4857,6 +4995,7 @@ var ATLAS_CONFIG = {
       } }),
       saved ? h('p', { 'class': 'caption', text: 'Lưu lần cuối lúc ' + A.vnLabel(saved.at) + '.' }) : null]));
 
+    var examBox = UI.card(examView(c, p), { cls: 'section' });
     var history = logs.length ? UI.card(h('ul', { 'class': 'bullets' }, logs.slice(0, 30).map(function (x) {
       return h('li', { text: A.vnLabel(x.at) + ' · ' + x.minutes + ' phút' + (x.note ? ' · ' + x.note : '') });
     }))) : UI.empty('Chưa ghi buổi học nào cho môn này.');
@@ -4868,9 +5007,10 @@ var ATLAS_CONFIG = {
         h('p', null, ['Giáo trình: ', h('b', { text: c.provider }), '. Miễn phí; điều kiện sử dụng xem ở trang nguồn. Nội dung gốc bằng tiếng Anh.']),
         h('div', { 'class': 'row' }, [extLink(c), UI.btn('Hỏi AI Mentor', { kind: 'secondary', icon: 'mentor', href: '#/mentor' })]),
         c.linkChecked ? h('p', { 'class': 'caption', text: 'Liên kết đã kiểm tra ngày ' + c.linkChecked + '.' }) : h('p', { 'class': 'caption', text: 'Liên kết đang chờ kiểm tra tự động.' }),
-        h('div', null, [h('p', { 'class': 'caption', text: 'Đã học ' + hoursText(p.minutes) + ' / ' + c.hours + ' giờ (tự khai) · ' + (p.summary ? 'đã có bài tổng kết' : 'chưa có bài tổng kết') + (p.done ? ' · ĐÃ QUA MÔN' : '') }), bar(p.ratio, 'Tiến độ giờ học')])]), { cls: 'section' }),
+        h('div', null, [h('p', { 'class': 'caption', text: 'Đã học ' + hoursText(p.minutes) + ' / ' + c.hours + ' giờ (tự khai) · ' + (p.summary ? 'đã có bài tổng kết' : 'chưa có bài tổng kết') + ' · ' + (p.exam === null ? 'chưa thi' : 'thi ' + p.exam + '%') + (p.done ? ' · ĐÃ QUA MÔN' : '') }), bar(p.ratio, 'Tiến độ giờ học')])]), { cls: 'section' }),
       h('div', { 'class': 'section' }, [logBox]),
       h('div', { 'class': 'section' }, [sumBox]),
+      examBox,
       UI.section('Nhật ký học', history)]);
   }
 

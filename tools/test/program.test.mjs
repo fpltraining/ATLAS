@@ -19,7 +19,7 @@ test('chương trình: 120 tín chỉ = 5.400 giờ, đủ 7 học viện, mỗi
   for (const c of P.courses) assert.ok(c.vi && c.en && /^https:\/\//.test(c.url), c.id);
 });
 
-test('chương trình: tín chỉ chỉ tính khi đủ 80% giờ VÀ có bài tổng kết ≥ 300 ký tự', () => {
+test('chương trình: tín chỉ chỉ tính khi đủ 80% giờ, có bài tổng kết ≥ 300 ký tự VÀ thi đạt ≥ 70%', () => {
   const s = A.emptyState(NOW), c = P.courses.find((x) => x.id === 'statistics'); // 4 tín chỉ = 180 giờ
   assert.equal(A.logCourseStudy(s, P, 'khong-co', 30, '', NOW).ok, false);
   assert.equal(A.logCourseStudy(s, P, c.id, 2, '', NOW).ok, false, 'dưới 5 phút không ghi');
@@ -29,6 +29,21 @@ test('chương trình: tín chỉ chỉ tính khi đủ 80% giờ VÀ có bài t
   assert.equal(pr.courses[c.id].done, false, 'chưa có bài tổng kết');
   assert.equal(A.saveCourseSummary(s, P, c.id, 'ngắn', NOW).counted, false);
   assert.equal(A.saveCourseSummary(s, P, c.id, 'x'.repeat(320), NOW).counted, true);
+  pr = A.programProgress(s, P);
+  assert.equal(pr.courses[c.id].done, false, 'chưa thi');
+  const QS = [1, 2, 3, 4].map((i) => ({ q: 'Câu ' + i, rubric: ['a', 'b', 'c', 'd'] }));
+  assert.ok(A.startExam(s, P, c.id, QS, NOW).ok);
+  A.saveExamAnswer(s, c.id, 0, 'trả lời');
+  assert.equal(A.recordExam(s, P, c.id, { pct: 69, results: [], overall: '' }, NOW + 1).passed, false);
+  assert.equal(A.programProgress(s, P).courses[c.id].done, false, '69% chưa qua');
+  assert.equal(s.learning.examDrafts[c.id], undefined, 'nộp xong thì xoá đề nháp');
+  A.startExam(s, P, c.id, QS, NOW + 2);
+  assert.equal(A.recordExam(s, P, c.id, { pct: 82, results: [{ scores: [2, 2, 1, 2], feedback: 'ok' }], overall: 'tốt' }, NOW + 3).passed, true);
+  A.startExam(s, P, c.id, QS, NOW + 4);
+  A.recordExam(s, P, c.id, { pct: 40, results: [], overall: '' }, NOW + 5);
+  assert.equal(s.learning.courseExams[c.id].best, 82, 'giữ điểm cao nhất');
+  assert.equal(s.learning.courseExams[c.id].attempts, 3);
+  assert.ok(s.learning.courseExams[c.id].passedAt);
   pr = A.programProgress(s, P);
   assert.equal(pr.courses[c.id].done, true);
   assert.equal(pr.creditsEarned, 4);
@@ -46,4 +61,17 @@ test('chương trình: chuẩn hoá giữ nhật ký hợp lệ, loại dòng h�
   assert.equal(r.state.learning.courseLogs.length, 1);
   assert.deepEqual(Object.keys(r.state.learning.courseSummaries), ['cs50x']);
   assert.ok(r.problems.length >= 2);
+});
+
+test('chương trình: chuẩn hoá giữ kết quả thi và đề đang làm hợp lệ, loại dữ liệu hỏng', () => {
+  const s = A.emptyState(NOW), QS = [1, 2, 3, 4].map((i) => ({ q: 'Câu ' + i, rubric: ['a', 'b', 'c', 'd'] }));
+  A.startExam(s, P, 'cs50x', QS, NOW);
+  A.recordExam(s, P, 'cs50x', { pct: 75, results: [], overall: '' }, NOW);
+  A.startExam(s, P, 'cs50x', QS, NOW + 1);
+  s.learning.examDrafts.statistics = { at: A.vnIso(NOW), questions: QS.slice(0, 2), answers: [] };
+  s.learning.courseExams['Sai'] = { last: { at: A.vnIso(NOW), pct: 100 } };
+  const r = A.normalizeState(plain(s), NOW);
+  assert.equal(r.state.learning.courseExams.cs50x.best, 75);
+  assert.deepEqual(Object.keys(r.state.learning.examDrafts), ['cs50x']);
+  assert.equal(r.state.learning.courseExams.Sai, undefined);
 });

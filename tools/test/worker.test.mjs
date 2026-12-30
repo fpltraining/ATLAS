@@ -107,3 +107,39 @@ test('Worker: CORS chỉ mở cho trang được phép; gỡ migration sạch', 
   w.raw.exec(DOWN);
   assert.equal(w.raw.prepare("SELECT count(*) AS n FROM sqlite_master WHERE type = 'table'").get().n, 0);
 });
+
+const COURSE = { id: 'statistics', title: 'Thống kê nhập môn', titleEn: 'Introductory Statistics', about: 'Dữ liệu, xác suất', provider: 'OpenStax', credits: 4 };
+const QS = [1, 2, 3, 4].map((i) => ({ q: 'Câu hỏi ' + i, rubric: ['a', 'b', 'c', 'd'] }));
+const ANS = [1, 2, 3, 4].map((i) => 'Bài làm câu ' + i + ' có đủ dài để vượt qua giới hạn tối thiểu bốn mươi ký tự.');
+
+test('Worker: bài thi ra đề và chấm theo lược đồ, tính điểm ở máy chủ, lỗi thì hoàn lượt', { skip }, async () => {
+  const w = setup({ MENTOR_DAILY_LIMIT: '5' });
+  assert.equal((await w.call('POST', '/exam', { action: 'generate', course: COURSE })).status, 401);
+  const tok = (await w.call('POST', '/auth/signup', { email: 'han@vi.du', password: 'matkhau123' })).body.token;
+  assert.equal((await w.call('POST', '/exam', { action: 'generate', course: { id: '../x' } }, tok)).status, 400);
+  assert.equal((await w.call('POST', '/exam', { action: 'grade', course: COURSE, questions: QS, answers: ['ngắn', ...ANS.slice(1)] }, tok)).status, 400, 'câu trả lời quá ngắn');
+
+  w.setClaude(async (p) => { w.calls.push(p); return { stop_reason: 'end_turn', model: p.model, content: [{ type: 'text', text: JSON.stringify({ questions: QS }) }] }; });
+  const g = await w.call('POST', '/exam', { action: 'generate', course: COURSE }, tok);
+  assert.equal(g.status, 200);
+  assert.equal(g.body.questions.length, 4);
+  assert.equal(w.calls[0].output_config.format.type, 'json_schema');
+  assert.ok(w.calls[0].messages[0].content.includes('Thống kê nhập môn'));
+
+  // Chấm: điểm ngoài khoảng bị kẹp; máy chủ tự tính tổng, không tin số do Claude hay trình duyệt đưa
+  w.setClaude(async (p) => ({ stop_reason: 'end_turn', model: p.model, content: [{ type: 'text', text: JSON.stringify({
+    results: [{ scores: [2, 2, 2, 2], feedback: 'Tốt' }, { scores: [2, 2, 1, 1], feedback: 'Khá' }, { scores: [2, 1, 1, 9], feedback: 'x' }, { scores: [0, 0, 0, 0], feedback: 'Thiếu' }],
+    overall: 'Ôn chương 3', pct: 100 }) }] }));
+  const r = await w.call('POST', '/exam', { action: 'grade', course: COURSE, questions: QS, answers: ANS }, tok);
+  assert.equal(r.status, 200);
+  assert.equal(r.body.points, 8 + 6 + 6 + 0);
+  assert.equal(r.body.max, 32);
+  assert.equal(r.body.pct, 63);
+  assert.equal(r.body.passed, false);
+
+  // Lệch lược đồ / bị cắt: không dùng kết quả, hoàn lượt
+  const before = w.raw.prepare('SELECT requests FROM mentor_usage').get().requests;
+  w.setClaude(async (p) => ({ stop_reason: 'schema_enforcement_failed', model: p.model, content: [] }));
+  assert.equal((await w.call('POST', '/exam', { action: 'grade', course: COURSE, questions: QS, answers: ANS }, tok)).status, 502);
+  assert.equal(w.raw.prepare('SELECT requests FROM mentor_usage').get().requests, before, 'đã hoàn lượt');
+});

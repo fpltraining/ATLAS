@@ -1,6 +1,7 @@
 // ATLAS trên Cloudflare Worker: đăng nhập (D1), AI Mentor (Claude). Không phụ thuộc SDK để test được bằng Node.
 // Khoá Claude chỉ nằm trong Worker Secrets; log không chứa khoá, email, mật khẩu hay nội dung hỏi.
 import { buildClaudeParams, corsHeaders, readResult, validateRequest } from './lib.ts';
+import { buildExamParams, readExamResult, validateExam } from './exam.ts';
 import { hashPassword, newToken, normEmail, sha256, SESSION_DAYS, validEmail, validPassword, verifyPassword, vnDay, vnIso } from './auth.ts';
 
 export interface D1Stmt { bind(...v: unknown[]): D1Stmt; first<T = Record<string, unknown>>(): Promise<T | null>; run(): Promise<unknown> }
@@ -127,6 +128,35 @@ export async function handle(req: Request, env: Env, deps: Deps): Promise<Respon
       console.log('mentor', JSON.stringify({ mode: v.req.mode, stop: msg.stop_reason, model: msg.model, in: us.input_tokens, out: us.output_tokens, cache_read: us.cache_read_input_tokens }));
       if (!r.ok) { if (r.status !== 422) await refund(); return reply(r.status, { error: r.error, remaining: left }); }
       return reply(200, { text: r.text, truncated: r.truncated, mode: v.req.mode, model: msg.model, remaining: left, limit });
+    } catch (e) {
+      await refund();
+      const st = e && typeof e === 'object' && 'status' in e ? Number((e as { status: unknown }).status) : 0;
+      console.error('claude_error', st || 'network');
+      if (st === 429 || st === 529) return reply(503, { error: 'Mentor đang bận, thử lại sau ít phút.' });
+      if (st === 401 || st === 403) return reply(500, { error: 'Khoá Claude trên máy chủ chưa đúng.' });
+      return reply(502, { error: 'Mentor gặp lỗi, thử lại sau.' });
+    }
+  }
+
+  /* Bài thi môn: ra đề hoặc chấm. Mỗi lần gọi tính 1 lượt trong hạn mức Mentor; lỗi thì hoàn lượt. Không lưu đề hay bài làm. */
+  if (path === '/exam' && req.method === 'POST') {
+    const u = await currentUser(req, db, now);
+    if (!u) return reply(401, { error: 'Phiên đăng nhập hết hạn, hãy đăng nhập lại.' });
+    const v = validateExam(await readJson(req));
+    if (!v.ok) return reply(400, { error: v.error });
+    const limit = num(env.MENTOR_DAILY_LIMIT, 30, 1, 500), day = vnDay(now);
+    const q = await db.prepare(`INSERT INTO mentor_usage (user_id, day, requests) VALUES (?1, ?2, 1)
+      ON CONFLICT(user_id, day) DO UPDATE SET requests = requests + 1 WHERE requests < ?3 RETURNING requests`).bind(u.id, day, limit).first<{ requests: number }>();
+    if (!q) return reply(429, { error: 'Hôm nay đã dùng hết ' + limit + ' lượt Mentor. Mai làm bài thi tiếp nhé.', limit, remaining: 0 });
+    const left = limit - q.requests;
+    const refund = () => db.prepare('UPDATE mentor_usage SET requests = requests - 1 WHERE user_id = ? AND day = ? AND requests > 0').bind(u.id, day).run();
+    try {
+      const msg = await deps.callClaude(buildExamParams(v.req, env.MENTOR_MODEL || 'claude-opus-5-6'));
+      const us = msg.usage || {};
+      console.log('exam', JSON.stringify({ action: v.req.action, stop: msg.stop_reason, model: msg.model, in: us.input_tokens, out: us.output_tokens }));
+      const r = readExamResult(v.req, msg);
+      if (!r.ok) { if (r.status !== 422) await refund(); return reply(r.status, { error: r.error, remaining: left }); }
+      return reply(200, Object.assign({}, r.body, { model: msg.model, remaining: left, limit }));
     } catch (e) {
       await refund();
       const st = e && typeof e === 'object' && 'status' in e ? Number((e as { status: unknown }).status) : 0;
