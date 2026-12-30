@@ -418,6 +418,8 @@ details.qa{border-top:1px solid var(--border);padding:10px 0} details.qa summary
 /* giáo trình đọc trong app */
 .bk-body { display: flex; flex-direction: column; gap: 14px; max-width: 72ch; }
 .bk-body .vi-line { display: block; }
+.bk-body .bi-pair { display: block; }
+.bk-body .bi-pair + .bi-pair { margin-top: 8px; }
 .bk-body .en-line { display: block; margin-top: 4px; color: var(--text-2); font-size: .94em; }
 .bk-h { margin: 18px 0 0; }
 .bk-h .en-line { font-weight: 500; }
@@ -5555,7 +5557,7 @@ var ATLAS_CONFIG = {
   var UI = root.UI, A = root.ATLAS, h = UI.h, doc = root.document, U = A.util, arr = U.arr, icon = UI.icon;
   var MATHNS = 'http://www.w3.org/1998/Math/MathML';
   var TOCS = {}, MODS = {}, VI = {};          /* bộ nhớ trong phiên: mục lục, mục đã tải, bản dịch */
-  var GROUP_UNITS = 30, GROUP_CHARS = 6500, PARALLEL = 3;
+  var GROUP_UNITS = 10, GROUP_CHARS = 2500, PARALLEL = 4;   /* nhóm nhỏ: đoạn đầu trang dịch xong trước, hiện dần */
   var LICENSES = { 'Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International': 'CC BY-NC-SA 4.0', 'Creative Commons Attribution 4.0 International': 'CC BY 4.0' };
 
   function program() { return UI.program(); }
@@ -5788,8 +5790,16 @@ var ATLAS_CONFIG = {
     while (el.firstChild) el.removeChild(el.firstChild);
     if (m === 'en' || (!vi && m === 'en')) kidsOut = [h('span', { lang: 'en' }, rich(u.en, u.holds).concat([UI.sayBtns ? UI.sayBtns(speakText(u.en)) : null]))];
     else if (m === 'vi') kidsOut = vi ? rich(vi, u.holds) : [h('span', { lang: 'en' }, rich(u.en, u.holds)), h('span', { 'class': 'bk-pending', text: ' (chưa dịch)' })];
-    else kidsOut = (vi ? [h('span', { 'class': 'vi-line' }, rich(vi, u.holds))] : [h('span', { 'class': 'bk-pending vi-line', text: 'Đang chờ bản dịch…' })])
-      .concat([h('span', { 'class': 'en-line', lang: 'en' }, rich(u.en, u.holds).concat([UI.sayBtns ? UI.sayBtns(speakText(u.en)) : null]))]);
+    else {
+      /* Song ngữ: đoạn dài thì xen kẽ từng câu Việt rồi Anh (như bài học), số câu không khớp thì cả đoạn */
+      var pairs = vi ? A.pairSentences(vi, u.en) : null;
+      if (pairs) kidsOut = pairs.map(function (pr, i) {
+        return h('span', { 'class': 'bi-pair' + (i ? '' : ' first') }, [h('span', { 'class': 'vi-line' }, rich(pr[0], u.holds)),
+          h('span', { 'class': 'en-line', lang: 'en' }, rich(pr[1], u.holds).concat([UI.sayBtns ? UI.sayBtns(speakText(pr[1])) : null]))]);
+      });
+      else kidsOut = (vi ? [h('span', { 'class': 'vi-line' }, rich(vi, u.holds))] : [h('span', { 'class': 'bk-pending vi-line', text: 'Đang dịch đoạn này…' })])
+        .concat([h('span', { 'class': 'en-line', lang: 'en' }, rich(u.en, u.holds).concat([UI.sayBtns ? UI.sayBtns(speakText(u.en)) : null]))]);
+    }
     kidsOut.forEach(function (x) { if (x) el.appendChild(x); });
   }
 
@@ -5856,7 +5866,7 @@ var ATLAS_CONFIG = {
     var left = 0;
     ens.forEach(function (e) { if (!VI.hasOwnProperty(e)) left++; });
     if (!left) { status.textContent = ''; return; }
-    status.textContent = 'Đang dịch ' + left + ' đoạn sang tiếng Việt… (lần đầu mở mục này cần khoảng 1 phút, lần sau hiện ngay)';
+    status.textContent = 'Đang dịch ' + left + ' đoạn, hiện dần từ trên xuống. Lần sau mở lại là có ngay.';
     translate(c, moduleId, ens, function (d, n) {
       status.textContent = 'Đang dịch… ' + d + '/' + n + ' phần';
       refresh();
