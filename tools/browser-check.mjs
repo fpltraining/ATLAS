@@ -220,10 +220,10 @@ try {
       const { ctx, page, errors } = await open(browser, opts, scheme);
       const l2 = `${label} · mentor`;
       const SB = 'https://api.atlas.test';
-      const html = fs.readFileSync(path.join(ROOT, 'next.html'), 'utf8')
-        .replace("apiBase: ''", `apiBase: '${SB}'`);
+      const src = fs.readFileSync(path.join(ROOT, 'next.html'), 'utf8');
+      const withApi = (v) => src.replace(/apiBase: '[^']*'/, `apiBase: '${v}'`);
       const sent = [];
-      await ctx.route((u) => u.pathname === '/next.html' && u.search === '?cfg=1', (r) => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: html }));
+      await ctx.route((u) => u.pathname === '/next.html', (r) => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: withApi(new URL(r.request().url()).search === '?cfg=1' ? SB : '') }));
       await ctx.route(`${SB}/**`, async (r) => {
         const req = r.request(), u = new URL(req.url());
         const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' };
