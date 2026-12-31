@@ -20,3 +20,31 @@ test('Đọc giáo trình xen cả câu ngắn, giữ số thập phân và ký 
   assert.equal(A.readerPairs('⟦0⟧ Ví dụ. Xem sau.','Example. See ⟦0⟧.'),null);
   assert.equal(A.readerPairs('Có thể dùng dữ liệu này, miễn là ghi đúng nguồn và không thay đổi các giá trị ⟦0⟧ trong bảng thống kê cùng chú thích bên dưới.','You may use the data ⟦0⟧, as long as you cite the source and preserve the values and notes in this table.'),null);
 });
+test('Giữ tên riêng, học hàm, chữ viết tắt và dấu đóng ngoặc kép',()=>{
+  const pairs=A.readerPairs('TS. Linh nói “Đúng.” Đây là dữ liệu của Mỹ.','Dr. Linh said “Yes.” This is U.S. data.');
+  assert.deepEqual(plain(pairs),[['TS. Linh nói “Đúng.”','Dr. Linh said “Yes.”'],['Đây là dữ liệu của Mỹ.','This is U.S. data.']]);
+});
+test('Tất cả giáo trình có bìa riêng và giữ đủ hai ngôn ngữ sau khi tách',()=>{
+  const html=fs.readFileSync(path.join(ROOT,'next.html'),'utf8');
+  const {courses}=JSON.parse(html.split('id="atlas-program" type="application/json">')[1].split('</script>')[0]);
+  const covers=new Set();
+  const norm=s=>s.trim().replace(/\s+/g,' ');
+  for(const {id} of courses){
+    const cover=fs.readFileSync(path.join(ROOT,'brand/covers',id+'.webp'));
+    assert.equal(cover.toString('ascii',8,12),'WEBP',id);
+    covers.add(cover.toString('base64'));
+    const dir=path.join(ROOT,'books-vi',id);
+    if(!fs.existsSync(dir))continue;
+    for(const name of fs.readdirSync(dir).filter(n=>/^(toc|m\d+)\.json$/.test(n))){
+      const pack=JSON.parse(fs.readFileSync(path.join(dir,name),'utf8'));
+      for(const [en,vi] of Object.entries(pack.vi)){
+        const pairs=A.readerPairs(vi,en);
+        if(!pairs)continue;
+        for(const [i,src] of [vi,en].entries()){
+          assert.equal(norm(pairs.map(p=>p[i]).join(' ')),norm(src),id+'/'+name);
+        }
+      }
+    }
+  }
+  assert.equal(covers.size,courses.length);
+});
