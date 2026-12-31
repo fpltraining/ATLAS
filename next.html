@@ -5960,7 +5960,7 @@ var ATLAS_CONFIG = {
     });
     return h('div', { 'class': 'bk-read' }, [
       UI.crumbs([{ label: 'Học viện', href: '#/academies' }, a ? { label: UI.illo.shortName(a), href: '#/academy/' + a.id } : null, { label: c.vi, href: '#/course/' + c.id }, { label: 'Giáo trình', href: '#/book/' + c.id }].filter(Boolean)),
-      UI.roadBack(), head, nav, body, UI.roadBack()]);
+      UI.roadBack(), head, UI.bookExample(c.id + "/" + moduleId), nav, body, UI.roadBack()]);
   }
 
   UI.route('book/:id', pageBook, { title: function (p) { var c = courseOf(p.id); return c ? 'Giáo trình ' + c.vi : 'Giáo trình'; }, nav: 'academies', lang: true });
@@ -6090,6 +6090,60 @@ var ATLAS_CONFIG = {
   function fold(title, list, open) {
     return h('details', { open: !!open }, [h('summary', { style: { cursor:'pointer', padding:'12px 0', fontWeight:'600' }, text:title }), stack(list)]);
   }
+  /* Companion observations are separate from the published OpenStax text. */
+  var scenes = [
+    ['Góc học tập có đồng hồ, sổ tay, sách đóng và điện thoại úp mặt.', 'study.jpg'],
+    ['Hai đĩa cân ở cùng độ cao, một bên có túi nhỏ, bên kia có quả cân.', 'examples.jpg'],
+    ['Một dòng sông giữa khu dân cư và đồng ruộng, có cầu bắc qua.', 'examples.jpg'],
+    ['Cốc nước đá với những giọt nước nhỏ đọng bên ngoài.', 'examples.jpg'],
+    ['Người bán trao túi cam cho khách ở quầy trái cây.', 'examples.jpg']
+  ];
+  var observations = {
+    1:[0,'Nếu anh chỉ có một giờ, hai đồ vật nào giúp anh bắt đầu và dừng đúng lúc?','Dùng đồng hồ để hẹn giờ dừng, sổ tay để ghi mục tiêu và chỗ đọc dở. Để điện thoại ngoài tầm với nếu dễ bị phân tâm.'],
+    2:[0,'Vì sao người học lại đóng sách khi vẽ sơ đồ?','Tự nối các ý khi không nhìn sách giúp phát hiện khoảng trống trong trí nhớ. Mở sách sau đó để kiểm tra.'],
+    7:[4,'Hỏi mọi người đang mua hàng ở quầy này có biết được vì sao khách cũ bỏ đi không?','Những người đã bỏ đi không xuất hiện trong mẫu. Cần tìm cách hỏi cả nhóm ấy.'],
+    9:[1,'Nếu thêm một viên bi vào đĩa bên trái, làm sao giữ cân thăng bằng?','Thêm một viên bi cùng khối lượng vào đĩa bên phải. Hai vế phương trình cũng giữ nguyên quan hệ bằng nhau khi cộng cùng một số.'],
+    16:[2,'Tìm một lợi thế và một rủi ro của đất ven sông.','Cầu nối hai bờ giúp giao thương. Vùng thấp ven sông có nguy cơ ngập, muốn xác định cụ thể cần thêm bản đồ cao độ.'],
+    19:[2,'Nếu chỉ đủ vốn xây một cây cầu, nên hỏi ý kiến ai?','Xét cả người đi lại, hộ phải di dời, người sản xuất và người chi trả. Mỗi nhóm có thể đánh giá vị trí khác nhau.'],
+    25:[4,'Sau mưa lớn, lượng cam về chợ giảm một nửa. Giá có thể thay đổi thế nào?','Nếu cầu giữ nguyên và nguồn thay thế hạn chế, giá có xu hướng tăng. Chỉ nhìn ảnh chưa thể biết giá thực tế.'],
+    28:[3,'Đá tan trong cốc và giọt nước ngoài cốc có cùng nguồn không?','Đá tan thành nước bên trong. Hơi nước trong không khí gặp thành cốc lạnh và ngưng tụ bên ngoài.'],
+    29:[3,'Nhiệt truyền theo chiều nào khi thả đá vào nước ấm?','Nhiệt truyền từ nước ấm hơn sang đá lạnh hơn. Một phần năng lượng làm đá tan.'],
+    37:[2,'Cây cầu có đủ để người dân đi bộ an toàn không?','Cần xem thêm lối đi bộ, điểm qua đường, ánh sáng và khả năng tiếp cận ở hai đầu cầu.'],
+    40:[4,'Cùng một túi cam, vì sao khách chọn quầy gần nhà?','Ngoài chất lượng và giá cam, người mua còn cân nhắc thời gian đi lại và sự thuận tiện.'],
+    41:[4,'Nếu khách nhận cam hôm nay nhưng cuối tuần mới trả tiền, điều gì thay đổi?','Khi đủ điều kiện ghi nhận doanh thu, người bán ghi khoản phải thu. Đến cuối tuần tiền mặt mới tăng khi khách trả.'],
+    43:[4,'Người mua cam để ép nước và người mua làm quà có thể chọn khác nhau ra sao?','Một người có thể ưu tiên lượng nước và giá, người kia có thể quan tâm hình thức. Cần hỏi khách để kiểm chứng.'],
+    50:[4,'Khi bán túi cam này, hệ thống cần cập nhật gì?','Ghi số lượng, giá bán và tình trạng thanh toán rồi trừ lượng hàng tương ứng khỏi tồn kho.']
+  };
+  function scene(week) {
+    var task=observations[week];
+    if (!task) return null;
+    var id=task[0], photo=scenes[id], pos=id-1;
+    var img=h('img',{src:'content/illustrations/'+photo[1],alt:photo[0],loading:'lazy',
+      style:id?{position:'absolute',width:'202%',maxWidth:'none',left:pos%2?'-101.5%':'-0.5%',top:pos>1?'-101.5%':'-0.5%'}:{display:'block',width:'100%'}});
+    return h('figure',{style:{margin:'8px auto',maxWidth:'640px'}},[
+      h('div',{style:{position:'relative',overflow:'hidden',borderRadius:'14px',paddingBottom:id?'66.66%':'0'}},[img]),
+      h('figcaption',{style:{paddingTop:'8px'}},[text('div','Tình huống minh họa · Ảnh tạo bằng AI','caption'),text('b',task[1]),fold('Xem cách lý giải',[text('div',task[2])])])]);
+  }
+  UI.bookExample = function (key) {
+    for (var k=0;k<topics.length;k++) if (topics[k][0]===key && observations[k+1]) return scene(k+1);
+    if (key.indexOf('data-science/')!==0) return null;
+    var chart = {
+      m00053:['Lỗi điện thoại theo tần số','Trầy vỏ|Không sạc|Nứt màn hình|Lỗi nút',[8,6,4,2],'Hai nhóm đầu chiếm 14 trong 20 lỗi, tức 70%. Xếp cột từ cao xuống thấp giúp nhận ra nhóm nên xem xét trước.'],
+      m00054:['Số vé bán trong tuần','Thứ Hai|Thứ Ba|Thứ Tư|Thứ Năm|Thứ Sáu',[12,18,15,21,24],'Thứ Tư thấp hơn thứ Ba, nhưng cuối tuần làm việc bán được gấp đôi so với thứ Hai.'],
+      m00055:['Số mặt ngửa khi tung hai đồng xu cân đối, độc lập','0 mặt ngửa|1 mặt ngửa|2 mặt ngửa',[25,50,25],'Trong bốn kết quả đồng khả năng, có hai cách được đúng một mặt ngửa. Xác suất là 50%.'],
+      m00060:['Bản đồ nhiệt · Lượt khách theo giờ','8 giờ|10 giờ|12 giờ|14 giờ',[10,30,40,20],'Màu đậm nhất ứng với 12 giờ. Có 40 lượt khách, gấp bốn lần lúc 8 giờ.'],
+      m00061:['Tuổi xe và giá bán giả định','1 năm|2 năm|3 năm|4 năm',[600,520,470,410],'Trong mẫu này, xe càng cũ thì giá càng thấp. Cần kiểm tra thêm mẫu xe và số kilômét đã đi.']
+    }[key.split('/')[1]];
+    if (!chart) return null;
+    var vals=chart[2], max=Math.max.apply(null,vals), heat=/60$/.test(key), dots=/61$/.test(key);
+    var bars=chart[1].split('|').map(function(name,i){
+      var v=vals[i], size=100*v/max;
+      return h('div',null,[text('div',name+' · '+v+(/55$/.test(key)?'%':dots?' triệu đồng':''),'small'),
+        h('div',{style:{background:'var(--sunk)',paddingRight:dots?'14px':'0'}},[
+          h('div',{style:{width:heat?'100%':dots?'14px':size+'%',marginLeft:dots?size+'%':'0',height:'14px',background:'var(--primary)',borderRadius:dots?'50%':'3px',opacity:heat?String(size/100):'1'}})])]);
+    });
+    return UI.card(stack([text('div','Ví dụ bổ sung · Dữ liệu minh họa','caption'),text('b',chart[0]),stack(bars),fold('Đọc biểu đồ',[text('div',chart[3])])]),{cls:'section'});
+  };
   function visual(week) {
     var models = {
       9: ['Số bi nằm ngoài túi', 0, 7, 2, 7, function(x){return [['Trong túi',7-x],['Ngoài túi',x]];}, 'Hai phần luôn cộng lại thành bảy viên.'],
@@ -6146,7 +6200,7 @@ var ATLAS_CONFIG = {
       var recall = p.index ? 'Gấp sách lại. Anh còn nhớ gì về “' + topics[Math.floor((p.index-1)/7)][2] + '”? Kể một ví dụ rồi kiểm tra lại.' : 'Anh thường bỏ dở việc học vào lúc nào? Nhớ lại lần gần nhất và tìm nguyên nhân.';
       if (p.index>=7) recall += ' Nhắc lại một ý của tuần trước về ' + topics[p.week-1][1] + '.';
       var blocks = [
-        [text('div',recall)],
+        [text('div',recall),scene(p.week+1)],
         [text('div',d[1]),source(t),text('div','Chỉ đọc trong 20 phút. Nếu nguồn dài hoặc chưa có bản Việt, dùng gợi ý phía dưới và ghi lại điểm dừng.', 'caption')],
         [text('div',t[3]),visual(p.week+1),text('div',d[2])],
         [text('div',t[4]),text('div',p.day === 0 ? 'Thử trên giấy hoặc kể lại thành lời.' : 'Đổi một điều kiện so với lần trước. Dự đoán kết quả rồi kiểm tra.')],
@@ -6197,7 +6251,7 @@ var ATLAS_CONFIG = {
       return UI.card(fold((n+1)+'. '+phase+' · Tuần '+(13*n+1)+'–'+(13*n+13),topics.slice(n*13,n*13+13).map(function(x,j){
         var k=n*13+j;
         return fold((r.count>=(k+1)*7?'✓ ':k===p.week?'→ ':'')+(k+1)+'. '+x[1]+' · '+x[2],
-          [text('div',x[3]),text('div',x[4]),text('div',x[5]),fold('Gợi ý trả lời',[text('div',x[6])]),source(x)]);
+          [scene(k+1),text('div',x[3]),text('div',x[4]),text('div',x[5]),fold('Gợi ý trả lời',[text('div',x[6])]),source(x)]);
       }),n===Math.floor(p.week/13)));
     }))));
     if (r.active) list.push(UI.btn('Trở về kế hoạch cũ, giữ tiến độ',{kind:'ghost',onClick:function(){toggle(false);}}));
