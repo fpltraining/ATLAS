@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-room="" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f1f6fa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c1724" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#191c1b" data-base="#f1f6fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191c1b" data-base="#0c1724" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ĐH Tương lai">
@@ -669,7 +669,7 @@ body{background:radial-gradient(ellipse at 14% 10%,var(--ice),transparent 51%),r
  .study-library .desk-heading>.grow{display:flow-root}
 }
 @media(forced-colors:active){.dial{border:2px solid ButtonText}.dial:before,.dial i{display:none}}
-/* Optional reading room, independent of the learner profile. */
+/* Default reading room, independent of the learner profile. */
 .room-switch{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:none;border:0;color:var(--text-2);font:600 14px var(--font);padding:0 2px;cursor:pointer}
 .room-switch:before{content:'';width:32px;height:19px;border-radius:16px;background:radial-gradient(circle at 10px 50%,white 6px,transparent 7px),#637484}
 .room-switch[aria-pressed=true]:before{background:radial-gradient(circle at 22px 50%,#132924 6px,transparent 7px),var(--primary)}
@@ -707,7 +707,14 @@ body{background:radial-gradient(ellipse at 14% 10%,var(--ice),transparent 51%),r
 [data-room] .study-week li:not(.current):not(.past){background:#ffffff0d}
 [data-room] .study-links a>.ic:first-child{display:block;margin:0;background:#83f4d71a;padding:8px;width:40px;height:40px;border-radius:12px}
 :root:not([data-room]) .study-links a>.ic:first-child{display:none}
-[data-room] .card{background:#202221f7}
+[data-room] .card,[data-room] .hero,[data-room] .empty{background:#202221f7}
+[data-room] .dialog,[data-room] .drawer-panel{background:#1c201ff5;border:1px solid var(--rim);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+[data-room] .panel,[data-room] .seg,[data-room] .langbar{background:#191d1c}
+[data-room] .seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--primary)}
+[data-room] .bk-body .bi-pair .en-line{border-color:#79efd170}
+[data-room] .bk-body{background:#1e2120f5;border-radius:16px;padding:clamp(12px,2vw,24px);width:100%;min-width:0}
+[data-room] .card .bk-body{background:transparent;padding:0}
+[data-room] .shelf-filter,[data-room] .page-head .btn.secondary{background:#202321ed}
 [data-room] .study-links a:hover{background:#303c37}
 @media(max-width:700px){
  [data-room] .campus{grid-template-columns:1fr;gap:10px}
@@ -3727,8 +3734,8 @@ var ATLAS_CONFIG = {
   doc.addEventListener('visibilitychange', function () { if (doc.visibilityState === 'hidden' && saveTimer) UI.save(true); });
 
   /* Giao diện: sáng / tối / theo máy, cỡ chữ, giảm chuyển động */
-  var room=false;
-  try { room=root.localStorage.getItem('atlas_academy_ui_room')==='on'; } catch(ignore){}
+  var room=true;
+  try { room=root.localStorage.getItem('atlas_academy_ui_room')!=='off'; } catch(ignore){}
   if (/(?:^|[?&])desk=room(?:&|$)/.test(root.location.search)) room=true;
   function setRoom(enabled){
     room=enabled;
@@ -3752,6 +3759,9 @@ var ATLAS_CONFIG = {
     if(room)de.setAttribute('data-room','');else de.removeAttribute('data-room');
     if(room)de.setAttribute('data-theme','dark');
     else if (s.theme === 'light' || s.theme === 'dark') de.setAttribute('data-theme', s.theme); else de.removeAttribute('data-theme');
+    Array.prototype.forEach.call(doc.querySelectorAll('meta[name="theme-color"][data-base]'),function(meta){
+      meta.content=room?'#191c1b':s.theme==='dark'?'#0c1724':s.theme==='light'?'#f1f6fa':meta.getAttribute('data-base');
+    });
     if (s.textSize === 'large') de.setAttribute('data-text', 'large'); else de.removeAttribute('data-text');
     if (s.reduceMotion) de.setAttribute('data-motion', 'reduce'); else de.removeAttribute('data-motion');
   };
