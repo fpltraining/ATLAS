@@ -99,3 +99,20 @@ test('Nâng cấp lộ trình cũ giữ sổ tay và tự tạo lịch, loại t
   s.road.memory={0:{last:'bad'},9:A.roadPrediction(null,3,NOW)};
   assert.equal(Object.keys(A.normalizeState(s,NOW).state.road.memory).length,0);
 });
+test('Gộp 52 kỳ tuần, 12 tháng, 4 quý và một bài cuối năm trong 60 phút',()=>{
+  const exams=Array.from({length:364},(_,i)=>A.roadExam(i)).filter(Boolean);
+  assert.equal(exams.length,52);
+  assert.deepEqual(exams.filter(e=>e.month).map(e=>e.week),[4,8,13,17,21,26,30,34,39,43,47,52]);
+  assert.deepEqual(exams.filter(e=>e.quarter).map(e=>e.week),[13,26,39,52]);
+  assert.equal(exams.filter(e=>e.year).length,1);
+  assert.ok(exams[51].year);
+  assert.equal(A.roadExam(370),null);
+  for(let i=15;i<=35;i++)assert.equal(A.examMinutes(i).reduce((a,b)=>a+b),60);
+});
+test('Giữ điểm tự chấm và bài dở khi tải lại, loại điểm sai và tuần tương lai',()=>{
+  const s=A.emptyState(NOW);
+  s.road.count=27;
+  s.road.checks={1:'1001',2:'hello',4:'11--',5:'1111'};
+  const r=A.normalizeState(s,NOW).state.road;
+  assert.deepEqual({...r.checks},{1:'1001',4:'11--'});
+});

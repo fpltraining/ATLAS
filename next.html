@@ -99,6 +99,12 @@ img,svg{display:block}
 .brand-word{display:flex;flex-direction:column;font-weight:800;letter-spacing:-.01em}
 .brand-word .b1{font-size:.62em;font-weight:650;color:var(--text-2);letter-spacing:.06em;text-transform:uppercase}
 .brand-word .b2{font-size:1em;margin-top:.12em}
+.road-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px}
+.road-track>div{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 4px;text-align:center}
+.road-track b{display:block;color:var(--primary);font-size:20px;font-variant-numeric:tabular-nums}
+.road-track small{color:var(--text-2);font-size:13px}
+.road-next{display:flex;align-items:center;gap:10px;font-size:var(--fs-small);font-weight:600}
+.road-next:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 4px var(--accent-soft);margin:4px;flex:none}
 .card.today-hero{background:var(--hero);border-color:var(--hero-border)}
 .tsteps{list-style:none;margin:0;padding:0;counter-reset:none}
 .tstep{display:flex;gap:var(--s3);align-items:flex-start;padding:14px 0}
@@ -1500,6 +1506,14 @@ var ATLAS_CONFIG = {
     var review=Math.min(35,Math.max(15,2*(due+c.done+(extra||0))));
     return [review,40-review,5,5,5,5];
   };
+  ATLAS.roadExam = function(index){
+    if(index<0 || index>=364 || index%7!==6) return null;
+    var week=(index+1)/7, block=Math.floor(index/91), slot=[4,8,13].indexOf(week-block*13);
+    return {week:week,month:slot<0?0:block*3+slot+1,quarter:week%13?0:week/13,year:week===52};
+  };
+  ATLAS.examMinutes = function(review){
+    return [review,41-review,4,6,4,5];
+  };
   ATLAS.roadMinutes = [15, 25, 5, 5, 5, 5];
   ATLAS.roadStatus = function (r, now) {
     var today = ATLAS.vnDay(now), end = r.count >= 364;
@@ -1635,6 +1649,12 @@ var ATLAS_CONFIG = {
     out.road.count = clampInt(num(road.count, 0), 0, 364);
     out.road.step = clampInt(num(road.step, 0), 0, 5);
     out.road.last = DAY_RE.test(str(road.last)) ? road.last : '';
+    keys(obj(road.checks)).forEach(function(k){
+      if(!/^([1-9]|[1-4][0-9]|5[0-2])$/.test(k) || Number(k)*7>out.road.count+1 ||
+          typeof road.checks[k]!=='string' || !/^[01-]{4}$/.test(road.checks[k])) return;
+      if(!out.road.checks) out.road.checks={};
+      out.road.checks[k]=road.checks[k];
+    });
     normalizeMemory(out.road,road);
     keys(savedNotes).forEach(function (key) {
       if (/^(0|[1-9]\d{0,2})$/.test(key) && Number(key) < 364) out.road.notes[key] = str(savedNotes[key]).slice(0, 1200);
@@ -5988,7 +6008,12 @@ var ATLAS_CONFIG = {
 
   function studyExample(key, en) {
     var body;
-    if (key === 'intro-business/m67704' && en.indexOf('The manager establishes performance standards.') === 0) {
+    if (key === 'college-success/m79860' && en.indexOf('To better understand how one instance')===0) {
+      body=[h('img',{src:'content/illustrations/study-delay.jpg',alt:'Sinh viên làm bài khuya rồi dụi mắt trong lớp sáng hôm sau.',style:{width:'100%',maxHeight:'46vh',objectFit:'contain'}}),
+        h('b',{text:'Nếu thức khuya để kịp nộp bài, sáng mai bạn ấy sẽ mất gì?'}),
+        h('details',{},[h('summary',{text:'Xem gợi ý'}),h('p',{text:'Bạn ấy mất cả thời gian ngủ lẫn giờ ôn toán. Hãy thử đặt giờ dừng và ghi rõ việc đầu tiên sẽ làm khi quay lại.'})]),
+        h('small',{text:'Minh họa AI · ImageGen'})];
+    } else if (key === 'intro-business/m67704' && en.indexOf('The manager establishes performance standards.') === 0) {
       body=[h('div',{'class':'stack',role:'img','aria-label':'Mục tiêu 10 hồ sơ, hoàn tất 8, còn 2.'},
         [h('b',{text:'Hồ sơ đã xử lý · Ví dụ giả định'})].concat([10,8].map(function(n){
           return h('div',null,[h('span',{text:(n===10?'Mục tiêu':'Thực tế')+' · '+n+' hồ sơ'}),
@@ -6118,7 +6143,7 @@ var ATLAS_CONFIG = {
     function slot(tag, attrs, u) { var el = h(tag, attrs); slots.push({ el: el, u: mod.units[u] }); return el; }
     function rawEl(tag, attrs, b) { return h(tag, attrs, rich(b.raw.raw, b.raw.holds)); }
     mod.blocks.forEach(function (b) {
-      if ((key === 'intro-business/m67704' || key === 'intro-business/m67702' || key === 'intro-business/m67703' || key === 'data-science/m00006' || key === 'data-science/m00005' || key === 'data-science/m00057' || key === 'data-science/m00058') && mod.units[b.u]) {
+      if ((key === 'college-success/m79860' || key === 'intro-business/m67704' || key === 'intro-business/m67702' || key === 'intro-business/m67703' || key === 'data-science/m00006' || key === 'data-science/m00005' || key === 'data-science/m00057' || key === 'data-science/m00058') && mod.units[b.u]) {
         var aid = studyExample(key, mod.units[b.u].en);
         if (aid && !seenAid[mod.units[b.u].en]) { seenAid[mod.units[b.u].en] = true; cur().appendChild(aid); }
       }
@@ -7000,6 +7025,61 @@ var ATLAS_CONFIG = {
   };
   function routeBtn() { return UI.btn('Về buổi học 60 phút', { href: '#/lo-trinh', kind:'secondary' }); }
   UI.roadBack = function () { return UI.state && UI.state.road.active ? routeBtn() : null; };
+  /* Each case uses topics already covered. Month 3 of each quarter spans five weeks. */
+  var cases=[
+    ['Học sau giờ làm','Anh chỉ rảnh từ 20 giờ đến 21 giờ. Một người nói đọc đi đọc lại luôn tốt hơn tự kể. Hãy chia 60 phút và thiết kế cách kiểm tra nhận định ấy sau một tuần.','Ghi giờ bắt đầu và giờ dừng. Thử hai cách trên hai nhóm ý có độ khó tương đương, rồi so số ý nhớ đúng sau cùng một khoảng thời gian.'],
+    ['Khảo sát khách hàng','18 trong 20 người trả lời thích mẫu mới. Cả 20 đều là khách quen. Có nên quảng cáo rằng 90% thị trường thích mẫu này?','18 trong 20 là 90% của nhóm trả lời. Người chưa mua chưa được hỏi. Viết lại câu quảng cáo cho đúng phạm vi và đề xuất một nhóm cần hỏi thêm.'],
+    ['Chọn gói thuê xe','Gói A thu 100 nghìn đồng mỗi tháng cộng 5 nghìn mỗi km. Gói B không thu phí tháng nhưng tính 10 nghìn mỗi km. Hãy vẽ hai đường chi phí rồi tư vấn người đi 10 km và 30 km.','Hai gói bằng nhau ở 20 km. Đi 10 km, B tốn 100 nghìn so với 150 nghìn. Đi 30 km, A tốn 250 nghìn so với 300 nghìn. Phí tháng làm thay đổi điểm xuất phát.'],
+    ['Bảo tàng ven sông','Một hiện vật được tìm thấy gần sông. Hướng dẫn viên kết luận cả cộng đồng xưa sống bằng đánh cá. Viết lại lời giới thiệu và chọn một chứng cứ cần tìm thêm.','Tách nơi phát hiện khỏi suy đoán về sinh kế. Đối chiếu niên đại, công cụ, di tích thức ăn và dấu vết giao thương.'],
+    ['Tuyến hàng bị gián đoạn','Hàng về cảng chậm hai tuần. Một nhóm đề nghị chia hàng theo thứ tự đến, nhóm khác muốn ưu tiên bệnh viện. Ai nên quyết định và theo nguyên tắc nào?','Xác định thẩm quyền, nhu cầu cấp thiết và quy tắc công khai. Giải thích cả tác động của tuyến vận chuyển lẫn niềm tin của cộng đồng.'],
+    ['Mua vé triển lãm','Chỉ còn ít vé. Trang bán vé tự chọn thêm gói thuyết minh tính phí. Làm sao biết người mua thực sự muốn gói này?','Tách ảnh hưởng của khan hiếm khỏi tùy chọn mặc định. Thử để người mua chủ động chọn, giữ giá và số vé tương đương rồi so sánh.'],
+    ['Giữ lạnh khi giao hàng','Tuyến A ngắn nhưng hay kẹt xe, tuyến B dài hơn nhưng nhanh hơn. Đá trong thùng có thể tan. Anh sẽ thử tuyến nào và đo gì?','So thời gian thực tế và nhiệt độ khi đến nơi. Dùng thùng, lượng đá và hàng tương đương, lặp lại trong điều kiện thời tiết gần giống nhau.'],
+    ['Một ngày lạnh','Một người dùng hôm nay trời lạnh để bác bỏ xu hướng nóng lên. Hãy thiết kế cách kiểm tra bằng dữ liệu địa phương.','Phân biệt thời tiết với khí hậu. So nhiệt độ cùng mùa qua nhiều thập kỷ, kiểm tra vị trí trạm và dữ liệu bị thiếu.'],
+    ['Đồ uống ở trường','Một chai có hai khẩu phần, mỗi phần chứa 12 g đường. Trường muốn giảm lượng đường tiêu thụ. Anh sẽ sửa nhãn và đánh giá thay đổi ra sao?','Ghi rõ 24 g cho cả chai. So lượng đường tiêu thụ trước và sau, tính cả đồ uống thay thế. Không kết luận về sức khỏe cá nhân chỉ từ số chai bán ra.'],
+    ['Xưởng in 3D','Xưởng đã giao hàng trị giá 12 triệu đồng, khách hẹn tháng sau trả. Hôm nay phải trả 8 triệu tiền vật liệu. Có thể kết luận xưởng đủ tiền mặt không?','Tách doanh thu, chi phí và dòng tiền. Kiểm tra tiền sẵn có và ngày thu nợ. Cân nhắc đặt cọc trước khi nhận đơn tiếp theo.'],
+    ['Quầy cà phê thử nghiệm','Mỗi cốc bán 30 nghìn đồng, chi phí biến đổi 20 nghìn. Tiền thuê mỗi ngày là 500 nghìn. Hãy tính số cốc hòa vốn và đề xuất cách thử nhu cầu trước khi thuê dài hạn.','Mỗi cốc góp 10 nghìn để bù tiền thuê. Cần 50 cốc mỗi ngày nếu không có chi phí khác. Thử bán ngắn hạn đúng nhóm khách và ghi số đơn trả tiền.'],
+    ['Trợ lý học tập bằng AI','Một nhóm muốn dùng bài làm của sinh viên để huấn luyện trợ lý học tập. Ai có quyền cho phép, dữ liệu đi đâu và làm thế nào biết công cụ thực sự giúp học tốt hơn?','Kiểm tra quyền sử dụng, sự đồng ý và dữ liệu cá nhân. Tách dữ liệu huấn luyện khỏi bài kiểm tra. Đo mức nhớ sau một tuần và so với nhóm học không dùng công cụ.']
+  ];
+  var criteria=['Nhớ đúng ý chính khi đóng sách','Giải thích được vì sao bằng lời của mình','Áp dụng đúng vào tình huống mới','Liên hệ được hai môn và chỉ ra một giới hạn'];
+  function examName(e){
+    return e.year?'Tổng kết năm':e.quarter?'Đánh giá quý '+e.quarter:e.month?'Tình huống tháng '+e.month:'Kiểm tra tuần '+e.week;
+  }
+  function examGuide(e){
+    if(e.year) return 'Lập đề án thử nghiệm trong một tháng. Kết hợp cách học, tác động xã hội, cách kiểm chứng khoa học và chi phí vận hành. Nêu một lý do phải dừng thử nghiệm.';
+    if(e.quarter) return ['','Chọn một chỉ số, vẽ cách nó thay đổi và giải thích một giả định có thể khiến quyết định sai.','Giải thích quyết định từ góc nhìn của hai cộng đồng khác nhau. Một thay đổi về giá sẽ ảnh hưởng đến họ ra sao?','Nêu giả thuyết, chọn nhóm so sánh và chỉ ra một yếu tố có thể làm sai kết quả.','Nêu cách phân công và một rủi ro cần kiểm soát.'][e.quarter];
+    return 'Nêu một điều kiện mà nếu thay đổi, anh sẽ phải xem lại kết luận.';
+  }
+  function examBlocks(r,e,t,review){
+    var task=e.month?cases[e.month-1]:null, key=String(e.week);
+    var before=e.quarter?[e.week-13,e.week-9,e.week-5]:e.month?[e.week-4]:[];
+    if(e.year) before=[0,13,26,39];
+    var why=task?task[2]:t[6];
+    var questions=[text('b',t[5]),text('div','Gấp sách, trả lời vào sổ tay bên dưới rồi mới đối chiếu.')];
+    before.forEach(function(j){questions.push(text('div',topics[j][1]+' · '+topics[j][5],'small'));});
+    var answers=[text('div',t[6])];
+    before.forEach(function(j){answers.push(text('div',topics[j][1]+' · '+topics[j][6]));});
+    if(task) answers.push(text('b',task[0]),text('div',why));
+    var score=(r.checks||{})[key]||'----';
+    var feedback=text('div','','small');
+    feedback.setAttribute('aria-live','polite');
+    function refresh(){
+      var todo=score.indexOf('-'), count=score.split('1').length-1;
+      feedback.textContent=todo>=0?'Còn '+(score.split('-').length-1)+' tiêu chí chưa chấm.':
+        'Tự đánh giá · '+count+'/4. '+(count===4?'Thử đổi một giả định và giải lại.':'Ôn lại · '+criteria[score.indexOf('0')]);
+    }
+    refresh();
+    var fields=criteria.map(function(label,j){
+      return UI.field({label:label,value:score[j],options:[{value:'-',label:'Chưa chấm'},{value:'1',label:'Làm được'},{value:'0',label:'Cần ôn'}],onChange:function(v){
+        score=score.slice(0,j)+v+score.slice(j+1);
+        UI.mutate(function(s){if(!s.road.checks)s.road.checks={};s.road.checks[key]=score;},{immediate:true});
+        refresh();
+      }});
+    });
+    return [review,questions,[scene(e.week),text('div','Dùng một chi tiết trong hình để giải thích ý chính của tuần cho người mới học.'),text('b',t[2])],
+      task?[text('b',task[0]),text('div',task[1]),text('div','Tình huống giả định · Ghi quyết định và lý do vào sổ tay.','caption')]:[text('div',t[4]),text('div','Thử áp dụng vào một việc ngày mai.')],
+      [text('div',task?'Nối ít nhất hai môn đã học để bảo vệ quyết định.':'Liên hệ với '+t[7]+'.'),text('div',examGuide(e))],
+      [fold('Đối chiếu câu trả lời',answers),text('b','Tự đánh giá theo bài làm'),stack(fields),feedback]];
+  }
   UI.roadInvite = function () {
     return UI.card(stack([text('b','Đại Học H · 60 phút mỗi ngày'), text('div','52 tuần khám phá đa lĩnh vực. Học bằng ví dụ trước, công thức sau. Chọn lộ trình này để thay thế nhiệm vụ thường ngày.', 'small'),
       UI.btn('Xem lộ trình 52 tuần', {href:'#/lo-trinh',kind:'secondary',iconRight:'arrow-right'})]), {cls:'section'});
@@ -7011,16 +7091,36 @@ var ATLAS_CONFIG = {
   }
   function show() {
     var r = UI.state.road, p = A.roadStatus(r, Date.now()), t = topics[p.week], d = days[p.day];
+    var exam=A.roadExam(p.index), upcoming=A.roadExam(Math.floor(r.count/7)*7+6);
     var notes = r.notes, key = String(p.index), i = r.step, mins = minutes(r);
+    if(exam) mins=A.examMinutes(mins[0]);
     var due=A.roadDue(r,Date.now()).length+UI.bookRecallCount();
     var list = [UI.pageHead('Lộ trình 60 phút', {eyebrow:'Đại Học H · ' + phases[Math.floor(p.week / 13)],
       lead:'52 tuần nhập môn · 32 giáo trình và 20 chuyên đề mở rộng. Học một buổi mỗi ngày, nghỉ hôm nào thì học tiếp từ đó.'})];
     var hero = [text('div', 'Tuần ' + (p.week+1) + '/52   ·   Buổi ' + (p.day+1) + '/7   ·   ' + t[1], 'caption'),
-      text('h2',t[2]),text('div',p.end ? 'Đã hoàn thành 364 buổi' : (p.rest ? 'Đã xong hôm nay' : d[0] + ' · ' + mins[0] + ' phút ôn · ' + (60-mins[0]) + ' phút học')),
+      text('h2',exam?examName(exam)+' · '+t[2]:t[2]),text('div',p.end ? 'Đã hoàn thành 364 buổi' : (p.rest ? 'Đã xong hôm nay' : d[0] + ' · ' + mins[0] + ' phút ôn · ' + (60-mins[0]) + ' phút học')),
       UI.progress(r.count,364,r.count+' trên 364 buổi',{accent:true})];
-    if (!r.active) hero.push(text('div','Học và ôn chung 60 phút. Mỗi buổi tạo một thẻ hình. Trong 20.000 thẻ, ưu tiên 5.000 thẻ cốt lõi. Mặc định anh được học trước thẻ cốt lõi từ cả mục chưa đọc. Mỗi ngày học 15–20 thẻ mới nếu đủ giờ và nhớ tốt, giảm khi cần. Anh tự chấm từ Quên đến Dễ để hệ thống hẹn ngày ôn. Khi nhiều thẻ đến hạn, phần ôn tăng từ 15 lên tối đa 35 phút.'),
+    if (!r.active) hero.push(
       UI.btn(r.count || r.step ? 'Tiếp tục lộ trình' : 'Bắt đầu lộ trình 60 phút',{onClick:function(){toggle(true);}}),
       UI.btn('Giữ kế hoạch hiện tại',{kind:'ghost',href:'#/'}));
+    else if(!p.rest) hero.push(UI.btn('Vào bước '+(i+1)+' · '+(exam?['Ôn thẻ','Nhớ lại','Giải thích','Ứng dụng','Liên hệ','Tự chấm'][i]:labels[i]),{onClick:function(){
+      var active=root.document.getElementById('road-current-step');
+      if(active){active.open=true;active.scrollIntoView({block:'start'});active.querySelector('summary').focus();}
+    }}));
+    var completed=Object.keys(r.checks||{}).filter(function(k){return Number(k)*7<=r.count && r.checks[k].indexOf('-')<0;});
+    var totals=[completed.length,0,0,0];
+    completed.forEach(function(k){
+      var e=A.roadExam(Number(k)*7-1);
+      if(e.month)totals[1]++;
+      if(e.quarter)totals[2]++;
+      if(e.year)totals[3]++;
+    });
+    hero.push(text('div','Bài đã tự chấm','caption'),h('div',{'class':'road-track'},['Tuần','Tháng','Quý','Năm'].map(function(name,j){
+      return h('div',null,[text('b',totals[j]+'/'+[52,12,4,1][j]),text('small',name)]);
+    })));
+    if(upcoming)hero.push(text('div',(exam && !p.rest?'Hôm nay':'Buổi '+upcoming.week*7)+' · '+examName(upcoming),'road-next'));
+    hero.push(fold('Cách đánh giá trong 60 phút',[text('div','Học và ôn chung 60 phút. Mặc định anh học trước thẻ cốt lõi từ cả mục chưa đọc. Nhịp 15–20 thẻ mới giảm khi cần dành thời gian ôn.'),text('div','Buổi thứ 7 mỗi tuần kiểm tra khả năng nhớ, giải thích, áp dụng và liên hệ. Mỗi quý gồm ba tháng học dài 4, 4 và 5 tuần.'),
+      text('div','Cuối tháng, giải một tình huống thực tế. Cuối quý, nhớ lại các tuần trước. Buổi 364 kết nối cả bốn quý. Các mốc trùng nhau dùng chung một bài. Điểm do anh tự chấm.','small')]));
     list.push(UI.card(stack(hero),{cls:'today-hero section'}));
     if (r.active && (due || r.count) && (i>0 || p.rest)) {
       var soon=A.roadQueue(r,Date.now())[0];
@@ -7049,10 +7149,14 @@ var ATLAS_CONFIG = {
       ];
       blocks[5][0] = text('b',challenges[p.day]);
       if (p.day>0 && p.day<6) blocks[5][1]=fold('Tự chấm câu trả lời', [text('div','Anh đã nêu lý do, cho ví dụ và nói rõ điều còn chưa chắc chưa? Đối chiếu từng ý với tài liệu rồi ghi điều cần sửa.')]);
-      var steps = labels.map(function (label,j) {
+      if(exam) blocks=examBlocks(r,exam,t,blocks[0]);
+      var names=exam?['Ôn thẻ','Nhớ lại khi đóng sách','Giải thích bằng hình','Giải quyết tình huống','Kết nối các môn','Đối chiếu và tự chấm']:labels;
+      var steps = names.map(function (label,j) {
         var title = (j<i?'✓ ': (j+1)+'. ') + label + ' · ' + mins[j] + ' phút';
         var box = fold(title,blocks[j],j===i);
+        if(exam && j===5)box.className='road-check';
         if (j===i) {
+          box.id='road-current-step';box.style.scrollMarginTop='125px';
           box.style.borderLeft='3px solid var(--primary)';
           box.style.paddingLeft='12px';
           box.style.paddingBottom='12px';
@@ -7066,6 +7170,12 @@ var ATLAS_CONFIG = {
       var next = UI.btn(i===5?'Hoàn thành buổi hôm nay':'Xong bước '+(i+1)+' · Tiếp tục',{onClick:function(){
         tick(true);
         if (r.step!==i || r.count!==p.index || A.roadClock(r,Date.now()).used>=3600000) return;
+        if(exam && i===5 && (!r.checks || !r.checks[exam.week] || r.checks[exam.week].indexOf('-')>=0)){
+          UI.toast('Anh tự chấm đủ 4 tiêu chí để lưu kết quả tuần này nhé.');
+          var field=root.document.querySelectorAll('.road-check select')[((r.checks||{})[exam.week]||'----').indexOf('-')];
+          if(field){field.closest('details').open=true;field.focus();}
+          return;
+        }
         UI.mutate(function(s){ A.roadNext(s.road,Date.now()); },{immediate:true}); UI.render(); root.scrollTo(0,0);
       }});
       list.push(UI.card(stack([text('div','Hướng dẫn do AI biên soạn · Tự đánh giá, không tính tín chỉ','caption'),
@@ -7075,6 +7185,12 @@ var ATLAS_CONFIG = {
     }
     if (p.rest) list.push(UI.note('ok', p.end ? 'Anh đã hoàn thành vòng nhập môn. Chọn một lĩnh vực dưới đây để đào sâu.' :
       'Hôm nay đến đây là đủ. Ngày mai học “'+topics[Math.floor(r.count/7)][2]+'” · '+days[r.count%7][0]+'.'));
+    if(completed.length) list.push(UI.card(fold('Kết quả tự chấm · '+completed.length+' tuần',completed.sort(function(a,b){return b-a;}).map(function(k){
+      var e=A.roadExam(k*7-1), score=r.checks[k], gaps=criteria.filter(function(x,j){return score[j]==='0';});
+      return fold(examName(e)+' · '+(4-gaps.length)+'/4',[
+        text('b',topics[k-1][2]),text('div',gaps.length?'Cần ôn · '+gaps.join(' · '):'Đã tự đánh giá đạt cả bốn tiêu chí.'),
+        notes[k*7-1]?text('div',notes[k*7-1]):null,source(topics[k-1])]);
+    }),p.rest),{cls:'section'}));
     if (r.active && r.count) list.push(memoryMap(r));
     var saved = Object.keys(notes).filter(function(k){return notes[k];}).sort(function(a,b){return Number(b)-Number(a);});
     if (saved.length) list.push(UI.card(fold('Sổ tay · '+saved.length+' buổi',saved.map(function(k){
