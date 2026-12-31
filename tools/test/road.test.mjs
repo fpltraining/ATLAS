@@ -131,3 +131,41 @@ test('Buổi đầu học đủ 60 phút trước lần ôn đầu tiên theo ng
   assert.equal(A.beforeFirstRecall(r,t+60000),false);
   assert.equal(A.roadDue(r,t+60000)[0].id,0);
 });
+test('364 buổi, kể cả nghỉ và học dở, không ôn trước khi học và không vượt 60 phút',()=>{
+  const s=A.emptyState(NOW), r=s.road;
+  r.active=true;
+  let t=NOW, exams=0;
+  for(let i=0;i<364;i++){
+    t+=(i%15===0?4:1)*86400000;
+    const exam=A.roadExam(i);
+    if(exam){
+      exams++;
+      assert.equal(exam.week,Math.floor(i/7)+1);
+      for(const w of A.examWeeks(r,exam))assert.ok(w>=0 && w*7+6<i);
+    }
+    const due=A.roadDue(r,t);
+    assert.ok(due.every(x=>x.id<i));
+    assert.equal(A.roadGrade(r,i,3,t),false);
+    if(due.length)assert.ok(A.roadGrade(r,due[0].id,3,t));
+    const plan=A.bookQueue(s,{},t).plan;
+    assert.equal((exam?A.examMinutes(plan[0]):plan).reduce((a,b)=>a+b),60);
+    for(let j=0;j<6;j++){
+      if(j===2 && i%11===0){
+        const end=t+3600000;
+        A.roadSpend(r,t,end,false);
+        assert.equal(r.clock.used,3600000);
+        A.roadNext(r,end);
+        assert.equal(r.step,2);
+        t+=86400000;
+        assert.equal(A.roadClock(r,t).used,0);
+        assert.equal(A.roadQueue(r,t).length,i);
+      }
+      A.roadNext(r,t);
+    }
+    assert.equal(r.count,i+1);
+    assert.ok(!A.roadDue(r,t).some(x=>x.id===i));
+    assert.equal(A.roadStatus(r,t).rest,true);
+  }
+  assert.equal(exams,52);
+  assert.equal(A.roadStatus(r,t+86400000).end,true);
+});

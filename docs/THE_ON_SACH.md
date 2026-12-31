@@ -1,6 +1,6 @@
 # Thẻ ôn giáo trình Đại Học H
 
-Ngân hàng có 20.000 thẻ từ 32 giáo trình, tách khỏi 364 thẻ lộ trình. Mỗi mục nội dung có ít nhất một thẻ. Bỏ qua các trang Preface. Khi bật lộ trình, mục được đánh dấu đã đọc trong learning.bookReads tự mở thẻ, kể cả mục đã đánh dấu trước khi nâng cấp. Bỏ dấu sẽ ẩn thẻ nhưng giữ kết quả.
+Ngân hàng có 20.000 thẻ từ 32 giáo trình, tách khỏi 364 thẻ lộ trình. Mỗi mục nội dung có ít nhất một thẻ. Bỏ qua các trang Preface. Khi bật lộ trình, mục được đánh dấu đã đọc trong learning.bookReads tự mở thẻ từ ngày hôm sau, kể cả mục đã đánh dấu trước khi nâng cấp. Bỏ dấu sẽ ẩn thẻ nhưng giữ kết quả.
 
 ## Nguồn và đối chiếu
 
@@ -22,7 +22,7 @@ Nguồn văn bản và hình gốc là các giáo trình OpenStax của Rice Uni
 
 Chạy `python tools/card-tiers.py --write` sau khi sửa thẻ và chạy lại không có `--write` để kiểm tra. Khối atlas-book-tiers trong next.html dùng một ký tự cho mỗi vị trí gốc. a, b, c lần lượt là cốt lõi (5.000), quan trọng (8.000), mở rộng (7.000). Chữ hoa đánh dấu thẻ có hình. Phân tầng tự động theo tỷ trọng của môn, ưu tiên ví dụ biên soạn, thuật ngữ, nội dung sát tiêu đề, hình có ngữ cảnh và độ phủ các mục. Đây là gợi ý học, chưa được chuyên gia duyệt từng thẻ. Kiểm tra lại khi rà nội dung và giữ nguyên ID.
 
-Trong mỗi tầng, ưu tiên mục đã đọc, rồi mục và môn của tuần khi bật học trước, ưu tiên hình trong mỗi nhóm. Học trước được bật mặc định cả khi nâng cấp. App ghi nhớ lựa chọn tắt từ phiên bản này. Học trước chỉ mở thêm tầng cốt lõi và không đánh dấu đã đọc. Tắt tính năng sẽ ẩn các thẻ thuộc mục chưa đọc nhưng giữ lịch. Tiến độ đếm số thẻ đã chấm ít nhất một lần. Mục tiêu một năm là gặp trung bình khoảng 14 thẻ cốt lõi mỗi ngày.
+Chỉ xếp thẻ của mục đã đánh dấu đọc xong trước ngày hôm nay theo giờ Việt Nam. Áp dụng cả khi nâng cấp hoặc khôi phục bản sao lưu từng bật học trước. Bỏ đánh dấu sẽ ẩn thẻ và giữ lịch cũ. Ưu tiên thẻ đến hạn, sau đó đến câu hỏi cốt lõi có hình từ các mục đủ điều kiện. Không lấy thẻ thuộc mục chưa đọc để bù chỉ tiêu.
 
 ## Hạn mức học
 
@@ -38,5 +38,5 @@ Tạo cảnh minh họa thực tế bằng ImageGen, ưu tiên những chi tiế
 
 ### Ưu tiên tháng đầu
 
-Danh sách atlas-month trong next.html giữ cố định 600 mã cốt lõi của bốn môn đầu (105 Kỹ năng học tập, 189 Tâm lý học, 132 Triết học, 174 Toán đương đại). Khi bật học trước, thẻ mới trong nhóm này được ưu tiên đến khi hết, kể cả sau 30 ngày. Lịch ôn, giới hạn 60 phút và chế độ chỉ ôn mục đã đọc vẫn giữ nguyên. Hai hàng chờ core-visuals.py ưu tiên nhóm này. Duyệt theo mã, tránh lặp lại ảnh đã xem. Chạy kiểm thử để phát hiện nếu thay đổi phân tầng làm mất mã trong nhóm.
+Danh sách atlas-month trong next.html giữ cố định 600 mã cốt lõi của bốn môn đầu (105 Kỹ năng học tập, 189 Tâm lý học, 132 Triết học, 174 Toán đương đại). Chỉ ưu tiên trong số các mục đã đủ điều kiện ôn. Lịch ôn, giới hạn 60 phút và chế độ chỉ ôn mục đã đọc vẫn giữ nguyên. Hai hàng chờ core-visuals.py ưu tiên nhóm này. Duyệt theo mã, tránh lặp lại ảnh đã xem. Chạy kiểm thử để phát hiện nếu thay đổi phân tầng làm mất mã trong nhóm.
 Sau khi xem hình gốc cần thêm ví dụ đời thực, ghi mã thẻ và tên ảnh gốc vào tools/core-supplements.json để chuyển sang hàng chờ tạo cảnh, tránh rà lặp. Thẻ tự rời hàng chờ sau khi bổ sung ảnh.

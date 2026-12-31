@@ -59,7 +59,7 @@ test('Thẻ sách chỉ mở theo mục đã đọc, không mất lịch khi b�
   const s=user(), queue=()=>A.bookQueue(s,catalog,NOW);
   s.road.previewCore=false;
   assert.equal(queue().total,0);
-  A.markBookRead(s,'college-success','m79860',true,NOW);
+  A.markBookRead(s,'college-success','m79860',true,NOW-day);
   const id=queue().item.id;
   assert.equal(id,'college-success/m79860/0');
   assert.equal(queue().total,catalog['college-success'].m79860);
@@ -67,7 +67,7 @@ test('Thẻ sách chỉ mở theo mục đã đọc, không mất lịch khi b�
   assert.equal(A.bookGrade(s,catalog,id,3,NOW),false);
   A.markBookRead(s,'college-success','m79860',false,NOW);
   assert.equal(queue().total,0);
-  A.markBookRead(s,'college-success','m79860',true,NOW);
+  A.markBookRead(s,'college-success','m79860',true,NOW-day);
   const restored=A.normalizeState(s,NOW).state;
   assert.deepEqual(plain(restored.road.bank),plain(s.road.bank));
   assert.equal(A.bookQueue(restored,catalog,NOW+2*day).due,0);
@@ -76,7 +76,7 @@ test('Thẻ sách chỉ mở theo mục đã đọc, không mất lịch khi b�
 test('Giảm còn 5 khi thường xuyên quên, ưu tiên thẻ đến hạn và chặn chấm khi hết giờ',()=>{
   const s=user();
   s.road.previewCore=false;
-  A.markBookRead(s,'intro-business','m67703',true,NOW);
+  A.markBookRead(s,'intro-business','m67703',true,NOW-day);
   for(let j=0;j<5;j++){
     const item=A.bookQueue(s,catalog,NOW).item;
     assert.ok(A.bookGrade(s,catalog,item.id,1,NOW));
@@ -97,41 +97,32 @@ test('Giảm còn 5 khi thường xuyên quên, ưu tiên thẻ đến hạn và
 test('Khối lượng ôn chung với lộ trình, không dồn thẻ sách mới khi bận',()=>{
   const s=user();
   s.road.count=19;
-  A.markBookRead(s,'intro-business','m67703',true,NOW);
+  A.markBookRead(s,'intro-business','m67703',true,NOW-day);
   assert.equal(A.bookQueue(s,catalog,NOW).available,0);
   assert.equal(A.roadPlan(s.road,NOW)[0],35);
   assert.equal(A.roadPlan(s.road,NOW,50).reduce((a,b)=>a+b),60);
 });
-test('Học trước đúng bài, không đánh dấu đọc, chấm 15 rồi tăng lên 20 sau khi nhớ tốt',()=>{
-  const s=user();
-  A.bookTopics=['college-success/m79860'];
-  try {
-    const queue=t=>A.bookQueue(s,catalog,t);
-    assert.equal(queue(NOW).item.id,'college-success/m79860/0');
-    assert.equal(queue(NOW).total,5000);
-    for(const [t,n] of [[NOW,15],[NOW+3*day,35]]){
-      for(let i=0;i<n;i++){
-        const q=queue(t);
-        assert.equal(q.item.tier,0);
-        assert.equal(q.plan.reduce((a,b)=>a+b),60);
-        if(t>NOW) assert.equal(!!q.item.card,i<15);
-        assert.ok(A.bookGrade(s,catalog,q.item.id,3,t,25000));
-      }
-      assert.equal(queue(t).available,0);
+test('Chỉ tăng 15 lên 20 khi có đủ mục đã đọc và ôn tốt',()=>{
+  const s=user(), queue=t=>A.bookQueue(s,catalog,t);
+  for(const m of Object.keys(catalog['college-success']))A.markBookRead(s,'college-success',m,true,NOW-day);
+  for(const [t,n] of [[NOW,15],[NOW+3*day,35]]){
+    for(let i=0;i<n;i++){
+      const q=queue(t);
+      assert.equal(q.item.tier,0);
+      assert.equal(q.plan.reduce((a,b)=>a+b),60);
+      assert.equal(!!q.item.card,t>NOW && i<15);
+      assert.ok(A.bookGrade(s,catalog,q.item.id,3,t,25000));
     }
-    const r=A.normalizeState(s,NOW+3*day).state;
-    assert.equal(r.road.recent.length,30);
-    assert.equal(r.road.clock.newBook,20);
-    assert.equal(r.road.previewCore,true);
-    assert.equal(Object.keys(r.learning.bookReads).length,0);
-    assert.equal(A.bookQueue(r,catalog,NOW+3*day).available,0);
-    assert.equal(A.bookQueue(r,catalog,NOW+4*day).goal,20);
-    r.road.previewCore=false;
-    assert.equal(A.bookQueue(r,catalog,NOW+4*day).total,0);
-  } finally {delete A.bookTopics;}
+    assert.equal(queue(t).available,0);
+  }
+  const r=A.normalizeState(s,NOW+3*day).state;
+  assert.equal(r.road.recent.length,30);
+  assert.equal(r.road.clock.newBook,20);
+  assert.equal(A.bookQueue(r,catalog,NOW+4*day).goal,20);
 });
 test('Điều chỉnh theo lượt ôn thật, nhịp làm bài và thời gian còn lại',()=>{
   const s=user(), q=()=>A.bookQueue(s,catalog,NOW);
+  for(const m of Object.keys(catalog['college-success'])) A.markBookRead(s,'college-success',m,true,NOW-day);
   for(const [good,goal] of [[10,20],[8,18],[7,15],[6,10],[4,5]]){
     s.road.recent=Array.from({length:10},(_,i)=>[i<good?3:1,30,1]);
     assert.equal(q().goal,goal);
@@ -151,7 +142,7 @@ test('Ưu tiên tầng trước, hình trong tầng trước, không đổi vị
   const old=A.bookTiers;
   try{
     A.bookTiers={'intro-business':{m67703:'CbaBA'}};
-    A.markBookRead(s,'intro-business','m67703',true,NOW);
+    A.markBookRead(s,'intro-business','m67703',true,NOW-day);
     for(const slot of [4,2,3,1,0]){
       const id=A.bookQueue(s,mock,NOW).item.id;
       assert.equal(id,'intro-business/m67703/'+slot);
@@ -160,18 +151,23 @@ test('Ưu tiên tầng trước, hình trong tầng trước, không đổi vị
   } finally {A.bookTiers=old;}
 });
 
-test('Mặc định học trước khi nâng cấp, giữ lựa chọn tắt sau khi tải lại',()=>{
-  const s=user();
-  assert.equal(s.road.previewCore,true);
-  delete s.road.previewCore;
-  const upgraded=A.normalizeState(s,NOW).state;
-  assert.equal(A.bookQueue(upgraded,catalog,NOW).total,5000);
-  upgraded.road.previewCore=false;
-  const restored=A.normalizeState(upgraded,NOW).state;
-  assert.equal(restored.road.previewCore,false);
-  assert.equal(A.bookQueue(restored,catalog,NOW).total,0);
+test('Cờ học trước và lịch ôn cũ không mở mục chưa đọc, kể cả khi nâng cấp',()=>{
+  const s=user(), id='college-success/m79860/0', t=Date.parse('2027-01-01T16:59:00Z');
+  assert.equal(s.road.previewCore,false);
+  s.road.previewCore=true;
+  s.road.bank={[id]:[t-4*day,3,5,1,3,1]};
+  assert.equal(A.bookQueue(s,catalog,t).item,null);
+  assert.equal(A.bookGrade(s,catalog,id,3,t),false);
+  const r=A.normalizeState(s,t).state;
+  assert.equal(r.road.previewCore,false);
+  A.markBookRead(r,'college-success','m79860',true,t);
+  assert.equal(A.bookQueue(r,catalog,t).item,null);
+  assert.equal(A.bookQueue(r,catalog,t+60000).item.id,id);
+  A.markBookRead(r,'college-success','m79860',false,t+60000);
+  assert.equal(A.bookQueue(r,catalog,t+day).due,0);
+  assert.ok(r.road.bank[id]);
 });
-test('600 thẻ tháng đầu đều cốt lõi, ưu tiên khi học trước và nhường thẻ đến hạn',()=>{
+test('600 thẻ ưu tiên vẫn phải thuộc mục đã đọc, nhường thẻ đến hạn',()=>{
   const ids=JSON.parse(blocks.html.split('id="atlas-month" type="application/json">')[1].split('</script>')[0]);
   assert.equal(ids.length,600);
   assert.equal(new Set(ids).size,600);
@@ -182,13 +178,14 @@ test('600 thẻ tháng đầu đều cốt lõi, ưu tiên khi học trước v�
   const s=user();
   A.monthCards=Object.fromEntries(ids.map(id=>[id,true]));
   try{
-    A.markBookRead(s,'intro-business','m67630',true,NOW);
+    A.markBookRead(s,'intro-business','m67630',true,NOW-day);
     const q=()=>A.bookQueue(s,catalog,NOW);
-    assert.ok(A.monthCards[q().item.id]);
+    assert.equal(q().item.key,'intro-business/m67630');
     s.road.previewCore=false;
     const read=q().item.id;
     assert.ok(A.bookGrade(s,catalog,read,1,NOW));
-    s.road.previewCore=true;
+    A.markBookRead(s,'college-success','m79860',true,NOW-day);
+    assert.ok(A.monthCards[q().item.id]);
     assert.equal(A.bookQueue(s,catalog,NOW+day).item.id,read);
   }finally{delete A.monthCards;}
 });
