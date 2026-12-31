@@ -6114,14 +6114,42 @@ var ATLAS_CONFIG = {
     43:[4,'Người mua cam để ép nước và người mua làm quà có thể chọn khác nhau ra sao?','Một người có thể ưu tiên lượng nước và giá, người kia có thể quan tâm hình thức. Cần hỏi khách để kiểm chứng.'],
     50:[4,'Khi bán túi cam này, hệ thống cần cập nhật gì?','Ghi số lượng, giá bán và tình trạng thanh toán rồi trừ lượng hàng tương ứng khỏi tồn kho.']
   };
+  /* Coordinates are percentages in the visible photograph, after framing. */
+  var callouts = {
+    1:[[73,45,'Hẹn giờ dừng'],[50,66,'Ghi việc tiếp theo']],
+    2:[[39,46,'Đóng sách'],[53,68,'Tự vẽ từ trí nhớ']],
+    7:[[58,66,'Khách có mặt'],[83,44,'Quầy đang bán']],
+    9:[[25,46,'Ẩn số'],[75,46,'Quả cân chuẩn']],
+    16:[[25,37,'Đất canh tác'],[49,68,'Cầu nối hai bờ']],
+    19:[[48,68,'Cầu hiện có'],[78,45,'Khu dân cư']],
+    25:[[58,66,'Lượng mua'],[82,49,'Hàng tại quầy']],
+    28:[[50,17,'Đá đang tan'],[64,63,'Nước ngưng tụ bên ngoài']],
+    29:[[50,17,'Đá lạnh'],[50,61,'Nước truyền nhiệt cho đá']],
+    37:[[48,68,'Đường qua sông'],[78,45,'Khu dân cư']],
+    40:[[58,66,'Sản phẩm'],[83,49,'Điểm bán']],
+    41:[[58,66,'Giao hàng'],[78,48,'Hàng tồn kho']],
+    43:[[58,66,'Cam đã chọn'],[83,49,'Lựa chọn khác']],
+    50:[[58,66,'Ghi nhận bán'],[83,49,'Cập nhật tồn kho']]
+  };
+  function markers(week) {
+    var layer=h('div',{style:{position:'absolute',top:'0',bottom:'0',left:'0',right:'0',pointerEvents:'none'}});
+    callouts[week].forEach(function(a){
+      var above=a[1]>78 || (a[1]>=32 && a[1]<50), side=a[0]>55, x=a[0]+'%';
+      layer.appendChild(h('span',{style:{position:'absolute',left:x,top:a[1]+'%',width:'10px',height:'10px',border:'2px solid white',borderRadius:'50%',background:'#9add35',boxShadow:'0 1px 4px #172015',transform:'translate(-50%,-50%)'}}));
+      layer.appendChild(h('span',{style:{position:'absolute',left:x,top:(a[1]-(above?12:0))+'%',height:'12%',borderLeft:'2px solid white',boxShadow:'0 0 2px #263328'}}));
+      layer.appendChild(h('span',{text:a[2],style:{position:'absolute',left:side?'auto':Math.max(2,a[0]-(week===29?30:12))+'%',right:side?Math.max(2,100-a[0]-12)+'%':'auto',top:(a[1]+(above?-12:12))+'%',transform:above?'translateY(-100%)':'none',fontWeight:'600',fontSize:'13px',lineHeight:'1.3',maxWidth:'70%',borderRadius:'7px',padding:'4px 7px',color:'#fff',background:'rgba(13,42,36,.93)'}}));
+    });
+    return layer;
+  }
   function scene(week) {
     var task=observations[week];
     if (!task) return null;
-    var id=task[0], photo=scenes[id], pos=id-1;
+    var id=task[0], photo=scenes[id], pos=id-1, layer=markers(week);
     var img=h('img',{src:'content/illustrations/'+photo[1],alt:photo[0],loading:'lazy',
       style:id?{position:'absolute',width:'202%',maxWidth:'none',left:pos%2?'-101.5%':'-0.5%',top:pos>1?'-101.5%':'-0.5%'}:{display:'block',width:'100%'}});
     return h('figure',{style:{margin:'8px auto',maxWidth:'640px'}},[
-      h('div',{style:{position:'relative',overflow:'hidden',borderRadius:'14px',paddingBottom:id?'66.66%':'0'}},[img]),
+      h('div',{style:{position:'relative',overflow:'hidden',borderRadius:'14px',paddingBottom:id?'66.66%':'0'}},[img,layer]),
+      UI.check('Hiện chú thích trên ảnh',true,function(on){layer.style.display=on?'block':'none';}),
       h('figcaption',{style:{paddingTop:'8px'}},[text('div','Tình huống minh họa · Ảnh tạo bằng AI','caption'),text('b',task[1]),fold('Xem cách lý giải',[text('div',task[2])])])]);
   }
   UI.bookExample = function (key) {
