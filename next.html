@@ -432,6 +432,13 @@ details.qa{border-top:1px solid var(--border);padding:10px 0} details.qa summary
 /* giáo trình đọc trong app */
 .bk-body { display: flex; flex-direction: column; gap: 14px; max-width: 72ch; }
 .bk-body .vi-line { display: block; }
+.road-reading{border:1px solid var(--border);border-radius:14px;padding:0 14px;background:var(--surface);min-width:0;overflow-wrap:anywhere}
+.road-reading[open]{padding-bottom:14px}
+.road-reading>summary{color:var(--primary)}
+.road-reading .seg{display:grid;grid-template-columns:1fr 1.15fr 1fr;width:100%;max-width:340px;align-self:flex-start}
+.road-reading .seg button{min-height:44px;min-width:0;padding:5px 2px;font-size:clamp(13px,3.6vw,15px)}
+.road-reading h3,.road-reading h4{line-height:1.4;margin:16px 0 10px}
+.road-reading .en-line:only-child{border:0;padding:0;color:var(--text);font-size:inherit}
 .bk-body .bi-pair { display: block; }
 .bk-body .bi-pair + .bi-pair { margin-top: 14px; }
 .bk-body .bi-pair .en-line { border-left: 2px solid var(--border-strong); padding-left: 12px; font-style: normal; line-height: 1.5; }
@@ -6544,6 +6551,678 @@ var ATLAS_CONFIG = {
 })(window);
 
 </script>
+<script id="atlas-readings" type="application/json">
+{
+  "5": {
+    "title": "Spotting a personal attack",
+    "credit": "Nathan Smith · Introduction to Philosophy · © OpenStax",
+    "kind": "excerpt",
+    "license": "by-nc-sa",
+    "n": 3,
+    "pairs": [
+      [
+        "Công kích cá nhân thường xảy ra khi ai đó phản bác quan điểm của người khác.",
+        "The ad hominem attack is most often committed by a person who is arguing against some other person’s position."
+      ],
+      [
+        "Trong tiếng Latinh, “ad hominem” có nghĩa là “hướng vào con người”.",
+        "“Ad hominem” in Latin means “toward the man.”"
+      ],
+      [
+        "Tên gọi này xuất phát từ việc người mắc lỗi ngụy biện đưa ra lý do liên quan đến đặc điểm của người đối thoại thay vì quan điểm của họ.",
+        "It is so named because when someone commits this fallacy, the reasons they give for their conclusion concern the characteristics of the person they are arguing against rather than that person’s position."
+      ],
+      [
+        "Lan đề nghị kéo dài giờ mở cửa vì thư viện thường kín chỗ lúc đóng cửa.",
+        "Lan proposes longer opening hours because the library is often full at closing time."
+      ],
+      [
+        "Một người đáp rằng Lan hay đi muộn. Nhận xét này có cho biết thư viện đông đến mức nào không?",
+        "Someone replies that Lan is often late. Does that tell us how crowded the library is?"
+      ],
+      [
+        "Hãy đổi lời phản bác thành một câu hỏi về số ghế trống trong tuần vừa rồi.",
+        "Turn the objection into a question about empty seats over the past week."
+      ]
+    ],
+    "access": "https://openstax.org/books/introduction-philosophy/pages/1-introduction"
+  },
+  "14": {
+    "title": "Reading traces of the past",
+    "credit": "Ann Kordas, Ryan J. Lynch, Brooke Nelson, Julie Tatlock · World History Volume 1, to 1500 · © OpenStax",
+    "kind": "excerpt",
+    "license": "by-nc-sa",
+    "n": 4,
+    "pairs": [
+      [
+        "Có hai loại sử liệu chính là sử liệu sơ cấp và thứ cấp.",
+        "There are two main kinds of historical sources, primary and secondary."
+      ],
+      [
+        "Sử liệu sơ cấp mở ra cánh cửa nhìn về quá khứ vì đó là hiện vật hoặc tài liệu có từ chính thời kỳ mà nó phản ánh.",
+        "A primary source is a gateway to the past because it is an object or document that comes directly from the time period to which it refers."
+      ],
+      [
+        "Ví dụ gồm văn bản của chính quyền, thực đơn nhà hàng, nhật ký, thư từ, nhạc cụ, ảnh, chân dung vẽ trực tiếp từ người mẫu và bài hát.",
+        "Primary sources might be government documents, menus from restaurants, diaries, letters, musical instruments, photographs, portraits drawn from life, songs, and so on."
+      ],
+      [
+        "Khi nghiên cứu Ai Cập cổ đại, tượng một pharaon là sử liệu sơ cấp của thời kỳ đó, cũng như những dòng chữ tượng hình kể về triều đại của vị vua ấy.",
+        "If a historian is looking at Ancient Egypt, a statue of a pharaoh is a primary source for that time period, as are hieroglyphs that tell of the pharaoh’s reign."
+      ],
+      [
+        "Một thực đơn ghi giá một bát phở là 5 đồng. Ta biết giá niêm yết, nhưng chưa biết ai đủ tiền ăn.",
+        "A menu lists a bowl of pho at five dong. We know the listed price, but who could afford it?"
+      ],
+      [
+        "Muốn trả lời, anh sẽ tìm bảng lương cùng thời hay một quảng cáo khác của quán? Vì sao?",
+        "Would you look for a payroll record from that period or another ad for the restaurant? Why?"
+      ]
+    ],
+    "access": "https://openstax.org/books/world-history-volume-1/pages/1-introduction"
+  },
+  "15": {
+    "title": "What can a bronze drum tell us?",
+    "credit": "Bảo tàng Lịch sử Quốc gia · Chuyện chưa kể đằng sau phục dựng trống đồng Đông Sơn",
+    "kind": "summary",
+    "license": "",
+    "n": 0,
+    "pairs": [
+      [
+        "Ở Luy Lâu, các nhà khảo cổ tìm thấy những mảnh khuôn đúc trống đồng có niên đại khoảng thế kỷ III–IV.",
+        "At Luy Lâu, archaeologists found fragments of bronze drum moulds dating to around the third or fourth century CE."
+      ],
+      [
+        "Những mảnh khuôn giúp nhóm phục dựng thử đúc một chiếc trống theo kỹ thuật xưa.",
+        "The mould fragments helped a team experiment with casting a drum using historical techniques."
+      ],
+      [
+        "Hãy hình dung một rãnh khắc chìm trên mặt trong của khuôn. Đồng lỏng lấp đầy rãnh rồi đông lại.",
+        "Imagine a groove cut into the inside of a mould. Molten bronze fills the groove and solidifies."
+      ],
+      [
+        "Khi tháo khuôn, đường nét ấy sẽ nổi lên trên mặt trống.",
+        "Once the mould is removed, that line stands out in relief on the drum."
+      ],
+      [
+        "Đúc thử giúp kiểm tra một cách làm có khả thi hay không. Có thể còn những cách khác để tạo ra cùng một hoa văn.",
+        "An experiment tests whether a method works. Other methods might produce the same pattern."
+      ],
+      [
+        "Trong ví dụ này, đâu là vật tìm thấy khi khai quật, đâu là sản phẩm của người nghiên cứu?",
+        "Which object was excavated, and which was made by the researchers?"
+      ]
+    ]
+  },
+  "16": {
+    "title": "A city on a flood plain",
+    "credit": "Steven Earle · Physical Geology · BCcampus, 2015 · 13.5 Flooding",
+    "kind": "excerpt",
+    "license": "by",
+    "n": 4,
+    "pairs": [
+      [
+        "Khi lưu lượng dòng chảy tăng, mực nước và vận tốc dòng nước đều tăng.",
+        "When a stream’s discharge increases, both the water level (stage) and the velocity increase as well."
+      ],
+      [
+        "Dòng chảy xiết trở nên đục và cuốn theo lượng lớn trầm tích lơ lửng trong nước hoặc di chuyển dọc đáy sông.",
+        "Rapidly flowing streams become muddy and large volumes of sediment are transported both in suspension and along the stream bed."
+      ],
+      [
+        "Trong trường hợp cực đoan, nước dâng đầy đến mép bờ (xem hình 13.17 trong bản gốc). Nếu dâng thêm, nước sẽ tràn ra vùng đất xung quanh.",
+        "In extreme situations, the water level reaches the top of the stream’s banks (the bank-full stage, see Figure 13.17), and if it rises any more, it floods the surrounding terrain."
+      ],
+      [
+        "Ở những dòng sông trong giai đoạn trưởng thành hoặc già, nước có thể phủ một vùng đất tương đối bằng phẳng rất rộng gọi là đồng bằng ngập lũ, thường bị ngập khi có lũ lớn.",
+        "In the case of mature or old-age streams, this could include a vast area of relatively flat ground known as a flood plain, which is the area that is typically covered with water during a major flood."
+      ],
+      [
+        "Ven sông thuận tiện cho tàu cập bến và lấy nước. Nhưng bến tàu và bệnh viện có cần ở sát sông như nhau không?",
+        "Riverbanks offer access to boats and water. Do a dock and a hospital need to be equally close to the river?"
+      ],
+      [
+        "Hãy đặt bệnh viện, bến hàng và đường sơ tán trên một mặt cắt từ bờ sông lên đồi.",
+        "Place a hospital, a dock and an evacuation route on a cross section from the riverbank to a hill."
+      ]
+    ]
+  },
+  "17": {
+    "title": "Culture in context",
+    "credit": "Jennifer Hasty, David G. Lewis, Marjorie M. Snipes · Introduction to Anthropology · © OpenStax",
+    "kind": "excerpt",
+    "license": "by-nc-sa",
+    "n": 4,
+    "pairs": [
+      [
+        "Con người đều có một số nhu cầu cơ bản, nhưng cách đáp ứng lại rất khác nhau tùy vào môi trường và hoàn cảnh xã hội.",
+        "Though all humans have a set of basic needs, we meet those needs in very different ways in response to environmental conditions and social circumstances."
+      ],
+      [
+        "Hãy xét nhu cầu cơ bản về chỗ ở.",
+        "For example, consider the basic human need for shelter."
+      ],
+      [
+        "Ở nơi dễ ngập, người ta thường làm nhà sàn, xây sân và lối đi nối các nhà với nhau.",
+        "In places prone to flooding, people often build their houses on stilts, constructing patios and walkways to connect their houses together."
+      ],
+      [
+        "Ở miền núi, đôi khi người ta đục vách đá để làm nhà.",
+        "In mountainous areas, people sometimes carve their houses into cliffsides."
+      ],
+      [
+        "Cũng vậy, một cái cúi đầu có thể là lời chào, lời cảm ơn hoặc lời xin lỗi.",
+        "Similarly, a bow may be a greeting, an expression of thanks or an apology."
+      ],
+      [
+        "Trước khi giải thích, hãy mô tả ai cúi đầu trước ai và việc gì vừa xảy ra.",
+        "Before interpreting it, describe who bowed to whom and what had just happened."
+      ]
+    ],
+    "access": "https://openstax.org/books/introduction-anthropology/pages/1-introduction"
+  },
+  "19": {
+    "title": "Who gets to decide?",
+    "credit": "Mark Carl Rom, Masaki Hidaka, Rachel Bzostek Walker · Introduction to Political Science · © OpenStax",
+    "kind": "excerpt",
+    "license": "by-nc-sa",
+    "n": 3,
+    "pairs": [
+      [
+        "Chính trị đã tồn tại từ khi con người đối mặt với khan hiếm, có niềm tin và mong muốn khác nhau, đồng thời phải giải quyết những khác biệt ấy khi phân bổ nguồn lực hữu hạn.",
+        "Politics has existed as long as humans have faced scarcity, have had different beliefs and preferences, and have had to resolve these differences while allocating scarce resources."
+      ],
+      [
+        "Theo các tác giả, chừng nào những điều kiện ấy còn tồn tại thì chính trị vẫn còn, tức là mãi mãi.",
+        "It will continue to exist so long as these human conditions persist—that is, forever."
+      ],
+      [
+        "Chính trị là một phần căn bản trong đời sống con người.",
+        "Politics are fundamental to the human condition."
+      ],
+      [
+        "Một xã chỉ đủ tiền sửa một cây cầu. Cầu A phục vụ đông người hơn, còn cầu B là lối duy nhất đến trạm y tế.",
+        "A commune can afford to repair one bridge. More people use bridge A, but bridge B is the only route to a clinic."
+      ],
+      [
+        "Nếu ưu tiên số người hưởng lợi, anh sẽ chọn cầu nào? Nếu ưu tiên người không có đường khác thì sao?",
+        "Which would you choose to help the most people? What if you gave priority to people with no alternative?"
+      ],
+      [
+        "Ai cần có mặt khi thống nhất tiêu chí lựa chọn?",
+        "Who should help set the criteria?"
+      ]
+    ],
+    "access": "https://openstax.org/books/introduction-political-science/pages/1-introduction"
+  },
+  "20": {
+    "title": "When a shipping route closes",
+    "credit": "U.S. Energy Information Administration · World Oil Transit Chokepoints",
+    "kind": "excerpt",
+    "license": "",
+    "n": 3,
+    "pairs": [
+      [
+        "Thị trường năng lượng quốc tế phụ thuộc vào những tuyến vận tải đáng tin cậy.",
+        "International energy markets depend on reliable transport routes."
+      ],
+      [
+        "Ngay cả khi chỉ xảy ra tạm thời, việc chặn dòng vận chuyển dầu qua một điểm nút lớn cũng có thể khiến nguồn cung chậm đáng kể và chi phí vận tải tăng, đẩy giá năng lượng thế giới lên cao.",
+        "The blockage of oil transit through a major chokepoint, even temporarily, can lead to substantial supply delays and higher shipping costs, resulting in higher world energy prices."
+      ],
+      [
+        "Đa số điểm nút có thể được tránh bằng cách đi tuyến khác, dù thời gian vận chuyển tăng đáng kể. Một số điểm nút lại không có phương án thay thế khả thi.",
+        "Although most chokepoints can be circumvented by using other routes—which adds significantly to transit time—some chokepoints have no practical alternatives."
+      ],
+      [
+        "Giả sử một tàu mất 20 ngày cho một vòng khứ hồi. Đi vòng khiến thời gian đó tăng lên 30 ngày.",
+        "Suppose a ship takes 20 days to make a round trip. A detour increases that time to 30 days."
+      ],
+      [
+        "Trong 60 ngày, cùng một tàu chỉ hoàn thành hai vòng thay vì ba. Mỗi chuyến vẫn chở được từng ấy hàng.",
+        "In 60 days, the same ship completes two trips instead of three. The load per trip stays the same."
+      ],
+      [
+        "Vì sao lượng hàng giao trong hai tháng giảm dù không có tàu nào bị hỏng?",
+        "Why does delivery volume fall over two months even though no ship breaks down?"
+      ]
+    ]
+  },
+  "21": {
+    "title": "Belief and daily life",
+    "credit": "Tonja R. Conerly, Kathleen Holmes, Asha Lal Tamang · Introduction to Sociology 3e · © OpenStax",
+    "kind": "excerpt",
+    "license": "by-nc-sa",
+    "n": 2,
+    "pairs": [
+      [
+        "Các tôn giáo lớn trên thế giới như Ấn Độ giáo, Phật giáo, Hồi giáo, Kitô giáo, Đạo giáo và Do Thái giáo khác nhau về nhiều mặt, trong đó có cách tổ chức và hệ thống niềm tin.",
+        "The major religions of the world (Hinduism, Buddhism, Islam, Christianity, Taoism, and Judaism) differ in many respects, including how each religion is organized and the belief system each upholds."
+      ],
+      [
+        "Những khác biệt khác gồm quan niệm về đấng tối cao, câu chuyện về nguồn gốc thế giới và tôn giáo, cũng như cách sử dụng kinh sách và vật thiêng.",
+        "Other differences include the nature of belief in a higher power, the history of how the world and the religion began, and the use of sacred texts and objects."
+      ],
+      [
+        "Hãy hình dung hai cộng đồng cùng tổ chức bữa ăn miễn phí. Một nơi họp hằng tuần, nơi kia tổ chức vào dịp lễ.",
+        "Imagine two communities that offer free meals. One meets weekly and the other gathers on holidays."
+      ],
+      [
+        "Anh có thể so sánh người tham gia, cách phân công và ý nghĩa mà mỗi nhóm gán cho bữa ăn.",
+        "You could compare who takes part, how work is shared and what the meal means to each group."
+      ],
+      [
+        "Muốn biết người tham gia tin gì, anh cần hỏi thêm gì ngoài việc quan sát bữa ăn?",
+        "Beyond observing the meal, what would you ask to understand what participants believe?"
+      ]
+    ],
+    "access": "https://openstax.org/books/introduction-sociology-3e/pages/1-introduction"
+  },
+  "22": {
+    "title": "Learning through practice",
+    "credit": "Mark Csikszentmihalyi · Confucius · Stanford Encyclopedia of Philosophy, §3",
+    "kind": "summary",
+    "license": "",
+    "n": 0,
+    "pairs": [
+      [
+        "Trong cách diễn giải này về Khổng Tử, thực hành lễ có thể rèn cả cách cư xử lẫn cảm xúc của con người.",
+        "In this reading of Confucius, practising ritual can shape both conduct and emotions."
+      ],
+      [
+        "Một cử chỉ lặp lại trong đời sống chung giúp ta tập chú ý đến người khác.",
+        "A repeated gesture in shared life can train us to pay attention to others."
+      ],
+      [
+        "Hãy lấy ví dụ hiện đại về việc góp ý cho đồng nghiệp trước một cuộc họp.",
+        "Consider a modern example of giving a colleague feedback before a meeting."
+      ],
+      [
+        "Anh chọn trao đổi riêng, hỏi xem họ có thời gian không rồi mô tả chỗ sai trên bảng tính.",
+        "You speak privately, ask whether they have time and point out the error in the spreadsheet."
+      ],
+      [
+        "Thói quen ấy tạo một khoảng dừng để anh nhận ra mình đang muốn giúp hay chỉ muốn trút bực.",
+        "That habit creates a pause to notice whether you want to help or simply vent."
+      ],
+      [
+        "Nếu vẫn nói đủ lời lịch sự nhưng cố làm người kia xấu hổ, anh còn thiếu điều gì?",
+        "If you use polite words but intend to embarrass the other person, what is missing?"
+      ]
+    ]
+  },
+  "23": {
+    "title": "Looking at a painting",
+    "credit": "Vincent van Gogh · Wheat Field with Cypresses, 1889 · The Metropolitan Museum of Art · 1993.132 · Open Access CC0",
+    "kind": "summary",
+    "license": "",
+    "n": 0,
+    "pairs": [
+      [
+        "Hãy nhìn tranh trong mười giây. Mắt anh dừng ở đâu trước tiên?",
+        "Look at the painting for ten seconds. Where does your eye stop first?"
+      ],
+      [
+        "Bên phải, cụm cây bách sẫm màu vươn cao trên nền trời sáng.",
+        "On the right, dark cypresses rise against the bright sky."
+      ],
+      [
+        "Ở tiền cảnh, những nét ngắn màu vàng uốn theo nhiều hướng trên đồng lúa mì.",
+        "In the foreground, short yellow strokes bend in different directions across the wheat field."
+      ],
+      [
+        "Hãy lần theo đường cong của một đám mây rồi nhìn lại đường cong trên đồng lúa.",
+        "Trace the curve of a cloud, then look again at the curves in the field."
+      ],
+      [
+        "“Các nét cọ cong” là điều anh nhìn thấy. “Gió đang thổi mạnh” là cách anh giải thích những nét ấy.",
+        "“The brushstrokes curve” is an observation. “A strong wind is blowing” is an interpretation."
+      ],
+      [
+        "Dùng tay che phần cây bách. Cảm giác chuyển động trong tranh có thay đổi không?",
+        "Cover the cypresses with your hand. Does the sense of movement change?"
+      ]
+    ]
+  },
+  "24": {
+    "title": "Don Quixote and the windmills",
+    "credit": "Miguel de Cervantes · Don Quixote I, VIII · John Ormsby, 1885 · Project Gutenberg #996 · Public domain (US)",
+    "kind": "excerpt",
+    "license": "",
+    "n": 4,
+    "pairs": [
+      [
+        "“Người khổng lồ nào cơ?” Sancho Panza hỏi.",
+        "“What giants?” said Sancho Panza."
+      ],
+      [
+        "“Những tên ngươi thấy đằng kia,” chủ ông đáp, “những tên có cánh tay dài ấy, có tên tay dài gần hai league (đơn vị đo độ dài cổ).”",
+        "“Those thou seest there,” answered his master, “with the long arms, and some have them nearly two leagues long.”"
+      ],
+      [
+        "“Xin ngài nhìn kỹ,” Sancho nói, “thứ ta thấy kia là cối xay gió. Những gì trông như cánh tay chính là những cánh quạt được gió đẩy quay, làm chuyển động thớt cối.”",
+        "“Look, your worship,” said Sancho; “what we see there are not giants but windmills, and what seem to be their arms are the sails that turned by the wind make the millstone go.”"
+      ],
+      [
+        "“Dễ thấy lắm,” Don Quixote đáp, “ngươi chưa quen chuyện phiêu lưu. Đó là những tên khổng lồ. Nếu sợ, ngươi hãy tránh ra mà cầu nguyện trong lúc ta lao vào cuộc chiến dữ dội và không cân sức với chúng.”",
+        "“It is easy to see,” replied Don Quixote, “that thou art not used to this business of adventures; those are giants; and if thou art afraid, away with thee out of this and betake thyself to prayer while I engage them in fierce and unequal combat.”"
+      ],
+      [
+        "Ngay trước cuộc đối thoại, người kể chuyện đã gọi những vật trên đồng là cối xay gió.",
+        "Just before this exchange, the narrator has already called the objects on the plain windmills."
+      ],
+      [
+        "Vì sao việc biết trước điều đó khiến lời quả quyết của Don Quixote trở nên buồn cười?",
+        "Why does knowing that in advance make Don Quixote’s certainty funny?"
+      ],
+      [
+        "Hãy kể lại cảnh ấy trong hai câu bằng lời của Sancho.",
+        "Retell the scene in two sentences in Sancho’s voice."
+      ]
+    ]
+  },
+  "26": {
+    "title": "The default effect",
+    "credit": "Brigitte C. Madrian & Dennis F. Shea · The Power of Suggestion · NBER Working Paper 7682, 2000",
+    "kind": "summary",
+    "license": "",
+    "n": 0,
+    "pairs": [
+      [
+        "Hai nhà nghiên cứu so sánh cách nhân viên một công ty Mỹ tham gia chương trình tiết kiệm hưu trí trước và sau khi công ty đổi thủ tục đăng ký.",
+        "Two researchers compared participation in a US company’s retirement savings plan before and after the enrolment process changed."
+      ],
+      [
+        "Trước đó, nhân viên phải chủ động đăng ký. Sau đó, họ tự động tham gia trừ khi yêu cầu rút.",
+        "Previously, employees had to sign up. Later, they were enrolled automatically unless they opted out."
+      ],
+      [
+        "Sau thay đổi, tỷ lệ tham gia tăng dù các điều kiện tài chính của chương trình vẫn như cũ.",
+        "Participation rose after the change even though the plan’s financial terms stayed the same."
+      ],
+      [
+        "Một số người có thể trì hoãn quyết định, số khác có thể coi lựa chọn sẵn là lời khuyên của công ty.",
+        "Some people may put off deciding, while others may see the default as company advice."
+      ],
+      [
+        "Hãy so sánh hai ô đăng ký nhận tin, một ô đã tích sẵn và một ô để trống.",
+        "Compare two newsletter checkboxes, one preselected and the other blank."
+      ],
+      [
+        "Nếu người dùng chỉ bấm “Tiếp tục”, họ nhận được gì trong mỗi trường hợp?",
+        "If users simply press “Continue”, what happens in each case?"
+      ]
+    ]
+  },
+  "31": {
+    "title": "Why the ground shakes",
+    "credit": "Steven Earle · Physical Geology · BCcampus, 2015 · 11.1 What Is an Earthquake?",
+    "kind": "excerpt",
+    "license": "by",
+    "n": 4,
+    "pairs": [
+      [
+        "Động đất là hiện tượng rung chuyển do đá dưới bề mặt Trái Đất bị phá vỡ rồi dịch chuyển, tức là một khối đá di chuyển so với khối khác.",
+        "An earthquake is the shaking caused by the rupture (breaking) and subsequent displacement of rocks (one body of rock moving with respect to another) beneath Earth’s surface."
+      ],
+      [
+        "Khối đá chịu ứng suất sẽ biến dạng.",
+        "A body of rock that is under stress becomes deformed."
+      ],
+      [
+        "Khi không còn chịu được biến dạng, đá vỡ và hai phía trượt qua nhau.",
+        "When the rock can no longer withstand the deformation, it breaks and the two sides slide past each other."
+      ],
+      [
+        "Phần lớn động đất xảy ra gần ranh giới các mảng kiến tạo, nhưng không nhất thiết ngay trên ranh giới hay trên một đứt gãy có sẵn.",
+        "Most earthquakes take place near plate boundaries, but not necessarily right on a boundary, and not necessarily even on a pre-existing fault."
+      ],
+      [
+        "Năng lượng giải phóng lan ra dưới dạng sóng địa chấn. Tâm chấn là điểm trên mặt đất ngay phía trên nơi đứt gãy bắt đầu trượt.",
+        "Released energy travels as seismic waves. The epicentre is the point on the surface directly above where the rupture starts."
+      ],
+      [
+        "Hai nơi cách tâm chấn như nhau có thể rung khác nhau vì lớp đất đá bên dưới khác nhau.",
+        "Two places equally far from the epicentre may shake differently because of differences in the ground beneath them."
+      ]
+    ]
+  },
+  "32": {
+    "title": "A cold day in a warming climate",
+    "credit": "NASA · Evidence",
+    "kind": "excerpt",
+    "license": "",
+    "n": 2,
+    "pairs": [
+      [
+        "Lõi băng lấy từ Greenland, Nam Cực và các sông băng trên núi ở vùng nhiệt đới cho thấy khí hậu Trái Đất phản ứng với thay đổi nồng độ khí nhà kính.",
+        "Ice cores drawn from Greenland, Antarctica, and tropical mountain glaciers show that Earth’s climate responds to changes in greenhouse gas levels."
+      ],
+      [
+        "Dấu vết cổ xưa còn được tìm thấy trong vòng năm của cây, trầm tích đại dương, rạn san hô và các lớp đá trầm tích.",
+        "Ancient evidence can also be found in tree rings, ocean sediments, coral reefs, and layers of sedimentary rocks."
+      ],
+      [
+        "Thời tiết cho biết hôm nay lạnh thế nào. Để mô tả khí hậu, ta xem cả mức điển hình và độ biến động trong nhiều thập kỷ.",
+        "Weather tells us how cold it is today. To describe climate, we look at typical conditions and variability over decades."
+      ],
+      [
+        "Giả sử nhiệt độ trung bình tháng Một tăng từ 15 lên 16°C giữa hai giai đoạn 30 năm. Một ngày 9°C vẫn có thể xuất hiện.",
+        "Suppose the January average rises from 15 to 16°C between two 30-year periods. A 9°C day can still occur."
+      ],
+      [
+        "Muốn kiểm tra xu hướng toàn cầu, ngoài thời gian đo anh còn cần chú ý đến vị trí các trạm như thế nào?",
+        "To check a global trend, what should you consider about station locations as well as the measurement period?"
+      ]
+    ]
+  },
+  "34": {
+    "title": "Two loops of circulation",
+    "credit": "J. Gordon Betts, Kelly A. Young, James A. Wise, Eddie Johnson, Brandon Poe, Dean H. Kruse, Oksana Korol, Jody E. Johnson, Mark Womble, Peter DeSaix · Anatomy and Physiology 2e · © OpenStax",
+    "kind": "excerpt",
+    "license": "by-nc-sa",
+    "n": 4,
+    "pairs": [
+      [
+        "Hệ tuần hoàn người có hai vòng riêng biệt nhưng nối với nhau, gọi là vòng tuần hoàn phổi và vòng tuần hoàn hệ thống.",
+        "There are two distinct but linked circuits in the human circulation called the pulmonary and systemic circuits."
+      ],
+      [
+        "Cả hai vòng đều vận chuyển máu và mọi chất trong máu. Trước tiên ta có thể xét hai vòng theo các khí được vận chuyển.",
+        "Although both circuits transport blood and everything it carries, we can initially view the circuits from the point of view of gases."
+      ],
+      [
+        "Vòng tuần hoàn phổi đưa máu đến phổi rồi trở về. Ở phổi, máu nhận oxy và thải carbon dioxide để cơ thể thở ra.",
+        "The pulmonary circuit transports blood to and from the lungs, where it picks up oxygen and delivers carbon dioxide for exhalation."
+      ],
+      [
+        "Vòng tuần hoàn hệ thống đưa máu giàu oxy tới hầu hết các mô rồi mang máu tương đối ít oxy và carbon dioxide về tim để tiếp tục vào tuần hoàn phổi.",
+        "The systemic circuit transports oxygenated blood to virtually all of the tissues of the body and returns relatively deoxygenated blood and carbon dioxide to the heart to be sent back to the pulmonary circulation."
+      ],
+      [
+        "Từ tâm thất phải, hãy đi theo một hồng cầu qua phổi tới tâm nhĩ trái, rồi xuống tâm thất trái.",
+        "From the right ventricle, follow a red blood cell through the lungs to the left atrium and down to the left ventricle."
+      ],
+      [
+        "Tiếp theo, hồng cầu đi tới các mô rồi trở về tâm nhĩ phải. Nó đã nhận thêm oxy ở chặng nào?",
+        "Next it travels to the tissues and returns to the right atrium. Where did it pick up oxygen?"
+      ]
+    ],
+    "access": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction"
+  },
+  "35": {
+    "title": "Where memory takes shape",
+    "credit": "Rose M. Spielman, William J. Jenkins, Marilyn D. Lovett · Psychology 2e · © OpenStax",
+    "kind": "excerpt",
+    "license": "by-nc-sa",
+    "n": 5,
+    "pairs": [
+      [
+        "Ký ức được lưu ở một phần duy nhất hay ở nhiều phần khác nhau của não?",
+        "Are memories stored in just one part of the brain, or are they stored in many different parts of the brain?"
+      ],
+      [
+        "Nhiều nhà khoa học cho rằng toàn bộ não đều tham gia vào trí nhớ.",
+        "Many scientists believe that the entire brain is involved with memory."
+      ],
+      [
+        "Tuy nhiên, kể từ nghiên cứu của Lashley, các nhà khoa học khác đã có thể xem xét kỹ hơn mối liên hệ giữa não và trí nhớ.",
+        "However, since Lashley’s research, other scientists have been able to look more closely at the brain and memory."
+      ],
+      [
+        "Họ cho rằng trí nhớ gắn với những phần cụ thể của não và có thể nhận diện những tế bào thần kinh tham gia hình thành ký ức.",
+        "They have argued that memory is located in specific parts of the brain, and specific neurons can be recognized for their involvement in forming memories."
+      ],
+      [
+        "Các vùng chính tham gia vào trí nhớ gồm hạch hạnh nhân, hồi hải mã, tiểu não và vỏ não trước trán (hình 8.8 trong bản gốc).",
+        "The main parts of the brain involved with memory are the amygdala, the hippocampus, the cerebellum, and the prefrontal cortex (Figure 8.8)."
+      ],
+      [
+        "Nhớ chuyến đi xe đạp đầu tiên và giữ thăng bằng khi đạp xe là hai nhiệm vụ khác nhau.",
+        "Remembering your first bicycle ride and keeping your balance while cycling are different tasks."
+      ],
+      [
+        "Anh có thể kể lại một lần đi xe thật rõ mà vẫn khó mô tả chính xác từng động tác giữ thăng bằng. Vì sao?",
+        "You may recall a ride vividly yet struggle to describe every movement that kept you upright. Why?"
+      ]
+    ],
+    "access": "https://openstax.org/books/psychology-2e/pages/1-introduction"
+  },
+  "36": {
+    "title": "Reading a serving size",
+    "credit": "U.S. Food and Drug Administration · How to Understand and Use the Nutrition Facts Label",
+    "kind": "excerpt",
+    "license": "",
+    "n": 5,
+    "pairs": [
+      [
+        "Khi xem nhãn dinh dưỡng, trước hết hãy nhìn số khẩu phần trong bao bì và lượng thực phẩm mỗi khẩu phần.",
+        "When looking at the Nutrition Facts label, first take a look at the number of servings in the package (servings per container) and the serving size."
+      ],
+      [
+        "Khẩu phần được chuẩn hóa để dễ so sánh thực phẩm tương tự. Nhãn dùng đơn vị quen thuộc như cốc hoặc miếng rồi ghi lượng theo hệ mét, chẳng hạn số gam (g).",
+        "Serving sizes are standardized to make it easier to compare similar foods; they are provided in familiar units, such as cups or pieces, followed by the metric amount, e.g., the number of grams (g)."
+      ],
+      [
+        "Khẩu phần phản ánh lượng người ta thường ăn hoặc uống.",
+        "The serving size reflects the amount that people typically eat or drink."
+      ],
+      [
+        "Đó không phải là khuyến nghị anh nên ăn hoặc uống bao nhiêu.",
+        "It is not a recommendation of how much you should eat or drink."
+      ],
+      [
+        "Điều quan trọng là mọi lượng chất dinh dưỡng ghi trên nhãn, kể cả số calo, đều tính theo khẩu phần được nêu.",
+        "It’s important to realize that all the nutrient amounts shown on the label, including the number of calories, refer to the size of the serving."
+      ],
+      [
+        "Ví dụ giả định, nhãn ghi 5 g đường trong 100 ml. Một chai 300 ml chứa ba lần lượng đó, tức 15 g đường.",
+        "Suppose a label shows 5 g of sugar per 100 ml. A 300 ml bottle contains three times that amount, or 15 g."
+      ],
+      [
+        "Nếu uống nửa chai, anh đã uống bao nhiêu gam đường?",
+        "How many grams of sugar would you consume by drinking half the bottle?"
+      ]
+    ]
+  },
+  "37": {
+    "title": "Health beyond the clinic",
+    "credit": "Jessica Ochs, Sherry L. Roper, Susan M. Schwartz · Population Health for Nurses · © OpenStax",
+    "kind": "excerpt",
+    "license": "by-nc-sa",
+    "n": 2,
+    "pairs": [
+      [
+        "Ngoài chăm sóc người bệnh cấp tính và mạn tính tại cơ sở y tế, điều dưỡng còn nâng cao sức khỏe, thúc đẩy thay đổi và tạo tác động xã hội thông qua sức khỏe quần thể, y tế công cộng và sức khỏe cộng đồng.",
+        "In addition to caring for clients with acute illnesses and chronic conditions in care centers, however, nurses advance health, lead change, and impact society through contributions to population health, public health, and community health."
+      ],
+      [
+        "Ba lĩnh vực này nghe có vẻ giống nhau, như thể là ba cách gọi cùng một công việc. Tuy nhiên, sức khỏe quần thể có những điểm chung và cả khác biệt với thực hành điều dưỡng y tế công cộng và cộng đồng.",
+        "These three areas may sound similar, as though they are interchangeable terms for the same work; however, population health is similar to but distinct from public health and community health nursing practice."
+      ],
+      [
+        "Một trường học nhận thấy ít trẻ đi bộ đến lớp. Phụ huynh cho biết con phải băng qua đường lớn không có vạch sang đường.",
+        "A school notices that few children walk to class. Parents say their children must cross a busy road without a marked crossing."
+      ],
+      [
+        "Ngoài khuyên từng gia đình đi bộ, nhà trường có thể cùng địa phương thiết kế lại lối qua đường.",
+        "Alongside advice to individual families, the school could work with local authorities to redesign the crossing."
+      ],
+      [
+        "Hãy so sánh số trẻ đi bộ và số tình huống suýt va chạm trước và sau thay đổi.",
+        "Compare the number of children walking and the number of near misses before and after the change."
+      ],
+      [
+        "Nếu thời tiết cũng thay đổi, anh sẽ chọn thêm trường nào để so sánh?",
+        "If the weather also changed, which other school would you choose for comparison?"
+      ]
+    ],
+    "access": "https://openstax.org/books/population-health/pages/1-introduction"
+  },
+  "38": {
+    "title": "Following electricity from its source",
+    "credit": "U.S. Energy Information Administration · Electricity explained",
+    "kind": "excerpt",
+    "license": "",
+    "n": 2,
+    "pairs": [
+      [
+        "Điện ta dùng là nguồn năng lượng thứ cấp vì nó được tạo ra bằng cách chuyển đổi các nguồn sơ cấp như than, khí tự nhiên, năng lượng hạt nhân, mặt trời và gió thành điện năng.",
+        "The electricity we use is a secondary energy source because it is produced by converting primary sources of energy such as coal, natural gas, nuclear energy, solar energy, and wind energy into electrical power."
+      ],
+      [
+        "Điện còn được gọi là chất mang năng lượng vì có thể chuyển thành dạng năng lượng khác như cơ năng hoặc nhiệt.",
+        "Electricity is also referred to as an energy carrier, which means it can be converted to other forms of energy such as mechanical energy or heat."
+      ],
+      [
+        "Ở nhà, quạt điện biến điện năng thành chuyển động của cánh quạt. Ấm điện lại dùng điện để đun nóng nước.",
+        "At home, a fan turns electricity into blade motion. A kettle uses electricity to heat water."
+      ],
+      [
+        "Giả sử điện mặt trời phát nhiều nhất lúc trưa nhưng các gia đình nấu cơm lúc tối.",
+        "Suppose solar output peaks at noon but families cook dinner in the evening."
+      ],
+      [
+        "Dù tổng điện năng cả ngày đủ, lúc tối có thể vẫn thiếu công suất. Tích trữ, nguồn phát khác hoặc dời giờ dùng điện có thể giúp cân bằng.",
+        "Even with enough energy over the day, evening power can fall short. Storage, other generators or shifting demand can help balance the grid."
+      ]
+    ]
+  },
+  "52": {
+    "title": "How machines learn from examples",
+    "credit": "Google · Introduction to Machine Learning · What is machine learning?",
+    "kind": "excerpt",
+    "license": "by",
+    "n": 3,
+    "pairs": [
+      [
+        "Học máy là cách huấn luyện phần mềm, gọi là mô hình, dùng dữ liệu để dự đoán hoặc tạo nội dung.",
+        "Machine learning (ML) is a way to train software, called a model, to make predictions or generate content using data."
+      ],
+      [
+        "Học có giám sát dùng dữ liệu có nhãn để dự đoán, thường dưới dạng hồi quy (dự đoán giá trị số) hoặc phân loại (xếp dữ liệu vào nhóm).",
+        "Supervised learning uses labeled data to make predictions, often for regression (predicting numerical values) or classification (categorizing data)."
+      ],
+      [
+        "Học không giám sát tìm mẫu trong dữ liệu không có nhãn, thường dùng phân cụm để nhóm các điểm dữ liệu giống nhau.",
+        "Unsupervised learning identifies patterns in unlabeled data, commonly using clustering to group similar data points."
+      ],
+      [
+        "Giả sử tất cả ảnh táo trong tập huấn luyện có nền xanh, còn ảnh chuối có nền hồng.",
+        "Suppose every training photo of an apple has a green background and every banana photo has a pink one."
+      ],
+      [
+        "Nếu mô hình dựa vào màu nền, nó có thể gọi quả táo trên nền hồng là chuối.",
+        "If the model relies on background colour, it may label an apple on pink as a banana."
+      ],
+      [
+        "Hãy giữ nguyên quả và chỉ thay màu nền khi chụp lại. Kết quả nào khiến anh nghi ngờ mô hình?",
+        "Photograph the same fruit again and change only the background. Which result would make you doubt the model?"
+      ]
+    ]
+  }
+}
+</script>
 <script id="atlas-road-data" type="application/json">
 [
 ["college-success/m79860", "Học cách học", "Chia giờ học", "Một việc có giờ bắt đầu cụ thể dễ thực hiện hơn lời hứa “khi nào rảnh sẽ học”.", "Chọn một khung giờ cố định và một phương án khi bận.", "Vì sao nên đặt cả giờ dừng?", "Giới hạn giúp chọn phần quan trọng và giữ sức cho ngày sau. Thử ghi lại việc còn dang dở trước khi dừng.", "Quản trị"],
@@ -6560,23 +7239,23 @@ var ATLAS_CONFIG = {
 ["calculus-1/m53576", "Giải tích", "Đọc độ dốc", "Trên đồ thị quãng đường theo thời gian, đoạn càng dốc thì xe chạy càng nhanh nếu hai trục giữ nguyên thang đo.", "Vẽ một chuyến đi có lúc dừng đèn đỏ, sau đó đi tiếp.", "Đoạn nằm ngang có nghĩa gì?", "Thời gian vẫn trôi nhưng quãng đường tích lũy không tăng. Xe đang dừng.", "Vật lý"],
 ["data-science/m00054", "Khoa học dữ liệu", "Kể chuyện bằng biểu đồ", "Một đường nối các mốc đo giúp ta nhìn ra xu hướng theo thời gian.", "Vẽ số phút học trong bảy ngày. Ghi đơn vị lên hai trục.", "Ngày thiếu ghi chép có nên điền số 0?", "Chỉ điền 0 khi biết chắc hôm đó không học. Thiếu dữ liệu và không học là hai chuyện khác nhau.", "Thống kê"],
 ["https://openstax.org/books/world-history-volume-1/pages/1-2-primary-sources", "Lịch sử thế giới", "Đọc dấu vết quá khứ", "Một bức thư cho biết người viết thấy gì, tin gì và muốn người nhận hiểu gì.", "So sánh một hồi ký và một tài liệu cùng thời về cùng sự kiện.", "Nguồn ra đời sớm hơn có luôn đáng tin hơn?", "Khoảng cách thời gian chỉ là một yếu tố. Cần xét vị trí người viết, mục đích và các nguồn độc lập.", "Kỹ năng viết"],
-["https://baotanglichsu.vn/", "Lịch sử Việt Nam", "Đọc hiện vật Đông Sơn", "Chất liệu và hoa văn trên trống đồng cho biết kỹ thuật và cách biểu đạt của cộng đồng chế tác.", "Tìm một trống đồng trong sưu tập bảo tàng. Tách điều nhìn thấy khỏi điều suy đoán.", "Hình thuyền có chứng minh mọi cư dân đều làm nghề đi biển?", "Không. Hình thuyền là dấu vết văn hóa, cần thêm chứng cứ về công cụ, nơi cư trú và sinh kế.", "Nhân học"],
-["https://www.usgs.gov/special-topics/water-science-school/science/rivers-streams-and-creeks", "Địa lý thế giới", "Vì sao thành phố mọc bên sông?", "Một con sông có thể cung cấp nước và đường vận chuyển, đồng thời gây rủi ro ngập lụt.", "Vẽ vị trí Hà Nội, sông Hồng và một tuyến giao thương trên bản đồ.", "Vì sao hai nơi cùng ven sông có thể phát triển khác nhau?", "Khả năng thông thương, địa hình, chính sách và đầu tư hạ tầng cũng khác nhau.", "Kinh tế"],
+["https://baotanglichsu.vn/vi/Articles/3099/76694/chuyen-chua-ke-djang-sau-phuc-dung-trong-djong-djong-son.html", "Lịch sử Việt Nam", "Đọc hiện vật Đông Sơn", "Chất liệu và hoa văn trên trống đồng cho biết kỹ thuật và cách biểu đạt của cộng đồng chế tác.", "Dựa vào bài về khuôn đúc ở Luy Lâu, hãy tách điều quan sát được khỏi điều suy đoán.", "Hình thuyền có chứng minh mọi cư dân đều làm nghề đi biển?", "Không. Hình thuyền là dấu vết văn hóa, cần thêm chứng cứ về công cụ, nơi cư trú và sinh kế.", "Nhân học"],
+["https://opentextbc.ca/geology/chapter/13-5-flooding/", "Địa lý thế giới", "Vì sao thành phố mọc bên sông?", "Một con sông có thể cung cấp nước và đường vận chuyển, đồng thời gây rủi ro ngập lụt.", "Vẽ vị trí Hà Nội, sông Hồng và một tuyến giao thương trên bản đồ.", "Vì sao hai nơi cùng ven sông có thể phát triển khác nhau?", "Khả năng thông thương, địa hình, chính sách và đầu tư hạ tầng cũng khác nhau.", "Kinh tế"],
 ["https://openstax.org/books/introduction-anthropology/pages/3-introduction", "Nhân học", "Hiểu phong tục trong bối cảnh", "Cùng một cử chỉ có thể mang nghĩa khác nhau tùy nơi, thời điểm và quan hệ giữa người tham gia.", "Mô tả hai cách chào hỏi và hoàn cảnh sử dụng.", "Làm sao kiểm tra mình có hiểu đúng một nghi thức?", "Hỏi nhiều người trong cộng đồng, quan sát bối cảnh và tìm những trường hợp ngoại lệ.", "Xã hội học"],
 ["sociology/m90152", "Xã hội học", "Quy tắc không thành văn", "Chuẩn mực xã hội định hướng hành vi ngay cả khi không có biển cấm hay quy định pháp luật.", "Quan sát cách xếp hàng ở hai nơi công cộng.", "Nếu một người chen hàng, có thể kết luận nơi đó không có chuẩn mực?", "Phản ứng của người xung quanh có thể cho thấy chuẩn mực vẫn tồn tại dù bị vi phạm.", "Luật học"],
 ["https://openstax.org/books/introduction-political-science/pages/1-1-defining-politics-who-gets-what-when-where-how-and-why", "Chính trị học", "Ai ra quyết định?", "Một quyết định công phân bổ nguồn lực hữu hạn giữa nhiều nhóm có nhu cầu khác nhau.", "Chia ngân sách giả định cho xe buýt và công viên, nêu nhóm được hưởng lợi.", "Cần biết gì ngoài tổng số tiền chi?", "Cần xem ai quyết định, ai hưởng lợi, ai chịu chi phí và ai có thể phản hồi.", "Kinh tế công"],
 ["https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints", "Địa chính trị", "Khi tuyến hàng hải bị gián đoạn", "Tàu phải đi vòng có thể mất thêm thời gian, nhiên liệu và sức chở khả dụng.", "Vẽ hành trình từ châu Á sang châu Âu qua Suez và vòng Mũi Hảo Vọng.", "Giá bán lẻ có tăng ngay khi cước vận tải tăng?", "Còn tùy tồn kho, hợp đồng, tỉ trọng chi phí vận tải và khả năng thay thế nguồn hàng.", "Logistics"],
 ["https://openstax.org/books/introduction-sociology-3e/pages/15-2-world-religions", "Tôn giáo thế giới", "Niềm tin và đời sống", "Một truyền thống tôn giáo có thể bao gồm nhiều trường phái và thực hành địa phương.", "So sánh vai trò cộng đồng trong hai lễ hội, ghi rõ nơi và thời điểm.", "Có thể suy ra cách sống của một người chỉ từ tên tôn giáo?", "Không. Thực hành phụ thuộc cá nhân, cộng đồng và hoàn cảnh lịch sử.", "Nhân học"],
 ["https://plato.stanford.edu/entries/confucius/", "Triết học phương Đông", "Học qua tu dưỡng", "Trong tư tưởng Khổng Tử, cách con người ứng xử trong quan hệ hằng ngày là một phần của việc tu dưỡng.", "Mô tả một lần góp ý vừa thẳng thắn vừa tôn trọng người nghe.", "Vì sao thuộc một quy tắc chưa đủ để hành xử tốt?", "Còn cần thực hành, xem xét hoàn cảnh và tác động lên người khác.", "Đạo đức"],
-["https://www.metmuseum.org/toah/", "Lịch sử nghệ thuật", "Tập nhìn một tác phẩm", "Bố cục, chất liệu và ánh sáng có thể hướng sự chú ý của người xem.", "Chọn một tranh của bảo tàng Met. Ghi ba điều quan sát trước khi đọc chú thích.", "Làm sao phân biệt mô tả với diễn giải?", "“Nhân vật ở giữa” mô tả vị trí. “Nhân vật nắm quyền” là diễn giải cần chứng cứ.", "Tâm lý học"],
-["https://www.gutenberg.org/ebooks/1998", "Văn học thế giới", "Người kể chuyện trong Don Quixote", "Khoảng cách giữa điều nhân vật tin và điều người đọc thấy có thể tạo tiếng cười.", "Tìm cảnh cối xay gió ở chương VIII. Kể lại từ góc nhìn Sancho.", "Đổi người kể có làm sự kiện thay đổi?", "Hành động có thể giữ nguyên, nhưng cách lý giải động cơ và mức độ đáng tin sẽ khác.", "Triết học"],
+["https://www.metmuseum.org/art/collection/search/436535", "Lịch sử nghệ thuật", "Tập nhìn một tác phẩm", "Bố cục, chất liệu và ánh sáng có thể hướng sự chú ý của người xem.", "Quan sát tranh Van Gogh trong bài đọc. Ghi ba điều quan sát trước khi đọc chú thích.", "Làm sao phân biệt mô tả với diễn giải?", "“Nhân vật ở giữa” mô tả vị trí. “Nhân vật nắm quyền” là diễn giải cần chứng cứ.", "Tâm lý học"],
+["https://www.gutenberg.org/ebooks/996", "Văn học thế giới", "Người kể chuyện trong Don Quixote", "Khoảng cách giữa điều nhân vật tin và điều người đọc thấy có thể tạo tiếng cười.", "Đọc đoạn đối thoại về cối xay gió ở chương VIII. Kể lại từ góc nhìn Sancho.", "Đổi người kể có làm sự kiện thay đổi?", "Hành động có thể giữ nguyên, nhưng cách lý giải động cơ và mức độ đáng tin sẽ khác.", "Triết học"],
 ["economics/m63601", "Kinh tế học", "Giá và sự khan hiếm", "Nếu lượng hàng chào bán giảm mà nhu cầu giữ nguyên, giá cân bằng thường tăng.", "Vẽ quầy rau trước và sau đợt mưa lớn với cùng số người mua.", "Giá tăng có nhất thiết do người mua muốn mua nhiều hơn?", "Không. Nguồn cung sụt giảm cũng có thể làm giá tăng.", "Địa lý"],
-["https://en.wikipedia.org/wiki/Default_effect", "Kinh tế học hành vi", "Sức mạnh của mặc định", "Khi thay đổi lựa chọn cần công sức, nhiều người giữ phương án được chọn sẵn.", "So sánh hai cách đăng ký bản tin, một cách tích sẵn, một cách để trống.", "Tỉ lệ đăng ký cao hơn có chứng minh nhu cầu lớn hơn?", "Chưa đủ. Thiết kế mặc định có thể thay đổi hành vi dù sở thích không đổi.", "Thiết kế sản phẩm"],
+["https://ideas.repec.org/p/nbr/nberwo/7682.html", "Kinh tế học hành vi", "Sức mạnh của mặc định", "Khi thay đổi lựa chọn cần công sức, nhiều người giữ phương án được chọn sẵn.", "So sánh hai cách đăng ký bản tin, một cách tích sẵn, một cách để trống.", "Tỉ lệ đăng ký cao hơn có chứng minh nhu cầu lớn hơn?", "Chưa đủ. Thiết kế mặc định có thể thay đổi hành vi dù sở thích không đổi.", "Thiết kế sản phẩm"],
 ["physics/m42096", "Vật lý", "Đi xa và đi nhanh", "Quãng đường cộng mọi đoạn đã đi. Độ dịch chuyển chỉ xét từ điểm đầu đến điểm cuối.", "Vẽ một vòng chạy quanh hồ rồi quay về chỗ cũ.", "Độ dịch chuyển bằng không thì có tiêu hao năng lượng không?", "Có. Người chạy đã đi cả vòng dù điểm đầu và cuối trùng nhau.", "Sinh lý học"],
 ["chemistry/m68667", "Hóa học", "Nước đổi trạng thái", "Băng tan thành nước lỏng nhưng các phân tử vẫn là nước.", "Vẽ các phân tử trong băng, nước và hơi nước, chú ý cách sắp xếp.", "Giọt nước bám ngoài cốc lạnh từ đâu tới?", "Hơi nước trong không khí gặp bề mặt đủ lạnh rồi ngưng tụ.", "Thời tiết"],
 ["physics-energy/m58384", "Nhiệt học", "Nhiệt độ và cảm giác", "Hai vật cùng nhiệt độ có thể truyền nhiệt khỏi tay với tốc độ khác nhau.", "So sánh tay nắm kim loại và cánh cửa gỗ trong cùng phòng.", "Kim loại thấy lạnh hơn có nhất thiết ở nhiệt độ thấp hơn?", "Không. Khi vật mát hơn tay, kim loại thường dẫn nhiệt ra khỏi tay nhanh hơn gỗ.", "Vật liệu"],
 ["astronomy/m59752", "Thiên văn học", "Nhìn về quá khứ", "Ánh sáng cần thời gian để đi từ ngôi sao tới mắt ta.", "Vẽ một ngôi sao cách ta mười năm ánh sáng và đường truyền ánh sáng.", "Ta đang thấy ngôi sao ở thời điểm nào?", "Ở khoảng cách này ta thấy hình ảnh khoảng mười năm trước.", "Vật lý"],
-["https://www.usgs.gov/programs/earthquake-hazards/science-earthquakes", "Khoa học Trái Đất", "Vì sao đất rung?", "Khi đứt gãy trượt đột ngột, năng lượng giải phóng lan truyền dưới dạng sóng địa chấn.", "Vẽ tâm chấn và hai thành phố cách nó những khoảng khác nhau.", "Hai nơi cách tâm chấn như nhau có chịu thiệt hại bằng nhau?", "Địa chất nền, kiểu công trình và mức độ chuẩn bị có thể tạo khác biệt lớn.", "Kỹ thuật xây dựng"],
+["https://opentextbc.ca/geology/chapter/11-1-what-is-an-earthquake/", "Khoa học Trái Đất", "Vì sao đất rung?", "Khi đứt gãy trượt đột ngột, năng lượng giải phóng lan truyền dưới dạng sóng địa chấn.", "Vẽ tâm chấn và hai thành phố cách nó những khoảng khác nhau.", "Hai nơi cách tâm chấn như nhau có chịu thiệt hại bằng nhau?", "Địa chất nền, kiểu công trình và mức độ chuẩn bị có thể tạo khác biệt lớn.", "Kỹ thuật xây dựng"],
 ["https://science.nasa.gov/climate-change/evidence/", "Khí hậu và môi trường", "Một ngày lạnh và một thế kỷ ấm", "Thời tiết mô tả trạng thái ngắn hạn, khí hậu mô tả phân bố qua thời gian dài.", "So sánh đường nhiệt độ ngày với trung bình nhiều năm.", "Một đợt rét có bác bỏ xu hướng ấm lên toàn cầu?", "Không. Cần xét chuỗi dài, phạm vi toàn cầu và nhiều chỉ số độc lập.", "Thống kê"],
 ["biology/m66427", "Sinh học", "Thử một giả thuyết", "Một giả thuyết khoa học cần đưa ra dự đoán có thể kiểm tra.", "Thiết kế quan sát hai nhóm cây nhận lượng ánh sáng khác nhau.", "Vì sao cần giữ lượng nước tương tự?", "Nếu cả nước và ánh sáng cùng thay đổi thì khó xác định yếu tố gây khác biệt.", "Khoa học dữ liệu"],
 ["https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy", "Giải phẫu và sinh lý", "Hai vòng tuần hoàn", "Tim phải đưa máu tới phổi, tim trái đưa máu đi nuôi cơ thể.", "Vẽ hai vòng nối tim, phổi và cơ thể bằng mũi tên.", "Vì sao động mạch phổi mang máu nghèo oxy?", "Động mạch được gọi tên theo hướng đi ra khỏi tim. Máu này đang trên đường tới phổi để nhận oxy.", "Vật lý dòng chảy"],
@@ -6597,7 +7276,7 @@ var ATLAS_CONFIG = {
 ["intellectual-property/m89860", "Sở hữu trí tuệ", "Quyền sử dụng tác phẩm", "Xem được một bức ảnh trên mạng chưa cho biết ta được phép dùng lại thế nào.", "Tìm tác giả và điều khoản giấy phép của một ảnh minh họa.", "Chỉ ghi nguồn có luôn đủ để đăng lại ảnh?", "Không. Phải xem phạm vi cho phép, ngoại lệ áp dụng và những điều kiện khác.", "Nghệ thuật"],
 ["information-systems/m00021", "Hệ thống thông tin", "Đường đi của dữ liệu", "Một hệ thống thông tin kết hợp con người, quy trình và công nghệ.", "Vẽ đường đi của một đơn hàng từ lúc đặt đến khi giao.", "Nếu hai bộ phận nhập địa chỉ riêng, rủi ro nào xuất hiện?", "Dữ liệu có thể lệch nhau khi một bên cập nhật. Cần xác định bản nào đáng tin và ai được sửa.", "Quản trị"],
 ["python-programming/m00038", "Lập trình Python", "Tự động hóa thao tác lặp", "Vòng lặp cho phép thực hiện cùng một quy tắc lần lượt trên từng phần tử.", "Viết bằng lời cách tính tổng ba hóa đơn, sau đó thử diễn đạt bằng vòng lặp.", "Nếu danh sách rỗng và tổng ban đầu bằng 0 thì kết quả là gì?", "Không có lần cộng nào xảy ra nên tổng giữ nguyên là 0.", "Kế toán"],
-["https://developers.google.com/machine-learning/intro-to-ml/what-is-ml?hl=vi", "Trí tuệ nhân tạo", "Máy học từ ví dụ", "Mô hình có thể tìm quy luật trong dữ liệu cũ nhưng vẫn dự đoán sai ở hoàn cảnh mới.", "Thiết kế cách thử mô hình dự báo bán hàng bằng một tháng chưa dùng để huấn luyện.", "Vì sao kết quả tốt trên dữ liệu đã học chưa đủ?", "Mô hình có thể ghi nhớ ví dụ cũ. Cần thử trên dữ liệu độc lập và xét chi phí dự đoán sai.", "Thống kê và đạo đức"]
+["https://developers.google.com/machine-learning/intro-to-ml/what-is-ml?hl=en", "Trí tuệ nhân tạo", "Máy học từ ví dụ", "Mô hình có thể tìm quy luật trong dữ liệu cũ nhưng vẫn dự đoán sai ở hoàn cảnh mới.", "Thiết kế cách thử mô hình dự báo bán hàng bằng một tháng chưa dùng để huấn luyện.", "Vì sao kết quả tốt trên dữ liệu đã học chưa đủ?", "Mô hình có thể ghi nhớ ví dụ cũ. Cần thử trên dữ liệu độc lập và xét chi phí dự đoán sai.", "Thống kê và đạo đức"]
 ]
 </script>
 <script id="atlas-book-catalog" type="application/json">
@@ -6659,11 +7338,53 @@ var ATLAS_CONFIG = {
   function text(tag, s, cls) { return h(tag, { text: s, 'class': cls || '' }); }
   function stack(list) { return h('div', { 'class': 'stack' }, list); }
   function row(list) { return h('div', { 'class': 'row' }, list); }
+  var readings=JSON.parse(root.document.getElementById('atlas-readings').textContent);
   function source(t) {
-    var ext = t[0].indexOf('https://') === 0;
-    if (!ext) return UI.btn('Đọc giáo trình OpenStax', { href: '#/read/' + t[0], kind: 'secondary' });
-    return stack([h('a', { href: t[0], target: '_blank', rel: 'noopener noreferrer', 'class': 'btn secondary', text: 'Tham khảo · ' + t[0].split('/')[2].replace(/^www\./, '') + ' ↗' }),
-      text('div','Khi sang trang ngoài, đồng hồ trong app tạm dừng. Anh hãy tính cả thời gian đọc ở đó vào giờ học hôm nay.','caption')]);
+    if (t[0].indexOf('https://')!==0) return UI.btn('Đọc giáo trình OpenStax', { href: '#/read/' + t[0], kind: 'secondary' });
+    var week=topics.indexOf(t)+1, entry=readings[week];
+    var box=fold('Đọc song ngữ ngay tại đây',[]);
+    box.className='road-reading';
+    box.setAttribute('data-week',week);
+    var panel=box.lastChild, loaded=false;
+    function link(label,url) {
+      return h('a',{href:url,target:'_blank',rel:'noopener noreferrer',text:label});
+    }
+    function renderReading() {
+      var body=h('div',{'class':'bk-body'}), mode=UI.state.settings.lessonLang||'both';
+      function paint(lang) {
+        if(UI.stopSay)UI.stopSay();
+        var rows=[text('h3',lang==='en'?entry.title:t[2])];
+        if(lang==='both')rows.push(h('div',{lang:'en','class':'muted',text:entry.title,style:{marginBottom:'14px'}}));
+        if(week===23)rows.push(h('img',{src:'content/illustrations/met-436535.jpg',
+          alt:lang==='en'?'Wheat Field with Cypresses by Vincent van Gogh, 1889':'Cánh đồng lúa mì với cây bách của Vincent van Gogh, 1889',
+          style:{display:'block',width:'100%',maxWidth:'599px',height:'auto',margin:'12px auto'}}));
+        entry.pairs.forEach(function(pair,i){
+          if(entry.n && i===entry.n)rows.push(text('h4',lang==='en'?'Practice · Đại Học H':'Ví dụ và thực hành · Đại Học H'));
+          rows.push(h('div',{'class':'bi-pair'},[
+            lang==='en'?null:h('span',{lang:'vi','class':'vi-line',text:pair[0]}),
+            lang==='vi'?null:h('span',{lang:'en','class':'en-line'},[pair[1],UI.sayBtns(pair[1])])
+          ]));
+        });
+        UI.replace(body,rows);
+      }
+      var credit=[text('div',entry.credit),link('Đối chiếu nguồn gốc ↗',t[0])];
+      if(entry.access)credit.push(link('Access for free at '+entry.access,entry.access));
+      if(entry.license)credit.push(link('Trích đoạn và bản dịch · CC '+entry.license.toUpperCase()+' 4.0','https://creativecommons.org/licenses/'+entry.license+'/4.0/'));
+      if(week===23)credit.push(link('Ảnh tác phẩm · CC0','https://creativecommons.org/publicdomain/zero/1.0/'));
+      credit.push(text('div','Chỉ mở liên kết ngoài nếu cần đối chiếu. Khi ẩn app, đồng hồ tạm dừng.','caption'));
+      UI.replace(panel,[
+        text('div',entry.n?'Trích đoạn gốc · Đại Học H dịch sang tiếng Việt':'Tóm lược song ngữ · Đại Học H biên soạn','caption'),
+        UI.seg([{value:'both',label:'Song ngữ'},{value:'vi',label:'Tiếng Việt'},{value:'en',label:'English'}],mode,paint,'Ngôn ngữ bài đọc'),
+        body,h('footer',{'class':'stack caption'},[text('b','Nguồn và giấy phép')].concat(credit)),
+        UI.btn('Thu gọn bài đọc',{kind:'secondary',onClick:function(){box.open=false;box.firstChild.focus();}})
+      ]);
+      paint(mode);
+    }
+    box.addEventListener('toggle',function(){
+      if(box.open && !loaded){renderReading();loaded=true;}
+      if(!box.open && UI.stopSay)UI.stopSay();
+    });
+    return box;
   }
   function fold(title, list, open) {
     return h('details', { open: !!open }, [h('summary', { style: { cursor:'pointer', padding:'12px 0', fontWeight:'600' }, text:title }), stack(list)]);
@@ -7420,7 +8141,7 @@ var ATLAS_CONFIG = {
           text('div','Đặt giờ dừng giúp anh chọn phần quan trọng để đọc. Đến giờ, hãy đánh dấu chỗ đang đọc dở để hôm sau tiếp tục.'),
           text('div','Thử ngay trong sổ tay bên dưới. Chọn giờ bắt đầu của anh rồi ghi ba mốc còn lại. Sau đó chuyển sang bước đọc sách.')]
           : [recallPanel(r), !due ? text('div',recall) : null],
-        [first ? null : (scene(p.week+1) || recallPicture(p.week+1,false)),text('div',d[1]),source(t),text('div','Chỉ đọc trong '+mins[1]+' phút. Nếu nguồn dài hoặc chưa có bản Việt, dùng gợi ý phía dưới và ghi lại điểm dừng. Chỉ đánh dấu khi đã đọc hết mục.', 'caption')],
+        [first ? null : (scene(p.week+1) || recallPicture(p.week+1,false)),text('div',d[1]),source(t),text('div',t[0].indexOf('https://')===0?'Đọc và làm ví dụ trong '+mins[1]+' phút. Dùng thời gian còn lại để ghi một ý chính và một câu hỏi vào sổ tay.':'Chỉ đọc trong '+mins[1]+' phút. Nếu nguồn dài hoặc chưa có bản Việt, dùng gợi ý phía dưới và ghi lại điểm dừng. Chỉ đánh dấu khi đã đọc hết mục.', 'caption')],
         [visual(p.week+1),text('div',t[3]),text('div',d[2]),text('div','Thử giải thích cho một em nhỏ trong 60 giây. Ghi lại ví dụ của anh vào sổ tay.')],
         [text('div',t[4]),text('div',p.day === 0 ? 'Thử trên giấy hoặc kể lại thành lời.' : 'Đổi một điều kiện so với lần trước. Dự đoán kết quả rồi kiểm tra.')],
         [text('div',connection(p.week)),

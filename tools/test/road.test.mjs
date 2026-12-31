@@ -169,3 +169,27 @@ test('364 buổi, kể cả nghỉ và học dở, không ôn trước khi học
   assert.equal(exams,52);
   assert.equal(A.roadStatus(r,t+86400000).end,true);
 });
+test('20 bài đọc tại chỗ ghép đủ câu Việt–Anh, có nguồn và ghi công',()=>{
+  const html=readBlocks().html;
+  const block=id=>JSON.parse(html.split('id="'+id+'" type="application/json">')[1].split('</script>')[0]);
+  const topics=block('atlas-road-data'), readings=block('atlas-readings');
+  assert.equal(Object.keys(readings).length,20);
+  topics.forEach(([url],i)=>{
+    const entry=readings[i+1];
+    if(!url.startsWith('https://'))return assert.equal(entry,undefined);
+    assert.ok(entry.credit && entry.title && entry.pairs.length>=5);
+    assert.equal(entry.kind,entry.n?'excerpt':'summary');
+    assert.ok(entry.n>=0 && entry.n<entry.pairs.length);
+    for(const pair of entry.pairs){
+      assert.equal(pair.length,2);
+      assert.ok(pair.every(x=>typeof x==='string' && x.trim().length && !x.includes('�')));
+    }
+    if(new URL(url).hostname==='openstax.org'){
+      assert.equal(entry.license,'by-nc-sa');
+      assert.equal(entry.access,url.split('/pages/')[0]+'/pages/1-introduction');
+    }
+  });
+  assert.equal(topics[23][0],'https://www.gutenberg.org/ebooks/996');
+  assert.match(readings[24].pairs[2][1],/windmills/);
+  assert.ok(fs.existsSync(path.join(ROOT,'content/illustrations/met-436535.jpg')));
+});
