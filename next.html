@@ -433,7 +433,9 @@ details.qa{border-top:1px solid var(--border);padding:10px 0} details.qa summary
 .bk-body { display: flex; flex-direction: column; gap: 14px; max-width: 72ch; }
 .bk-body .vi-line { display: block; }
 .bk-body .bi-pair { display: block; }
-.bk-body .bi-pair + .bi-pair { margin-top: 8px; }
+.bk-body .bi-pair + .bi-pair { margin-top: 14px; }
+.bk-body .bi-pair .en-line { border-left: 2px solid var(--border-strong); padding-left: 12px; font-style: normal; line-height: 1.5; }
+.bk-body .bi-pair .vi-line { font-weight: 500; }
 .bk-body .en-line { display: block; margin-top: 4px; color: var(--text-2); font-size: .94em; }
 .bk-h { margin: 18px 0 0; }
 .bk-h .en-line { font-weight: 500; }
@@ -464,8 +466,9 @@ details.qa{border-top:1px solid var(--border);padding:10px 0} details.qa summary
 .study-title h1{margin:0;font-size:clamp(25px,3vw,32px);letter-spacing:-.035em}
 .study-today{margin-bottom:20px}
 .campus{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;background:#103f38;color:#fffaf0;display:flex;align-items:center;min-height:250px}
-.campus>img{position:absolute;right:0;bottom:0;height:100%;max-width:57%;object-fit:contain;object-position:right bottom;z-index:-1}
-.campus-copy{padding:32px;width:60%;background:linear-gradient(90deg,#103f38 77%,transparent)}
+.campus>img{position:absolute;right:0;bottom:0;height:100%;width:62%;object-fit:cover;object-position:65% 48%;z-index:-2}
+.campus:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#103f38 38%,rgba(16,63,56,.88) 47%,transparent 73%);z-index:-1}
+.campus-copy{padding:30px;width:55%}
 .study-welcome{margin-bottom:22px}.study-welcome + .card{border-color:color-mix(in srgb,var(--surface) 28%,var(--border))}.campus h1,.campus h2{font:600 clamp(32px,4vw,48px)/1.1 Georgia,serif;letter-spacing:-.035em;color:inherit;margin:12px 0;text-wrap:balance}
 .study-kicker{font-size:14px;letter-spacing:.02em;color:#d6efb2;font-weight:600}
 .campus p{font-size:16px;margin:0;color:#f0f6e9}
@@ -529,9 +532,10 @@ details.qa{border-top:1px solid var(--border);padding:10px 0} details.qa summary
  .study-week{flex:1;justify-content:space-between}
  .study-links{gap:8px}
  .study-links a{flex-direction:column;font-size:14px;gap:4px;padding:10px 0}
- .campus{align-items:start;min-height:300px}
- .campus>img{width:300px;max-width:92%;height:auto}
- .campus-copy{background:linear-gradient(#103f38 calc(100% - 158px),transparent calc(100% - 116px));padding:20px 18px 152px;width:100%}
+ .campus{display:flex;flex-direction:column-reverse;align-items:stretch;min-height:0}
+ .campus>img{position:static;width:100%;height:auto;aspect-ratio:1.63;object-position:55% 48%}
+ .campus:before{display:none}
+ .campus-copy{padding:20px 18px;width:100%}
  .campus h1,.campus h2{font-size:31px;margin:8px 0}
  .campus p,.study-kicker{font-size:14px}
  .study-actions{margin-top:15px;align-items:flex-start;flex-direction:column}
@@ -2223,6 +2227,60 @@ var ATLAS_CONFIG = {
     if (a.length < 2 || a.length !== b.length) return null;
     for (i = 0; i < a.length; i++) out.push([a[i], b[i]]);
     return out;
+  };
+
+  /* Split only at corresponding clause starts, never at an arbitrary comma.
+     Keep inline objects and numbers on the same side of each boundary. */
+  var clauseStarts = [
+    ['nghĩa là ', 'which means '], ['có nghĩa là ', 'which means '],
+    ['miễn là ', 'as long as '], ['với điều kiện ', 'provided that '],
+    ['và phân phối ', 'and distribute '], ['ví dụ, ', 'for example, '],
+    ['chẳng hạn như ', 'such as '], ['bao gồm ', 'including '],
+    ['nhưng ', 'but '], ['trong khi ', 'whereas '], ['trong khi ', 'while '],
+    ['bởi vì ', 'because '], ['vì vậy ', 'so '], ['mặc dù ', 'although '],
+    ['tuy nhiên, ', 'however, '], ['do đó, ', 'therefore, '],
+    ['nếu ', 'if '], ['khi ', 'when '], ['để ', 'in order to ']
+  ];
+  function boundary(s, marker) {
+    var match = new RegExp('[,;:]\\s+' + marker, 'i').exec(s);
+    if (!match) return -1;
+    var i = match.index + match[0].length - marker.length;
+    if (s.slice(0,i).lastIndexOf('(') > s.slice(0,i).lastIndexOf(')')) return -1;
+    return i;
+  }
+  function parallelTokens(vi,en) {
+    var re = /⟦\d+⟧|\d+/g;
+    return (vi.match(re)||[]).join('|') === (en.match(re)||[]).join('|');
+  }
+  function addClauses(out,vi,en) {
+    var cuts=[], i, v, e, leftV=0, leftE=0;
+    if(Math.max(vi.length,en.length)>=120){
+      for(i=0;i<clauseStarts.length;i++){
+        v=boundary(vi,clauseStarts[i][0]);
+        if(v<22 || vi.length-v<22)continue;
+        e=boundary(en,clauseStarts[i][1]);
+        if(e<22 || en.length-e<22 || Math.abs(v/vi.length-e/en.length)>0.16)continue;
+        if(parallelTokens(vi.slice(0,v),en.slice(0,e)) && parallelTokens(vi.slice(v),en.slice(e)))cuts.push([v,e]);
+      }
+      cuts.sort(function(a,b){return a[0]-b[0];});
+      for(i=0;i<cuts.length;i++){
+        v=cuts[i][0]; e=cuts[i][1];
+        if(v-leftV<22 || e-leftE<22)continue;
+        out.push([vi.slice(leftV,v).trim(),en.slice(leftE,e).trim()]);
+        leftV=v; leftE=e;
+      }
+    }
+    out.push([vi.slice(leftV),en.slice(leftE)]);
+  }
+  ATLAS.readerPairs=function(vi,en){
+    if(!vi || !en)return null;
+    var a=ATLAS.splitSentences(vi), b=ATLAS.splitSentences(en), out=[], i;
+    if(a.length!==b.length)return null;
+    for(i=0;i<a.length;i++){
+      if(a.length>1 && !parallelTokens(a[i],b[i]) && parallelTokens(vi,en))return null;
+      addClauses(out,a[i],b[i]);
+    }
+    return out.length>1?out:null;
   };
 
   /* ================= đồng bộ lên máy chủ (Cloudflare D1) =================
@@ -6082,8 +6140,8 @@ var ATLAS_CONFIG = {
     if (m === 'en' || (!vi && m === 'en')) kidsOut = [h('span', { lang: 'en' }, rich(u.en, u.holds).concat([UI.sayBtns ? UI.sayBtns(speakText(u.en)) : null]))];
     else if (m === 'vi') kidsOut = vi ? rich(vi, u.holds) : [h('span', { lang: 'en' }, rich(u.en, u.holds)), h('span', { 'class': 'bk-pending', text: ' (chưa dịch)' })];
     else {
-      /* Song ngữ: đoạn dài thì xen kẽ từng câu Việt rồi Anh (như bài học), số câu không khớp thì cả đoạn */
-      var pairs = vi ? A.pairSentences(vi, u.en) : null;
+      /* Ghép theo câu và theo vế tương ứng trong giáo trình. */
+      var pairs = vi ? A.readerPairs(vi, u.en) : null;
       if (pairs) kidsOut = pairs.map(function (pr, i) {
         return h('span', { 'class': 'bi-pair' + (i ? '' : ' first') }, [h('span', { 'class': 'vi-line' }, rich(pr[0], u.holds)),
           h('span', { 'class': 'en-line', lang: 'en' }, rich(pr[1], u.holds).concat([UI.sayBtns ? UI.sayBtns(speakText(pr[1])) : null]))]);
@@ -6831,7 +6889,7 @@ var ATLAS_CONFIG = {
   };
   function minutes(){return bankNow().plan;}
   function campus(kids){
-    return h('div',{'class':'campus'},[h('img',{src:'brand/campus-h.svg',alt:''}),h('div',{'class':'campus-copy'},kids)]);
+    return h('div',{'class':'campus'},[h('img',{src:'brand/campus-h.webp',alt:'Minh họa AI · Sinh viên dưới hàng cây trước giảng đường có tháp đồng hồ.'}),h('div',{'class':'campus-copy'},kids)]);
   }
   UI.welcomeCampus=function(){
     return h('div',{'class':'study-welcome'},[campus([text('div','ĐẠI HỌC H   /   52 TUẦN','study-kicker'),
