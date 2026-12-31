@@ -193,3 +193,23 @@ test('20 bài đọc tại chỗ ghép đủ câu Việt–Anh, có nguồn và 
   assert.match(readings[24].pairs[2][1],/windmills/);
   assert.ok(fs.existsSync(path.join(ROOT,'content/illustrations/met-436535.jpg')));
 });
+
+test('Thống kê nhớ theo khoảng cách giữa hai lần chấm, không suy đoán từ lượt xem',()=>{
+ const s=A.emptyState(NOW),r=s.road;
+ r.active=true;r.count=6;r.last=A.vnDay(NOW-86400000);
+ [6,7,29,30,89,90].forEach((n,i)=>{
+   r.memory[i]={last:A.vnIso(NOW-n*86400000),s:1,d:5,interval:1,grade:3,reps:1};
+   assert.equal(A.roadGrade(r,i,i%2?1:3,NOW),true);
+   assert.equal(A.roadGrade(r,i,3,NOW),false);
+ });
+ assert.deepEqual(JSON.parse(JSON.stringify(A.normalizeState(s,NOW).state.road.recallStats)),{'7':[1,2],'30':[1,2],'90':[0,1]});
+ r.recallStats={'7':[5,1],'30':[1,0],'90':[1,2]};
+ assert.deepEqual(Object.keys(A.normalizeState(s,NOW).state.road.recallStats),['90']);
+});
+
+test('Tiến độ chỉ có trong lộ trình vẫn được bảo vệ khi nhận bản trên máy chủ',()=>{
+ for(const patch of [{count:1},{step:2},{notes:{0:'Ghi chú'}},{clock:{used:100}},{bank:{a:[1]}}]){
+  const s=A.emptyState(NOW);Object.assign(s.road,patch);
+  assert.equal(A.syncDecide({email:'',rev:0},'a@example.org',2,A.stateWeight(s)),'conflict');
+ }
+});
