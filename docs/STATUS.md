@@ -2,14 +2,13 @@
 
 Báo cáo tính theo tệp trên cùng phiên bản mã. Một mục có thể là lời mở đầu, bài đọc hoặc bài tập. Tỷ lệ theo mục không phản ánh độ dài hay mức độ thẩm định chuyên môn.
 
-- Có bản Việt ở 878/3628 mục thuộc 24/32 sách. Có 19 mục lục tiếng Việt và 4 sách đủ cả mục lục lẫn các mục.
-- Lộ trình có 17/32 bài đọc giáo trình có bản dịch sẵn và 20 bài đọc bổ sung song ngữ.
-- Trong 20000 thẻ, 7293 thẻ có hình gốc hoặc ảnh bổ sung. Trong 5000 thẻ cốt lõi, 140 thẻ có ảnh gốc đã xác nhận phù hợp hoặc minh họa bổ sung.
-- Trong 600 thẻ ưu tiên, 131 thẻ đạt tiêu chí hình trên. Có 17 thẻ thuộc mục đã dịch hoặc có nội dung tự biên soạn. Đây là nhóm ưu tiên, không phải chỉ tiêu phải học hết trong tháng.
+- Có bản Việt ở 882/3628 mục thuộc 24/32 sách. Có 19 mục lục tiếng Việt và 4 sách đủ cả mục lục lẫn các mục.
+- Lộ trình có 18/32 bài đọc giáo trình có bản dịch sẵn và 20 bài đọc bổ sung song ngữ.
+- Trong 20000 thẻ, 7294 thẻ có hình gốc hoặc ảnh bổ sung. Trong 5000 thẻ cốt lõi, 144 thẻ có ảnh gốc đã xác nhận phù hợp hoặc minh họa bổ sung.
+- Trong 600 thẻ ưu tiên, 134 thẻ đạt tiêu chí hình trên. Có 17 thẻ thuộc mục đã dịch hoặc có nội dung tự biên soạn. Đây là nhóm ưu tiên, không phải chỉ tiêu phải học hết trong tháng.
 
 ## Bài đọc chính còn chờ dịch
 
-- Tuần 6 · [Đọc một bài thuyết phục](https://fpltraining.github.io/ATLAS/next.html#/read/writing/m00013)
 - Tuần 7 · [Ai vắng mặt trong mẫu?](https://fpltraining.github.io/ATLAS/next.html#/read/statistics/m46885)
 - Tuần 8 · [Kiểm tra con số](https://fpltraining.github.io/ATLAS/next.html#/read/workplace-software/m00004)
 - Tuần 10 · [Giá trị của thời gian](https://fpltraining.github.io/ATLAS/next.html#/read/finance-principles/m00048)
@@ -58,7 +57,7 @@ Bấm vào tên sách để xem thông tin tác giả và nhà xuất bản. Xem
 | [Additive Manufacturing Essentials](https://openstax.org/details/books/additive-manufacturing-essentials) | 8/42 | Có | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | [Nguồn](https://github.com/openstax/osbooks-additive-manufacturing/tree/461b9c36ac439a4797fbfe2e41d8f9b1dbf90610) |
 | [Organizational Behavior](https://openstax.org/details/books/organizational-behavior) | 0/121 | Chưa | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | [Nguồn](https://github.com/openstax/osbooks-principles-of-management-bundle/tree/f2b749648a176dbe114dbc4e35ec20c030be4713) |
 | [Principles of Management](https://openstax.org/details/books/principles-management) | 0/132 | Chưa | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | [Nguồn](https://github.com/openstax/osbooks-principles-of-management-bundle/tree/f2b749648a176dbe114dbc4e35ec20c030be4713) |
-| [Writing Guide with Handbook](https://openstax.org/details/books/writing-guide) | 5/188 | Chưa | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | [Nguồn](https://github.com/openstax/osbooks-writing-guide/tree/7312ec11c4d7f95f2dc0565f9c52393903a4f677) |
+| [Writing Guide with Handbook](https://openstax.org/details/books/writing-guide) | 9/188 | Chưa | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | [Nguồn](https://github.com/openstax/osbooks-writing-guide/tree/7312ec11c4d7f95f2dc0565f9c52393903a4f677) |
 | [Introduction to Sociology 3e](https://openstax.org/details/books/introduction-sociology-3e) | 0/96 | Chưa | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | [Nguồn](https://github.com/openstax/osbooks-introduction-sociology/tree/1fb76e647756ae883bb4f3867b1c0b61a78461bd) |
 | [Introduction to Philosophy 2e](https://openstax.org/details/books/introduction-philosophy) | 1/66 | Chưa | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | [Nguồn](https://github.com/openstax/osbooks-introduction-philosophy/tree/a0dbb585086d0302a9e509c0aa50f2ef436c3613) |
 | [Contemporary Mathematics](https://openstax.org/details/books/contemporary-mathematics) | 1/119 | Chưa | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | [Nguồn](https://github.com/openstax/osbooks-contemporary-mathematics/tree/2319ce22654c12c946a7faed3b135f4a2c6f613e) |
