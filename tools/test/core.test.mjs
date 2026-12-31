@@ -146,7 +146,8 @@ test('hướng học cũ gắn sang học viện, nhật ký giữ nguyên, ngà
 
 test('phần ngoại ngữ và "Hôm nay" cũ không chuyển sang dữ liệu mới, nhưng có ghi số lượng', () => {
   const s = migrated();
-  assert.deepEqual(Object.keys(s).sort(), ['daily', 'evidence', 'finance', 'journal', 'learning', 'meta', 'plan', 'profile', 'projects', 'schema', 'settings', 'unsorted', 'vault', 'version']);
+  assert.deepEqual(Object.keys(s).sort(), ['daily', 'evidence', 'finance', 'journal', 'learning', 'meta', 'plan', 'profile', 'projects', 'road', 'schema', 'settings', 'unsorted', 'vault', 'version']);
+  assert.deepEqual(s.road, { active: false, count: 0, step: 0, last: '', notes: {} });
   const body = JSON.stringify({ ...s, meta: null });
   for (const k of ['wordCards', 'sentCards', 'customWords', 'notebooks', 'writingEvents', 'vocabDaily', 'vocabSettings', 'dailySession', 'strokes']) {
     assert.equal(body.includes(k), false, k);
