@@ -1,18 +1,18 @@
 # ATLAS · Kiến trúc
 
-Cập nhật 25/11/2026 (Phase 1).
+Ghi chú kiến trúc từ giai đoạn 1. Xem [README](../README.md) để biết tính năng hiện hành.
 
 ## Nguyên tắc
 
 - Giữ stack đang chạy và quy ước của anh Han: **một file HTML, ES5 thuần, GitHub Pages**; máy chủ trên Cloudflare (anh Han chốt 30/12/2026, thay Supabase). Không đưa React, Next.js hay TypeScript vào phía trình duyệt (brief gợi ý các công nghệ này nhưng cũng dặn không ép đổi stack).
-- Phần máy chủ duy nhất là Cloudflare Worker `atlas-academy` (`worker/`, TypeScript) với D1 (SQLite): đăng nhập, AI Mentor, sau này đồng bộ.
+- Phần máy chủ duy nhất là Cloudflare Worker `atlas-academy` (`worker/`, TypeScript) với D1 (SQLite): đăng nhập, AI Mentor, đồng bộ tiến độ.
 - Phase nào cũng phải chạy được ngay và không làm mất dữ liệu.
 
 ## Cấu trúc thư mục
 
 ```
-index.html                 ATLAS cũ (ES6), đang chạy. Thay ở Phase 3, bản cũ thành legacy.html
-next.html                  ATLAS mới đang xây
+index.html                 Bản cũ, giữ nguyên
+next.html                  Đại Học H – ATLAS, bản dùng cho lộ trình 52 tuần
   <!-- BRAND-SPRITE -->       sprite SVG logo + icon (sinh bởi tools/build-brand.mjs)
   <script id="atlas-config">  cấu hình công khai (`apiBase`: địa chỉ Worker) — không chứa khoá bí mật
   <script id="atlas-content" type="application/json">  nội dung có số phiên bản
