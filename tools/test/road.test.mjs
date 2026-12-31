@@ -116,3 +116,18 @@ test('Giữ điểm tự chấm và bài dở khi tải lại, loại điểm sa
   const r=A.normalizeState(s,NOW).state.road;
   assert.deepEqual({...r.checks},{1:'1001',4:'11--'});
 });
+test('Buổi đầu học đủ 60 phút trước lần ôn đầu tiên theo ngày Việt Nam',()=>{
+  const r=A.emptyState(NOW).road;
+  r.active=true;
+  const t=Date.parse('2027-01-01T16:59:00Z');
+  assert.deepEqual(Array.from(A.roadPlan(r,t)),[15,25,5,5,5,5]);
+  for(let step=0;step<6;step++){
+    assert.equal(A.beforeFirstRecall(r,t),true);
+    assert.equal(A.roadDue(r,t).length,0);
+    A.roadNext(r,t);
+  }
+  assert.equal(A.beforeFirstRecall(r,t),true);
+  assert.equal(A.roadDue(r,t).length,0);
+  assert.equal(A.beforeFirstRecall(r,t+60000),false);
+  assert.equal(A.roadDue(r,t+60000)[0].id,0);
+});

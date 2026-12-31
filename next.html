@@ -469,7 +469,7 @@ details.qa{border-top:1px solid var(--border);padding:10px 0} details.qa summary
 .campus>img{position:absolute;right:0;bottom:0;height:100%;width:62%;object-fit:cover;object-position:65% 48%;z-index:-2}
 .campus:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#103f38 38%,rgba(16,63,56,.88) 47%,transparent 73%);z-index:-1}
 .campus-copy{padding:30px;width:55%}
-.study-welcome{margin-bottom:22px}.study-welcome + .card{border-color:color-mix(in srgb,var(--surface) 28%,var(--border))}.campus h1,.campus h2{font:600 clamp(32px,4vw,48px)/1.1 Georgia,serif;letter-spacing:-.035em;color:inherit;margin:12px 0;text-wrap:balance}
+.study-welcome{margin-bottom:22px}.study-welcome + .card{border-color:color-mix(in srgb,var(--surface) 28%,var(--border))}.campus h1,.campus h2{font:700 clamp(32px,4vw,48px)/1.22 var(--font);letter-spacing:normal;color:inherit;margin:12px 0;text-wrap:balance}
 .study-kicker{font-size:14px;letter-spacing:.02em;color:#d6efb2;font-weight:600}
 .campus p{font-size:16px;margin:0;color:#f0f6e9}
 .study-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center}
@@ -502,7 +502,7 @@ details.qa{border-top:1px solid var(--border);padding:10px 0} details.qa summary
 .jacket{position:relative;overflow:hidden;display:flex;flex-direction:column;border-radius:3px 10px 10px 3px;padding:8% 0 0;color:#fff7e5;box-shadow:inset 5px 0 6px #0003,0 3px 0 -1px #e8dfcc,0 5px 0 -1px #827f75,0 9px 16px -7px #10192655;margin-bottom:12px}
 .jacket:before{z-index:2;content:'';position:absolute;left:4%;top:0;bottom:0;width:2px;background:#0002;border-right:1px solid #ffffff30}
 .jacket-label{margin:0 8% 0 10%;display:flex;justify-content:space-between;letter-spacing:.04em;font-weight:700;font-size:12px;border-bottom:1px solid #ffffff66;padding-bottom:7px}
-.jacket strong{display:flex;align-items:center;margin:0 6% 0 10%;font:600 clamp(17px,2vw,21px)/1.12 Georgia,serif;letter-spacing:-.02em;min-height:3.45em;text-wrap:balance}
+.jacket strong{display:flex;align-items:center;margin:0 6% 0 10%;font:700 clamp(17px,2vw,21px)/1.3 var(--font);letter-spacing:normal;min-height:4.1em;text-wrap:balance}
 .jacket img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
 .shelf-name{font-size:16px;line-height:1.35}
 .shelf-empty{grid-column:1/-1;padding:36px;text-align:center;background:var(--surface);border-radius:16px}
@@ -1589,6 +1589,10 @@ var ATLAS_CONFIG = {
     r.memory[id]=ATLAS.roadPrediction(r.memory[id],grade,now);
     c.done++;
     return true;
+  };
+  // The first lesson is taught before its first recall, due on the next VN day.
+  ATLAS.beforeFirstRecall = function(r,now) {
+    return !r.count || (r.count===1 && r.last===ATLAS.vnDay(now));
   };
   ATLAS.roadPlan = function (r,now,extra) {
     var c=ATLAS.roadClock(r,now), due=ATLAS.roadDue(r,now).length;
@@ -4858,7 +4862,7 @@ var ATLAS_CONFIG = {
       UI.replace(wrap, h('div', { 'class': 'stack' }, [head, src, box]));
     }
     next();
-    return h('div', null, [UI.pageHead('Ôn tập', { lead: UI.state.road.active ? 'Nhìn hình, tự kể lại rồi mới đối chiếu. Thời gian ôn đã tính trong 60 phút hôm nay.' : 'Thẻ ghi nhớ và câu sai cần làm lại.', actions: [UI.btn('Sổ lỗi', { href: '#/mistakes', kind: 'secondary', icon: 'note' })] }),
+    return h('div', null, [UI.pageHead('Ôn tập', { lead: UI.state.road.active && !total && A.beforeFirstRecall(UI.state.road,Date.now()) && !UI.bookRecallCount() ? 'Lịch ôn bắt đầu sau khi anh học bài.' : UI.state.road.active ? 'Nhìn hình, tự kể lại rồi mới đối chiếu. Thời gian ôn đã tính trong 60 phút hôm nay.' : 'Thẻ ghi nhớ và câu sai cần làm lại.', actions: [UI.btn('Sổ lỗi', { href: '#/mistakes', kind: 'secondary', icon: 'note' })] }),
       UI.state.road.active ? UI.memoryReview() : UI.roadInvite(),
       UI.state.road.active && UI.state.road.count ? UI.memoryMap() : null,
       total || !UI.state.road.active ? UI.note('info', total + ' mục ôn từ các bài học khác.') : null,
@@ -6906,12 +6910,12 @@ var ATLAS_CONFIG = {
   var tierNames=['Cốt lõi','Quan trọng','Mở rộng'];
   var decks={}, packs={};
   function bankNow(){return A.bookQueue(UI.state,catalog,Date.now());}
-  UI.bookRecallCount=function(){return bankNow().available;};
+  UI.bookRecallCount=function(){return bankNow().due;};
   UI.moduleCards=function(key){
     var parts=key.split('/');
     return (catalog[parts[0]]||{})[parts[1]]||0;
   };
-  function minutes(){return bankNow().plan;}
+  function minutes(){var r=UI.state.road;return !r.count ? A.roadPlan(r,Date.now()) : bankNow().plan;}
   function campus(kids){
     return h('div',{'class':'campus'},[h('img',{src:'brand/campus-h.webp',alt:'Minh họa AI · Sinh viên dưới hàng cây trước giảng đường có tháp đồng hồ.'}),h('div',{'class':'campus-copy'},kids)]);
   }
@@ -6936,7 +6940,7 @@ var ATLAS_CONFIG = {
     return h('div',{'class':'study-today'},[
       h('div',{'class':'row between study-title'},[text('h1',r.active?'Hôm nay':'Lộ trình 60 phút','page-title'),text('div',UI.vnDateLong(Date.now()),'small muted')]),
       campus([text('div','Tuần '+(p.week+1)+' / 52   ·   '+t[1],'study-kicker'),text('h2',title),
-        text('p',p.end?'Đã hoàn thành 364 buổi':p.rest?'Đã xong hôm nay':'Buổi '+(p.day+1)+' · '+mins[0]+' phút ôn · '+(60-mins[0])+' phút học'),
+        text('p',p.end?'Đã hoàn thành 364 buổi':p.rest?'Đã xong hôm nay':!r.count?'Buổi 1 · 15 phút học qua hình · 25 phút đọc · 20 phút thực hành':'Buổi '+(p.day+1)+' · '+mins[0]+' phút ôn và học thẻ · '+(60-mins[0])+' phút học'),
         h('div',{'class':'study-actions'},actions)]),
       h('div',{'class':'study-path'},[timeline,text('div',p.rest?daysDone+'/7 buổi':days[p.day][0],'small')]),shortcuts()
     ]);
@@ -7012,7 +7016,7 @@ var ATLAS_CONFIG = {
     return h('div',{'class':'study-stats section'},[
       UI.card(stack([text('h2','Hành trình của anh'),meter('Buổi đã học',r.count,364),meter('Thẻ tháng đầu đã gặp',month,600),meter('Thẻ cốt lõi đã gặp',counts[0],5000),
         text('div',weak.length?'Có '+weak.length+' thẻ sách tự chấm Quên hoặc Khó ở lần gần nhất.':'Chưa có thẻ sách cần củng cố theo lần tự chấm gần nhất.','small'),
-        links.length?fold('Đọc lại các mục liên quan',links):null,UI.btn(r.active?'Ôn theo lịch':'Tiếp tục lộ trình',{href:r.active?'#/review':'#/lo-trinh',icon:'review'})])),
+        links.length?fold('Đọc lại các mục liên quan',links):null,UI.btn(r.active && r.count?'Ôn theo lịch':'Tiếp tục lộ trình',{href:r.active && r.count?'#/review':'#/lo-trinh',icon:'review'})])),
       UI.card(stack(body))]);
   };
   function bankSummary(info){
@@ -7219,6 +7223,10 @@ var ATLAS_CONFIG = {
   UI.memoryMap=function(){return memoryMap(UI.state.road);};
   UI.memoryReview=function(){
     var r=UI.state.road;
+    if(A.beforeFirstRecall(r,Date.now()) && !UI.bookRecallCount()){
+      return UI.card(stack([text('b','Chưa có thẻ đến hạn'),
+        text('div',r.count?'Ngày mai anh sẽ ôn bài “Chia giờ học”.':'Học xong buổi đầu, anh sẽ ôn lại vào ngày hôm sau.'),routeBtn()]),{cls:'section'});
+    }
     return UI.card(stack([recallPanel(r),routeBtn()]),{cls:'section memory-desk'});
   };
   /* One foreground clock shared by the roadmap, lessons, reader and review.
@@ -7273,9 +7281,10 @@ var ATLAS_CONFIG = {
     var now=Date.now(), c=A.roadClock(r,now), left=3600000-c.used;
     var home=!path || path==='lo-trinh' || path==='today';
     var rest=home && A.roadStatus(r,now).rest;
-    var running=left>0 && !rest;
+    var emptyReview=path==='review' && A.beforeFirstRecall(r,now) && !UI.badgeCount();
+    var running=left>0 && !rest && !emptyReview;
     watch={road:r,day:c.day,alerted:c.reviewed>=minutes(r)[0]*60000,from:running && !doc.hidden && !paused ? now:0,running:running,saved:now,
-      review:path==='review' || (home && r.step===0 && !rest),reviewLimit:minutes(r)[0]*60000};
+      review:path==='review' || (home && r.count>0 && r.step===0 && !rest),reviewLimit:minutes(r)[0]*60000};
     if (left<=0) return stack([UI.pageHead('Đã đủ 60 phút hôm nay'),UI.note('ok','Đã lưu bước học, sổ tay và lịch ôn. Ngày mai anh tiếp tục từ đây, không cần học bù.'),
       memoryMap(r),UI.btn('Xem tiến độ',{href:'#/progress',kind:'secondary'})]);
     if (!running) { paused=false; return page; }
@@ -7371,13 +7380,15 @@ var ATLAS_CONFIG = {
     var r = UI.state.road, p = A.roadStatus(r, Date.now()), t = topics[p.week], d = days[p.day];
     var exam=A.roadExam(p.index), upcoming=A.roadExam(Math.floor(r.count/7)*7+6);
     var notes = r.notes, key = String(p.index), i = r.step, mins = minutes(r);
+    var first=!r.count, names=exam?['Ôn thẻ','Nhớ lại khi đóng sách','Giải thích bằng hình','Giải quyết tình huống','Kết nối các môn','Đối chiếu và tự chấm']:labels.slice();
+    if(first) names[0]='Học cách chia giờ qua hình';
     if(exam) mins=A.examMinutes(mins[0]);
     var due=A.roadDue(r,Date.now()).length+UI.bookRecallCount();
     var list=[], hero=[];
     if (!r.active) hero.push(
       UI.btn(r.count || r.step ? 'Tiếp tục lộ trình' : 'Bắt đầu lộ trình 60 phút',{onClick:function(){toggle(true);}}),
       UI.btn('Giữ kế hoạch hiện tại',{kind:'ghost',href:'#/'}));
-    else if(!p.rest) hero.push(UI.btn('Vào bước '+(i+1)+' · '+(exam?['Ôn thẻ','Nhớ lại','Giải thích','Ứng dụng','Liên hệ','Tự chấm'][i]:labels[i]),{onClick:function(){
+    else if(!p.rest) hero.push(UI.btn('Vào bước '+(i+1)+' · '+names[i],{onClick:function(){
       var active=root.document.getElementById('road-current-step');
       if(active){active.open=true;active.scrollIntoView({block:'start'});active.querySelector('summary').focus();}
     }}));
@@ -7398,17 +7409,22 @@ var ATLAS_CONFIG = {
     hero.push(fold('Cách đánh giá trong 60 phút',[text('div','Học và ôn chung 60 phút. Mặc định anh học trước thẻ cốt lõi từ cả mục chưa đọc. Nhịp 15–20 thẻ mới giảm khi cần dành thời gian ôn.'),text('div','Buổi thứ 7 mỗi tuần kiểm tra khả năng nhớ, giải thích, áp dụng và liên hệ. Mỗi quý gồm ba tháng học dài 4, 4 và 5 tuần.'),
       text('div','Cuối tháng, giải một tình huống thực tế. Cuối quý, nhớ lại các tuần trước. Buổi 364 kết nối cả bốn quý. Các mốc trùng nhau dùng chung một bài. Điểm do anh tự chấm.','small')]));
     var record=UI.card(fold('Tiến độ · '+r.count+' / 364 buổi',hero),{cls:'section'});
-    if (r.active && (due || r.count) && (i>0 || p.rest)) {
+    if (r.active && r.count && (i>0 || p.rest)) {
       var soon=A.roadQueue(r,Date.now())[0];
       list.push(UI.card(stack([text('b',due ? due+' thẻ có thể ôn' : 'Ôn tiếp ngày '+shortDay(soon.due)),
         UI.btn(due?'Ôn bằng hình':'Xem lịch ôn',{href:'#/review',kind:'secondary'})]),{cls:'section'}));
     }
     if (r.active && !p.rest) {
-      var recall = p.index ? 'Gấp sách lại. Anh còn nhớ gì về “' + topics[Math.floor((p.index-1)/7)][2] + '”? Kể một ví dụ rồi kiểm tra lại.' : 'Anh thường bỏ dở việc học vào lúc nào? Nhớ lại lần gần nhất và tìm nguyên nhân.';
+      var recall = first ? '' : 'Gấp sách lại. Anh còn nhớ gì về “' + topics[Math.floor((p.index-1)/7)][2] + '”? Kể một ví dụ rồi kiểm tra lại.';
       if (p.index>=7) recall += ' Nhắc lại một ý của tuần trước về ' + topics[p.week-1][1] + '.';
       var blocks = [
-        [recallPanel(r), !due ? text('div',recall) : null],
-        [scene(p.week+1),text('div',d[1]),source(t),text('div','Chỉ đọc trong '+mins[1]+' phút. Nếu nguồn dài hoặc chưa có bản Việt, dùng gợi ý phía dưới và ghi lại điểm dừng.', 'caption')],
+        first ? [scene(1),text('b','Một giờ học bắt đầu và kết thúc lúc nào?'),
+          text('div','Nhìn chiếc đồng hồ và cuốn sổ. Nếu bắt đầu lúc 20 giờ, anh có thể dành 15 phút để hiểu ví dụ, 25 phút đọc sách và 20 phút thực hành.'),
+          text('div','20:00 → 20:15 → 20:40 → 21:00','num'),
+          text('div','Đặt giờ dừng giúp anh chọn phần quan trọng để đọc. Đến giờ, hãy đánh dấu chỗ đang đọc dở để hôm sau tiếp tục.'),
+          text('div','Thử ngay trong sổ tay bên dưới. Chọn giờ bắt đầu của anh rồi ghi ba mốc còn lại. Sau đó chuyển sang bước đọc sách.')]
+          : [recallPanel(r), !due ? text('div',recall) : null],
+        [first ? null : scene(p.week+1),text('div',d[1]),source(t),text('div','Chỉ đọc trong '+mins[1]+' phút. Nếu nguồn dài hoặc chưa có bản Việt, dùng gợi ý phía dưới và ghi lại điểm dừng.', 'caption')],
         [visual(p.week+1),text('div',t[3]),text('div',d[2]),text('div','Thử giải thích cho một em nhỏ trong 60 giây. Ghi lại ví dụ của anh vào sổ tay.')],
         [text('div',t[4]),text('div',p.day === 0 ? 'Thử trên giấy hoặc kể lại thành lời.' : 'Đổi một điều kiện so với lần trước. Dự đoán kết quả rồi kiểm tra.')],
         [text('div','Môn ' + t[7] + ' giúp giải thích điều gì trong ví dụ này? Tự trả lời hoặc hỏi Mentor nếu đã đăng nhập.'),
@@ -7426,7 +7442,7 @@ var ATLAS_CONFIG = {
       blocks[5][0] = text('b',challenges[p.day]);
       if (p.day>0 && p.day<6) blocks[5][1]=fold('Tự chấm câu trả lời', [text('div','Anh đã nêu lý do, cho ví dụ và nói rõ điều còn chưa chắc chưa? Đối chiếu từng ý với tài liệu rồi ghi điều cần sửa.')]);
       if(exam) blocks=examBlocks(r,exam,t,blocks[0]);
-      var names=exam?['Ôn thẻ','Nhớ lại khi đóng sách','Giải thích bằng hình','Giải quyết tình huống','Kết nối các môn','Đối chiếu và tự chấm']:labels;
+
       var steps = names.map(function (label,j) {
         var title = (j<i?'✓ ': (j+1)+'. ') + label + ' · ' + mins[j] + ' phút';
         var box = fold(title,blocks[j],j===i);
