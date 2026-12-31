@@ -18,6 +18,14 @@ Nguồn văn bản và hình gốc là các giáo trình OpenStax của Rice Uni
 2. Khi đọc soát mục dịch mới, chỉ xem các thẻ của mục tương ứng trong content/recall. Kiểm tra ngữ cảnh, ảnh, thuật ngữ và đáp án. Rà bù cả mục cũ. Nếu cần, sửa thẻ tại đúng vị trí để làm rõ cùng kiến thức, ưu tiên ảnh thực tế sẵn có. Với thẻ chuyển sang custom, lưu cả mẫu trong tools/recall-examples.json. Không điền câu hỏi chung chung cho đủ số. Ghi mốc kiểm tra từng mục trong .cache/card-review.tsv.
 3. Không chạy --build trong lịch tự động. Tùy chọn này phục vụ tái tạo bản đầu từ cache CNXML và vi-work của cùng phiên bản. catalog.json và khối atlas-book-catalog phải trùng nhau. Không đổi tổng số hoặc vị trí thẻ. Chạy python tools/book-cards.py, node tools/es5-check.mjs và node --test tools/test/*.test.mjs. Nếu có thay đổi nội dung thẻ, kiểm tra giao diện, commit riêng rồi kiểm chứng GitHub Pages như với minh họa.
 
+## Ba tầng kiến thức
+
+Chạy `python tools/card-tiers.py --write` sau khi sửa thẻ và chạy lại không có `--write` để kiểm tra. Khối atlas-book-tiers trong next.html dùng một ký tự cho mỗi vị trí gốc. a, b, c lần lượt là cốt lõi (5.000), quan trọng (8.000), mở rộng (7.000). Chữ hoa đánh dấu thẻ có hình. Phân tầng tự động theo tỷ trọng của môn, ưu tiên ví dụ biên soạn, thuật ngữ, nội dung sát tiêu đề, hình có ngữ cảnh và độ phủ các mục. Đây là gợi ý học, chưa được chuyên gia duyệt từng thẻ. Kiểm tra lại khi rà nội dung và giữ nguyên ID.
+
+Trong mỗi tầng, ưu tiên mục đã đọc, rồi mục và môn của tuần khi bật học trước, ưu tiên hình trong mỗi nhóm. Học trước chỉ mở thêm tầng cốt lõi và không đánh dấu đã đọc. Tắt tính năng sẽ ẩn các thẻ thuộc mục chưa đọc nhưng giữ lịch. Tiến độ đếm số thẻ đã chấm ít nhất một lần. Mục tiêu một năm là gặp trung bình khoảng 14 thẻ cốt lõi mỗi ngày.
+
 ## Hạn mức học
 
-Ôn sách và ôn lộ trình dùng cùng đồng hồ trong app, tối đa 60 phút học và ôn mỗi ngày theo giờ Việt Nam. Thẻ sách đã học đến hạn được ưu tiên trước thẻ mới. Cho phép tối đa 5 thẻ sách mới mỗi ngày và giảm khi tồn đọng. Không xếp thêm bài để học bù. Chỉ lưu kết quả từng thẻ đã chấm, dùng lịch FSRS của lộ trình. Khi ẩn trang, đồng hồ tạm dừng. Thời gian đọc ở trang ngoài không được đo.
+Khi bật lộ trình, cả học và ôn dùng chung 60 phút mỗi ngày theo giờ Việt Nam. Khi có thẻ sách, dành 25–35 phút ôn và làm quen thẻ, 15–25 phút đọc và 10 phút tự giải thích, vận dụng, liên hệ và kiểm tra. Ưu tiên các thẻ FSRS đến hạn. Khi ẩn trang, đồng hồ tạm dừng. Thời gian đọc ở trang ngoài không được đo.
+
+Khởi đầu 15 thẻ sách mới. Lưu tối đa 30 kết quả gần nhất. Khi có ít nhất 5 lần ôn lại trong đó, tính tỷ lệ tự chấm Nhớ hoặc Dễ riêng trên lượt ôn lại. Từ 90% cho phép 20 thẻ, từ 80% cho phép 18, từ 70% cho phép 15, từ 50% cho phép 10, thấp hơn cho phép 5. Nếu chưa đủ lượt ôn lại, kết quả chấm lần đầu chỉ có thể làm giảm mức khởi đầu sau ít nhất 5 lần chấm. Giảm thêm theo thời gian trung bình, giờ còn lại và lượng thẻ đến hạn hôm nay và ngày mai. Không dồn chỉ tiêu sang ngày sau.

@@ -7,6 +7,22 @@ const {A,blocks}=loadCore();
 const read=name=>JSON.parse(fs.readFileSync(path.join(ROOT,name),'utf8'));
 const catalog=read('content/recall/catalog.json');
 const day=86400000;
+const tiers=A.bookTiers=JSON.parse(blocks.html.split('id="atlas-book-tiers" type="application/json">')[1].split('</script>')[0]);
+test('Đủ ba tầng, đúng mã và dấu hình của từng thẻ',()=>{
+  const totals={a:0,b:0,c:0};
+  for(const course of Object.keys(catalog)){
+    const deck=read('content/recall/'+course+'.json');
+    for(const [m,cards] of Object.entries(deck)){
+      const codes=tiers[course][m];
+      assert.equal(codes.length,cards.length);
+      cards.forEach(([kind,,,img],i)=>{
+        assert.equal(/[ABC]/.test(codes[i]),kind==='image'||!!(kind==='custom'&&img));
+        totals[codes[i].toLowerCase()]++;
+      });
+    }
+  }
+  assert.deepEqual(totals,{a:5000,b:8000,c:7000});
+});
 
 test('Ngân hàng 20.000 thẻ khớp mục sách, đường dẫn ảnh và chỉ mục trong app',()=>{
   assert.deepEqual(JSON.parse(blocks.html.split('id="atlas-book-catalog" type="application/json">')[1].split('</script>')[0]),catalog);
@@ -56,7 +72,7 @@ test('Thẻ sách chỉ mở theo mục đã đọc, không mất lịch khi b�
   assert.equal(A.bookQueue(restored,catalog,NOW+2*day).due,0);
   assert.equal(A.bookQueue(restored,catalog,NOW+3*day).item.id,id);
 });
-test('Tối đa 5 thẻ mới, ưu tiên thẻ đến hạn và chặn chấm khi hết giờ',()=>{
+test('Giảm còn 5 khi thường xuyên quên, ưu tiên thẻ đến hạn và chặn chấm khi hết giờ',()=>{
   const s=user();
   A.markBookRead(s,'intro-business','m67703',true,NOW);
   for(let j=0;j<5;j++){
@@ -67,10 +83,10 @@ test('Tối đa 5 thẻ mới, ưu tiên thẻ đến hạn và chặn chấm kh
   assert.equal(A.bookQueue(r,catalog,NOW).available,0);
   const next=NOW+day;
   assert.equal(A.bookQueue(r,catalog,next).due,5);
-  assert.equal(A.bookQueue(r,catalog,next).available,7);
+  assert.equal(A.bookQueue(r,catalog,next).available,8);
   assert.equal(A.bookQueue(r,catalog,next).item.card.grade,1);
   const id=A.bookQueue(r,catalog,next).item.id;
-  r.road.clock.reviewed=r.road.clock.used=15*60000;
+  r.road.clock.reviewed=r.road.clock.used=25*60000;
   assert.equal(A.bookGrade(r,catalog,id,2,next),false);
   r.road.clock.used=3600000;
   assert.equal(A.bookQueue(r,catalog,next).available,0);
@@ -83,4 +99,63 @@ test('Khối lượng ôn chung với lộ trình, không dồn thẻ sách mớ
   assert.equal(A.bookQueue(s,catalog,NOW).available,0);
   assert.equal(A.roadPlan(s.road,NOW)[0],35);
   assert.equal(A.roadPlan(s.road,NOW,50).reduce((a,b)=>a+b),60);
+});
+test('Học trước đúng bài, không đánh dấu đọc, chấm 15 rồi tăng lên 20 sau khi nhớ tốt',()=>{
+  const s=user();
+  s.road.previewCore=true;
+  A.bookTopics=['college-success/m79860'];
+  try {
+    const queue=t=>A.bookQueue(s,catalog,t);
+    assert.equal(queue(NOW).item.id,'college-success/m79860/0');
+    assert.equal(queue(NOW).total,5000);
+    for(const [t,n] of [[NOW,15],[NOW+3*day,35]]){
+      for(let i=0;i<n;i++){
+        const q=queue(t);
+        assert.equal(q.item.tier,0);
+        assert.equal(q.plan.reduce((a,b)=>a+b),60);
+        if(t>NOW) assert.equal(!!q.item.card,i<15);
+        assert.ok(A.bookGrade(s,catalog,q.item.id,3,t,25000));
+      }
+      assert.equal(queue(t).available,0);
+    }
+    const r=A.normalizeState(s,NOW+3*day).state;
+    assert.equal(r.road.recent.length,30);
+    assert.equal(r.road.clock.newBook,20);
+    assert.equal(r.road.previewCore,true);
+    assert.equal(Object.keys(r.learning.bookReads).length,0);
+    assert.equal(A.bookQueue(r,catalog,NOW+3*day).available,0);
+    assert.equal(A.bookQueue(r,catalog,NOW+4*day).goal,20);
+    r.road.previewCore=false;
+    assert.equal(A.bookQueue(r,catalog,NOW+4*day).total,0);
+  } finally {delete A.bookTopics;}
+});
+test('Điều chỉnh theo lượt ôn thật, nhịp làm bài và thời gian còn lại',()=>{
+  const s=user(), q=()=>A.bookQueue(s,catalog,NOW);
+  s.road.previewCore=true;
+  for(const [good,goal] of [[10,20],[8,18],[7,15],[6,10],[4,5]]){
+    s.road.recent=Array.from({length:10},(_,i)=>[i<good?3:1,30,1]);
+    assert.equal(q().goal,goal);
+  }
+  s.road.recent=Array.from({length:10},()=>[4,150,1]);
+  assert.equal(q().available,10);
+  s.road.clock.used=3450000;
+  assert.equal(q().available,1);
+  s.road.clock.used=3590000;
+  assert.equal(q().available,0);
+  s.road.clock.used=3600000;
+  assert.equal(q().available,0);
+});
+test('Ưu tiên tầng trước, hình trong tầng trước, không đổi vị trí thẻ gốc',()=>{
+  const s=user();
+  const mock={'intro-business':{m67703:5}};
+  const old=A.bookTiers;
+  try{
+    A.bookTiers={'intro-business':{m67703:'CbaBA'}};
+    A.markBookRead(s,'intro-business','m67703',true,NOW);
+    for(const slot of [4,2,3,1,0]){
+      const id=A.bookQueue(s,mock,NOW).item.id;
+      assert.equal(id,'intro-business/m67703/'+slot);
+      assert.ok(A.bookGrade(s,mock,id,3,NOW));
+    }
+  } finally {A.bookTiers=old;}
 });
