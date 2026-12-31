@@ -526,8 +526,6 @@ details.qa{border-top:1px solid var(--border);padding:10px 0} details.qa summary
 @media(prefers-reduced-motion:no-preference){
  .jacket{transition:transform .2s ease}
  .shelf-item:hover .jacket{transform:translateY(-4px)}
- .answer-panel{transform-origin:top;animation:study-in .28s ease-out}
- @keyframes study-in{from{opacity:0;transform:perspective(700px) rotateX(-18deg)}to{opacity:1;transform:translateY(0)}}
 }
 @media(max-width:700px){
  .study-stats,.shelf-filter{grid-template-columns:1fr;gap:12px}
@@ -653,9 +651,7 @@ body{background:radial-gradient(ellipse at 14% 10%,var(--ice),transparent 51%),r
  }
  button.dial:active{transform:scale(.97)}
  @keyframes desk-in{from{opacity:.25;transform:translateY(7px)}}
- @keyframes reveal-answer{from{opacity:.3;transform:perspective(700px) rotateX(-12deg)}}
  .campus,.study-stats,.shelf-grid,.memory-desk{animation:desk-in .28s var(--ease)}
- #memory-question .answer-panel{animation:reveal-answer .26s var(--ease);transform-origin:top}
 }
 .study-stats.section{margin-bottom:20px}
 .desk-heading{align-items:center}
@@ -736,6 +732,33 @@ body{background:radial-gradient(ellipse at 14% 10%,var(--ice),transparent 51%),r
  :root[data-room]:not([data-motion=reduce]) .study-links a{animation:desk-in .32s backwards}
  :root[data-room]:not([data-motion=reduce]) .study-links a:nth-child(2){animation-delay:60ms}
  :root[data-room]:not([data-motion=reduce]) .study-links a:nth-child(3){animation-delay:120ms}
+}
+/* Keep navigation and time tracking synchronous. Only newly mounted content enters. */
+@media (prefers-reduced-motion:no-preference){
+ @keyframes route-in{from{opacity:.32;transform:translate3d(0,11px,0)}}
+ @keyframes nav-settle{0%{transform:scale(.84)}55%{transform:translateY(-2px) scale(1.1)}}
+ @keyframes next-card{from{opacity:.4;transform:translateY(9px) scale(.99)}}
+ @keyframes card-turn{
+  0%{transform:perspective(1800px) rotateY(0);animation-timing-function:ease-in}
+  41%{transform:perspective(1800px) rotateY(90deg);animation-timing-function:step-end}
+  41.1%{transform:perspective(1800px) rotateY(-90deg);animation-timing-function:cubic-bezier(.17,.75,.23,1)}
+  100%{transform:perspective(1800px) rotateY(0)}
+ }
+ @keyframes card-cover{0%,41%{opacity:1}41.1%,100%{opacity:0}}
+ :root:not([data-motion=reduce]) .route-in{animation:route-in .26s var(--ease)}
+ .route-in :is(.campus,.study-stats,.shelf-grid,.memory-desk){animation:none}
+ :root:not([data-motion=reduce]) :is(.nav,.tabbar) a[aria-current=page] .ic{animation:nav-settle .3s var(--ease)}
+ :root:not([data-motion=reduce]) :is(.nav a,.tabbar a,.tabbar button,.seg button,.study-links a,.shelf-item,summary,.room-switch,.link-btn){transition:transform .16s var(--ease),background-color .2s,color .2s,box-shadow .2s}
+ :root:not([data-motion=reduce]) :is(.nav a,.tabbar a,.tabbar button,.seg button,.study-links a,.shelf-item,summary,.room-switch,.link-btn,.btn):active{transform:scale(.975);transition-duration:65ms}
+ :root:not([data-motion=reduce]) :is(.flash,.review-arrive){animation:next-card .24s var(--ease)}
+ :root:not([data-motion=reduce]) :is(.answer-panel,.flash-back){
+  position:relative;isolation:isolate;transform-origin:center;animation:card-turn .42s linear
+ }
+ :root:not([data-motion=reduce]) :is(.answer-panel,.flash-back):before{
+  content:'';position:absolute;inset:-1px;z-index:1;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(110deg,transparent 20%,#79efd120 46%,transparent 65%),var(--surface-2);
+  border:1px solid var(--border-strong);opacity:0;animation:card-cover .42s linear
+ }
 }
 </style>
 </head>
@@ -3903,6 +3926,7 @@ var ATLAS_CONFIG = {
     UI.main.className = 'content' + (found && found.route.opts.narrow ? ' narrow' : '');
     if (found && found.route.opts.lang && UI.langBar) page = h('div', null, [UI.langBar(), page]);
     if (UI.withRoadClock) page=UI.withRoadClock(page,loc.path);
+    if (!sameRoute && UI.booted && !keepScroll && !loc.query.at && page.classList) page.classList.add('route-in');
     replace(UI.main, page);
     doc.title = (found && found.route.opts.title ? (typeof found.route.opts.title === 'function' ? found.route.opts.title(UI.current.params) : found.route.opts.title) + ' · ' : '') + 'Đại học Tương lai';
     UI.markNav();
@@ -5105,7 +5129,7 @@ var ATLAS_CONFIG = {
       var head = h('div', { 'class': 'row between' }, [UI.badge(KIND_VI[it.kind], it.kind === 'retest' ? 'danger' : ''), h('span', { 'class': 'caption num', text: 'Còn ' + list.length + ' mục' })]);
       var src = L ? h('p', { 'class': 'caption', text: 'Từ bài: ' + L.title }) : null;
       if (it.kind === 'card') {
-        var back = h('div', { 'class': 'reveal', hidden: true, text: it.card.back });
+        var back = h('div', { 'class': 'reveal flash-back', hidden: true, text: it.card.back });
         var grades = h('div', { 'class': 'row', hidden: true }, A.SRS_GRADES.map(function (g) {
           return UI.btn(GRADE_VI[g], { kind: g === 'good' ? 'primary' : 'secondary', onClick: function () { UI.mutate(function (st) { A.gradeCard(st, UI.ix, it.card.id, g, Date.now()); }); done++; next(); } });
         }));
@@ -8407,7 +8431,7 @@ var ATLAS_CONFIG = {
               UI.toast(accepted ? 'Ôn lại ngày '+shortDay(A.vnDay(Date.now()+n.interval*86400000)) : 'Đã hết lượt ôn hoặc thẻ đã thay đổi. Lịch cũ vẫn được giữ.');
               UI.render();
               var el=root.document.getElementById('memory-question');
-              if(el)el.scrollIntoView({block:'center'});
+              if(el){el.classList.add('review-arrive');el.scrollIntoView({block:'center'});}
             }});
           });
           controls.className='stack answer-panel';controls.setAttribute('tabindex','-1');
@@ -8485,7 +8509,7 @@ var ATLAS_CONFIG = {
           UI.mutate(function(s){A.roadGrade(s.road,id,g,Date.now());},{immediate:true});
           UI.render();
           var active=root.document.getElementById('memory-question');
-          if (active) active.scrollIntoView({block:'center'});
+          if (active) {active.classList.add('review-arrive');active.scrollIntoView({block:'center'});}
         }});
       });
       var old=r.notes[id];
