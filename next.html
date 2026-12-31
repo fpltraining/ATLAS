@@ -669,6 +669,67 @@ body{background:radial-gradient(ellipse at 14% 10%,var(--ice),transparent 51%),r
  .study-library .desk-heading>.grow{display:flow-root}
 }
 @media(forced-colors:active){.dial{border:2px solid ButtonText}.dial:before,.dial i{display:none}}
+/* Optional reading room, independent of the learner profile. */
+.room-switch{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:none;border:0;color:var(--text-2);font:600 14px var(--font);padding:0 2px;cursor:pointer}
+.room-switch:before{content:'';width:32px;height:19px;border-radius:16px;background:radial-gradient(circle at 10px 50%,white 6px,transparent 7px),#637484}
+.room-switch[aria-pressed=true]:before{background:radial-gradient(circle at 22px 50%,#132924 6px,transparent 7px),var(--primary)}
+:root[data-room]{
+ --bg:#171917;--surface:#232524;--surface-2:#2c2f2e;--sunk:#181b1a;--text:#fcfaf6;--text-2:#d1d3cf;
+ --primary:#79efd1;--primary-hover:#a3ffe2;--accent:#79efd1;--accent-soft:#24473e;--accent-text:#99fbe0;
+ --border:#ffffff21;--border-strong:#ffffff56;--ice:#2a5148;--glass:#202321db;--rim:#ffffff1c;
+ --hero:linear-gradient(115deg,#202724,#2d3533);--depth:0 7px 20px #0002,inset 0 1px #ffffff06;
+ --r-md:16px;--r-sm:10px
+}
+[data-room] body{background:#161817}
+[data-room] .shell{isolation:isolate;position:relative}
+[data-room] .shell:before{content:'';position:fixed;inset:-16px;z-index:-1;filter:blur(8px);background:linear-gradient(#101411ae,#101312cf),url(brand/reading-room.webp) center/cover}
+[data-room] .sidebar,[data-room] .tabbar,[data-room] .topbar,[data-room] .memory-clock{background:#191c1be8}
+[data-room] .nav a[aria-current=page]{background:#ffffff14}
+[data-room] .campus{display:grid;grid-template-columns:minmax(0,1fr) 30%;gap:16px;padding:0;background:none;border:0;box-shadow:none;overflow:visible;min-height:0}
+[data-room] .campus>img,[data-room] .study-links img,[data-room] .desk-heading img{display:none}
+[data-room] .campus-copy,[data-room] .dial,[data-room] .study-links a,[data-room] .study-path{border:1px solid var(--rim);box-shadow:var(--depth);border-radius:18px}
+[data-room] .campus-copy{align-self:stretch;grid-area:1/1;padding:clamp(18px,2vw,28px);background:linear-gradient(95deg,#121614f7 2%,#111512b5 57%,#14151224),url(brand/reading-room.webp) 75% 57%/cover}
+[data-room] .campus p{color:#f2f2ed;max-width:36ch;text-shadow:0 1px 4px #000}
+[data-room] .campus h1,[data-room] .campus h2{font-weight:600;text-shadow:0 1px 6px #0006}
+[data-room] .study-actions .btn:not(.ghost){border-radius:12px}
+[data-room] .campus .room-switch{margin-top:10px;color:white;text-shadow:0 1px 3px #000}
+[data-room] .dial,[data-room] .study-path,[data-room] .study-links a{background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+[data-room] .dial{width:100%;height:100%;max-width:none;aspect-ratio:auto;min-height:215px;container-type:inline-size;background:radial-gradient(circle,#ffffff0b,transparent 55%),var(--glass)}
+[data-room] .dial:before,[data-room] .dial i{inset:auto;width:84%;aspect-ratio:1;max-width:232px;max-height:none}
+[data-room] .dial:before{background:conic-gradient(from 216deg,#87ede0 0deg,#f9dfbc var(--arc,288deg),#ffffff38 var(--arc,288deg) 288deg,transparent 288deg);
+ -webkit-mask:radial-gradient(circle closest-side,transparent 85%,black 86%),repeating-conic-gradient(black 0 1.7deg,transparent 1.7deg 4deg);-webkit-mask-composite:source-in;
+ mask:radial-gradient(circle closest-side,transparent 85%,black 86%),repeating-conic-gradient(black 0 1.7deg,transparent 1.7deg 4deg);mask-composite:intersect}
+[data-room] .dial:after{display:none}
+[data-room] .dial i{transform:rotate(calc(216deg + var(--arc,288deg)))}
+[data-room] .dial i:before{width:8%;height:8%;left:46%;box-shadow:0 0 12px #96fbe7;background:radial-gradient(circle,#2c5950 20%,white 26%)}
+[data-room] .dial-face{gap:4px;font-weight:500}
+[data-room] .dial-face b{font-size:clamp(24px,17cqi,48px);font-weight:500;letter-spacing:-.04em}
+[data-room] .study-week li:not(.current):not(.past){background:#ffffff0d}
+[data-room] .study-links a>.ic:first-child{display:block;margin:0;background:#83f4d71a;padding:8px;width:40px;height:40px;border-radius:12px}
+:root:not([data-room]) .study-links a>.ic:first-child{display:none}
+[data-room] .card{background:#202221f7}
+[data-room] .study-links a:hover{background:#303c37}
+@media(max-width:700px){
+ [data-room] .campus{grid-template-columns:1fr;gap:10px}
+ [data-room] .campus-copy{padding:18px 16px 10px}
+ [data-room] .campus .study-actions{margin-top:10px}
+ [data-room] .campus .room-switch{margin:0}
+ [data-room] .dial{min-height:128px;max-width:none;display:flex;justify-content:center;gap:8%}
+ [data-room] .dial:before,[data-room] .dial i{width:108px;left:calc(27% - 54px);top:calc(50% - 54px)}
+ [data-room] button.dial:after{display:block;position:absolute;inset:auto;left:calc(27% - 23px);top:calc(50% - 23px);width:46px;height:46px;
+  background:linear-gradient(90deg,var(--primary) 30%,transparent 30% 70%,var(--primary) 70%) center/14px 18px no-repeat,#79efd11c;box-shadow:none}
+ [data-room] div.dial .dial-face{margin-left:0;position:absolute;left:27%;transform:translateX(-50%);font-size:11px}
+ [data-room] div.dial .dial-face b{font-size:23px}
+ [data-room] div.dial:after{display:block;position:absolute;inset:8px 5% 8px 53%;border-radius:0;background:url(brand/campus-3d.webp) center/contain no-repeat;box-shadow:none}
+ [data-room] .dial-face{margin-left:43%;font-size:13px;gap:0}
+ [data-room] .dial-face b{font-size:32px}
+ [data-room] .study-links a{gap:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+ :root[data-room]:not([data-motion=reduce]) .study-links a{animation:desk-in .32s backwards}
+ :root[data-room]:not([data-motion=reduce]) .study-links a:nth-child(2){animation-delay:60ms}
+ :root[data-room]:not([data-motion=reduce]) .study-links a:nth-child(3){animation-delay:120ms}
+}
 </style>
 </head>
 <body>
@@ -3666,9 +3727,31 @@ var ATLAS_CONFIG = {
   doc.addEventListener('visibilitychange', function () { if (doc.visibilityState === 'hidden' && saveTimer) UI.save(true); });
 
   /* Giao diện: sáng / tối / theo máy, cỡ chữ, giảm chuyển động */
+  var room=false;
+  try { room=root.localStorage.getItem('atlas_academy_ui_room')==='on'; } catch(ignore){}
+  if (/(?:^|[?&])desk=room(?:&|$)/.test(root.location.search)) room=true;
+  function setRoom(enabled){
+    room=enabled;
+    try {root.localStorage.setItem('atlas_academy_ui_room',room?'on':'off');}catch(ignore){}
+    if (/[?&]desk=room(?:&|$)/.test(root.location.search)){
+      try {
+        var url=new root.URL(root.location.href);
+        url.searchParams.delete('desk');
+        root.history.replaceState(root.history.state,'',url.href);
+      }catch(ignore){}
+    }
+    UI.applyPrefs();
+    Array.prototype.forEach.call(doc.querySelectorAll('.room-switch'),function(el){el.setAttribute('aria-pressed',String(room));});
+  }
+  UI.roomSwitch=function(){
+    return h('button',{type:'button','class':'room-switch','aria-pressed':String(room),text:'Phòng đọc tối',
+      onclick:function(){setRoom(!room);}});
+  };
   UI.applyPrefs = function () {
     var s = UI.state && UI.state.settings ? UI.state.settings : {}, de = doc.documentElement;
-    if (s.theme === 'light' || s.theme === 'dark') de.setAttribute('data-theme', s.theme); else de.removeAttribute('data-theme');
+    if(room)de.setAttribute('data-room','');else de.removeAttribute('data-room');
+    if(room)de.setAttribute('data-theme','dark');
+    else if (s.theme === 'light' || s.theme === 'dark') de.setAttribute('data-theme', s.theme); else de.removeAttribute('data-theme');
     if (s.textSize === 'large') de.setAttribute('data-text', 'large'); else de.removeAttribute('data-text');
     if (s.reduceMotion) de.setAttribute('data-motion', 'reduce'); else de.removeAttribute('data-motion');
   };
@@ -6690,9 +6773,9 @@ var ATLAS_CONFIG = {
     var u = UI.store.usage(), raw = UI.store.get(A.KEYS.state);
     return h('div', null, [UI.pageHead('Hồ sơ & dữ liệu'),
       UI.section('Hồ sơ học', UI.card(UI.profileForm({}))),
-      UI.section('Giao diện', UI.card(h('div', { 'class': 'stack-lg' }, [
+      UI.section('Giao diện', UI.card(h('div', { 'class': 'stack-lg' }, [UI.roomSwitch(),
         h('div', { 'class': 'field' }, [h('span', { 'class': 'label', text: 'Màu nền' }), UI.seg([{ value: 'auto', label: 'Theo máy' }, { value: 'light', label: 'Sáng' }, { value: 'dark', label: 'Tối' }], s.settings.theme, function (v) {
-          UI.mutate(function (st) { st.settings.theme = v; }); UI.applyPrefs(); }, 'Màu nền')]),
+          UI.mutate(function (st) { st.settings.theme = v; }); setRoom(false); }, 'Màu nền')]),
         h('div', { 'class': 'field' }, [h('span', { 'class': 'label', text: 'Cỡ chữ' }), UI.seg([{ value: 'normal', label: 'Vừa' }, { value: 'large', label: 'Lớn' }], s.settings.textSize, function (v) {
           UI.mutate(function (st) { st.settings.textSize = v; }); UI.applyPrefs(); }, 'Cỡ chữ')]),
         h('div', { 'class': 'field' }, [h('span', { 'class': 'label', text: 'Ngôn ngữ bài học' }), UI.seg([{ value: 'both', label: 'Song ngữ' }, { value: 'vi', label: 'Tiếng Việt' }, { value: 'en', label: 'English' }], s.settings.lessonLang, function (v) {
@@ -8125,7 +8208,7 @@ var ATLAS_CONFIG = {
     ]);
     return h('div',{'class':'campus'},[
       h('img',{src:'brand/campus-3d.webp',alt:'Minh họa AI · Giảng đường trên chồng sách.'}),
-      h('div',{'class':'campus-copy'},kids),
+      h('div',{'class':'campus-copy'},kids.concat([UI.roomSwitch()])),
       h(live?'button':'div',props,[face,h('i',{'aria-hidden':'true'})])]);
   }
   UI.welcomeCampus=function(){
@@ -8137,7 +8220,7 @@ var ATLAS_CONFIG = {
       ['library','book','Thư viện'],['review','review','Ôn tập'],['progress','chart','Tiến độ']
     ].map(function(a,n){
       var hint=['32 giáo trình',due?due+' thẻ đến hạn':'Chưa đến hạn',r.count+' / 364 buổi'][n];
-      return h('a',{href:'#/'+a[0]},[h('img',{src:'brand/study-'+n+'.webp',alt:''}),
+      return h('a',{href:'#/'+a[0]},[UI.icon(a[1]),h('img',{src:'brand/study-'+n+'.webp',alt:''}),
         h('span',null,[text('b',a[2]),text('small',hint)]),UI.icon('arrow-right')]);
     }));
   }
@@ -8480,6 +8563,7 @@ var ATLAS_CONFIG = {
   };
   function updateDial(el,left){
     el.querySelector('b').textContent=remaining(left);
+    el.style.setProperty('--arc',Math.max(0,Math.min(288,left/12500))+'deg');
     el.style.setProperty('--angle',(3600000-left)/10000+'deg');
   }
   UI.withRoadClock=function(page,path){
