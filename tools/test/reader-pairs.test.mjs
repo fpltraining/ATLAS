@@ -48,3 +48,20 @@ test('Tất cả giáo trình có bìa riêng và giữ đủ hai ngôn ngữ sa
   }
   assert.equal(covers.size,courses.length);
 });
+test('Lệch một câu không làm mất các cặp câu còn lại',()=>{
+  const p=A.readerPairs('Mở sách. Nhìn hình. Tìm điểm khác biệt. Đóng sách ⟦0⟧.','Open the book. Look for differences in the picture. Close the book ⟦0⟧.');
+  assert.deepEqual(plain(p),[['Mở sách.','Open the book.'],['Nhìn hình. Tìm điểm khác biệt.','Look for differences in the picture.'],['Đóng sách ⟦0⟧.','Close the book ⟦0⟧.']]);
+});
+test('20 bài mở rộng tách từng câu, 52 tuần đủ ý chính, vận dụng, câu hỏi và lời giải tiếng Anh',()=>{
+  const html=fs.readFileSync(path.join(ROOT,'next.html'),'utf8');
+  const block=id=>JSON.parse(html.split('id="'+id+'" type="application/json">')[1].split('</script>')[0]);
+  const english=block('atlas-road-en');
+  assert.equal(english.length,52);
+  for(const row of english){
+    assert.equal(row.length,4);
+    assert.ok(row.every(s=>s.trim().length>0));
+  }
+  for(const entry of Object.values(block('atlas-readings'))){
+    for(const pair of entry.pairs)for(const line of pair)assert.doesNotMatch(line,/[.?!]\s+[A-ZĐÀ-Ỹ]/u);
+  }
+});

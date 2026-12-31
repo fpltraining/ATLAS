@@ -345,7 +345,7 @@ a.tt:hover{text-decoration:underline}
 .prog-course .prog-title{font-weight:600}
 .en-line{display:block;margin-top:4px;color:var(--text-2);font-style:italic}
 .en-title{margin:6px 0 0;font-size:1.15rem;font-style:italic;color:var(--text-2)}
-.bi-pair{display:block;margin-top:10px}.bi-pair.first{margin-top:0}.vi-line{display:block}
+.bi-pair{display:block;margin-top:10px}.study-copy .en-line,.reading .en-line{font-style:normal;border-left:2px solid var(--border-strong);padding-left:10px;font-weight:400;line-height:1.5}.bi-pair.first{margin-top:0}.vi-line{display:block}
 .says{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle;font-style:normal}
 .say{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:28px;padding:0 8px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-2);font:600 12px/1 var(--font, inherit);cursor:pointer}
 .say:hover{color:var(--text);border-color:var(--text-2)}.say[aria-busy="true"]{opacity:.6;cursor:progress}.say[aria-pressed="true"]{background:var(--primary);color:var(--on-primary,#fff);border-color:var(--primary)}
@@ -2226,7 +2226,7 @@ var ATLAS_CONFIG = {
 
   /* ================= song ngữ: chia câu để xen kẽ Việt – Anh =================
      Đoạn dài: nếu số câu tiếng Việt bằng số câu tiếng Anh thì ghép từng cặp câu (Việt rồi Anh), mắt đọc theo kịp.
-     Không khớp số câu thì giữ nguyên cả đoạn (Việt rồi Anh), không đoán ghép sai. */
+     Khi số câu lệch, bộ đọc ghép theo cụm gần nhau và giữ các ký hiệu tương ứng. */
   ATLAS.splitSentences = function (t) {
     var parts = String(t || '').replace(/([.!?\u2026])\s+(?=["\u201C(0-9A-Z\u0110\u00C0-\u1EF8])/g, '$1\u0001').split('\u0001'), out = [], i;
     for (i = 0; i < parts.length; i++) if (parts[i].replace(/\s+/g, '')) out.push(parts[i].trim());
@@ -2254,6 +2254,11 @@ var ATLAS_CONFIG = {
     ['và ', 'and '], ['hoặc ', 'or '], ['vì ', 'because '],
     ['trong đó ', 'in which '], ['tức là ', 'that is, '], ['do đó ', 'thus '],
     ['đặc biệt là ', 'especially '], ['kể cả ', 'including '],
+    ['vì thế ', 'so '], ['vì thế, ', 'therefore, '], ['do đó, ', 'thus, '],
+    ['mà còn ', 'but also '], ['trong đó ', 'where '], ['chẳng hạn, ', 'for example, '],
+    ['trừ khi ', 'unless '], ['kể từ khi ', 'since '], ['vì ', 'since '],
+    ['sau đó ', 'then '], ['thay vì ', 'rather than '], ['đặc biệt ', 'particularly '],
+    ['được gọi là ', 'called '], ['để ', 'to '], ['còn ', 'whereas '],
     ['nếu ', 'if '], ['khi ', 'when '], ['để ', 'in order to ']
   ];
   function boundary(s, marker) {
@@ -2277,6 +2282,15 @@ var ATLAS_CONFIG = {
         if(e<22 || en.length-e<22 || Math.abs(v/vi.length-e/en.length)>0.16)continue;
         if(parallelTokens(vi.slice(0,v),en.slice(0,e)) && parallelTokens(vi.slice(v),en.slice(e)))cuts.push([v,e]);
       }
+      // Only unique matching punctuation outside brackets, never decimal separators.
+      ['; ',': ',' — '].forEach(function(mark){
+        var x=vi.indexOf(mark), y=en.indexOf(mark);
+        if(x<22 || y<22 || x!==vi.lastIndexOf(mark) || y!==en.lastIndexOf(mark))return;
+        x+=mark.length;y+=mark.length;
+        if(vi.length-x<22 || en.length-y<22 || Math.abs(x/vi.length-y/en.length)>0.13)return;
+        if(/\([^)]*$/.test(vi.slice(0,x)) || /\([^)]*$/.test(en.slice(0,y)))return;
+        if(parallelTokens(vi.slice(0,x),en.slice(0,y)) && parallelTokens(vi.slice(x),en.slice(y)))cuts.push([x,y]);
+      });
       cuts.sort(function(a,b){return a[0]-b[0];});
       for(i=0;i<cuts.length;i++){
         v=cuts[i][0]; e=cuts[i][1];
@@ -2296,17 +2310,45 @@ var ATLAS_CONFIG = {
       return end+'\u0001';
     }).trim().split('\u0001');
   }
+  function compatible(vi,en,numbers) {
+    var re=numbers ? /⟦\d+⟧|\d+/g : /⟦\d+⟧/g;
+    return (vi.match(re)||[]).join('|')===(en.match(re)||[]).join('|');
+  }
+  // Recover local splits and merges without shifting every later sentence.
+  // A path may never move a formula, code fragment or note to a different pair.
+  function alignSentences(a,b,ratio,numbers) {
+    if(a.length*b.length>2500)return null;
+    var paths=[],i,j,v,e,vi,en,cost,prev;
+    for(i=0;i<=a.length;i++){
+      paths[i]=[];
+      for(j=0;j<=b.length;j++){
+        if(!i && !j){paths[i][j]={cost:0};continue;}
+        for(v=1;v<=3 && v<=i;v++)for(e=1;e<=3 && e<=j;e++){
+          prev=paths[i-v][j-e];
+          if(!prev)continue;
+          vi=a.slice(i-v,i).join(' ');en=b.slice(j-e,j).join(' ');
+          if(!compatible(vi,en,numbers))continue;
+          cost=prev.cost+Math.abs(Math.log((vi.length+8)/(en.length*ratio+8)))+0.8*(e+v-2);
+          if(!paths[i][j] || cost<paths[i][j].cost)paths[i][j]={cost:cost,prev:prev,pair:[vi,en]};
+        }
+      }
+    }
+    var path=paths[a.length][b.length], result=[];
+    if(!path)return null;
+    while(path.prev){result.unshift(path.pair);path=path.prev;}
+    return result;
+  }
   ATLAS.readerPairs=function(vi,en){
     if(!vi || !en)return null;
-    var a=readerSentences(vi), b=readerSentences(en), out=[], i;
-    if(a.length!==b.length)return null;
-    for(i=0;i<a.length;i++){
-      if(a.length>1 && !parallelTokens(a[i],b[i])){
-        if(parallelTokens(vi,en))return null;
-        if((a[i].match(/⟦\d+⟧/g)||[]).join()!==(b[i].match(/⟦\d+⟧/g)||[]).join())return null;
-      }
-      addClauses(out,a[i],b[i]);
+    var a=readerSentences(vi), b=readerSentences(en), out=[], i, aligned=[];
+    var numbers=parallelTokens(vi,en), direct=a.length===b.length;
+    if(direct)for(i=0;i<a.length;i++){
+      if(!compatible(a[i],b[i],numbers)){direct=false;break;}
+      aligned.push([a[i],b[i]]);
     }
+    if(!direct)aligned=alignSentences(a,b,vi.length/en.length,numbers);
+    if(!aligned)return null;
+    for(i=0;i<aligned.length;i++)addClauses(out,aligned[i][0],aligned[i][1]);
     return out.length>1?out:null;
   };
 
@@ -4595,9 +4637,11 @@ var ATLAS_CONFIG = {
     var m = mode(), pairs;
     if (!en || m === 'vi') return vi;
     if (m === 'en') return h('span', { lang: 'en' }, [en, noSay ? null : sayBtns(en)]);
-    pairs = noSay ? null : A.readerPairs(vi, en);
-    if (pairs) return pairs.map(function (p, i) { return h('span', { 'class': 'bi-pair' + (i ? '' : ' first') }, [h('span', { 'class': 'vi-line', text: p[0] }), enLine(p[1])]); });
-    return [vi, enLine(en, noSay)];
+    pairs = A.readerPairs(vi, en) || [[vi,en]];
+    return pairs.map(function (p, i) {
+      return h('span', { 'class': 'bi-pair' + (i ? '' : ' first') }, [
+        h('span', { 'class': 'vi-line', lang:'vi', text: p[0] }), enLine(p[1],noSay)]);
+    });
   }
   function trText(vi, en) { var m = mode(); return !en || m === 'vi' ? vi : (m === 'en' ? en : vi + ' / ' + en); }
   function at(list, i) { return list ? list[i] : null; }
@@ -4709,7 +4753,7 @@ var ATLAS_CONFIG = {
     var status = h('p', { 'class': 'caption', role: 'status', text: saved ? 'Đã lưu lúc ' + A.vnLabel(saved.at) + '.' : '' });
     return UI.card(h('div', { 'class': 'stack' }, [h('p', { 'class': 'quiz-q' }, tr(spec.prompt, es.prompt)), fld, counter,
       h('fieldset', { style: { border: 0, padding: 0, margin: 0 } }, [h('legend', { 'class': 'label', text: 'Tự chấm: đánh dấu tiêu chí bài viết đã đạt' }),
-        h('ul', { 'class': 'rubric' }, rubric.map(function (r, k) { return h('li', null, [UI.check(trText(r, at(es.rubric, k)), marks[k], function (v) { marks[k] = v; })]); }))]),
+        h('ul', { 'class': 'rubric' }, rubric.map(function (r, k) { return h('li', null, [UI.check(tr(r, at(es.rubric, k),true), marks[k], function (v) { marks[k] = v; })]); }))]),
       h('div', { 'class': 'row' }, [UI.btn('Lưu và tự chấm', { icon: 'check', onClick: function () {
         var text = fld.control.value, res;
         if (!text.replace(/\s+/g, '')) { UI.toast('Hãy viết câu trả lời trước khi lưu.'); return; }
@@ -4745,7 +4789,7 @@ var ATLAS_CONFIG = {
     main.push(block('s3', 'Cần biết trước', h('div', { 'class': 'stack' }, [bullets(L.prereq, E.prereq),
       pre.length ? h('div', null, [h('p', { 'class': 'caption', text: 'Bài nên học trước:' }), h('ul', { 'class': 'llist' }, pre.map(function (id) { return UI.lessonRow(id, { academy: true }); }))]) : null])));
     main.push(block('s4', 'Giải thích', h('div', { 'class': 'reading' }, arr(L.explain).map(function (p, i) { var ep = at(E.explain, i) || {}; return h('div', null, [p.title ? h('h3', null, tr(p.title, ep.title)) : null, paras(p.body, ep.body)]); }).concat([
-      h('div', { 'class': 'panel' }, [h('b', { text: trText('Nói đơn giản', 'In simple terms') }), h('p', { style: { margin: '6px 0 0' } }, tr(L.simple, E.simple))])]))));
+      h('div', { 'class': 'panel' }, [h('b', null, tr('Nói đơn giản', 'In simple terms',true)), h('p', { style: { margin: '6px 0 0' } }, tr(L.simple, E.simple))])]))));
     main.push(block('s5', 'Ví dụ', h('div', { 'class': 'reading' }, [L.example.intro ? h('p', null, tr(L.example.intro, EX.intro)) : null,
       arr(L.example.steps).length ? h('ol', { 'class': 'steps' }, L.example.steps.map(function (x, i) { return h('li', null, tr(x, at(EX.steps, i))); })) : null])));
     main.push(block('s6', 'Sơ đồ', UI.diagram(L.diagram, E.diagram)));
@@ -6172,13 +6216,13 @@ var ATLAS_CONFIG = {
     else if (m === 'vi') kidsOut = vi ? rich(vi, u.holds) : [h('span', { lang: 'en' }, rich(u.en, u.holds)), h('span', { 'class': 'bk-pending', text: ' (chưa dịch)' })];
     else {
       /* Ghép theo câu và theo vế tương ứng trong giáo trình. */
-      var pairs = vi ? A.readerPairs(vi, u.en) : null;
+      var pairs = vi ? (A.readerPairs(vi, u.en) || [[vi,u.en]]) : null;
       if (pairs) kidsOut = pairs.map(function (pr, i) {
-        return h('span', { 'class': 'bi-pair' + (i ? '' : ' first') }, [h('span', { 'class': 'vi-line' }, rich(pr[0], u.holds)),
+        return h('span', { 'class': 'bi-pair' + (i ? '' : ' first') }, [h('span', { 'class': 'vi-line', lang:'vi' }, rich(pr[0], u.holds)),
           h('span', { 'class': 'en-line', lang: 'en' }, rich(pr[1], u.holds).concat([UI.sayBtns ? UI.sayBtns(speakText(pr[1])) : null]))]);
       });
       /* chỉ báo "đang dịch" khi thật sự đang dịch (đã đăng nhập, đoạn chưa có kết quả); dịch hỏng hoặc chưa đăng nhập thì chỉ hiện tiếng Anh */
-      else kidsOut = (vi ? [h('span', { 'class': 'vi-line' }, rich(vi, u.holds))] : (!Object.prototype.hasOwnProperty.call(VI, u.en) ? [h('span', { 'class': 'bk-pending vi-line', text: 'Đang tải bản dịch…' })] : []))
+      else kidsOut = (!Object.prototype.hasOwnProperty.call(VI, u.en) ? [h('span', { 'class': 'bk-pending vi-line', text: 'Đang tải bản dịch…' })] : [])
         .concat([h('span', { 'class': 'en-line', lang: 'en' }, rich(u.en, u.holds).concat([UI.sayBtns ? UI.sayBtns(speakText(u.en)) : null]))]);
     }
     kidsOut.forEach(function (x) { if (x) el.appendChild(x); });
@@ -6577,8 +6621,12 @@ var ATLAS_CONFIG = {
         "Lan proposes longer opening hours because the library is often full at closing time."
       ],
       [
-        "Một người đáp rằng Lan hay đi muộn. Nhận xét này có cho biết thư viện đông đến mức nào không?",
-        "Someone replies that Lan is often late. Does that tell us how crowded the library is?"
+        "Một người đáp rằng Lan hay đi muộn.",
+        "Someone replies that Lan is often late."
+      ],
+      [
+        "Nhận xét này có cho biết thư viện đông đến mức nào không?",
+        "Does that tell us how crowded the library is?"
       ],
       [
         "Hãy đổi lời phản bác thành một câu hỏi về số ghế trống trong tuần vừa rồi.",
@@ -6611,12 +6659,20 @@ var ATLAS_CONFIG = {
         "If a historian is looking at Ancient Egypt, a statue of a pharaoh is a primary source for that time period, as are hieroglyphs that tell of the pharaoh’s reign."
       ],
       [
-        "Một thực đơn ghi giá một bát phở là 5 đồng. Ta biết giá niêm yết, nhưng chưa biết ai đủ tiền ăn.",
-        "A menu lists a bowl of pho at five dong. We know the listed price, but who could afford it?"
+        "Một thực đơn ghi giá một bát phở là 5 đồng.",
+        "A menu lists a bowl of pho at five dong."
       ],
       [
-        "Muốn trả lời, anh sẽ tìm bảng lương cùng thời hay một quảng cáo khác của quán? Vì sao?",
-        "Would you look for a payroll record from that period or another ad for the restaurant? Why?"
+        "Ta biết giá niêm yết, nhưng chưa biết ai đủ tiền ăn.",
+        "We know the listed price, but who could afford it?"
+      ],
+      [
+        "Muốn trả lời, anh sẽ tìm bảng lương cùng thời hay một quảng cáo khác của quán?",
+        "Would you look for a payroll record from that period or another ad for the restaurant?"
+      ],
+      [
+        "Vì sao?",
+        "Why?"
       ]
     ],
     "access": "https://openstax.org/books/world-history-volume-1/pages/1-introduction"
@@ -6637,16 +6693,24 @@ var ATLAS_CONFIG = {
         "The mould fragments helped a team experiment with casting a drum using historical techniques."
       ],
       [
-        "Hãy hình dung một rãnh khắc chìm trên mặt trong của khuôn. Đồng lỏng lấp đầy rãnh rồi đông lại.",
-        "Imagine a groove cut into the inside of a mould. Molten bronze fills the groove and solidifies."
+        "Hãy hình dung một rãnh khắc chìm trên mặt trong của khuôn.",
+        "Imagine a groove cut into the inside of a mould."
+      ],
+      [
+        "Đồng lỏng lấp đầy rãnh rồi đông lại.",
+        "Molten bronze fills the groove and solidifies."
       ],
       [
         "Khi tháo khuôn, đường nét ấy sẽ nổi lên trên mặt trống.",
         "Once the mould is removed, that line stands out in relief on the drum."
       ],
       [
-        "Đúc thử giúp kiểm tra một cách làm có khả thi hay không. Có thể còn những cách khác để tạo ra cùng một hoa văn.",
-        "An experiment tests whether a method works. Other methods might produce the same pattern."
+        "Đúc thử giúp kiểm tra một cách làm có khả thi hay không.",
+        "An experiment tests whether a method works."
+      ],
+      [
+        "Có thể còn những cách khác để tạo ra cùng một hoa văn.",
+        "Other methods might produce the same pattern."
       ],
       [
         "Trong ví dụ này, đâu là vật tìm thấy khi khai quật, đâu là sản phẩm của người nghiên cứu?",
@@ -6659,7 +6723,7 @@ var ATLAS_CONFIG = {
     "credit": "Steven Earle · Physical Geology · BCcampus, 2015 · 13.5 Flooding",
     "kind": "excerpt",
     "license": "by",
-    "n": 4,
+    "n": 5,
     "pairs": [
       [
         "Khi lưu lượng dòng chảy tăng, mực nước và vận tốc dòng nước đều tăng.",
@@ -6670,16 +6734,24 @@ var ATLAS_CONFIG = {
         "Rapidly flowing streams become muddy and large volumes of sediment are transported both in suspension and along the stream bed."
       ],
       [
-        "Trong trường hợp cực đoan, nước dâng đầy đến mép bờ (xem hình 13.17 trong bản gốc). Nếu dâng thêm, nước sẽ tràn ra vùng đất xung quanh.",
-        "In extreme situations, the water level reaches the top of the stream’s banks (the bank-full stage, see Figure 13.17), and if it rises any more, it floods the surrounding terrain."
+        "Trong trường hợp cực đoan, nước dâng đầy đến mép bờ (xem hình 13.17 trong bản gốc).",
+        "In extreme situations, the water level reaches the top of the stream’s banks (the bank-full stage, see Figure 13.17),"
+      ],
+      [
+        "Nếu dâng thêm, nước sẽ tràn ra vùng đất xung quanh.",
+        "and if it rises any more, it floods the surrounding terrain."
       ],
       [
         "Ở những dòng sông trong giai đoạn trưởng thành hoặc già, nước có thể phủ một vùng đất tương đối bằng phẳng rất rộng gọi là đồng bằng ngập lũ, thường bị ngập khi có lũ lớn.",
         "In the case of mature or old-age streams, this could include a vast area of relatively flat ground known as a flood plain, which is the area that is typically covered with water during a major flood."
       ],
       [
-        "Ven sông thuận tiện cho tàu cập bến và lấy nước. Nhưng bến tàu và bệnh viện có cần ở sát sông như nhau không?",
-        "Riverbanks offer access to boats and water. Do a dock and a hospital need to be equally close to the river?"
+        "Ven sông thuận tiện cho tàu cập bến và lấy nước.",
+        "Riverbanks offer access to boats and water."
+      ],
+      [
+        "Nhưng bến tàu và bệnh viện có cần ở sát sông như nhau không?",
+        "Do a dock and a hospital need to be equally close to the river?"
       ],
       [
         "Hãy đặt bệnh viện, bến hàng và đường sơ tán trên một mặt cắt từ bờ sông lên đồi.",
@@ -6741,12 +6813,20 @@ var ATLAS_CONFIG = {
         "Politics are fundamental to the human condition."
       ],
       [
-        "Một xã chỉ đủ tiền sửa một cây cầu. Cầu A phục vụ đông người hơn, còn cầu B là lối duy nhất đến trạm y tế.",
-        "A commune can afford to repair one bridge. More people use bridge A, but bridge B is the only route to a clinic."
+        "Một xã chỉ đủ tiền sửa một cây cầu.",
+        "A commune can afford to repair one bridge."
       ],
       [
-        "Nếu ưu tiên số người hưởng lợi, anh sẽ chọn cầu nào? Nếu ưu tiên người không có đường khác thì sao?",
-        "Which would you choose to help the most people? What if you gave priority to people with no alternative?"
+        "Cầu A phục vụ đông người hơn, còn cầu B là lối duy nhất đến trạm y tế.",
+        "More people use bridge A, but bridge B is the only route to a clinic."
+      ],
+      [
+        "Nếu ưu tiên số người hưởng lợi, anh sẽ chọn cầu nào?",
+        "Which would you choose to help the most people?"
+      ],
+      [
+        "Nếu ưu tiên người không có đường khác thì sao?",
+        "What if you gave priority to people with no alternative?"
       ],
       [
         "Ai cần có mặt khi thống nhất tiêu chí lựa chọn?",
@@ -6760,7 +6840,7 @@ var ATLAS_CONFIG = {
     "credit": "U.S. Energy Information Administration · World Oil Transit Chokepoints",
     "kind": "excerpt",
     "license": "",
-    "n": 3,
+    "n": 4,
     "pairs": [
       [
         "Thị trường năng lượng quốc tế phụ thuộc vào những tuyến vận tải đáng tin cậy.",
@@ -6771,16 +6851,28 @@ var ATLAS_CONFIG = {
         "The blockage of oil transit through a major chokepoint, even temporarily, can lead to substantial supply delays and higher shipping costs, resulting in higher world energy prices."
       ],
       [
-        "Đa số điểm nút có thể được tránh bằng cách đi tuyến khác, dù thời gian vận chuyển tăng đáng kể. Một số điểm nút lại không có phương án thay thế khả thi.",
-        "Although most chokepoints can be circumvented by using other routes—which adds significantly to transit time—some chokepoints have no practical alternatives."
+        "Đa số điểm nút có thể được tránh bằng cách đi tuyến khác, dù thời gian vận chuyển tăng đáng kể.",
+        "Although most chokepoints can be circumvented by using other routes—which adds significantly to transit time—"
       ],
       [
-        "Giả sử một tàu mất 20 ngày cho một vòng khứ hồi. Đi vòng khiến thời gian đó tăng lên 30 ngày.",
-        "Suppose a ship takes 20 days to make a round trip. A detour increases that time to 30 days."
+        "Một số điểm nút lại không có phương án thay thế khả thi.",
+        "some chokepoints have no practical alternatives."
       ],
       [
-        "Trong 60 ngày, cùng một tàu chỉ hoàn thành hai vòng thay vì ba. Mỗi chuyến vẫn chở được từng ấy hàng.",
-        "In 60 days, the same ship completes two trips instead of three. The load per trip stays the same."
+        "Giả sử một tàu mất 20 ngày cho một vòng khứ hồi.",
+        "Suppose a ship takes 20 days to make a round trip."
+      ],
+      [
+        "Đi vòng khiến thời gian đó tăng lên 30 ngày.",
+        "A detour increases that time to 30 days."
+      ],
+      [
+        "Trong 60 ngày, cùng một tàu chỉ hoàn thành hai vòng thay vì ba.",
+        "In 60 days, the same ship completes two trips instead of three."
+      ],
+      [
+        "Mỗi chuyến vẫn chở được từng ấy hàng.",
+        "The load per trip stays the same."
       ],
       [
         "Vì sao lượng hàng giao trong hai tháng giảm dù không có tàu nào bị hỏng?",
@@ -6804,8 +6896,12 @@ var ATLAS_CONFIG = {
         "Other differences include the nature of belief in a higher power, the history of how the world and the religion began, and the use of sacred texts and objects."
       ],
       [
-        "Hãy hình dung hai cộng đồng cùng tổ chức bữa ăn miễn phí. Một nơi họp hằng tuần, nơi kia tổ chức vào dịp lễ.",
-        "Imagine two communities that offer free meals. One meets weekly and the other gathers on holidays."
+        "Hãy hình dung hai cộng đồng cùng tổ chức bữa ăn miễn phí.",
+        "Imagine two communities that offer free meals."
+      ],
+      [
+        "Một nơi họp hằng tuần, nơi kia tổ chức vào dịp lễ.",
+        "One meets weekly and the other gathers on holidays."
       ],
       [
         "Anh có thể so sánh người tham gia, cách phân công và ý nghĩa mà mỗi nhóm gán cho bữa ăn.",
@@ -6859,8 +6955,12 @@ var ATLAS_CONFIG = {
     "n": 0,
     "pairs": [
       [
-        "Hãy nhìn tranh trong mười giây. Mắt anh dừng ở đâu trước tiên?",
-        "Look at the painting for ten seconds. Where does your eye stop first?"
+        "Hãy nhìn tranh trong mười giây.",
+        "Look at the painting for ten seconds."
+      ],
+      [
+        "Mắt anh dừng ở đâu trước tiên?",
+        "Where does your eye stop first?"
       ],
       [
         "Bên phải, cụm cây bách sẫm màu vươn cao trên nền trời sáng.",
@@ -6879,8 +6979,12 @@ var ATLAS_CONFIG = {
         "“The brushstrokes curve” is an observation. “A strong wind is blowing” is an interpretation."
       ],
       [
-        "Dùng tay che phần cây bách. Cảm giác chuyển động trong tranh có thay đổi không?",
-        "Cover the cypresses with your hand. Does the sense of movement change?"
+        "Dùng tay che phần cây bách.",
+        "Cover the cypresses with your hand."
+      ],
+      [
+        "Cảm giác chuyển động trong tranh có thay đổi không?",
+        "Does the sense of movement change?"
       ]
     ]
   },
@@ -6889,7 +6993,7 @@ var ATLAS_CONFIG = {
     "credit": "Miguel de Cervantes · Don Quixote I, VIII · John Ormsby, 1885 · Project Gutenberg #996 · Public domain (US)",
     "kind": "excerpt",
     "license": "",
-    "n": 4,
+    "n": 7,
     "pairs": [
       [
         "“Người khổng lồ nào cơ?” Sancho Panza hỏi.",
@@ -6900,12 +7004,24 @@ var ATLAS_CONFIG = {
         "“Those thou seest there,” answered his master, “with the long arms, and some have them nearly two leagues long.”"
       ],
       [
-        "“Xin ngài nhìn kỹ,” Sancho nói, “thứ ta thấy kia là cối xay gió. Những gì trông như cánh tay chính là những cánh quạt được gió đẩy quay, làm chuyển động thớt cối.”",
-        "“Look, your worship,” said Sancho; “what we see there are not giants but windmills, and what seem to be their arms are the sails that turned by the wind make the millstone go.”"
+        "“Xin ngài nhìn kỹ,” Sancho nói, “thứ ta thấy kia là cối xay gió.",
+        "“Look, your worship,” said Sancho; “what we see there are not giants but windmills,"
       ],
       [
-        "“Dễ thấy lắm,” Don Quixote đáp, “ngươi chưa quen chuyện phiêu lưu. Đó là những tên khổng lồ. Nếu sợ, ngươi hãy tránh ra mà cầu nguyện trong lúc ta lao vào cuộc chiến dữ dội và không cân sức với chúng.”",
-        "“It is easy to see,” replied Don Quixote, “that thou art not used to this business of adventures; those are giants; and if thou art afraid, away with thee out of this and betake thyself to prayer while I engage them in fierce and unequal combat.”"
+        "Những gì trông như cánh tay chính là những cánh quạt được gió đẩy quay, làm chuyển động thớt cối.”",
+        "and what seem to be their arms are the sails that turned by the wind make the millstone go.”"
+      ],
+      [
+        "“Dễ thấy lắm,” Don Quixote đáp, “ngươi chưa quen chuyện phiêu lưu.",
+        "“It is easy to see,” replied Don Quixote, “that thou art not used to this business of adventures;"
+      ],
+      [
+        "Đó là những tên khổng lồ.",
+        "those are giants;"
+      ],
+      [
+        "Nếu sợ, ngươi hãy tránh ra mà cầu nguyện trong lúc ta lao vào cuộc chiến dữ dội và không cân sức với chúng.”",
+        "and if thou art afraid, away with thee out of this and betake thyself to prayer while I engage them in fierce and unequal combat.”"
       ],
       [
         "Ngay trước cuộc đối thoại, người kể chuyện đã gọi những vật trên đồng là cối xay gió.",
@@ -6933,8 +7049,12 @@ var ATLAS_CONFIG = {
         "Two researchers compared participation in a US company’s retirement savings plan before and after the enrolment process changed."
       ],
       [
-        "Trước đó, nhân viên phải chủ động đăng ký. Sau đó, họ tự động tham gia trừ khi yêu cầu rút.",
-        "Previously, employees had to sign up. Later, they were enrolled automatically unless they opted out."
+        "Trước đó, nhân viên phải chủ động đăng ký.",
+        "Previously, employees had to sign up."
+      ],
+      [
+        "Sau đó, họ tự động tham gia trừ khi yêu cầu rút.",
+        "Later, they were enrolled automatically unless they opted out."
       ],
       [
         "Sau thay đổi, tỷ lệ tham gia tăng dù các điều kiện tài chính của chương trình vẫn như cũ.",
@@ -6978,8 +7098,12 @@ var ATLAS_CONFIG = {
         "Most earthquakes take place near plate boundaries, but not necessarily right on a boundary, and not necessarily even on a pre-existing fault."
       ],
       [
-        "Năng lượng giải phóng lan ra dưới dạng sóng địa chấn. Tâm chấn là điểm trên mặt đất ngay phía trên nơi đứt gãy bắt đầu trượt.",
-        "Released energy travels as seismic waves. The epicentre is the point on the surface directly above where the rupture starts."
+        "Năng lượng giải phóng lan ra dưới dạng sóng địa chấn.",
+        "Released energy travels as seismic waves."
+      ],
+      [
+        "Tâm chấn là điểm trên mặt đất ngay phía trên nơi đứt gãy bắt đầu trượt.",
+        "The epicentre is the point on the surface directly above where the rupture starts."
       ],
       [
         "Hai nơi cách tâm chấn như nhau có thể rung khác nhau vì lớp đất đá bên dưới khác nhau.",
@@ -7003,12 +7127,20 @@ var ATLAS_CONFIG = {
         "Ancient evidence can also be found in tree rings, ocean sediments, coral reefs, and layers of sedimentary rocks."
       ],
       [
-        "Thời tiết cho biết hôm nay lạnh thế nào. Để mô tả khí hậu, ta xem cả mức điển hình và độ biến động trong nhiều thập kỷ.",
-        "Weather tells us how cold it is today. To describe climate, we look at typical conditions and variability over decades."
+        "Thời tiết cho biết hôm nay lạnh thế nào.",
+        "Weather tells us how cold it is today."
       ],
       [
-        "Giả sử nhiệt độ trung bình tháng Một tăng từ 15 lên 16°C giữa hai giai đoạn 30 năm. Một ngày 9°C vẫn có thể xuất hiện.",
-        "Suppose the January average rises from 15 to 16°C between two 30-year periods. A 9°C day can still occur."
+        "Để mô tả khí hậu, ta xem cả mức điển hình và độ biến động trong nhiều thập kỷ.",
+        "To describe climate, we look at typical conditions and variability over decades."
+      ],
+      [
+        "Giả sử nhiệt độ trung bình tháng Một tăng từ 15 lên 16°C giữa hai giai đoạn 30 năm.",
+        "Suppose the January average rises from 15 to 16°C between two 30-year periods."
+      ],
+      [
+        "Một ngày 9°C vẫn có thể xuất hiện.",
+        "A 9°C day can still occur."
       ],
       [
         "Muốn kiểm tra xu hướng toàn cầu, ngoài thời gian đo anh còn cần chú ý đến vị trí các trạm như thế nào?",
@@ -7021,19 +7153,27 @@ var ATLAS_CONFIG = {
     "credit": "J. Gordon Betts, Kelly A. Young, James A. Wise, Eddie Johnson, Brandon Poe, Dean H. Kruse, Oksana Korol, Jody E. Johnson, Mark Womble, Peter DeSaix · Anatomy and Physiology 2e · © OpenStax",
     "kind": "excerpt",
     "license": "by-nc-sa",
-    "n": 4,
+    "n": 6,
     "pairs": [
       [
         "Hệ tuần hoàn người có hai vòng riêng biệt nhưng nối với nhau, gọi là vòng tuần hoàn phổi và vòng tuần hoàn hệ thống.",
         "There are two distinct but linked circuits in the human circulation called the pulmonary and systemic circuits."
       ],
       [
-        "Cả hai vòng đều vận chuyển máu và mọi chất trong máu. Trước tiên ta có thể xét hai vòng theo các khí được vận chuyển.",
-        "Although both circuits transport blood and everything it carries, we can initially view the circuits from the point of view of gases."
+        "Cả hai vòng đều vận chuyển máu và mọi chất trong máu.",
+        "Although both circuits transport blood and everything it carries,"
       ],
       [
-        "Vòng tuần hoàn phổi đưa máu đến phổi rồi trở về. Ở phổi, máu nhận oxy và thải carbon dioxide để cơ thể thở ra.",
-        "The pulmonary circuit transports blood to and from the lungs, where it picks up oxygen and delivers carbon dioxide for exhalation."
+        "Trước tiên ta có thể xét hai vòng theo các khí được vận chuyển.",
+        "we can initially view the circuits from the point of view of gases."
+      ],
+      [
+        "Vòng tuần hoàn phổi đưa máu đến phổi rồi trở về.",
+        "The pulmonary circuit transports blood to and from the lungs,"
+      ],
+      [
+        "Ở phổi, máu nhận oxy và thải carbon dioxide để cơ thể thở ra.",
+        "where it picks up oxygen and delivers carbon dioxide for exhalation."
       ],
       [
         "Vòng tuần hoàn hệ thống đưa máu giàu oxy tới hầu hết các mô rồi mang máu tương đối ít oxy và carbon dioxide về tim để tiếp tục vào tuần hoàn phổi.",
@@ -7044,8 +7184,12 @@ var ATLAS_CONFIG = {
         "From the right ventricle, follow a red blood cell through the lungs to the left atrium and down to the left ventricle."
       ],
       [
-        "Tiếp theo, hồng cầu đi tới các mô rồi trở về tâm nhĩ phải. Nó đã nhận thêm oxy ở chặng nào?",
-        "Next it travels to the tissues and returns to the right atrium. Where did it pick up oxygen?"
+        "Tiếp theo, hồng cầu đi tới các mô rồi trở về tâm nhĩ phải.",
+        "Next it travels to the tissues and returns to the right atrium."
+      ],
+      [
+        "Nó đã nhận thêm oxy ở chặng nào?",
+        "Where did it pick up oxygen?"
       ]
     ],
     "access": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction"
@@ -7082,8 +7226,12 @@ var ATLAS_CONFIG = {
         "Remembering your first bicycle ride and keeping your balance while cycling are different tasks."
       ],
       [
-        "Anh có thể kể lại một lần đi xe thật rõ mà vẫn khó mô tả chính xác từng động tác giữ thăng bằng. Vì sao?",
-        "You may recall a ride vividly yet struggle to describe every movement that kept you upright. Why?"
+        "Anh có thể kể lại một lần đi xe thật rõ mà vẫn khó mô tả chính xác từng động tác giữ thăng bằng.",
+        "You may recall a ride vividly yet struggle to describe every movement that kept you upright."
+      ],
+      [
+        "Vì sao?",
+        "Why?"
       ]
     ],
     "access": "https://openstax.org/books/psychology-2e/pages/1-introduction"
@@ -7093,15 +7241,19 @@ var ATLAS_CONFIG = {
     "credit": "U.S. Food and Drug Administration · How to Understand and Use the Nutrition Facts Label",
     "kind": "excerpt",
     "license": "",
-    "n": 5,
+    "n": 6,
     "pairs": [
       [
         "Khi xem nhãn dinh dưỡng, trước hết hãy nhìn số khẩu phần trong bao bì và lượng thực phẩm mỗi khẩu phần.",
         "When looking at the Nutrition Facts label, first take a look at the number of servings in the package (servings per container) and the serving size."
       ],
       [
-        "Khẩu phần được chuẩn hóa để dễ so sánh thực phẩm tương tự. Nhãn dùng đơn vị quen thuộc như cốc hoặc miếng rồi ghi lượng theo hệ mét, chẳng hạn số gam (g).",
-        "Serving sizes are standardized to make it easier to compare similar foods; they are provided in familiar units, such as cups or pieces, followed by the metric amount, e.g., the number of grams (g)."
+        "Khẩu phần được chuẩn hóa để dễ so sánh thực phẩm tương tự.",
+        "Serving sizes are standardized to make it easier to compare similar foods;"
+      ],
+      [
+        "Nhãn dùng đơn vị quen thuộc như cốc hoặc miếng rồi ghi lượng theo hệ mét, chẳng hạn số gam (g).",
+        "they are provided in familiar units, such as cups or pieces, followed by the metric amount, e.g., the number of grams (g)."
       ],
       [
         "Khẩu phần phản ánh lượng người ta thường ăn hoặc uống.",
@@ -7116,8 +7268,12 @@ var ATLAS_CONFIG = {
         "It’s important to realize that all the nutrient amounts shown on the label, including the number of calories, refer to the size of the serving."
       ],
       [
-        "Ví dụ giả định, nhãn ghi 5 g đường trong 100 ml. Một chai 300 ml chứa ba lần lượng đó, tức 15 g đường.",
-        "Suppose a label shows 5 g of sugar per 100 ml. A 300 ml bottle contains three times that amount, or 15 g."
+        "Ví dụ giả định, nhãn ghi 5 g đường trong 100 ml.",
+        "Suppose a label shows 5 g of sugar per 100 ml."
+      ],
+      [
+        "Một chai 300 ml chứa ba lần lượng đó, tức 15 g đường.",
+        "A 300 ml bottle contains three times that amount, or 15 g."
       ],
       [
         "Nếu uống nửa chai, anh đã uống bao nhiêu gam đường?",
@@ -7130,19 +7286,27 @@ var ATLAS_CONFIG = {
     "credit": "Jessica Ochs, Sherry L. Roper, Susan M. Schwartz · Population Health for Nurses · © OpenStax",
     "kind": "excerpt",
     "license": "by-nc-sa",
-    "n": 2,
+    "n": 3,
     "pairs": [
       [
         "Ngoài chăm sóc người bệnh cấp tính và mạn tính tại cơ sở y tế, điều dưỡng còn nâng cao sức khỏe, thúc đẩy thay đổi và tạo tác động xã hội thông qua sức khỏe quần thể, y tế công cộng và sức khỏe cộng đồng.",
         "In addition to caring for clients with acute illnesses and chronic conditions in care centers, however, nurses advance health, lead change, and impact society through contributions to population health, public health, and community health."
       ],
       [
-        "Ba lĩnh vực này nghe có vẻ giống nhau, như thể là ba cách gọi cùng một công việc. Tuy nhiên, sức khỏe quần thể có những điểm chung và cả khác biệt với thực hành điều dưỡng y tế công cộng và cộng đồng.",
-        "These three areas may sound similar, as though they are interchangeable terms for the same work; however, population health is similar to but distinct from public health and community health nursing practice."
+        "Ba lĩnh vực này nghe có vẻ giống nhau, như thể là ba cách gọi cùng một công việc.",
+        "These three areas may sound similar, as though they are interchangeable terms for the same work;"
       ],
       [
-        "Một trường học nhận thấy ít trẻ đi bộ đến lớp. Phụ huynh cho biết con phải băng qua đường lớn không có vạch sang đường.",
-        "A school notices that few children walk to class. Parents say their children must cross a busy road without a marked crossing."
+        "Tuy nhiên, sức khỏe quần thể có những điểm chung và cả khác biệt với thực hành điều dưỡng y tế công cộng và cộng đồng.",
+        "however, population health is similar to but distinct from public health and community health nursing practice."
+      ],
+      [
+        "Một trường học nhận thấy ít trẻ đi bộ đến lớp.",
+        "A school notices that few children walk to class."
+      ],
+      [
+        "Phụ huynh cho biết con phải băng qua đường lớn không có vạch sang đường.",
+        "Parents say their children must cross a busy road without a marked crossing."
       ],
       [
         "Ngoài khuyên từng gia đình đi bộ, nhà trường có thể cùng địa phương thiết kế lại lối qua đường.",
@@ -7175,16 +7339,24 @@ var ATLAS_CONFIG = {
         "Electricity is also referred to as an energy carrier, which means it can be converted to other forms of energy such as mechanical energy or heat."
       ],
       [
-        "Ở nhà, quạt điện biến điện năng thành chuyển động của cánh quạt. Ấm điện lại dùng điện để đun nóng nước.",
-        "At home, a fan turns electricity into blade motion. A kettle uses electricity to heat water."
+        "Ở nhà, quạt điện biến điện năng thành chuyển động của cánh quạt.",
+        "At home, a fan turns electricity into blade motion."
+      ],
+      [
+        "Ấm điện lại dùng điện để đun nóng nước.",
+        "A kettle uses electricity to heat water."
       ],
       [
         "Giả sử điện mặt trời phát nhiều nhất lúc trưa nhưng các gia đình nấu cơm lúc tối.",
         "Suppose solar output peaks at noon but families cook dinner in the evening."
       ],
       [
-        "Dù tổng điện năng cả ngày đủ, lúc tối có thể vẫn thiếu công suất. Tích trữ, nguồn phát khác hoặc dời giờ dùng điện có thể giúp cân bằng.",
-        "Even with enough energy over the day, evening power can fall short. Storage, other generators or shifting demand can help balance the grid."
+        "Dù tổng điện năng cả ngày đủ, lúc tối có thể vẫn thiếu công suất.",
+        "Even with enough energy over the day, evening power can fall short."
+      ],
+      [
+        "Tích trữ, nguồn phát khác hoặc dời giờ dùng điện có thể giúp cân bằng.",
+        "Storage, other generators or shifting demand can help balance the grid."
       ]
     ]
   },
@@ -7216,12 +7388,72 @@ var ATLAS_CONFIG = {
         "If the model relies on background colour, it may label an apple on pink as a banana."
       ],
       [
-        "Hãy giữ nguyên quả và chỉ thay màu nền khi chụp lại. Kết quả nào khiến anh nghi ngờ mô hình?",
-        "Photograph the same fruit again and change only the background. Which result would make you doubt the model?"
+        "Hãy giữ nguyên quả và chỉ thay màu nền khi chụp lại.",
+        "Photograph the same fruit again and change only the background."
+      ],
+      [
+        "Kết quả nào khiến anh nghi ngờ mô hình?",
+        "Which result would make you doubt the model?"
       ]
     ]
   }
 }
+</script>
+<script id="atlas-road-en" type="application/json">
+[
+["A specific start time is easier to act on than a promise to study whenever you are free.", "Choose a fixed time and a backup plan for busy days.", "Why set a stopping time too?", "A limit helps you choose what matters and save energy for tomorrow. Write down any unfinished work before stopping."],
+["Recognising a familiar sentence as you reread it is easier than recalling it with the book closed.", "Read a paragraph, close the book, recall three ideas and check them.", "Does familiarity prove you remember something?", "No. Recalling it after a break reveals what you forgot or misunderstood."],
+["An argument consists of a claim you want others to accept and reasons supporting it.", "Separate an advertisement into its conclusion and supporting reasons.", "Does widespread belief prove something is true?", "The number of believers indicates popularity. Truth also depends on evidence and reasoning."],
+["Draw a small circle inside a larger one to show that all A are B.", "Put cats inside the group of animals, then read the statement both ways.", "All cats are animals, so are all animals cats?", "One dog disproves the reverse claim. The larger circle includes many other groups."],
+["Assessing a speaker and assessing the evidence are separate questions.", "Find an objection that only attacks the person. Rewrite it as a question that can be checked.", "If speakers have a personal stake, must their conclusion be wrong?", "A conflict of interest calls for closer scrutiny. On its own, it does not disprove the data."],
+["Writers can appeal to reason, emotion or credibility to persuade readers.", "Use three colours to mark these appeals in an article.", "What does a moving story tell us about the wider population?", "A story illustrates one experience. To measure how common it is, we need representative data."],
+["Surveying shoppers in a store misses people who stopped buying there.", "Draw the two customer groups and design a way to reach both.", "Would surveying more shoppers in the store fix this bias?", "Not automatically. Even a large sample can miss an entire group if the selection method stays the same."],
+["Spreadsheets repeat calculations quickly, even when you select the wrong range.", "Enter three expenses, add them by hand and compare your answer with the spreadsheet total.", "If adding a row leaves the total unchanged, what should you check first?", "Check that the sum includes the new row and that the entry is a number."],
+["Imagine an equation as a balance. Removing equal amounts from both sides keeps it level.", "Draw a bag and two marbles balancing seven marbles.", "How many identical marbles are in the bag?", "Remove two marbles from each side. The bag now balances five marbles."],
+["When interest is added to the principal, it earns interest in the next period too.", "Draw two years of growth on a deposit of 100 dong at an assumed annual rate of 10% with no fees.", "Why might you earn 11 dong in interest in the second year?", "After one year the balance is 110 dong. One tenth of 110 is 11 dong."],
+["Adding a constant creates equal steps. Doubling creates increasingly large steps.", "Draw two rows starting with two dots each, adding two in one row and doubling the other.", "How many dots are in each row after three changes?", "Adding gives 4, 6, 8. Doubling gives 4, 8, 16. We cannot assume this growth will last forever."],
+["On a distance–time graph, a steeper line means a faster car if both axis scales stay fixed.", "Draw a journey with a stop at a red light before the car moves on.", "What does a horizontal segment mean?", "Time passes but total distance does not increase. The car is stationary."],
+["A line joining measurements helps us see a trend over time.", "Plot your study minutes over seven days. Label both axes with units.", "Should you enter zero for a day with no record?", "Enter zero only when you know you did not study. Missing data and no study are different things."],
+["A letter reveals what its writer saw, believed and wanted the recipient to understand.", "Compare a memoir with a contemporary document about the same event.", "Is an earlier source always more reliable?", "Time is just one factor. Consider the writer’s position, purpose and independent sources."],
+["The material and patterns of a bronze drum reveal techniques and forms of expression used by its makers.", "Use the reading on the Luy Lâu moulds to separate observations from inferences.", "Does a picture of a boat prove that everyone made a living at sea?", "No. A boat motif is cultural evidence, but we also need evidence about tools, settlements and livelihoods."],
+["A river can supply water and transport routes while also posing a flood risk.", "Mark Hanoi, the Red River and a trade route on a map.", "Why might two riverside locations develop differently?", "Trade access, terrain, policies and infrastructure investment may also differ."],
+["The same gesture can mean different things depending on place, time and the relationship between people.", "Describe two greetings and the situations in which people use them.", "How can you check whether you understand a ritual correctly?", "Ask several community members, observe the context and look for exceptions."],
+["Social norms guide behaviour even without signs or laws.", "Observe how people queue in two public places.", "If someone jumps the queue, can we conclude there is no norm?", "The reactions of others may reveal that a norm still exists despite the violation."],
+["A public decision distributes limited resources among groups with different needs.", "Split an imaginary budget between buses and parks and identify who benefits.", "What should we know beyond the total amount spent?", "Ask who decides, who benefits, who pays and who can respond."],
+["A shipping detour may take more time and fuel and reduce available carrying capacity.", "Draw routes from Asia to Europe through Suez and around the Cape of Good Hope.", "Do retail prices rise as soon as freight rates increase?", "It depends on inventories, contracts, the share of transport costs and alternative suppliers."],
+["One religious tradition may include many schools of thought and local practices.", "Compare community roles in two festivals, noting location and time.", "Can you infer someone's lifestyle from the name of their religion alone?", "No. Practices depend on individuals, communities and historical circumstances."],
+["In Confucian thought, conduct in everyday relationships is part of self-cultivation.", "Describe a time you gave frank yet respectful feedback.", "Why is memorising a rule insufficient for good conduct?", "You also need practice and consideration of circumstances and effects on others."],
+["Composition, materials and light can guide a viewer’s attention.", "Study the Van Gogh painting in the reading. Record three observations before reading the caption.", "How can we distinguish description from interpretation?", "“The figure is in the centre” describes position. “The figure holds power” is an interpretation that needs evidence."],
+["The gap between a character’s beliefs and what readers see can create humour.", "Read the dialogue about windmills in chapter VIII. Retell it from Sancho’s perspective.", "Does changing narrators change the event?", "The actions may stay the same, while explanations of motives and credibility differ."],
+["When supply falls and demand stays unchanged, the equilibrium price usually rises.", "Draw a vegetable stall before and after heavy rain with the same number of buyers.", "Must higher prices mean that buyers want to buy more?", "No. Falling supply can also raise prices."],
+["When changing a choice takes effort, many people keep the default option.", "Compare two newsletter forms, one with a preselected box and one with an empty box.", "Does a higher sign-up rate prove stronger demand?", "Not by itself. Defaults can change behaviour even when preferences remain the same."],
+["Distance adds up every stretch travelled. Displacement depends only on the starting and ending points.", "Draw a run around a lake that ends where it began.", "If displacement is zero, did the runner use energy?", "Yes. The runner completed a lap even though the start and finish coincided."],
+["Ice melts into liquid water, but the molecules are still water molecules.", "Draw molecules in ice, liquid water and water vapour, paying attention to their arrangement.", "Where do droplets on the outside of a cold glass come from?", "Water vapour in the air condenses on a sufficiently cold surface."],
+["Two objects at the same temperature can draw heat from your hand at different rates.", "Compare a metal handle and a wooden door in the same room.", "If metal feels colder, must its temperature be lower?", "No. When cooler than your hand, metal generally conducts heat away faster than wood."],
+["Light takes time to travel from a star to our eyes.", "Draw a star ten light years away and the path of its light.", "When did the star look the way we see it now?", "At this distance we see it as it was about ten years ago."],
+["When a fault slips suddenly, released energy travels as seismic waves.", "Draw an epicentre and two cities at different distances from it.", "Do places equally far from the epicentre suffer equal damage?", "Local geology, building types and preparedness can make a big difference."],
+["Weather describes short-term conditions, while climate describes their distribution over a long period.", "Compare a daily temperature curve with a long-term average.", "Does a cold spell disprove the global warming trend?", "No. We need long records, global coverage and several independent indicators."],
+["A scientific hypothesis must make a testable prediction.", "Plan an observation of two groups of plants receiving different amounts of light.", "Why give them similar amounts of water?", "If both water and light change, it is hard to identify what caused the difference."],
+["The right side of the heart sends blood to the lungs, and the left side pumps it to the body.", "Draw two loops connecting the heart, lungs and body with arrows.", "Why does the pulmonary artery carry oxygen-poor blood?", "Arteries are named for carrying blood away from the heart. This blood is on its way to the lungs to pick up oxygen."],
+["Several brain regions work together when we hear, understand and answer a question.", "Draw the sequence from hearing sounds to recognising words, recalling meaning and responding.", "Why is it hard to locate all memory in a single spot?", "Different ways of storing and retrieving information involve different networks."],
+["Numbers on a food label only make sense when you know how much food they refer to.", "Find a label showing sugar per 100 ml and compare that volume with the bottle size.", "How much sugar is in a 300 ml bottle labelled 5 g per 100 ml?", "Three equal portions of 5 g add up to 15 g of sugar."],
+["Living conditions and access to services influence community health.", "Design a safe walking route around a school.", "Is counting pedestrians only after the route opens enough to measure its impact?", "Compare the numbers with earlier counts, check for other changes and use a similar route for comparison if possible."],
+["The power grid needs to balance electricity generation and consumption over time.", "Plot solar generation and electricity demand across one day.", "Why might power run short in the evening even if the daily energy total is sufficient?", "Generation and use occur at different times. Storage, additional supply or shifts in demand may be necessary."],
+["Additive manufacturing builds an object by adding material layer by layer.", "Draw a sphere as a stack of thin circular slices.", "Why can changing print orientation affect strength?", "In many processes, bonds between layers differ from bonds within a layer."],
+["Customers pay to meet a specific need.", "Describe the value a convenience store provides beyond the product itself.", "Why might customers pay more for the same bottle of water?", "Location and time saved also have value."],
+["A credit sale can generate revenue before cash is collected.", "Draw a timeline showing delivery, revenue recognition and payment.", "Can a profitable business lack cash for payroll?", "Yes. Money may be tied up in receivables or inventory when wages are due."],
+["After variable costs are deducted, each unit sold contributes towards fixed costs.", "Draw ten boxes, each contributing 10,000 dong towards rent of 100,000 dong.", "If each unit contributes only 5,000 dong, how many must you sell?", "It takes twenty units to cover the rent if other costs stay the same."],
+["People may buy the same product for very different reasons.", "Divide café customers into those who need a workspace and those meeting friends.", "Do both groups value the same kind of space?", "They may differ. Ask about noise, seating and length of stay to find out."],
+["A business assumption becomes useful when you can test it.", "Design a test for a breakfast delivery service in one building.", "How does praise differ from an order?", "An order shows a more concrete commitment, but you still need to examine repeat purchases and profitability."],
+["Effective delegation requires clear goals, resources and appropriate decision-making authority.", "Write a request to organise a meeting with clear completion criteria.", "Why is a deadline alone insufficient?", "The person also needs to know the desired outcome, their authority and how to handle obstacles."],
+["A bonus metric can change how employees prioritise work.", "Consider what happens when rewards depend only on call volume.", "Do more calls guarantee more satisfied customers?", "Not necessarily. Check whether problems were solved or customers had to call again."],
+["Personal interests can influence decisions made on behalf of an organisation.", "List the people affected when a purchasing officer chooses a relative’s company.", "Is disclosing the relationship enough?", "Depending on the circumstances, an independent assessment or withdrawal from the decision may be necessary."],
+["Laws have geographical and temporal limits.", "Identify who issued a rule, where it applies and when it is in effect.", "Can an example from US law be applied directly to a contract in Vietnam?", "Check the governing law, current legal texts and the specific circumstances in Vietnam."],
+["Seeing a photograph online does not tell you how you may reuse it.", "Find the creator and licence terms of an illustration.", "Is attribution alone always sufficient to repost an image?", "No. Check the permissions, applicable exceptions and other conditions."],
+["An information system combines people, processes and technology.", "Trace an order from placement to delivery.", "What risk arises if two departments enter the address separately?", "The records may diverge when one team updates its copy. Decide which record to trust and who may edit it."],
+["A loop applies the same rule to each item in turn.", "Describe how to add up three invoices, then express it as a loop.", "If the list is empty and the initial sum is 0, what is the result?", "No additions take place, so the sum stays at 0."],
+["A model can find patterns in past data yet make mistakes in new situations.", "Design a test for a sales forecast using a month that was not used for training.", "Why is good performance on training data insufficient?", "The model may have memorised old examples. Test it on independent data and consider the cost of errors."]
+]
 </script>
 <script id="atlas-road-data" type="application/json">
 [
@@ -7335,6 +7567,25 @@ var ATLAS_CONFIG = {
     ['Tổng kết tuần', 'Đọc lại các ghi chép trong tuần, rồi chỉ mở nguồn để kiểm tra chỗ còn nghi ngờ.', 'Tóm tắt ba ý, hai ứng dụng và một câu hỏi chưa có lời giải.']
   ];
   var labels = ['Ôn từ trí nhớ','Đọc có mục tiêu','Giải thích dễ hiểu','Áp dụng','Liên hệ và đối thoại','Tự kiểm tra'];
+  var roadEn=JSON.parse(root.document.getElementById('atlas-road-en').textContent);
+  var translationsByText=Object.create(null);
+  topics.forEach(function(t,w){
+    roadEn[w].forEach(function(en,j){ translationsByText[t[j+3]]=en; });
+  });
+  [
+    ['Read the introduction and stop at the first example. Pick one concept worth remembering.','Retell the main idea as if talking to a friend.'],
+    ['Choose a figure, table or description in the reading. For a formula, first explain what each quantity means.','Draw three boxes, connect them with arrows and label each relationship.'],
+    ['Read a new example. Identify the conditions that make it work.','Move the example to your home or workplace. What changes?'],
+    ['Pick one claim in the reading. Find the evidence and identify what remains unclear.','Give a counterexample or a limit to the conclusion.'],
+    ['Revisit a difficult passage from a related perspective. Find a sentence that needs clarification.','Compare two explanations. How can you tell them apart?'],
+    ['Try teaching for two minutes before opening the reading. Check and clarify two points.','Use a new example and avoid unexplained jargon.'],
+    ['Read this week’s notes and check only the uncertain points against the source.','Summarise three ideas, two applications and one unanswered question.']
+  ].forEach(function(row,i){
+    translationsByText[days[i][1]]=row[0];translationsByText[days[i][2]]=row[1];
+  });
+  function study(tag,vi,en,quiet) {
+    return h(tag,{'class':'study-copy'},UI.tr(vi,en||translationsByText[vi],quiet));
+  }
   function text(tag, s, cls) { return h(tag, { text: s, 'class': cls || '' }); }
   function stack(list) { return h('div', { 'class': 'stack' }, list); }
   function row(list) { return h('div', { 'class': 'row' }, list); }
@@ -7360,10 +7611,13 @@ var ATLAS_CONFIG = {
           style:{display:'block',width:'100%',maxWidth:'599px',height:'auto',margin:'12px auto'}}));
         entry.pairs.forEach(function(pair,i){
           if(entry.n && i===entry.n)rows.push(text('h4',lang==='en'?'Practice · Đại Học H':'Ví dụ và thực hành · Đại Học H'));
-          rows.push(h('div',{'class':'bi-pair'},[
-            lang==='en'?null:h('span',{lang:'vi','class':'vi-line',text:pair[0]}),
-            lang==='vi'?null:h('span',{lang:'en','class':'en-line'},[pair[1],UI.sayBtns(pair[1])])
-          ]));
+          var parts=lang==='both' && A.readerPairs(pair[0],pair[1]) || [pair];
+          parts.forEach(function(part){
+            rows.push(h('div',{'class':'bi-pair'},[
+              lang==='en'?null:h('span',{lang:'vi','class':'vi-line',text:part[0]}),
+              lang==='vi'?null:h('span',{lang:'en','class':'en-line'},[part[1],UI.sayBtns(part[1])])
+            ]));
+          });
         });
         UI.replace(body,rows);
       }
@@ -7413,6 +7667,68 @@ var ATLAS_CONFIG = {
     43:[4,'Người mua cam để ép nước và người mua làm quà có thể chọn khác nhau ra sao?','Một người có thể ưu tiên lượng nước và giá, người kia có thể quan tâm hình thức. Cần hỏi khách để kiểm chứng.'],
     50:[4,'Khi bán túi cam này, hệ thống cần cập nhật gì?','Ghi số lượng, giá bán và tình trạng thanh toán rồi trừ lượng hàng tương ứng khỏi tồn kho.']
   };
+  var observationEnglish={
+  "1": [
+    "If you have just one hour, which two objects can help you start and finish on time?",
+    "Use the clock to set a stopping time and the notebook to record your goal and stopping point. Keep your phone out of reach if it distracts you."
+  ],
+  "2": [
+    "Why close the book while drawing the diagram?",
+    "Connecting ideas without looking reveals gaps in your memory. Open the book afterwards to check."
+  ],
+  "7": [
+    "Can asking people at this stall reveal why former customers left?",
+    "Those who left are missing from the sample. You need a way to reach them too."
+  ],
+  "9": [
+    "If you add one marble to the left pan, how can you keep the balance level?",
+    "Add a marble of equal mass to the right pan. Adding the same amount to both sides of an equation also preserves equality."
+  ],
+  "16": [
+    "Identify one benefit and one risk of riverside land.",
+    "The bridge links the banks and facilitates trade. Low ground may flood, so check elevation maps."
+  ],
+  "19": [
+    "If there is money for only one bridge, whose views should you seek?",
+    "Consider travellers, displaced households, producers and those paying. Each group may value a different location."
+  ],
+  "25": [
+    "After heavy rain, half as many oranges reach the market. How might the price change?",
+    "Prices tend to rise if demand stays constant and substitutes are limited. The photo alone cannot tell us the actual price."
+  ],
+  "28": [
+    "Do melting ice and the drops outside the glass come from the same source?",
+    "The ice melts into water inside. Water vapour in the air condenses on the cold outer surface."
+  ],
+  "29": [
+    "Which way does heat flow when ice enters warm water?",
+    "Heat flows from the warmer water to the colder ice. Some of that energy melts the ice."
+  ],
+  "37": [
+    "Is a bridge enough for safe walking?",
+    "Check footpaths, crossings, lighting and access at both ends."
+  ],
+  "40": [
+    "Why might someone buy the same bag of oranges closer to home?",
+    "Along with quality and price, buyers consider travel time and convenience."
+  ],
+  "41": [
+    "What changes if customers receive oranges today but pay at the weekend?",
+    "When revenue recognition criteria are met, the seller records a receivable. Cash arrives at the weekend."
+  ],
+  "43": [
+    "How might someone buying oranges for juice choose differently from someone buying a gift?",
+    "One buyer might focus on juice yield and price, the other on appearance. Ask them to check."
+  ],
+  "50": [
+    "What should the system update when this bag of oranges is sold?",
+    "Record quantity, selling price and payment status, then reduce inventory accordingly."
+  ]
+};
+  Object.keys(observationEnglish).forEach(function(k){
+    translationsByText[observations[k][1]]=observationEnglish[k][0];
+    translationsByText[observations[k][2]]=observationEnglish[k][1];
+  });
   /* Coordinates are percentages in the visible photograph, after framing. */
   var callouts = {
     1:[[73,45,'Hẹn giờ dừng'],[50,66,'Ghi việc tiếp theo']],
@@ -7452,7 +7768,7 @@ var ATLAS_CONFIG = {
     return h('figure',{style:{margin:'8px auto',maxWidth:'640px'}},[
       h('div',{style:{position:'relative',overflow:'hidden',borderRadius:'14px',paddingBottom:id?'66.66%':'0'}},[img,layer]),
       UI.check('Hiện chú thích trên ảnh',true,function(on){layer.style.display=on?'block':'none';}),
-      h('figcaption',{style:{paddingTop:'8px'}},[text('div','Tình huống minh họa · Ảnh tạo bằng AI','caption'),text('b',task[1]),fold('Xem cách lý giải',[text('div',task[2])])])]);
+      h('figcaption',{style:{paddingTop:'8px'}},[text('div','Tình huống minh họa · Ảnh tạo bằng AI','caption'),study('b',task[1]),fold('Xem cách lý giải',[study('div',task[2])])])]);
   }
   UI.bookExample = function (key) {
     for (var k=0;k<topics.length;k++) if (topics[k][0]===key && observations[k+1]) return scene(k+1);
@@ -7605,6 +7921,9 @@ var ATLAS_CONFIG = {
     return week ? 'Liên hệ với bài “'+topics[week-1][2]+'” đã học tuần trước. Hai bài có điểm gì chung?' :
       'Dùng một việc trong ngày của anh để giải thích cách chia giờ học.';
   }
+  topics.forEach(function(t,i){
+    translationsByText[connection(i)]=i?'Connect this with last week’s lesson. What do the two lessons have in common?':'Use an everyday activity to explain how you divide your study time.';
+  });
   function taskFor(id) {
     var w=Math.floor(id/7)+1, t=topics[w-1], day=id%7, task=observations[w];
     var question=t[5], answer=t[6], pic=recallPicture(w,day===0);
@@ -7628,7 +7947,27 @@ var ATLAS_CONFIG = {
       if (w===47) question='Người phụ trách mua hàng chọn công ty của người thân. '+question;
       if (w===26) question='Một mẫu đăng ký có sẵn dấu chọn, mẫu kia để trống. '+question;
     }
-    return {picture:pic,question:question,answer:answer};
+    var en=roadEn[w-1], q=translationsByText[question], a=translationsByText[answer];
+    if(day===0 && w===52){
+      q='If the model learned only the background colour of the first two pictures, which one would it misclassify?';
+      a='It would call the last apple a banana because of the pink background. Testing new pictures exposes this faulty rule.';
+    } else if(day===1){
+      q='Hide the picture and draw it from memory. How do the details relate to the topic of this lesson?';
+      a=en[0]+' '+en[1];
+    } else if(day===2){
+      a=en[0]+' Check your example against this principle.';
+    } else if(day===4){
+      q='Recall this lesson. '+translationsByText[connection(w-1)];
+      a=en[0]+' Does your connection explain a specific situation?';
+    } else if(day===5){
+      q='Teach this idea to a child in 60 seconds. Use a real example.';
+      a=en[0]+' Did you explain why and give an example?';
+    } else if(!q || day===3){
+      q=(day===3?'What might lead you to a wrong conclusion from this picture? ':'')+en[2];
+      if([9,10,11,12,30,33,42,43].indexOf(w)>=0)q=en[1]+' '+q;
+      q=({12:'A graph of distance against time. ',46:'A company pays bonuses based on call volume. ',47:'A purchasing officer selects a relative’s company. ',26:'One form has a preselected box, while the other leaves it blank. '}[w]||'')+q;
+    }
+    return {picture:pic,question:question,answer:answer,enQuestion:q,enAnswer:a};
   }
   var catalog=JSON.parse(root.document.getElementById('atlas-book-catalog').textContent);
   A.monthCards={};
@@ -7832,8 +8171,7 @@ var ATLAS_CONFIG = {
             }});
           });
           controls.className='stack answer-panel';controls.setAttribute('tabindex','-1');
-          UI.replace(controls,[text('b',kind==='custom'?'Gợi ý trả lời':'Đối chiếu với giáo trình'),text('div',answer),
-            vi[a] && a!==answer ? fold('Xem bản gốc và ghi công',[text('div',a)]) : null,
+          UI.replace(controls,[text('b',kind==='custom'?'Gợi ý trả lời':'Đối chiếu với giáo trình'),vi[a] && a!==answer ? study('div',answer,a) : text('div',answer),
             text('div','Anh nhớ đến đâu trước khi đối chiếu?','small'),
             h('div',{style:{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:'8px'}},grades)]);
         }
@@ -7895,7 +8233,7 @@ var ATLAS_CONFIG = {
       return stack(out);
     }
     var id=item.id, t=topics[Math.floor(id/7)], task=taskFor(id);
-    out.push(text('b',t[1]+' · Buổi '+(id+1)),task.picture,text('b',task.question));
+    out.push(text('b',t[1]+' · Buổi '+(id+1)),task.picture,study('b',task.question,task.enQuestion));
     var input=UI.field({label:'Tự trả lời trước khi xem gợi ý',multiline:true,rows:2,maxlength:600,placeholder:'Nói thành lời hoặc viết thử ở đây…'});
     var reveal=h('div');
     function open(){
@@ -7913,7 +8251,7 @@ var ATLAS_CONFIG = {
       var old=r.notes[id];
       input.control.readOnly=true;
       reveal.className='answer-panel';
-      UI.replace(reveal,stack([text('div','Gợi ý đối chiếu','caption'),text('div',task.answer),
+      UI.replace(reveal,stack([text('div','Gợi ý đối chiếu','caption'),study('div',task.answer,task.enAnswer),
         old ? text('div','Anh từng ghi · '+old,'small'):null,
         text('b','Trước khi xem gợi ý, anh nhớ đến đâu?'),
         h('div',{style:{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:'8px'}},grades),
@@ -8044,6 +8382,69 @@ var ATLAS_CONFIG = {
     ['Quầy cà phê thử nghiệm','Mỗi cốc bán 30 nghìn đồng, chi phí biến đổi 20 nghìn. Tiền thuê mỗi ngày là 500 nghìn. Hãy tính số cốc hòa vốn và đề xuất cách thử nhu cầu trước khi thuê dài hạn.','Mỗi cốc góp 10 nghìn để bù tiền thuê. Cần 50 cốc mỗi ngày nếu không có chi phí khác. Thử bán ngắn hạn đúng nhóm khách và ghi số đơn trả tiền.'],
     ['Trợ lý học tập bằng AI','Một nhóm muốn dùng bài làm của sinh viên để huấn luyện trợ lý học tập. Ai có quyền cho phép, dữ liệu đi đâu và làm thế nào biết công cụ thực sự giúp học tốt hơn?','Kiểm tra quyền sử dụng, sự đồng ý và dữ liệu cá nhân. Tách dữ liệu huấn luyện khỏi bài kiểm tra. Đo mức nhớ sau một tuần và so với nhóm học không dùng công cụ.']
   ];
+  var casesEn=[
+  [
+    "Studying after work",
+    "You are free only from 20:00 to 21:00. Someone claims that rereading always beats recalling. Divide the 60 minutes and design a way to test that claim after a week.",
+    "Note when you start and stop. Try the methods on two sets of ideas of similar difficulty, then compare how many ideas you recall correctly after equal delays."
+  ],
+  [
+    "Customer survey",
+    "18 of 20 respondents like the new design. All 20 are regular customers. Should you advertise that 90% of the market likes it?",
+    "18 out of 20 is 90% of respondents. People who have never bought were not asked. Rewrite the claim to reflect the sample and suggest another group to survey."
+  ],
+  [
+    "Choosing a rental plan",
+    "Plan A costs 100 thousand dong a month plus 5 thousand per km. Plan B has no monthly fee but costs 10 thousand per km. Plot both cost lines and advise someone travelling 10 km or 30 km.",
+    "Both cost the same at 20 km. For 10 km, B costs 100 thousand versus 150 thousand. For 30 km, A costs 250 thousand versus 300 thousand. The monthly fee shifts the starting point."
+  ],
+  [
+    "A riverside museum",
+    "An artefact was found near a river. A guide concludes that everyone in the ancient community lived by fishing. Rewrite the introduction and identify one more piece of evidence to seek.",
+    "Separate the find location from speculation about livelihoods. Compare dates, tools, food remains and evidence of trade."
+  ],
+  [
+    "A disrupted route",
+    "Goods reach the port two weeks late. One group favours distribution in order of arrival, while another prioritises hospitals. Who should decide and on what principle?",
+    "Identify who has authority, urgent needs and a transparent rule. Explain the effects of both transport routes and public trust."
+  ],
+  [
+    "Buying exhibition tickets",
+    "Few tickets remain. The website adds a paid audio guide by default. How could you tell whether buyers really want it?",
+    "Separate scarcity from the default effect. Ask buyers to actively choose, keeping prices and ticket availability comparable, then compare results."
+  ],
+  [
+    "Cold deliveries",
+    "Route A is short but congested, while route B is longer but faster. Ice in the box may melt. Which route would you test and what would you measure?",
+    "Compare actual travel times and temperatures on arrival. Use similar containers, amounts of ice and goods and repeat under comparable weather conditions."
+  ],
+  [
+    "A cold day",
+    "Someone cites today’s cold weather to reject a warming trend. Design a test using local data.",
+    "Distinguish weather from climate. Compare temperatures in the same season across decades, checking station locations and missing data."
+  ],
+  [
+    "Drinks at school",
+    "A bottle contains two servings with 12 g of sugar each. The school wants to reduce sugar intake. How would you change the label and evaluate the effect?",
+    "Show 24 g per bottle clearly. Compare sugar intake before and after, including substitute drinks. Do not infer individual health outcomes from bottle sales alone."
+  ],
+  [
+    "A 3D printing workshop",
+    "The workshop delivered goods worth 12 million dong and the customer will pay next month. Materials costing 8 million dong must be paid for today. Can you conclude that the workshop has enough cash?",
+    "Separate revenue, costs and cash flow. Check available cash and collection dates. Consider requesting a deposit before accepting the next order."
+  ],
+  [
+    "Testing a café",
+    "Each cup sells for 30 thousand dong with a variable cost of 20 thousand. Daily rent is 500 thousand. Calculate the break-even quantity and suggest how to test demand before signing a long lease.",
+    "Each cup contributes 10 thousand dong towards rent. The shop needs 50 cups a day if there are no other costs. Run a short trial with target customers and record paid orders."
+  ],
+  [
+    "An AI study assistant",
+    "A team wants to train a study assistant on student work. Who can give permission, where does the data go and how can you tell whether the tool improves learning?",
+    "Check usage rights, consent and personal data. Keep training data separate from test material. Measure recall after a week and compare with a group studying without the tool."
+  ]
+];
+  cases.forEach(function(c,i){c.forEach(function(v,j){translationsByText[v]=casesEn[i][j];});});
   var criteria=['Nhớ đúng ý chính khi đóng sách','Giải thích được vì sao bằng lời của mình','Áp dụng đúng vào tình huống mới','Liên hệ được với bài đã học hoặc việc thực tế và chỉ ra một giới hạn'];
   function examName(e){
     return e.year?'Tổng kết năm':e.quarter?'Đánh giá quý '+e.quarter:e.month?'Tình huống tháng '+e.month:'Kiểm tra tuần '+e.week;
@@ -8057,11 +8458,11 @@ var ATLAS_CONFIG = {
     var task=e.month?cases[e.month-1]:null, key=String(e.week);
     var before=A.examWeeks(r,e);
     var why=task?task[2]:t[6];
-    var questions=[text('b',t[5]),text('div','Gấp sách, trả lời vào sổ tay bên dưới rồi mới đối chiếu.')];
-    before.forEach(function(j){questions.push(text('div',topics[j][1]+' · '+topics[j][5],'small'));});
-    var answers=[text('div',t[6])];
-    before.forEach(function(j){answers.push(text('div',topics[j][1]+' · '+topics[j][6]));});
-    if(task) answers.push(text('b',task[0]),text('div',why));
+    var questions=[study('b',t[5]),text('div','Gấp sách, trả lời vào sổ tay bên dưới rồi mới đối chiếu.')];
+    before.forEach(function(j){questions.push(study('div',topics[j][5]));});
+    var answers=[study('div',t[6])];
+    before.forEach(function(j){answers.push(study('div',topics[j][6]));});
+    if(task) answers.push(study('b',task[0]),study('div',why));
     var score=(r.checks||{})[key]||'----';
     var feedback=text('div','','small');
     feedback.setAttribute('aria-live','polite');
@@ -8079,7 +8480,7 @@ var ATLAS_CONFIG = {
       }});
     });
     return [review,questions,[scene(e.week) || visual(e.week) || recallPicture(e.week,false),text('div','Dùng một chi tiết trong hình để giải thích ý chính của tuần cho người mới học.'),text('b',t[2])],
-      task?[text('b',task[0]),text('div',task[1]),text('div','Tình huống giả định · Ghi quyết định và lý do vào sổ tay.','caption')]:[text('div',t[4]),text('div','Thử áp dụng vào một việc ngày mai.')],
+      task?[study('b',task[0]),study('div',task[1]),text('div','Tình huống giả định · Ghi quyết định và lý do vào sổ tay.','caption')]:[study('div',t[4]),text('div','Thử áp dụng vào một việc ngày mai.')],
       [text('div',task?'Nối ít nhất hai môn đã học để bảo vệ quyết định.':connection(e.week-1)),text('div',examGuide(e))],
       [fold('Đối chiếu câu trả lời',answers),text('b','Tự đánh giá theo bài làm'),stack(fields),feedback]];
   }
@@ -8135,18 +8536,18 @@ var ATLAS_CONFIG = {
       var recall = first ? '' : 'Gấp sách lại. Anh còn nhớ gì về “' + topics[Math.floor((p.index-1)/7)][2] + '”? Kể một ví dụ rồi kiểm tra lại.';
       if (p.week && p.day) recall += ' Nhắc lại một ý của tuần trước về ' + topics[p.week-1][1] + '.';
       var blocks = [
-        first ? [scene(1),text('b','Một giờ học bắt đầu và kết thúc lúc nào?'),
-          text('div','Nhìn chiếc đồng hồ và cuốn sổ. Nếu bắt đầu lúc 20 giờ, anh có thể dành 15 phút để hiểu ví dụ, 25 phút đọc sách và 20 phút thực hành.'),
+        first ? [scene(1),study('b','Một giờ học bắt đầu và kết thúc lúc nào?',"When does your hour of study begin and end?"),
+          study('div','Nhìn chiếc đồng hồ và cuốn sổ. Nếu bắt đầu lúc 20 giờ, anh có thể dành 15 phút để hiểu ví dụ, 25 phút đọc sách và 20 phút thực hành.',"Look at the clock and notebook. If you start at 20:00, you can spend 15 minutes understanding the example, 25 minutes reading and 20 minutes practising."),
           text('div','20:00 → 20:15 → 20:40 → 21:00','num'),
-          text('div','Đặt giờ dừng giúp anh chọn phần quan trọng để đọc. Đến giờ, hãy đánh dấu chỗ đang đọc dở để hôm sau tiếp tục.'),
-          text('div','Thử ngay trong sổ tay bên dưới. Chọn giờ bắt đầu của anh rồi ghi ba mốc còn lại. Sau đó chuyển sang bước đọc sách.')]
+          study('div','Đặt giờ dừng giúp anh chọn phần quan trọng để đọc. Đến giờ, hãy đánh dấu chỗ đang đọc dở để hôm sau tiếp tục.',"Setting a stopping time helps you choose what matters most. When time is up, mark your place so you can continue tomorrow."),
+          study('div','Thử ngay trong sổ tay bên dưới. Chọn giờ bắt đầu của anh rồi ghi ba mốc còn lại. Sau đó chuyển sang bước đọc sách.',"Try this in the notebook below. Pick your starting time and write down the next three times. Then move to the reading step.")]
           : [recallPanel(r), !due ? text('div',recall) : null],
-        [first ? null : (scene(p.week+1) || recallPicture(p.week+1,false)),text('div',d[1]),source(t),text('div',t[0].indexOf('https://')===0?'Đọc và làm ví dụ trong '+mins[1]+' phút. Dùng thời gian còn lại để ghi một ý chính và một câu hỏi vào sổ tay.':'Chỉ đọc trong '+mins[1]+' phút. Nếu nguồn dài hoặc chưa có bản Việt, dùng gợi ý phía dưới và ghi lại điểm dừng. Chỉ đánh dấu khi đã đọc hết mục.', 'caption')],
-        [visual(p.week+1),text('div',t[3]),text('div',d[2]),text('div','Thử giải thích cho một em nhỏ trong 60 giây. Ghi lại ví dụ của anh vào sổ tay.')],
-        [text('div',t[4]),text('div',p.day === 0 ? 'Thử trên giấy hoặc kể lại thành lời.' : 'Đổi một điều kiện so với lần trước. Dự đoán kết quả rồi kiểm tra.')],
-        [text('div',connection(p.week)),
+        [first ? null : (scene(p.week+1) || recallPicture(p.week+1,false)),study('div',d[1]),source(t),text('div',t[0].indexOf('https://')===0?'Đọc và làm ví dụ trong '+mins[1]+' phút. Dùng thời gian còn lại để ghi một ý chính và một câu hỏi vào sổ tay.':'Chỉ đọc trong '+mins[1]+' phút. Nếu nguồn dài hoặc chưa có bản Việt, dùng gợi ý phía dưới và ghi lại điểm dừng. Chỉ đánh dấu khi đã đọc hết mục.', 'caption')],
+        [visual(p.week+1),study('div',t[3]),study('div',d[2]),study('div','Thử giải thích cho một em nhỏ trong 60 giây. Ghi lại ví dụ của anh vào sổ tay.',"Explain the idea to a child in 60 seconds. Record your example in your notebook.")],
+        [study('div',t[4]),study('div',p.day === 0 ? 'Thử trên giấy hoặc kể lại thành lời.' : 'Đổi một điều kiện so với lần trước. Dự đoán kết quả rồi kiểm tra.',p.day===0?'Try it on paper or say it aloud.':'Change one condition from last time. Predict the result and then check it.')],
+        [study('div',connection(p.week)),
           UI.btn('Thảo luận với AI Mentor',{href:'#/mentor?road='+p.index,kind:'secondary'})],
-        [text('b',t[5]),fold('Đối chiếu sau khi tự trả lời',[text('div',t[6]),text('div','Chỗ nào anh cần giải thích rõ hơn? Ghi lại để ôn ngày mai.')])]
+        [study('b',t[5]),fold('Đối chiếu sau khi tự trả lời',[study('div',t[6]),study('div','Chỗ nào anh cần giải thích rõ hơn? Ghi lại để ôn ngày mai.',"Which point needs a clearer explanation? Write it down for tomorrow.")])]
       ];
       var challenges = [
         t[5], 'Vẽ lại sơ đồ khi không nhìn sách. Mũi tên quan trọng nhất mang ý nghĩa gì?',
@@ -8156,8 +8557,8 @@ var ATLAS_CONFIG = {
         'Nếu người nghe chưa hiểu, anh sẽ đổi ví dụ như thế nào?',
         'Trả lời lại câu đầu tuần mà không xem ghi chú. ' + t[5]
       ];
-      blocks[5][0] = text('b',challenges[p.day]);
-      if (p.day>0 && p.day<6) blocks[5][1]=fold('Tự chấm câu trả lời', [text('div','Anh đã nêu lý do, cho ví dụ và nói rõ điều còn chưa chắc chưa? Đối chiếu từng ý với tài liệu rồi ghi điều cần sửa.')]);
+      blocks[5][0] = study('b',challenges[p.day],[null,'Redraw the diagram without looking. What does the most important arrow mean?','Which condition could change the outcome of your example?','What evidence would change your mind about today’s conclusion?',null,'How would you change the example if the listener did not understand?'][p.day]);
+      if (p.day>0 && p.day<6) blocks[5][1]=fold('Tự chấm câu trả lời', [study('div','Anh đã nêu lý do, cho ví dụ và nói rõ điều còn chưa chắc chưa? Đối chiếu từng ý với tài liệu rồi ghi điều cần sửa.',"Have you given reasons, an example and any uncertainties? Check each point against the reading and note what to correct.")]);
       if(exam) blocks=examBlocks(r,exam,t,blocks[0]);
 
       var steps = names.map(function (label,j) {
@@ -8188,7 +8589,7 @@ var ATLAS_CONFIG = {
         UI.mutate(function(s){ A.roadNext(s.road,Date.now()); },{immediate:true}); UI.render(); root.scrollTo(0,0);
       }});
       list.push(UI.card(stack([text('div','Hướng dẫn do AI biên soạn · Tự đánh giá, không tính tín chỉ','caption'),
-        UI.progress(i,6,'Đã xong '+i+' bước'), h('div',null,steps),note,
+        UI.langBar(),UI.progress(i,6,'Đã xong '+i+' bước'), h('div',null,steps),note,
         row([next,i ? UI.btn('Lùi một bước',{kind:'ghost',onClick:function(){UI.mutate(function(s){s.road.step=i-1;},{immediate:true});UI.render();}}):null]),
         text('div','Thời lượng mỗi bước là gợi ý. Đồng hồ dừng khi anh ẩn trang hoặc bấm Tạm dừng. Hết 60 phút, app lưu bước để học tiếp ngày mai.','caption')]),{cls:'section'}));
     }
@@ -8210,7 +8611,7 @@ var ATLAS_CONFIG = {
       return UI.card(fold((n+1)+'. '+phase+' · Tuần '+(13*n+1)+'–'+(13*n+13),topics.slice(n*13,n*13+13).map(function(x,j){
         var k=n*13+j;
         return fold((r.count>=(k+1)*7?'✓ ':k===p.week?'→ ':'')+(k+1)+'. '+x[1]+' · '+x[2],
-          [scene(k+1),text('div',x[3]),text('div',x[4]),text('div',x[5]),fold('Gợi ý trả lời',[text('div',x[6])]),source(x)]);
+          [scene(k+1),study('div',x[3],null,true),study('div',x[4],null,true),study('div',x[5],null,true),fold('Gợi ý trả lời',[study('div',x[6],null,true)]),source(x)]);
       }),n===Math.floor(p.week/13)));
     }))));
     if (r.active) list.push(UI.btn('Trở về kế hoạch cũ, giữ tiến độ',{kind:'ghost',onClick:function(){toggle(false);}}));
