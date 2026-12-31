@@ -5786,7 +5786,26 @@ var ATLAS_CONFIG = {
 
   function studyExample(key, en) {
     var body;
-    if (key === 'data-science/m00058' && en === 'Validation Techniques') {
+    if (key === 'intro-business/m67703' && en.indexOf('Web-based technology is increasingly') === 0) {
+      var training = h('div',{style:{maxWidth:'520px',margin:'auto',position:'relative'}},[
+        h('img',{src:'content/illustrations/biz-training.jpg',alt:'Cùng một học viên tập lái xe nâng bằng kính thực tế ảo, sau đó ngồi trên xe thật trong kho với người hướng dẫn.',loading:'lazy',style:{width:'100%',display:'block',borderRadius:'12px'}})
+      ]);
+      ['Mô phỏng · Kính VR','Tại kho · Xe thật'].forEach(function(label,i){
+        training.appendChild(h('span',{text:label,style:{position:'absolute',bottom:i?'2%':'52%',left:'2%',fontSize:'13px',padding:'3px 7px',color:'#fff',background:'#153637',borderRadius:'6px'}}));
+      });
+      body=[training,h('b',{text:'Ở khung nào học viên có thể thử lại một tình huống nguy hiểm mà không làm xe thật di chuyển?'}),
+        h('details',{},[h('summary',{text:'Xem gợi ý'}),h('p',{text:'Ở khung trên, học viên có thể dừng và tập lại trên máy mô phỏng. Ở khung dưới, người hướng dẫn giúp học viên làm quen với xe và không gian làm việc thực tế.'})]),
+        h('small',{text:'Ví dụ giả định · Ảnh AI do ImageGen tạo để so sánh cách đào tạo.'})];
+    } else if (key === 'intro-business/m67702' && en.indexOf('After a firm has attracted enough') === 0) {
+      var stages = h('div',{style:{fontSize:'15px'}});
+      [100,60,30,10].forEach(function(n,i){
+        stages.appendChild(h('div',{text:['Nhận hồ sơ','Qua sơ tuyển','Qua bài kiểm tra','Qua phỏng vấn'][i]+' · '+n}));
+        stages.appendChild(h('div',{style:{width:n+'%',height:'10px',marginBottom:'8px',borderRadius:'5px',background:'#218270'}}));
+      });
+      body=[stages,h('b',{text:'Ở bước nào số ứng viên giảm nhiều nhất nếu tính theo số người?'}),
+        h('details',{},[h('summary',{text:'So sánh từng bước'}),h('p',{text:'Sơ tuyển giảm 40 người, kiểm tra giảm 30, phỏng vấn giảm 20. Mỗi vòng chỉ xét người đã qua vòng trước. Qua phỏng vấn vẫn có thể còn bước xác minh.'})]),
+        h('small',{text:'Ví dụ giả định · Độ dài thanh biểu thị số người còn lại.'})];
+    } else if (key === 'data-science/m00058' && en === 'Validation Techniques') {
       var fruit = h('div',{style:{maxWidth:'460px',position:'relative',margin:'auto'}},[
         h('img',{src:'content/illustrations/ds-fruit.jpg',alt:'Khi học, táo ở nền xanh, chuối ở nền hồng. Khi kiểm tra, táo cũng ở nền hồng.',loading:'lazy',style:{width:'100%',display:'block',borderRadius:'12px'}})
       ]);
@@ -5888,7 +5907,7 @@ var ATLAS_CONFIG = {
     function slot(tag, attrs, u) { var el = h(tag, attrs); slots.push({ el: el, u: mod.units[u] }); return el; }
     function rawEl(tag, attrs, b) { return h(tag, attrs, rich(b.raw.raw, b.raw.holds)); }
     mod.blocks.forEach(function (b) {
-      if ((key === 'data-science/m00006' || key === 'data-science/m00005' || key === 'data-science/m00057' || key === 'data-science/m00058') && mod.units[b.u]) {
+      if ((key === 'intro-business/m67702' || key === 'intro-business/m67703' || key === 'data-science/m00006' || key === 'data-science/m00005' || key === 'data-science/m00057' || key === 'data-science/m00058') && mod.units[b.u]) {
         var aid = studyExample(key, mod.units[b.u].en);
         if (aid && !seenAid[mod.units[b.u].en]) { seenAid[mod.units[b.u].en] = true; cur().appendChild(aid); }
       }
