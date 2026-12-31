@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F7F7F2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F1220" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1f6fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1724" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ĐH Tương lai">
@@ -552,6 +552,123 @@ details.qa{border-top:1px solid var(--border);padding:10px 0} details.qa summary
  .study-lesson #road-current-step{padding-left:8px!important}
 }
 @media(max-width:360px){.shelf-grid{grid-template-columns:1fr 1fr;gap:20px 12px}.jacket{min-height:207px}.jacket strong{font-size:16px}.study-week li{width:28px;height:28px}}
+/* Study desk · shared surfaces, with opaque fallbacks for readers */
+:root{
+ --ivory:#f1f6fa;--ink-900:#112a3b;--slate-600:#4b6273;--green-700:#006e70;--green-600:#00595f;
+ --lime-400:#62e4d5;--lime-200:#92f4e7;--lime-100:#d4f5f1;--lime-700:#006564;
+ --surface-2:#f6fbfd;--sunk:#e6eff4;--border:#d8e4eb;--border-strong:#afc6d1;
+ --hero:linear-gradient(115deg,#e0f8f6,#fff);--hero-border:#c8e6e7;
+ --ice:#d1f5f3;--sky:#d8e7ff;--peach:#ffe7ce;--glass:#ffffffb8;--rim:#ffffffed;
+ --depth:0 10px 30px -13px #29537130,0 2px 5px #163e5610,inset 0 1px 1px var(--rim);
+ --r-md:20px;--r-sm:13px
+}
+:root[data-theme="dark"]{
+ --bg:#0c1724;--surface:#152638;--surface-2:#1a3043;--sunk:#101e2c;--border:#2d4254;--border-strong:#52697c;
+ --ice:#123e44;--sky:#203454;--glass:#182e42da;--rim:#ffffff20;--depth:0 9px 22px #050d1840,inset 0 1px 0 #ffffff08;
+ --primary:#70e7d8;--primary-hover:#9af6e7;--accent:#70e7d8;--accent-soft:#1c4249;--accent-text:#70e7d8;--focus:#70e7d8;
+ --hero:linear-gradient(115deg,var(--ice),var(--surface));--hero-border:var(--border)
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0c1724;--surface:#152638;--surface-2:#1a3043;--sunk:#101e2c;--border:#2d4254;--border-strong:#52697c;
+ --ice:#123e44;--sky:#203454;--glass:#182e42da;--rim:#ffffff20;--depth:0 9px 22px #050d1840,inset 0 1px 0 #ffffff08;
+ --primary:#70e7d8;--primary-hover:#9af6e7;--accent:#70e7d8;--accent-soft:#1c4249;--accent-text:#70e7d8;--focus:#70e7d8;
+ --hero:linear-gradient(115deg,var(--ice),var(--surface));--hero-border:var(--border)
+}}
+body{background:radial-gradient(ellipse at 14% 10%,var(--ice),transparent 51%),radial-gradient(ellipse at 100% 38%,var(--sky),transparent 54%),var(--bg);background-attachment:fixed}
+.sidebar,.topbar,.tabbar,.memory-clock{background:var(--surface);background:color-mix(in srgb,var(--surface) 87%,transparent);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.sidebar{border-color:var(--rim);box-shadow:8px 0 32px #0d475408}
+.nav a[aria-current=page],.nav a[aria-current=page] .ic,.tabbar a[aria-current=page],.tabbar a[aria-current=page] .ic{color:var(--primary)}
+.tabbar a[aria-current=page]:before{background:var(--primary)}
+.nav a[aria-current=page]{box-shadow:inset 0 0 0 1px var(--rim)}
+.card,.memory-clock,.study-path,.study-links a,.campus,.shelf-filter{border:1px solid var(--rim);box-shadow:var(--depth)}
+.card{background:color-mix(in srgb,var(--surface) 94%,transparent)}
+.btn:not(.secondary):not(.ghost):not(.danger):not(.accent){box-shadow:inset 0 1px 1px #fff4,0 4px 12px #006b751f}
+.memory-clock{padding:5px 8px 5px 16px;border-radius:26px;color:var(--primary)}
+.memory-clock .btn{border-radius:24px}
+.study-title h1,.page-title{letter-spacing:-.025em}
+.campus{display:grid;grid-template-columns:minmax(0,1fr) 27% 27%;padding:clamp(16px,2.5vw,34px);gap:12px;align-items:center;
+ border-radius:30px;color:var(--text);background:radial-gradient(ellipse at 52% 98%,var(--ice),transparent 58%),linear-gradient(115deg,var(--surface),var(--glass))}
+.campus:before{display:none}
+.campus>img{position:static;width:100%;height:auto;aspect-ratio:1;object-fit:contain;z-index:auto;filter:drop-shadow(0 12px 10px #16495925)}
+.campus-copy{grid-row:1;grid-column:1;padding:0;width:auto}
+.campus h1,.campus h2{font:750 clamp(28px,2.75vw,42px)/1.17 var(--font);letter-spacing:-.034em;margin:14px 0;color:var(--text);text-wrap:balance}
+.campus p{color:var(--text-2);line-height:1.55}
+.study-kicker{font-size:14px;color:var(--primary);font-weight:700}
+.study-actions .btn:not(.ghost){background:var(--primary);color:var(--on-primary);padding:14px 18px;text-align:center;text-wrap:balance;line-height:1.4}
+.study-actions .btn:not(.ghost):hover{background:var(--primary-hover)}
+.study-actions .btn.ghost{color:var(--primary);background:transparent}
+.study-actions .btn.ghost:hover{background:var(--accent-soft)}
+.study-actions .btn:focus-visible{outline-color:var(--focus)}
+.dial{display:grid;place-items:center;position:relative;justify-self:center;width:94%;max-width:248px;aspect-ratio:1;
+ padding:0;border:1px solid var(--rim);border-radius:28%;color:var(--text);font-family:inherit;
+ background:linear-gradient(145deg,var(--surface),var(--glass)),linear-gradient(130deg,#6bddd9,#70e5e1 30%,#ffbf92 85%);
+ box-shadow:inset 0 0 0 3px var(--glass),0 12px 24px -9px #23647d41,-4px 2px 14px #3ae6cf44,4px 5px 18px #ffb17536;container-type:inline-size}
+.dial:before,.dial:after{content:'';position:absolute;border-radius:50%;inset:9%}
+.dial:before{background:conic-gradient(from 180deg,#319ce9,#00bfb8 36%,#ffd078 64%,#ff865a 85%,#319ce9);
+ -webkit-mask:repeating-conic-gradient(#000 0 2deg,transparent 2deg 6deg);mask:repeating-conic-gradient(#000 0 2deg,transparent 2deg 6deg)}
+.dial:after{inset:16%;background:linear-gradient(145deg,var(--surface),var(--surface-2));box-shadow:0 4px 12px #22668422,inset 0 0 4px var(--rim)}
+.dial-face{z-index:1;display:grid;justify-items:center;line-height:1.3;font-size:12px;font-size:clamp(10px,7cqi,16px);color:var(--text-2);font-weight:600}
+.dial-face b{font-size:26px;font-size:18cqi;font-variant-numeric:tabular-nums;letter-spacing:-.05em;color:var(--text)}
+.dial-face small{font-size:inherit;color:var(--primary)}
+.dial i{position:absolute;inset:5%;transform:rotate(var(--angle,0deg));z-index:2;pointer-events:none}
+.dial i:before{content:'';position:absolute;left:44%;width:12%;height:12%;border-radius:50%;background:linear-gradient(145deg,#fff 25%,#d0e1ea);box-shadow:0 3px 6px #27517360,inset 1px 1px 3px white}
+.study-path{background:var(--glass);padding:14px 20px;border-radius:20px;margin:16px 0}
+.study-week{gap:clamp(6px,1.4vw,22px)}
+.study-week li{background:var(--surface);border-color:var(--border);width:36px;height:36px}
+.study-week .current{box-shadow:0 0 0 4px var(--ice)}
+.study-links{gap:16px}
+.study-links a{background:var(--glass);border-radius:22px;justify-content:flex-start;padding:12px 16px;gap:12px}
+.study-links img{width:clamp(60px,6vw,82px);aspect-ratio:1;object-fit:contain}
+.study-links a>span{display:grid;gap:3px}
+.study-links small{font-weight:400;color:var(--text-2);font-size:14px}
+.study-links .ic{margin-left:auto}
+.shelf-filter{padding:16px;background:var(--glass);border-radius:20px}
+.jacket{box-shadow:inset 5px 0 6px #0003,0 4px 0 -1px #eee9e2,0 6px 0 -1px #8997a4,0 13px 22px -10px #122c4880}
+.memory-desk #memory-question,.study-lesson #memory-question{background:var(--surface-2);padding:clamp(12px,2vw,24px);border-radius:18px;border:1px solid var(--border)}
+.study-lesson .langbar,.card .langbar{background:var(--surface);border-radius:12px}
+.study-lesson #road-current-step{background:var(--surface-2)}
+@media(max-width:940px){
+ .study-links a{padding:10px;gap:6px}
+ .study-links .ic{display:none}
+}
+@media(max-width:700px){
+ .campus{grid-template-columns:1fr 1fr;padding:18px;gap:18px;border-radius:24px}
+ .campus-copy{grid-row:2;grid-column:1/-1}
+ .campus>img,.dial{max-width:176px;justify-self:center}
+ .campus h1,.campus h2{margin:8px 0;font-size:clamp(24px,6vw,30px)}
+ .study-actions .btn:not(.ghost){width:100%;padding:12px}
+ .study-links{gap:8px;align-items:stretch}
+ .study-links a{padding:9px 2px;gap:2px;border-radius:16px;font-size:14px;text-align:center}
+ .study-links small{font-size:12px}
+ .study-links img{width:56px}
+ .study-path{padding:13px;justify-content:center}
+ .study-week{flex:1 0 100%;gap:3px}
+ .study-week li{width:clamp(28px,8.6vw,36px);height:clamp(28px,8.6vw,36px)}
+ .memory-clock{font-size:14px;padding-left:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .study-links a,.dial,.jacket,.nav a{transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
+ @media(hover:hover){
+  .study-links a:hover,button.dial:hover,.shelf-item:hover .jacket{transform:translateY(-4px);box-shadow:var(--shadow-2)}
+ }
+ button.dial:active{transform:scale(.97)}
+ @keyframes desk-in{from{opacity:.25;transform:translateY(7px)}}
+ @keyframes reveal-answer{from{opacity:.3;transform:perspective(700px) rotateX(-12deg)}}
+ .campus,.study-stats,.shelf-grid,.memory-desk{animation:desk-in .28s var(--ease)}
+ #memory-question .answer-panel{animation:reveal-answer .26s var(--ease);transform-origin:top}
+}
+.study-stats.section{margin-bottom:20px}
+.desk-heading{align-items:center}
+.desk-heading>.grow>img{float:left;width:82px;height:82px;object-fit:contain;margin:0 16px 0 0}
+.desk-heading>.grow{display:flow-root}
+.desk-heading>.grow .eyebrow{padding-top:8px}
+@media(max-width:700px){
+ .desk-heading>.grow>img{width:58px;height:58px;margin-right:10px}
+ .desk-heading>.grow .eyebrow{padding-top:0;font-size:11px}
+ .desk-heading .muted{font-size:15px}
+ .study-library .desk-heading>.grow{display:flow-root}
+}
+@media(forced-colors:active){.dial{border:2px solid ButtonText}.dial:before,.dial i{display:none}}
 </style>
 </head>
 <body>
@@ -3717,8 +3834,8 @@ var ATLAS_CONFIG = {
 
   UI.pageHead = function (title, opts) {
     opts = opts || {};
-    return h('div', { 'class': 'page-head' }, [
-      h('div', { 'class': 'grow' }, [opts.eyebrow ? h('p', { 'class': 'eyebrow', text: opts.eyebrow }) : null, typeof title === 'string' ? h('h1', { 'class': 'page-title', tabindex: '-1', text: title }) : h('h1', { 'class': 'page-title', tabindex: '-1' }, [title]),
+    return h('div', { 'class': 'page-head'+(opts.art?' desk-heading':'') }, [
+      h('div', { 'class': 'grow' }, [opts.art ? h('img',{src:'brand/'+opts.art+'.webp',alt:''}) : null,opts.eyebrow ? h('p', { 'class': 'eyebrow', text: opts.eyebrow }) : null, typeof title === 'string' ? h('h1', { 'class': 'page-title', tabindex: '-1', text: title }) : h('h1', { 'class': 'page-title', tabindex: '-1' }, [title]),
         opts.titleEn ? h('p', { 'class': 'en-title', lang: 'en' }, [opts.titleEn, UI.sayBtns ? UI.sayBtns(opts.titleEn) : null]) : null,
         opts.lead ? h('p', { 'class': 'muted', style: { margin: '8px 0 0', maxWidth: '68ch' } }, opts.lead) : null]),
       opts.actions ? h('div', { 'class': 'row' }, opts.actions) : null
@@ -4915,7 +5032,7 @@ var ATLAS_CONFIG = {
       UI.replace(wrap, h('div', { 'class': 'stack' }, [head, src, box]));
     }
     next();
-    return h('div', null, [UI.pageHead('Ôn tập', { lead: UI.state.road.active && !total && A.beforeFirstRecall(UI.state.road,Date.now()) && !UI.bookRecallCount() ? 'Lịch ôn bắt đầu sau khi anh học bài.' : UI.state.road.active ? 'Nhìn hình, tự kể lại rồi mới đối chiếu. Thời gian ôn đã tính trong 60 phút hôm nay.' : 'Thẻ ghi nhớ và câu sai cần làm lại.', actions: [UI.btn('Sổ lỗi', { href: '#/mistakes', kind: 'secondary', icon: 'note' })] }),
+    return h('div', null, [UI.pageHead('Ôn tập',{art:'study-1', lead: UI.state.road.active && !total && A.beforeFirstRecall(UI.state.road,Date.now()) && !UI.bookRecallCount() ? 'Lịch ôn bắt đầu sau khi anh học bài.' : UI.state.road.active ? 'Nhìn hình, tự kể lại rồi mới đối chiếu. Thời gian ôn đã tính trong 60 phút hôm nay.' : 'Thẻ ghi nhớ và câu sai cần làm lại.', actions: [UI.btn('Sổ lỗi', { href: '#/mistakes', kind: 'secondary', icon: 'note' })] }),
       UI.state.road.active ? UI.memoryReview() : UI.roadInvite(),
       UI.state.road.active && UI.state.road.count ? UI.memoryMap() : null,
       total || !UI.state.road.active ? UI.note('info', total + ' mục ôn từ các bài học khác.') : null,
@@ -5082,7 +5199,7 @@ var ATLAS_CONFIG = {
     days30.forEach(function (d) { minutes30 += d.minutes; if (d.minutes) active30++; });
     var mis = s.learning.mistakes, openN = mis.filter(function (m) { return m.status === 'open'; }).length;
     var ea = s.learning.entryAssessment;
-    var nodes = [UI.pageHead('Tiến độ', { lead: s.road.active?'Theo dõi số buổi, thẻ đã gặp và kỹ năng cần luyện thêm.':'Mọi con số tính từ dữ liệu học thật trên máy này. Năng lực chỉ sáng lên khi có bằng chứng: câu trả lời, bài giải thích, bài áp dụng, sản phẩm.' })];
+    var nodes = [UI.pageHead('Tiến độ',{art:'study-2', lead: s.road.active?'Theo dõi số buổi, thẻ đã gặp và kỹ năng cần luyện thêm.':'Mọi con số tính từ dữ liệu học thật trên máy này. Năng lực chỉ sáng lên khi có bằng chứng: câu trả lời, bài giải thích, bài áp dụng, sản phẩm.' })];
     if (s.road.active || s.road.count || s.road.bank) nodes.push(UI.studyStats());
     nodes.push(h('div', { 'class': 'grid two' }, [
       UI.card([h('p', { 'class': 'eyebrow', text: 'Tổng quan' }), UI.kvTable([['Bài đã học', done + '/' + total], ['Ngày có học (30 ngày)', active30], ['Phút học (30 ngày)', minutes30],
@@ -7990,19 +8107,41 @@ var ATLAS_CONFIG = {
     return (catalog[parts[0]]||{})[parts[1]]||0;
   };
   function minutes(){var r=UI.state.road;return !r.count ? A.roadPlan(r,Date.now()) : bankNow().plan;}
-  function campus(kids){
-    return h('div',{'class':'campus'},[h('img',{src:'brand/campus-h.webp',alt:'Minh họa AI · Sinh viên dưới hàng cây trước giảng đường có tháp đồng hồ.'}),h('div',{'class':'campus-copy'},kids)]);
+  function campus(kids,mode){
+    var live=mode==='live',done=mode==='done';
+    var props={'class':'dial'};
+    if(live){
+      props.type='button';
+      props['aria-label']='Tạm dừng buổi học';
+      props.onclick=function(){
+        var control=doc.querySelector('.memory-clock button');
+        if(control){control.click();control.focus();}
+      };
+    }
+    var face=h('span',{'class':'dial-face'},[
+      text('span',live?'Còn lại':done?'Hôm nay':'Mỗi ngày'),
+      text('b',live?remaining(3600000-A.roadClock(UI.state.road,Date.now()).used):done?'✓':'60'),
+      text('small',live?'Tạm dừng':done?'Đã xong':'phút')
+    ]);
+    return h('div',{'class':'campus'},[
+      h('img',{src:'brand/campus-3d.webp',alt:'Minh họa AI · Giảng đường trên chồng sách.'}),
+      h('div',{'class':'campus-copy'},kids),
+      h(live?'button':'div',props,[face,h('i',{'aria-hidden':'true'})])]);
   }
   UI.welcomeCampus=function(){
     return h('div',{'class':'study-welcome'},[campus([text('div','ĐẠI HỌC H   /   52 TUẦN','study-kicker'),
       text('h1','Một giờ mỗi ngày','page-title'),text('p','Khám phá 32 giáo trình qua hình ảnh, câu hỏi và tình huống thực tế.')])]);
   };
-  function shortcuts(){
+  function shortcuts(r,due){
     return h('nav',{'class':'study-links','aria-label':'Góc học tập'},[
       ['library','book','Thư viện'],['review','review','Ôn tập'],['progress','chart','Tiến độ']
-    ].map(function(a){return h('a',{href:'#/'+a[0]},[UI.icon(a[1]),text('span',a[2])]);}));
+    ].map(function(a,n){
+      var hint=['32 giáo trình',due?due+' thẻ đến hạn':'Chưa đến hạn',r.count+' / 364 buổi'][n];
+      return h('a',{href:'#/'+a[0]},[h('img',{src:'brand/study-'+n+'.webp',alt:''}),
+        h('span',null,[text('b',a[2]),text('small',hint)]),UI.icon('arrow-right')]);
+    }));
   }
-  function dashboard(r,p,t,exam,mins,actions){
+  function dashboard(r,p,t,exam,mins,actions,due){
     var title=exam?examName(exam)+' · '+t[2]:t[2];
     var daysDone=r.count-p.week*7;
     var timeline=h('ol',{'class':'study-week','aria-label':'Tiến độ tuần '+(p.week+1)},days.map(function(day,n){
@@ -8015,8 +8154,8 @@ var ATLAS_CONFIG = {
       h('div',{'class':'row between study-title'},[text('h1',r.active?'Hôm nay':'Lộ trình 60 phút','page-title'),text('div',UI.vnDateLong(Date.now()),'small muted')]),
       campus([text('div','Tuần '+(p.week+1)+' / 52   ·   '+t[1],'study-kicker'),text('h2',title),
         text('p',p.end?'Đã hoàn thành 364 buổi':p.rest?'Đã xong hôm nay':!r.count?'Buổi 1 · 15 phút học qua hình · 25 phút đọc · 20 phút thực hành':'Buổi '+(p.day+1)+' · '+mins[0]+' phút ôn · '+(60-mins[0])+' phút học'),
-        h('div',{'class':'study-actions'},actions)]),
-      h('div',{'class':'study-path'},[timeline,text('div',p.rest?daysDone+'/7 buổi':days[p.day][0],'small')]),shortcuts()
+        h('div',{'class':'study-actions'},actions)],p.rest?'done':r.active?'live':''),
+      h('div',{'class':'study-path'},[timeline,text('div',p.rest?daysDone+'/7 buổi':days[p.day][0],'small')]),shortcuts(r,due)
     ]);
   }
   function shelf(){
@@ -8051,7 +8190,7 @@ var ATLAS_CONFIG = {
     var check=h('input',{type:'checkbox',onchange:function(){ongoing=check.checked;paint();}});
     function reset(){field.control.value=select.control.value=query=chosen='';check.checked=ongoing=false;paint();field.control.focus();}
     paint();
-    return h('div',{'class':'study-library'},[UI.pageHead('Thư viện',{eyebrow:'OpenStax · Bìa minh họa bằng AI',actions:[UI.btn('Chương trình học',{kind:'secondary',href:'#/program'})]}),
+    return h('div',{'class':'study-library'},[UI.pageHead('Thư viện',{art:'study-0',eyebrow:'OpenStax · Bìa minh họa bằng AI',actions:[UI.btn('Chương trình học',{kind:'secondary',href:'#/program'})]}),
       h('div',{'class':'shelf-filter'},[field,select]),h('div',{'class':'row between'},[status,h('label',{'class':'row small'},[check,'Đã đánh dấu đọc'])]),grid]);
   }
   UI.route('library',shelf,{title:'Thư viện',nav:'library'});
@@ -8317,6 +8456,7 @@ var ATLAS_CONFIG = {
       root.scrollTo(0,0);
       return;
     }
+    if (w.dial) updateDial(w.dial,left);
     if (w.label) w.label.textContent='Còn '+remaining(left)+' / 60 phút';
     if (w.review && c.reviewed>=w.reviewLimit && !w.alerted && r.count<364) {
       w.alerted=true;
@@ -8338,6 +8478,10 @@ var ATLAS_CONFIG = {
       UI.save();
     }
   };
+  function updateDial(el,left){
+    el.querySelector('b').textContent=remaining(left);
+    el.style.setProperty('--angle',(3600000-left)/10000+'deg');
+  }
   UI.withRoadClock=function(page,path){
     watch=null;
     var r=UI.state && UI.state.road;
@@ -8354,6 +8498,8 @@ var ATLAS_CONFIG = {
     if (!running) { paused=false; return page; }
     var label=text('b','Còn '+remaining(left)+' / 60 phút','num');
     watch.label=label;
+    watch.dial=home && page.querySelector && page.querySelector('button.dial');
+    if(watch.dial) updateDial(watch.dial,left);
     var holder=h('div',null,[page]);
     var button=UI.btn('',{kind:'secondary',size:'sm',onClick:function(){
       tick(true);
@@ -8518,7 +8664,7 @@ var ATLAS_CONFIG = {
       var active=root.document.getElementById('road-current-step');
       if(active){active.open=true;active.scrollIntoView({block:'start'});active.querySelector('summary').focus();}
     }}));
-    list.push(dashboard(r,p,t,exam,mins,hero));
+    list.push(dashboard(r,p,t,exam,mins,hero,due));
     hero=[UI.progress(r.count,364,r.count+' trên 364 buổi',{accent:true})];
     var completed=Object.keys(r.checks||{}).filter(function(k){return Number(k)*7<=r.count && r.checks[k].indexOf('-')<0;});
     var totals=[completed.length,0,0,0];
