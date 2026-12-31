@@ -5786,7 +5786,40 @@ var ATLAS_CONFIG = {
 
   function studyExample(key, en) {
     var body;
-    if (key === 'data-science/m00057' && en === 'Should That Be a Graph or a Table?') {
+    if (key === 'data-science/m00058' && en === 'Validation Techniques') {
+      var fruit = h('div',{style:{maxWidth:'460px',position:'relative',margin:'auto'}},[
+        h('img',{src:'content/illustrations/ds-fruit.jpg',alt:'Khi học, táo ở nền xanh, chuối ở nền hồng. Khi kiểm tra, táo cũng ở nền hồng.',loading:'lazy',style:{width:'100%',display:'block',borderRadius:'12px'}})
+      ]);
+      ['Học · Táo','Học · Chuối','Thử · ?'].forEach(function(label,i){
+        fruit.appendChild(h('span',{text:label,style:{position:'absolute',top:(2+100*i/3)+'%',left:'2%',fontSize:'13px',lineHeight:'1.5',padding:'2px 7px',background:'#132f35',color:'#fff',borderRadius:'6px'}}));
+      });
+      body=[fruit,h('b',{text:'Nếu chỉ nhìn màu nền, máy sẽ gọi quả ở ảnh cuối là gì?'}),
+        h('details',{},[h('summary',{text:'Xem dự đoán'}),h('p',{text:'Máy sẽ đoán là chuối vì thấy nền hồng. Quy tắc này đúng cả hai ảnh lúc học nhưng sai khi đổi nền. Hãy thử ảnh mới với nhiều màu nền để xem máy có thực sự nhận ra quả hay không.'})]),
+        h('small',{text:'Ví dụ giả định · Ảnh AI tạo bằng ImageGen.'})];
+    } else if (key === 'data-science/m00058' && en.indexOf('k-fold cross-validation works') === 0) {
+      var folds = h('div',{style:{display:'grid',gridTemplateColumns:'auto repeat(3,1fr)',gap:'4px',alignItems:'center',fontSize:'14px'}});
+      ['A','B','C'].forEach(function(group,i){
+        folds.appendChild(h('span',{text:'Lượt '+(i+1)}));
+        ['A','B','C'].forEach(function(letter){
+          var held = group === letter;
+          folds.appendChild(h('div',{text:letter+(held?' · Thử':' · Học'),style:{color:'#133838',background:held?'#ffcd89':'#c9ece2',textAlign:'center',padding:'6px 0',borderRadius:'5px'}}));
+        });
+      });
+      body=[folds,h('b',{text:'Nhìn từ trên xuống, nhóm B được dùng để thử ở lượt nào?'}),
+        h('p',{text:'Ở lượt thứ hai, mô hình học từ A và C, rồi thử trên B. Mỗi lượt huấn luyện lại từ đầu. Mỗi nhóm được dùng để thẩm định đúng một lần.'}),
+        h('small',{text:'Ví dụ giả định · Chia dữ liệu huấn luyện thành ba nhóm bằng nhau. Tập kiểm thử cuối cùng vẫn để riêng.'})];
+    } else if (key === 'data-science/m00058' && en === 'Classification Accuracy') {
+      var inbox = h('div',{role:'img','aria-label':'Trong 100 email có 95 thư thường màu xanh và 5 thư rác màu cam.',style:{display:'grid',gridTemplateColumns:'repeat(10,1fr)',gap:'3px'}});
+      for (var j=0;j<100;j++) inbox.appendChild(h('span',{style:{background:j<95?'#168071':'#dd7122',height:'10px',borderRadius:'2px'}}));
+      body=[inbox,h('small',{style:{display:'block'},text:'Ví dụ theo bài · 95 thư thường màu xanh, 5 thư rác màu cam.'}),h('b',{text:'Nếu máy luôn đoán là thư thường, nó bắt được mấy thư rác?'}),
+        h('details',{},[h('summary',{text:'Kiểm tra'}),h('p',{text:'Không bắt được thư rác nào dù đoán đúng 95 trên 100 thư. Muốn biết máy lọc thư rác tốt đến đâu, hãy xem riêng 5 ô cam.'})])];
+    } else if (key === 'data-science/m00058' && en.indexOf('Recall from Correlation and Linear Regression Analysis that,') === 0) {
+      body=[h('div',{role:'img','aria-label':'Mô hình giải thích 75% phương sai giá nhà, còn lại 25%.',style:{display:'flex',textAlign:'center',color:'#123630',fontWeight:'bold'}},[
+        h('span',{text:'75%',style:{background:'#9ae1cb',width:'75%',padding:'9px 0'}}),h('span',{text:'25%',style:{background:'#ffcd89',width:'25%',padding:'9px 0'}})]),
+        h('b',{text:'Phần xanh có nghĩa là cứ bốn căn nhà thì đoán đúng giá ba căn không?'}),
+        h('p',{text:'Không. Cả thanh là tổng mức biến thiên của giá nhà quanh giá trung bình. Phần xanh là phần mô hình giải thích được, phần cam là phần còn lại.'}),
+        h('small',{text:'Minh họa theo ví dụ R² = 0,75 trong bài.'})];
+    } else if (key === 'data-science/m00057' && en === 'Should That Be a Graph or a Table?') {
       var barsSales = h('div',{role:'img','aria-label':'Số ly bán từ thứ Hai tới thứ Sáu lần lượt là 40, 60, 20, 80 và 100.'});
       var salesTable = h('table',{style:{width:'100%',textAlign:'center'}});
       var days = h('tr'), sales = h('tr');
@@ -5855,7 +5888,7 @@ var ATLAS_CONFIG = {
     function slot(tag, attrs, u) { var el = h(tag, attrs); slots.push({ el: el, u: mod.units[u] }); return el; }
     function rawEl(tag, attrs, b) { return h(tag, attrs, rich(b.raw.raw, b.raw.holds)); }
     mod.blocks.forEach(function (b) {
-      if ((key === 'data-science/m00006' || key === 'data-science/m00005' || key === 'data-science/m00057') && mod.units[b.u]) {
+      if ((key === 'data-science/m00006' || key === 'data-science/m00005' || key === 'data-science/m00057' || key === 'data-science/m00058') && mod.units[b.u]) {
         var aid = studyExample(key, mod.units[b.u].en);
         if (aid && !seenAid[mod.units[b.u].en]) { seenAid[mod.units[b.u].en] = true; cur().appendChild(aid); }
       }
