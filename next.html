@@ -6554,7 +6554,16 @@ var ATLAS_CONFIG = {
 
   function studyExample(key, en) {
     var body;
-    if(key==='writing/m00013' && en.indexOf('Images, however, present')===0){
+    if(key==='college-success/m79845' && en.indexOf('Consider the following chart that shows')===0){
+      body=[h('div',{'class':'stack'},[h('small',{text:'Ví dụ giả định · Thu nhập cộng dồn cùng kỳ, đơn vị triệu đồng'})].concat([
+        ['Không học thêm',100],['Học thêm',130],['Chi phí khóa học',10]
+      ].map(function(row){
+        return h('div',null,[h('span',{text:row[0]+' · '+row[1]}),h('div',{'aria-hidden':'true',style:{width:(100*row[1]/130)+'%',background:row[1]===10?'#ca822c':'#33958c',borderRadius:'5px',height:'14px'}})]);
+      }))),
+      h('b',null,UI.tr('Học thêm giúp kiếm thêm bao nhiêu sau khi trừ chi phí?','How much extra income is left after paying for the course?')),
+      h('details',{},[h('summary',{text:'Xem từng bước'}),h('p',null,UI.tr('Giả sử chỉ việc học tạo ra chênh lệch. Thu nhập tăng 130 − 100 = 30 triệu. Trừ 10 triệu học phí còn 20 triệu. Mỗi đồng bỏ ra thu thêm 2 đồng sau chi phí, tức ROI 200% cho cả kỳ.','Assume the course alone makes the difference. Extra income is 130 − 100 = 30 million. After the 10 million fee, 20 million remains. Each unit spent earns two extra units net, a 200% return over the whole period.'))]),
+      h('small',null,UI.tr('Biểu đồ gốc dùng số trung bình theo giá đô la Mỹ năm 2008. Mức 1.500% trong sách là ví dụ cho cả đời, không bảo đảm cho từng người và không phải lãi hằng năm.','The original chart uses averages in 2008 US dollars. The 1,500% example in the book is a lifetime illustration, not a guaranteed or annual return.'))];
+    } else if(key==='writing/m00013' && en.indexOf('Images, however, present')===0){
       body=[h('img',{src:'content/illustrations/study-02-3.jpg',alt:'Sinh viên đang lắp một cây cầu mô hình bằng các thanh gỗ nhỏ.',style:{width:'100%',maxHeight:'42vh',objectFit:'contain'}}),
         h('small',{text:'Minh họa AI · ImageGen · Hai chú thích giả định'}),
         h('p',null,UI.tr('A. Sinh viên lắp cầu mô hình.','A. A student assembles a model bridge.')),
