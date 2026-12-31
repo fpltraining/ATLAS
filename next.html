@@ -5784,12 +5784,49 @@ var ATLAS_CONFIG = {
     kidsOut.forEach(function (x) { if (x) el.appendChild(x); });
   }
 
-  function renderBlocks(mod) {
+  function studyExample(key, en) {
+    if (key !== 'data-science/m00006') return null;
+    var body;
+    if (en === 'Multiple Regression Models Using R') {
+      var photo = h('div', {style:{position:'relative',maxWidth:'520px',margin:'0 auto'}}, [
+        h('img',{loading:'lazy',src:'content/illustrations/ds-house.jpg',alt:'Cùng một căn nhà trước và sau khi mở rộng phòng khách bằng kính bên phải.',style:{width:'100%',display:'block',borderRadius:'12px'}})
+      ]);
+      ['Trước · 3 phòng ngủ','Sau · Thêm 100 ft² bên phải'].forEach(function(label,i){
+        photo.appendChild(h('span',{text:label,style:{position:'absolute',left:'3%',top:i?'52%':'2%',background:'#17372f',color:'#fff',fontSize:'13px',padding:'4px 8px',borderRadius:'6px'}}));
+      });
+      body = [photo, h('b',{text:'Số phòng ngủ vẫn là 3. Mô hình sẽ dự đoán giá thay đổi bao nhiêu?'}),
+        h('details', null,[h('summary',{text:'Xem lời giải'}),h('p',{text:'Theo hệ số làm tròn trong ví dụ, mỗi foot vuông tăng thêm ứng với 66 đô la khi số phòng ngủ giữ nguyên. Với 100 ft², giá dự đoán tăng 100 × 66 = 6.600 đô la. Đây là chênh lệch do mô hình dự đoán, không bảo đảm giá bán thực tế tăng như vậy.'})]),
+        h('small',{text:'Ảnh AI · Diện tích tăng thêm là giả định minh họa.'})];
+    } else if (en === 'Binomial distribution:') {
+      var bars = h('div', {style:{display:'flex',alignItems:'flex-end',height:'110px',gap:'2px'},role:'img','aria-label':'Phân phối nhị thức với 20 người, xác suất 65%. Cột tại giá trị 13 là đúng 13 người.'});
+      var prob=Math.pow(0.35,20), sum=0, exact=0;
+      for(var k=0;k<=20;k++){
+        if(k<=13) sum+=prob;
+        if(k===13) exact=prob;
+        bars.appendChild(h('div',{style:{flex:'1',height:Math.max(1,prob*540)+'px',background:k===13?'#da792a':'var(--primary)',opacity:k>13?'0.24':'1'}}));
+        prob*=((20-k)/(k+1))*(0.65/0.35);
+      }
+      function percent(x){return (100*x).toFixed(2).replace('.',',')+'%';}
+      body=[bars,h('div',{style:{display:'flex',justifyContent:'space-between'}},['0',h('b',{style:{marginLeft:'28%'},text:'13'}),'20']),
+        h('b',{text:'Có đúng 13 người hay nhiều nhất 13 người trả lời “dễ sử dụng”?'}),
+        h('p',{text:'Hai ví dụ B.3 và B.4 đặt câu hỏi giống nhau nhưng lệnh R tính hai đại lượng khác nhau. Mỗi cột là một số người trong nhóm 20 người. Chiều cao biểu thị xác suất.'}),
+        h('div',{text:'dbinom · Chỉ cột cam (đúng 13) = '+percent(exact)}),
+        h('div',{text:'pbinom · Cộng các cột từ 0 đến hết cột cam (tối đa 13) = '+percent(sum)}),
+        h('small',{text:'Minh họa bổ sung tính theo phân phối nhị thức với xác suất thành công 65% mỗi lần thử.'})];
+    } else return null;
+    return UI.card(h('div',{'class':'stack',lang:'vi'},body),{cls:'section ds-visual'});
+  }
+  function renderBlocks(mod, key) {
+    var seenAid = {};
     var rootEl = h('div', { 'class': 'bk-body' }), stack = [rootEl], slots = [];
     function cur() { return stack[stack.length - 1]; }
     function slot(tag, attrs, u) { var el = h(tag, attrs); slots.push({ el: el, u: mod.units[u] }); return el; }
     function rawEl(tag, attrs, b) { return h(tag, attrs, rich(b.raw.raw, b.raw.holds)); }
     mod.blocks.forEach(function (b) {
+      if (key === 'data-science/m00006' && mod.units[b.u]) {
+        var aid = studyExample(key, mod.units[b.u].en);
+        if (aid && !seenAid[mod.units[b.u].en]) { seenAid[mod.units[b.u].en] = true; cur().appendChild(aid); }
+      }
       switch (b.t) {
         case 'h': cur().appendChild(slot('h' + b.level, { 'class': 'bk-h' }, b.u)); break;
         case 'p': cur().appendChild(b.raw ? rawEl('p', { 'class': 'bk-p' }, b) : slot('p', { 'class': 'bk-p' }, b.u)); break;
@@ -5941,7 +5978,7 @@ var ATLAS_CONFIG = {
       function show(mod) {
         while (body.firstChild) body.removeChild(body.firstChild);
         if (!mod) { body.appendChild(UI.note('warn', 'Chưa tải được mục này từ nguồn (GitHub). Kiểm tra mạng rồi mở lại.')); return; }
-        var view = renderBlocks(mod), ens = mod.units.map(function (u) { return u.en; }).concat([title]);
+        var view = renderBlocks(mod, c.id + "/" + moduleId), ens = mod.units.map(function (u) { return u.en; }).concat([title]);
         function refresh() { view.refresh(); fillUnit(titleEl, titleU); }
         body.appendChild(status);
         body.appendChild(view.el);
