@@ -26,7 +26,7 @@ test('Lộ trình lưu bước và ghi chú, không bắt học bù, sang ngày 
   A.roadNext(s.road,t);
   const r=A.normalizeState(s,t).state.road;
   assert.equal(r.notes[0],'Ghi chú');
-  assert.equal(A.roadStatus(r,t).left,50);
+  assert.equal(A.roadStatus(r,t).left,45);
   for(let i=0;i<9;i++) A.roadNext(r,t);
   assert.equal(r.count,1);
   assert.equal(A.roadStatus(r,t).rest,true);
@@ -35,4 +35,67 @@ test('Lộ trình lưu bước và ghi chú, không bắt học bù, sang ngày 
   for(let d=1;d<364;d++)for(let j=0;j<6;j++) A.roadNext(r,t+d*86400000);
   assert.equal(A.roadStatus(r,t+365*86400000).end,true);
   assert.equal(A.roadStatus(r,t+365*86400000).week,51);
+});
+
+test('Ôn đúng ngày VN, chỉ tính buổi đã học và không ghi điểm hai lần',()=>{
+  const s=A.emptyState(NOW),r=s.road,t=Date.parse('2027-01-01T16:59:00Z');
+  r.active=true;
+  for(let i=0;i<6;i++) A.roadNext(r,t);
+  assert.equal(A.roadDue(r,t).length,0);
+  assert.equal(A.roadQueue(r,t)[0].due,'2027-01-02');
+  const next=t+60000;
+  assert.equal(A.roadDue(r,next).length,1);
+  assert.equal(A.roadGrade(r,0,0,next),false);
+  assert.equal(A.roadGrade(r,1,4,next),false);
+  assert.ok(A.roadGrade(r,0,3,next));
+  assert.equal(A.roadGrade(r,0,4,next),false);
+  assert.equal(A.roadQueue(r,next)[0].inDays,3);
+  const restored=A.normalizeState(s,next).state.road;
+  assert.equal(restored.memory[0].s,3.173);
+  assert.equal(restored.clock.done,1);
+  assert.equal(A.roadDue(restored,next+2*86400000).length,0);
+  assert.ok(A.roadGrade(restored,0,1,next+3*86400000));
+  assert.equal(restored.memory[0].interval,1);
+  assert.equal(restored.memory[0].reps,2);
+});
+test('FSRS tăng khoảng ôn theo mức nhớ và thời gian thực đã trôi qua',()=>{
+  const c=A.roadPrediction(null,3,NOW);
+  const intervals=[1,2,3,4].map(g=>A.roadPrediction(c,g,NOW+3*86400000).interval);
+  assert.equal(intervals[0],1);
+  assert.ok(intervals.every((x,i)=>!i || x>intervals[i-1]));
+  assert.ok(A.roadPrediction(c,3,NOW+7*86400000).s>A.roadPrediction(c,3,NOW+86400000).s);
+});
+test('Ngân sách chung 60 phút, phần ôn tăng khi tồn đọng, lưu bước qua nửa đêm',()=>{
+  const s=A.emptyState(NOW),r=s.road,t=Date.parse('2027-01-01T16:59:00Z');
+  r.active=true;
+  for(let n=0;n<=364;n++) {
+    r.count=n;
+    const plan=A.roadPlan(r,t);
+    assert.equal(plan.reduce((a,b)=>a+b),60);
+    assert.equal(plan[0],Math.max(15,Math.min(35,2*n)));
+  }
+  assert.equal(A.roadDue(r,t).length,364);
+  r.count=50;r.step=2;
+  A.roadSpend(r,t-1200000,t,true);
+  A.roadSpend(r,t-2700000,t,false);
+  const saved=A.normalizeState(s,t).state.road;
+  assert.equal(saved.clock.used,3600000);
+  assert.equal(saved.clock.reviewed,1200000);
+  assert.equal(A.roadGrade(saved,0,3,t),false);
+  A.roadNext(saved,t);
+  assert.equal(saved.step,2);
+  A.roadSpend(saved,t,t+61000,false);
+  assert.equal(saved.clock.used,1000);
+  assert.equal(saved.clock.reviewed,0);
+  A.roadNext(saved,t+61000);
+  assert.equal(saved.step,3);
+});
+test('Nâng cấp lộ trình cũ giữ sổ tay và tự tạo lịch, loại thẻ hỏng',()=>{
+  const s=A.emptyState(NOW);
+  s.road={active:true,count:2,step:3,last:'',notes:{0:'Điểm dừng'}};
+  const r=A.normalizeState(s,NOW).state.road;
+  assert.equal(r.notes[0],'Điểm dừng');
+  assert.equal(A.roadDue(r,NOW).length,2);
+  s.road.memory={0:{last:'bad'},9:A.roadPrediction(null,3,NOW)};
+  assert.equal(Object.keys(A.normalizeState(s,NOW).state.road.memory).length,0);
 });
