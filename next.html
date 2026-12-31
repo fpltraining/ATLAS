@@ -5785,9 +5785,41 @@ var ATLAS_CONFIG = {
   }
 
   function studyExample(key, en) {
-    if (key !== 'data-science/m00006') return null;
     var body;
-    if (en === 'Multiple Regression Models Using R') {
+    if (key === 'data-science/m00057' && en === 'Should That Be a Graph or a Table?') {
+      var barsSales = h('div',{role:'img','aria-label':'Số ly bán từ thứ Hai tới thứ Sáu lần lượt là 40, 60, 20, 80 và 100.'});
+      var salesTable = h('table',{style:{width:'100%',textAlign:'center'}});
+      var days = h('tr'), sales = h('tr');
+      [40,60,20,80,100].forEach(function(n,i) {
+        var label = 'T'+(i+2);
+        barsSales.appendChild(h('div',{style:{display:'flex',alignItems:'center',gap:'8px'}},[
+          h('span',{text:label}),h('div',{style:{width:n*0.82+'%',height:'13px',background:i===2?'#ca6427':'#208472',borderRadius:'3px'}})
+        ]));
+        days.appendChild(h('th',{text:label,scope:'col',style:{textAlign:'center'}}));
+        sales.appendChild(h('td',{text:String(n)}));
+      });
+      salesTable.appendChild(days);
+      salesTable.appendChild(sales);
+      body=[h('strong',{text:'Số ly cà phê bán mỗi ngày'}),barsSales,salesTable,
+        h('b',{text:'Ngày nào bán ít nhất và bán được bao nhiêu ly?'}),
+        h('details',{},[h('summary',{text:'Đối chiếu hai cách đọc'}),h('p',{text:'Cột ngang ngắn nhất chỉ ngay thứ Tư. Dò xuống ô dưới T4 trong bảng để đọc con số chính xác là 20 ly.'})]),
+        h('small',{text:'Ví dụ giả định · Cùng một tuần, cùng số liệu.'})];
+    } else if (key === 'data-science/m00005' && en === 'VLOOKUP') {
+      var sheet = h('div',{style:{display:'grid',gridTemplateColumns:'repeat(6,1fr)',textAlign:'center',gap:'2px'}});
+      ['A','B','C','D','E','F','1','2','3','4','5','6'].forEach(function(x,i) {
+        sheet.appendChild(h('div',{text:x,style:{padding:'6px 0',background:i%6===5?'#ffdcab':i%6===0?'#bdeadd':'#edf1f5',color:'#192c38'}}));
+      });
+      body=[sheet,h('div',{text:'A · Tên cầu thủ   →   F · Tuổi'}),
+        h('b',{text:'Vì sao muốn lấy tuổi lại nhập 6 dù chỉ đi sang phải 5 bước?'}),
+        h('p',{text:'Trong vùng A2:F13, đếm cả cột A là 1. Cột F nằm bên phải và có số thứ tự 6. Ví dụ A.4 trong bản gốc ghi nhầm hướng.'}),
+        h('code',{text:'=VLOOKUP("Mike_Thompson", A2:F13, 6, FALSE)',style:{display:'block',overflowWrap:'anywhere',whiteSpace:'normal'}}),
+        h('small',{text:'Minh họa theo ví dụ A.4 · Khi nhập công thức, dùng dấu nháy kép thẳng.'})];
+    } else if (key === 'data-science/m00005' && en.indexOf('Excel also provides built-in functions for binomial') === 0) {
+      body=[h('b',{text:'Tên hàm dùng trong Excel hiện nay'}),h('div',{text:'Nhị thức → BINOM.DIST'}),h('div',{text:'Poisson → POISSON.DIST'}),h('small',{text:'Bảng gốc có lỗi chính tả ở tên hàm. Đối số cuối là TRUE để tính xác suất tích lũy, FALSE để tính xác suất tại đúng một giá trị.'})];
+    } else if (key === 'data-science/m00005' && en === 'The Initial Scatterplot') {
+      body=[h('b',{text:'Đối chiếu trục với đề bài A.5'}),h('div',{text:'→ Trục x · Cân nặng (E2:E13)'}),h('div',{text:'↑ Trục y · Chiều cao (D2:D13)'}),h('small',{text:'Biểu đồ ban đầu đảo hai trục so với đề. Trong Select Data, chọn Edit để đặt lại vùng X và Y. Có 12 cầu thủ, vì hàng đầu chứa tiêu đề.'})];
+    } else if (key !== 'data-science/m00006') return null;
+    else if (en === 'Multiple Regression Models Using R') {
       var photo = h('div', {style:{position:'relative',maxWidth:'520px',margin:'0 auto'}}, [
         h('img',{loading:'lazy',src:'content/illustrations/ds-house.jpg',alt:'Cùng một căn nhà trước và sau khi mở rộng phòng khách bằng kính bên phải.',style:{width:'100%',display:'block',borderRadius:'12px'}})
       ]);
@@ -5823,7 +5855,7 @@ var ATLAS_CONFIG = {
     function slot(tag, attrs, u) { var el = h(tag, attrs); slots.push({ el: el, u: mod.units[u] }); return el; }
     function rawEl(tag, attrs, b) { return h(tag, attrs, rich(b.raw.raw, b.raw.holds)); }
     mod.blocks.forEach(function (b) {
-      if (key === 'data-science/m00006' && mod.units[b.u]) {
+      if ((key === 'data-science/m00006' || key === 'data-science/m00005' || key === 'data-science/m00057') && mod.units[b.u]) {
         var aid = studyExample(key, mod.units[b.u].en);
         if (aid && !seenAid[mod.units[b.u].en]) { seenAid[mod.units[b.u].en] = true; cur().appendChild(aid); }
       }
