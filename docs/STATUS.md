@@ -2,10 +2,10 @@
 
 Báo cáo tính theo tệp trên cùng phiên bản mã. Một mục có thể là lời mở đầu, bài đọc hoặc bài tập. Tỷ lệ theo mục không phản ánh độ dài hay mức độ thẩm định chuyên môn.
 
-- Có bản Việt ở 883/3628 mục thuộc 24/32 sách. Có 19 mục lục tiếng Việt và 4 sách đủ cả mục lục lẫn các mục.
+- Có bản Việt ở 886/3628 mục thuộc 24/32 sách. Có 19 mục lục tiếng Việt và 4 sách đủ cả mục lục lẫn các mục.
 - Lộ trình có 18/32 bài đọc giáo trình có bản dịch sẵn và 20 bài đọc bổ sung song ngữ.
-- Trong 20000 thẻ, 7294 thẻ có hình gốc hoặc ảnh bổ sung. Trong 5000 thẻ cốt lõi, 145 thẻ có ảnh gốc đã xác nhận phù hợp hoặc minh họa bổ sung.
-- Trong 600 thẻ ưu tiên, 135 thẻ đạt tiêu chí hình trên. Có 19 thẻ thuộc mục đã dịch hoặc có nội dung tự biên soạn. Đây là nhóm ưu tiên, không phải chỉ tiêu phải học hết trong tháng.
+- Trong 20000 thẻ, 7296 thẻ có hình gốc hoặc ảnh bổ sung. Trong 5000 thẻ cốt lõi, 152 thẻ có ảnh gốc đã xác nhận phù hợp hoặc minh họa bổ sung.
+- Trong 600 thẻ ưu tiên, 142 thẻ đạt tiêu chí hình trên. Có 23 thẻ thuộc mục đã dịch hoặc có nội dung tự biên soạn. Đây là nhóm ưu tiên, không phải chỉ tiêu phải học hết trong tháng.
 
 ## Bài đọc chính còn chờ dịch
 
@@ -61,4 +61,4 @@ Bấm vào tên sách để xem thông tin tác giả và nhà xuất bản. Xem
 | [Introduction to Sociology 3e](https://openstax.org/details/books/introduction-sociology-3e) | 0/96 | Chưa | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | [Nguồn](https://github.com/openstax/osbooks-introduction-sociology/tree/1fb76e647756ae883bb4f3867b1c0b61a78461bd) |
 | [Introduction to Philosophy 2e](https://openstax.org/details/books/introduction-philosophy) | 1/66 | Chưa | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | [Nguồn](https://github.com/openstax/osbooks-introduction-philosophy/tree/a0dbb585086d0302a9e509c0aa50f2ef436c3613) |
 | [Contemporary Mathematics](https://openstax.org/details/books/contemporary-mathematics) | 1/119 | Chưa | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | [Nguồn](https://github.com/openstax/osbooks-contemporary-mathematics/tree/2319ce22654c12c946a7faed3b135f4a2c6f613e) |
-| [College Success 2e](https://openstax.org/details/books/college-success-2e) | 2/75 | Có | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | [Nguồn](https://github.com/openstax/osbooks-college-success-bundle/tree/cca7cd1d4ab230f2e2cb6131ed7e161d50548f07) |
+| [College Success 2e](https://openstax.org/details/books/college-success-2e) | 5/75 | Có | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | [Nguồn](https://github.com/openstax/osbooks-college-success-bundle/tree/cca7cd1d4ab230f2e2cb6131ed7e161d50548f07) |
