@@ -1,0 +1,1254 @@
+{
+  "college-success/m79860": [
+    [
+      "custom",
+      "Bạn sinh viên hoãn làm bài đến khuya. Sáng mai có kiểm tra môn khác. Hai việc này liên quan thế nào?",
+      "Việc dồn bài vào đêm cuối chiếm thời gian ôn môn khác và làm giảm thời gian ngủ. Sáng hôm sau bạn ấy có thể vừa mệt vừa chưa chuẩn bị đủ.",
+      "study-delay.jpg",
+      "Tối muộn sinh viên còn làm bài, sáng hôm sau dụi mắt trong lớp."
+    ],
+    [
+      "custom",
+      "Chỉ có 60 phút tối nay. Anh sẽ chia việc thế nào để tránh dồn sang đêm trước ngày thi?",
+      "Chọn việc quan trọng nhất, bắt đầu vào một giờ cụ thể, dành một phần để ôn rồi ghi bước tiếp theo trước giờ dừng. Có thể điều chỉnh cách chia theo hạn nộp.",
+      "study.jpg",
+      "Bàn học có đồng hồ và sổ tay."
+    ],
+    [
+      "custom",
+      "Tốt nghiệp trễ một năm có thể khiến người học mất gì ngoài học phí?",
+      "Ngoài chi phí sách vở và lãi vay có thể phát sinh, người học còn có thể bỏ lỡ thu nhập do đi làm muộn."
+    ]
+  ],
+  "data-science/m00058": [
+    [
+      "custom",
+      "Máy học từ hai ảnh trên và luôn gọi quả trên nền hồng là chuối. Ảnh cuối kiểm tra điều gì?",
+      "Đổi nền mà giữ nguyên loại quả giúp phát hiện máy đang dựa vào đặc điểm không đáng tin cậy. Cần kiểm thử trên dữ liệu chưa dùng để huấn luyện.",
+      "ds-fruit.jpg",
+      "Táo trên nền xanh, chuối trên nền hồng và táo trên nền hồng."
+    ]
+  ],
+  "data-science/m00006": [
+    [
+      "custom",
+      "Căn nhà được mở rộng mà số phòng ngủ không đổi. Muốn ước tính riêng tác động của diện tích, cần giữ yếu tố nào cố định?",
+      "Khi diễn giải hệ số diện tích trong hồi quy bội, giữ các biến giải thích khác, chẳng hạn số phòng ngủ, không đổi. Hệ số này tự nó không chứng minh quan hệ nhân quả.",
+      "ds-house.jpg",
+      "Ngôi nhà trước và sau khi mở rộng phần bên phải."
+    ]
+  ],
+  "data-science/m00007": [
+    [
+      "custom",
+      "Tại sao phải để riêng dữ liệu kiểm thử khi so sánh các thuật toán phân loại?",
+      "Dùng tập kiểm thử để chọn thuật toán sẽ làm kết quả đánh giá cuối dễ lạc quan quá mức. Hãy chọn bằng tập thẩm định và giữ tập kiểm thử cho lần đánh giá cuối."
+    ]
+  ],
+  "intro-business/m67703": [
+    [
+      "custom",
+      "So sánh hai cách huấn luyện lái xe nâng trong hình. Khi nào nên dùng cách ở trên?",
+      "Dùng mô phỏng để lặp lại tình huống khó mà không di chuyển xe thật. Sau đó, thực hành có giám sát giúp làm quen với thiết bị và không gian thật.",
+      "biz-training.jpg",
+      "Học viên đeo kính mô phỏng ở trên và ngồi trên xe nâng thật ở dưới."
+    ]
+  ],
+  "intro-business/m67702": [
+    [
+      "custom",
+      "100 người nộp hồ sơ, 60 người qua sơ tuyển, 30 người qua bài kiểm tra. Có bao nhiêu người vào vòng phỏng vấn nếu mọi người qua kiểm tra đều được mời?",
+      "30 người. Ở quy trình vượt rào liên tiếp, chỉ những người vượt qua bước trước mới được xét ở bước sau."
+    ]
+  ],
+  "intro-business/m67678": [
+    [
+      "custom",
+      "Vì sao nhiều doanh nghiệp nhỏ có thể tác động lớn đến thị trường lao động?",
+      "Từng cơ sở có thể chỉ tuyển ít người, nhưng tổng số việc làm của rất nhiều cơ sở có thể rất lớn."
+    ]
+  ],
+  "python-programming/m00005": [
+    [
+      "custom",
+      "Python đếm ký tự từ đâu? Với s = \"Han\", s[0] là gì?",
+      "Chỉ số bắt đầu từ 0. Ký tự đầu của s là \"H\"."
+    ]
+  ],
+  "python-programming/m00012": [
+    [
+      "custom",
+      "Muốn cộng số 3 vào chuỗi \"12\" theo nghĩa số học, cần làm gì?",
+      "Chuyển chuỗi thành số rồi cộng. int(\"12\") + 3 cho 15."
+    ]
+  ],
+  "python-programming/m00013": [
+    [
+      "custom",
+      "Trong Python, 2 + 0.5 cho kết quả thuộc kiểu nào?",
+      "Kết quả là 2.5, kiểu float. Phép cộng với số thực ở đây cho kết quả số thực."
+    ]
+  ],
+  "python-programming/m00024": [
+    [
+      "custom",
+      "Danh sách có ba phần tử. Chỉ số nào trỏ tới phần tử cuối?",
+      "Chỉ số 2 nếu đếm từ đầu, hoặc −1 nếu đếm từ cuối."
+    ]
+  ],
+  "python-programming/m00028": [
+    [
+      "custom",
+      "Hai giá trị Boolean trong Python được viết như thế nào?",
+      "True và False, với chữ cái đầu viết hoa và không có dấu nháy."
+    ]
+  ],
+  "python-programming/m00034": [
+    [
+      "custom",
+      "Biểu thức \"đạt\" if diem >= 5 else \"chưa đạt\" trả về gì khi diem bằng 5?",
+      "Trả về \"đạt\" vì điều kiện bao gồm cả trường hợp bằng 5."
+    ]
+  ],
+  "python-programming/m00040": [
+    [
+      "custom",
+      "Trong vòng lặp, break khác continue thế nào?",
+      "break thoát khỏi vòng lặp gần nhất. continue bỏ phần còn lại của lượt hiện tại rồi chuyển sang lượt tiếp theo."
+    ]
+  ],
+  "python-programming/m00041": [
+    [
+      "custom",
+      "Vòng for kết thúc bằng break có chạy khối else của vòng lặp không?",
+      "Không. Khối else chạy khi vòng lặp đi hết các phần tử mà không thoát bằng break."
+    ]
+  ],
+  "python-programming/m00046": [
+    [
+      "custom",
+      "Khi một hàm gán giá trị cho biến cục bộ cùng tên với biến bên ngoài, biến bên ngoài có tự đổi theo không?",
+      "Không. Nếu không khai báo global hoặc nonlocal, phép gán tên trong hàm thông thường tạo hoặc cập nhật biến cục bộ."
+    ]
+  ],
+  "python-programming/m00052": [
+    [
+      "custom",
+      "Vì sao nên tách các hàm thường dùng thành một mô-đun?",
+      "Có thể nhập lại mô-đun bằng import trong nhiều chương trình, tránh sao chép và sửa cùng một hàm ở nhiều nơi."
+    ]
+  ],
+  "python-programming/m00059": [
+    [
+      "custom",
+      "Khi nối hai chuỗi bằng dấu +, chuỗi ban đầu có bị sửa tại chỗ không?",
+      "Không. Chuỗi trong Python là bất biến. Phép nối tạo ra giá trị chuỗi kết quả."
+    ]
+  ],
+  "python-programming/m00061": [
+    [
+      "custom",
+      "Làm sao kiểm tra chuỗi \"an\" có xuất hiện trong \"Han\" không?",
+      "Dùng \"an\" in \"Han\". Kết quả là True. Phép kiểm tra này phân biệt hoa và thường."
+    ]
+  ],
+  "python-programming/m00063": [
+    [
+      "custom",
+      "Muốn tách \"cam,táo\" thành danh sách rồi ghép bằng dấu cách, dùng hai thao tác nào?",
+      "Dùng split(\",\") để tách rồi dùng \" \".join(danh_sach) để ghép thành \"cam táo\"."
+    ]
+  ],
+  "python-programming/m00066": [
+    [
+      "custom",
+      "Vì sao xóa phần tử trong chính danh sách đang duyệt có thể làm bỏ sót phần tử?",
+      "Sau khi xóa, các phần tử phía sau dịch sang trái trong khi chỉ số duyệt vẫn tăng. Có thể duyệt bản sao hoặc tạo danh sách mới."
+    ]
+  ],
+  "python-programming/m00069": [
+    [
+      "custom",
+      "append và extend khác nhau thế nào khi thêm một danh sách?",
+      "append đưa cả danh sách vào như một phần tử. extend thêm lần lượt từng phần tử của danh sách đó."
+    ]
+  ],
+  "python-programming/m00075": [
+    [
+      "custom",
+      "Trong từ điển Python, hai lần gán cho cùng một khóa có tạo hai mục không?",
+      "Không. Lần gán sau thay giá trị cũ liên kết với khóa đó."
+    ]
+  ],
+  "python-programming/m00096": [
+    [
+      "custom",
+      "Với đối tượng xe có thuộc tính mau, đọc thuộc tính đó thế nào?",
+      "Viết xe.mau. Dấu chấm truy cập thuộc tính của đối tượng."
+    ]
+  ],
+  "python-programming/m00103": [
+    [
+      "custom",
+      "Mở tệp có sẵn bằng chế độ w và a khác nhau ở đâu?",
+      "w xóa nội dung cũ khi mở để ghi. a giữ nội dung và ghi nối vào cuối."
+    ]
+  ],
+  "python-programming/m00105": [
+    [
+      "custom",
+      "Nếu phép chuyển chuỗi sang số nguyên có thể gây ValueError, xử lý ở đâu?",
+      "Đặt phép chuyển trong try và xử lý lỗi dự kiến trong except ValueError."
+    ]
+  ],
+  "python-programming/m00106": [
+    [
+      "custom",
+      "Khi nào dùng raise thay cho except?",
+      "raise chủ động phát sinh ngoại lệ. except bắt và xử lý ngoại lệ đã phát sinh."
+    ]
+  ],
+  "python-programming/m00110": [
+    [
+      "custom",
+      "Với mảng NumPy chứa 1, 2, 3, phép nhân mảng với 2 cho kết quả gì?",
+      "Mỗi phần tử được nhân với 2 nên ta có 2, 4, 6. Danh sách Python thông thường nhân với 2 lại lặp cả danh sách."
+    ]
+  ],
+  "python-programming/m00113": [
+    [
+      "custom",
+      "Muốn so sánh số đơn hàng giữa các cửa hàng, vì sao nên dùng biểu đồ cột?",
+      "Mỗi cột ứng với một cửa hàng. Độ cao tính từ cùng mốc 0 giúp so sánh số đơn trực tiếp."
+    ]
+  ],
+  "calculus-1/m53480": [
+    [
+      "custom",
+      "Vì sao đường thẳng nằm ngang cắt đồ thị ở hai điểm lại báo hiệu khó đảo hàm?",
+      "Hai đầu vào khác nhau cho cùng đầu ra. Khi đảo lại, một đầu vào sẽ có hai đầu ra nên không còn là hàm nếu chưa giới hạn miền."
+    ]
+  ],
+  "calculus-1/m54049": [
+    [
+      "custom",
+      "Tra bảng nguyên hàm xong, kiểm tra kết quả bằng cách nào?",
+      "Lấy đạo hàm của kết quả. Trên khoảng đang xét, ta phải thu lại hàm dưới dấu tích phân."
+    ]
+  ],
+  "calculus-1/m54050": [
+    [
+      "custom",
+      "Đồ thị hàm hằng là đường ngang. Đạo hàm bằng bao nhiêu?",
+      "Bằng 0 vì đầu ra không thay đổi khi đầu vào thay đổi."
+    ]
+  ],
+  "calculus-1/m54053": [
+    [
+      "custom",
+      "Trên một tam giác vuông, cạnh nào nằm đối diện góc vuông?",
+      "Đó là cạnh huyền, cũng là cạnh dài nhất."
+    ]
+  ],
+  "economics/m63681": [
+    [
+      "custom",
+      "Trong dài hạn doanh nghiệp còn bắt buộc giữ nguyên quy mô nhà xưởng không?",
+      "Không. Trong mô hình sản xuất dài hạn, doanh nghiệp có thể điều chỉnh mọi đầu vào, kể cả quy mô nhà xưởng."
+    ]
+  ],
+  "astronomy/m59750": [
+    [
+      "custom",
+      "Nếu quan sát mới mâu thuẫn với dự đoán của một định luật, nên làm gì?",
+      "Kiểm tra phép đo và điều kiện áp dụng. Nếu bằng chứng đáng tin cậy vẫn mâu thuẫn, cần xem lại cách mô tả hoặc phạm vi của định luật."
+    ]
+  ],
+  "astronomy/m59751": [
+    [
+      "custom",
+      "Viết 3 triệu bằng ký hiệu khoa học như thế nào?",
+      "3 × 10⁶. Số mũ 6 tương ứng với dịch dấu thập phân sáu vị trí sang phải."
+    ]
+  ],
+  "astronomy/m59997": [
+    [
+      "custom",
+      "Muốn đổi thời gian ánh sáng truyền thành quãng đường trong chân không, cần tra hằng số nào?",
+      "Tốc độ ánh sáng trong chân không. Nhân tốc độ với thời gian và giữ đơn vị nhất quán."
+    ]
+  ],
+  "astronomy/m59998": [
+    [
+      "custom",
+      "Một năm trên hành tinh khác tương ứng với đại lượng nào trong bảng quỹ đạo?",
+      "Chu kỳ hành tinh hoàn thành một vòng quanh Mặt Trời."
+    ]
+  ],
+  "astronomy/m59999": [
+    [
+      "custom",
+      "Để tìm vệ tinh tự nhiên của một hành tinh, cần phân biệt hai loại quỹ đạo nào?",
+      "Vệ tinh chuyển động quanh hành tinh, còn hành tinh chuyển động quanh Mặt Trời."
+    ]
+  ],
+  "astronomy/m60000": [
+    [
+      "custom",
+      "Biết ngày nhật thực toàn phần có đủ để chọn nơi xem không?",
+      "Chưa. Cần kiểm tra vị trí nằm trong dải quan sát được pha toàn phần và thời điểm tại địa phương."
+    ]
+  ],
+  "astronomy/m60002": [
+    [
+      "custom",
+      "Sao nhìn sáng hơn có nhất thiết gần Trái Đất hơn không?",
+      "Không. Độ sáng biểu kiến còn phụ thuộc vào độ sáng nội tại và mức ánh sáng bị hấp thụ trên đường truyền."
+    ]
+  ],
+  "astronomy/m60004": [
+    [
+      "custom",
+      "Dùng số nào để phân biệt các nguyên tố hóa học?",
+      "Số hiệu nguyên tử, bằng số proton trong hạt nhân."
+    ]
+  ],
+  "astronomy/m60005": [
+    [
+      "custom",
+      "Hai ngôi sao cùng chòm sao có nhất thiết gần nhau trong không gian không?",
+      "Không. Chúng có thể nằm cùng hướng nhìn từ Trái Đất nhưng ở các khoảng cách rất khác nhau."
+    ]
+  ],
+  "chemistry/m68859": [
+    [
+      "custom",
+      "Các nguyên tố trong cùng một cột của bảng tuần hoàn có gì đáng chú ý?",
+      "Chúng thuộc cùng một nhóm và thường có một số tính chất hóa học tương tự nhau."
+    ]
+  ],
+  "chemistry/m68861": [
+    [
+      "custom",
+      "Đổi mét sang centimét thì số đo thay đổi thế nào?",
+      "Nhân số đo theo mét với 100. Độ dài thực vẫn giữ nguyên."
+    ]
+  ],
+  "chemistry/m68862": [
+    [
+      "custom",
+      "Cần tra hằng số nào để đổi số mol thành số hạt?",
+      "Hằng số Avogadro. Nhân số mol với hằng số này để tìm số thực thể được chỉ định."
+    ]
+  ],
+  "chemistry/m68864": [
+    [
+      "custom",
+      "Hai chai cùng tên axit nhưng có phần trăm khối lượng khác nhau có cùng lượng axit trong 100 g dung dịch không?",
+      "Không. Phần trăm khối lượng cho biết số gam chất tan trong 100 g dung dịch."
+    ]
+  ],
+  "chemistry/m68865": [
+    [
+      "custom",
+      "Vì sao cần xem ký hiệu trạng thái khi tra dữ liệu nhiệt động của nước?",
+      "Nước lỏng và hơi nước có các giá trị nhiệt động khác nhau ngay cả khi có cùng công thức hóa học."
+    ]
+  ],
+  "chemistry/m68866": [
+    [
+      "custom",
+      "Ở cùng nhiệt độ trong nước, axit yếu có Ka lớn hơn thường mạnh hơn hay yếu hơn?",
+      "Mạnh hơn. Cân bằng phân ly thuận lợi hơn cho sự tạo thành ion."
+    ]
+  ],
+  "chemistry/m68867": [
+    [
+      "custom",
+      "Khi so sánh các bazơ yếu trong nước ở cùng nhiệt độ, Kb lớn hơn gợi ý điều gì?",
+      "Bazơ mạnh hơn, với cân bằng nhận proton từ nước thuận lợi hơn."
+    ]
+  ],
+  "chemistry/m68868": [
+    [
+      "custom",
+      "Nếu tích ion vượt Ksp, dung dịch có xu hướng gì?",
+      "Dung dịch quá bão hòa với chất đó và có xu hướng tạo kết tủa đến khi đạt cân bằng."
+    ]
+  ],
+  "chemistry/m68869": [
+    [
+      "custom",
+      "Hằng số tạo phức lớn cho biết cân bằng ưu tiên phía nào?",
+      "Với phản ứng tạo phức đã viết, cân bằng thiên về phía phức chất."
+    ]
+  ],
+  "chemistry/m68870": [
+    [
+      "custom",
+      "Khi đảo chiều một bán phản ứng, thế điện cực chuẩn đổi thế nào?",
+      "Thế chuẩn đổi dấu. Nếu chỉ nhân các hệ số phản ứng lên thì không nhân giá trị thế."
+    ]
+  ],
+  "chemistry/m68871": [
+    [
+      "custom",
+      "Sau hai chu kỳ bán rã, trung bình còn bao nhiêu phần chất phóng xạ ban đầu?",
+      "Còn một phần tư vì mỗi chu kỳ số hạt chưa phân rã giảm còn một nửa."
+    ]
+  ],
+  "physics-energy/m58777": [
+    [
+      "custom",
+      "Đơn vị SI của năng lượng là gì?",
+      "Jun, ký hiệu J. Một jun bằng một niutơn nhân một mét."
+    ]
+  ],
+  "physics-energy/m58615": [
+    [
+      "custom",
+      "Đổi từ km/h sang m/s bằng cách nào?",
+      "Chia cho 3,6 vì một kilômét là 1.000 mét còn một giờ là 3.600 giây."
+    ]
+  ],
+  "physics-energy/m58616": [
+    [
+      "custom",
+      "Khi thay hằng số vật lý vào công thức, vì sao phải đọc cả đơn vị?",
+      "Giá trị số thay đổi theo hệ đơn vị. Dùng lẫn đơn vị có thể làm sai kết quả nhiều lần."
+    ]
+  ],
+  "physics-energy/m58617": [
+    [
+      "custom",
+      "Trong dữ liệu thiên văn, bán kính và đường kính một hành tinh hình cầu liên hệ thế nào?",
+      "Đường kính gấp đôi bán kính. Cần xem tên cột trước khi so sánh."
+    ]
+  ],
+  "physics-energy/m58618": [
+    [
+      "custom",
+      "Nếu bán kính hình tròn tăng gấp đôi thì diện tích thay đổi thế nào?",
+      "Diện tích tăng gấp bốn lần vì tỉ lệ với bình phương bán kính."
+    ]
+  ],
+  "physics-energy/m58619": [
+    [
+      "custom",
+      "Chỉ số nhỏ 2 trong H₂O cho biết điều gì?",
+      "Mỗi phân tử nước có hai nguyên tử hiđrô và một nguyên tử oxy."
+    ]
+  ],
+  "physics-energy/m58620": [
+    [
+      "custom",
+      "Chữ cái Hy Lạp Δ trong Δt thường được đọc thế nào và có nghĩa gì?",
+      "Đọc là delta. Trong ngữ cảnh này Δt là khoảng thay đổi của thời gian."
+    ]
+  ],
+  "physics/m42699": [
+    [
+      "custom",
+      "Vì sao hai đồng vị của cùng một nguyên tố có khối lượng khác nhau?",
+      "Chúng có cùng số proton nhưng khác số neutron trong hạt nhân."
+    ]
+  ],
+  "physics/m42702": [
+    [
+      "custom",
+      "Nếu chu kỳ bán rã là 6 giờ, sau 12 giờ trung bình còn bao nhiêu hạt chưa phân rã trong 800 hạt ban đầu?",
+      "Qua hai chu kỳ, trung bình còn 800 chia 4, tức 200 hạt."
+    ]
+  ],
+  "physics/m42720": [
+    [
+      "custom",
+      "Vì sao phải phân biệt khối lượng với trọng lượng khi tra bảng vật lý?",
+      "Khối lượng đo bằng kilôgam. Trọng lượng là lực, đo bằng niutơn và phụ thuộc gia tốc trọng trường."
+    ]
+  ],
+  "statistics/m50283": [
+    [
+      "custom",
+      "Nếu dùng khoảng cách đến trường để dự đoán thời gian đi học, đặt biến nào trên trục ngang?",
+      "Khoảng cách đến trường là biến giải thích, đặt trên trục ngang."
+    ]
+  ],
+  "statistics/m50285": [
+    [
+      "custom",
+      "Đường hồi quy dự đoán giá sách là 80 nhưng thực tế là 90. Phần dư bằng bao nhiêu?",
+      "Lấy giá thực tế trừ giá dự đoán. Phần dư là 10 đơn vị tiền."
+    ]
+  ],
+  "statistics/m50287": [
+    [
+      "custom",
+      "Vì sao dự đoán mức tiết kiệm nhiên liệu ở ngoài phạm vi dữ liệu có thể sai nhiều?",
+      "Đó là ngoại suy. Quan hệ ước lượng từ mẫu có thể không còn đúng ở vùng mới."
+    ]
+  ],
+  "statistics/m50288": [
+    [
+      "custom",
+      "Giả thuyết không trong ANOVA một yếu tố phát biểu gì về các trung bình tổng thể?",
+      "Tất cả các trung bình tổng thể đang xét bằng nhau. Bác bỏ giả thuyết này chỉ cho biết có ít nhất một khác biệt."
+    ]
+  ],
+  "statistics/m47875": [
+    [
+      "custom",
+      "Trước khi đọc bảng phân phối chuẩn, vì sao cần kiểm tra vùng tô trên hình?",
+      "Các bảng có thể cho diện tích bên trái, bên phải hoặc từ trung tâm đến một mốc. Nhầm vùng sẽ cho sai xác suất."
+    ]
+  ],
+  "statistics/m47882": [
+    [
+      "custom",
+      "Sau khi tính được kết quả kiểm định, bước diễn giải cần gắn với điều gì?",
+      "Gắn kết luận với giả thuyết và bối cảnh ban đầu, nêu mức ý nghĩa và bằng chứng từ mẫu."
+    ]
+  ],
+  "intellectual-property/m89871": [
+    [
+      "custom",
+      "Một tác phẩm được đăng công khai trên Internet có tự động thuộc phạm vi công cộng không?",
+      "Không. Khả năng truy cập không tự xóa quyền tác giả. Cần xem giấy phép và quy định áp dụng."
+    ]
+  ],
+  "intellectual-property/m89883": [
+    [
+      "custom",
+      "Lệnh cấm khác bồi thường thiệt hại trong vụ xâm phạm nhãn hiệu thế nào?",
+      "Lệnh cấm nhằm ngăn hành vi tiếp diễn. Bồi thường hướng đến bù đắp thiệt hại theo pháp luật áp dụng."
+    ]
+  ],
+  "python-programming/m00019": [
+    [
+      "custom",
+      "Biểu thức 2 + 3 * 4 trong Python cho kết quả gì?",
+      "Kết quả là 14 vì phép nhân thực hiện trước phép cộng."
+    ]
+  ],
+  "python-programming/m00026": [
+    [
+      "custom",
+      "Hai biến cùng trỏ đến một danh sách. Sửa phần tử qua biến thứ nhất thì biến thứ hai thấy gì?",
+      "Biến thứ hai cũng thấy thay đổi vì cả hai cùng tham chiếu một đối tượng."
+    ]
+  ],
+  "python-programming/m00035": [
+    [
+      "custom",
+      "Nếu nhiều điều kiện trong chuỗi if, elif cùng đúng, có bao nhiêu nhánh chạy?",
+      "Chỉ nhánh đầu tiên có điều kiện đúng chạy trong chuỗi đó."
+    ]
+  ],
+  "python-programming/m00042": [
+    [
+      "custom",
+      "Vòng lặp for i in range(3) duyệt những số nào?",
+      "Lần lượt 0, 1, 2. Mốc dừng 3 không được lấy."
+    ]
+  ],
+  "python-programming/m00050": [
+    [
+      "custom",
+      "Hàm Python đi tới cuối mà không có return tường minh trả về gì?",
+      "Giá trị None, dù hàm có thể đã in thông tin ra màn hình."
+    ]
+  ],
+  "python-programming/m00057": [
+    [
+      "custom",
+      "Sau import math, gọi căn bậc hai của 9 ra sao?",
+      "Dùng math.sqrt(9). Kết quả là số thực 3.0."
+    ]
+  ],
+  "python-programming/m00064": [
+    [
+      "custom",
+      "Với chuỗi \"abc\", lát cắt [1:] cho chuỗi nào?",
+      "Kết quả là \"bc\". Bắt đầu từ chỉ số 1 và lấy đến hết."
+    ]
+  ],
+  "python-programming/m00072": [
+    [
+      "custom",
+      "Làm sao lấy số phần tử của danh sách tên ds?",
+      "Dùng len(ds). Danh sách rỗng có độ dài 0."
+    ]
+  ],
+  "python-programming/m00079": [
+    [
+      "custom",
+      "Dùng get với giá trị mặc định có lợi gì khi khóa chưa tồn tại?",
+      "Phương thức trả về giá trị mặc định đã cho thay vì phát sinh KeyError khi không tìm thấy khóa."
+    ]
+  ],
+  "python-programming/m00086": [
+    [
+      "custom",
+      "Lớp khác đối tượng như thế nào trong Python?",
+      "Lớp mô tả cấu trúc và hành vi. Đối tượng cụ thể là một thể hiện của lớp."
+    ]
+  ],
+  "python-programming/m00093": [
+    [
+      "custom",
+      "Vì sao một hàm đệ quy cần trường hợp cơ sở?",
+      "Đó là điểm dừng không gọi đệ quy thêm. Mỗi bước cần tiến gần đến điểm dừng này."
+    ]
+  ],
+  "python-programming/m00100": [
+    [
+      "custom",
+      "Khi nào lớp con cần ghi đè phương thức của lớp cha?",
+      "Khi cần cách xử lý riêng cho cùng thao tác, lớp con có thể định nghĩa lại phương thức đó."
+    ]
+  ],
+  "python-programming/m00107": [
+    [
+      "custom",
+      "Dùng with open(...) có lợi gì cho việc đóng tệp?",
+      "Khi rời khối with, tệp được đóng ngay cả khi có ngoại lệ trong khối."
+    ]
+  ],
+  "python-programming/m00115": [
+    [
+      "custom",
+      "Trong bảng dữ liệu, vì sao cần kiểm tra giá trị thiếu trước khi tính trung bình?",
+      "Giá trị thiếu không đồng nghĩa với số 0. Cách xử lý khác nhau có thể làm thay đổi kết quả trung bình."
+    ]
+  ],
+  "business-law/m78875": [
+    [
+      "custom",
+      "Nêu hai nguồn luật có thể được viện dẫn tại Hoa Kỳ.",
+      "Ví dụ có luật thành văn do cơ quan lập pháp ban hành và án lệ từ phán quyết của tòa án. Phải kiểm tra thẩm quyền và phạm vi áp dụng."
+    ]
+  ],
+  "business-law/m78879": [
+    [
+      "custom",
+      "Người hòa giải và trọng tài viên khác nhau ở vai trò nào?",
+      "Người hòa giải hỗ trợ các bên tự thỏa thuận. Trọng tài viên nghe lập luận và đưa ra phán quyết theo cơ chế trọng tài."
+    ]
+  ],
+  "business-law/m78883": [
+    [
+      "custom",
+      "Vì sao doanh nghiệp vẫn cần cân nhắc đạo đức khi một hành động hợp pháp?",
+      "Tuân thủ luật chưa trả lời đầy đủ việc hành động đó ảnh hưởng thế nào tới khách hàng, nhân viên và cộng đồng."
+    ]
+  ],
+  "business-law/m78886": [
+    [
+      "custom",
+      "Hiến pháp Hoa Kỳ có ý nghĩa gì khi đánh giá quyền điều tiết doanh nghiệp của nhà nước?",
+      "Hiến pháp phân bổ quyền lực và đặt giới hạn cho hành động của chính quyền. Cần xét cơ quan nào có thẩm quyền."
+    ]
+  ],
+  "business-law/m78892": [
+    [
+      "custom",
+      "Làm hỏng tài sản của người khác dù không có hợp đồng có thể dẫn tới loại trách nhiệm dân sự nào?",
+      "Có thể phát sinh trách nhiệm ngoài hợp đồng nếu đáp ứng các điều kiện pháp lý, chẳng hạn về lỗi bất cẩn, quan hệ nhân quả và thiệt hại."
+    ]
+  ],
+  "business-law/m78895": [
+    [
+      "custom",
+      "Khi xem xét một hợp đồng theo thông luật Mỹ, cần tìm dấu hiệu nào của sự thống nhất ý chí?",
+      "Tìm đề nghị giao kết và sự chấp nhận tương ứng. Tính ràng buộc còn phụ thuộc các điều kiện khác."
+    ]
+  ],
+  "business-law/m78899": [
+    [
+      "custom",
+      "Trong giao dịch ở Mỹ, tại sao phải phân biệt bán hàng hóa với cung cấp dịch vụ?",
+      "Các quy tắc của Điều 2 Bộ luật Thương mại Thống nhất chủ yếu áp dụng cho mua bán hàng hóa. Quy định cụ thể tùy bang."
+    ]
+  ],
+  "business-law/m78902": [
+    [
+      "custom",
+      "Thương lượng tập thể khác thương lượng lương của một cá nhân ở điểm nào?",
+      "Đại diện người lao động thương lượng điều kiện làm việc với người sử dụng lao động cho một tập thể."
+    ]
+  ],
+  "business-law/m78906": [
+    [
+      "custom",
+      "Vì sao doanh nghiệp cần theo dõi cả quy định của cơ quan quản lý?",
+      "Cơ quan được trao thẩm quyền có thể ban hành quy định cụ thể để thực thi luật trong lĩnh vực của mình."
+    ]
+  ],
+  "business-law/m78909": [
+    [
+      "custom",
+      "Hai đối thủ bí mật thỏa thuận cùng tăng giá có thể gây hại ra sao?",
+      "Thỏa thuận ấn định giá hạn chế cạnh tranh về giá và có thể khiến khách hàng phải trả nhiều hơn."
+    ]
+  ],
+  "business-law/m78912": [
+    [
+      "custom",
+      "Khi quảng cáo giấu một điều kiện quan trọng, khách hàng có thể bị ảnh hưởng thế nào?",
+      "Khách có thể hiểu sai lợi ích hoặc chi phí thực và ra quyết định mua khác với khi có đủ thông tin."
+    ]
+  ],
+  "business-law/m78915": [
+    [
+      "custom",
+      "Khi hai doanh nghiệp ở hai nước ký hợp đồng, nên xác định sớm hai vấn đề pháp lý nào?",
+      "Luật điều chỉnh hợp đồng và nơi hoặc cơ chế giải quyết tranh chấp là hai vấn đề quan trọng."
+    ]
+  ],
+  "business-law/m78918": [
+    [
+      "custom",
+      "Vì sao thị trường chứng khoán cần yêu cầu công bố thông tin trọng yếu?",
+      "Thông tin trọng yếu có thể làm thay đổi quyết định của nhà đầu tư. Công bố giúp họ đánh giá rủi ro và triển vọng."
+    ]
+  ],
+  "intellectual-property/m89837": [
+    [
+      "custom",
+      "Bằng sáng chế có tự động cho chủ sở hữu quyền đưa sản phẩm ra thị trường không?",
+      "Không. Bằng sáng chế chủ yếu trao quyền ngăn người khác thực hiện một số hành vi trong phạm vi bảo hộ. Sản phẩm vẫn có thể chịu quy định khác."
+    ]
+  ],
+  "intellectual-property/m89848": [
+    [
+      "custom",
+      "Khi xem xét xâm phạm sáng chế, vì sao cần đọc yêu cầu bảo hộ?",
+      "Yêu cầu bảo hộ xác định phạm vi quyền. Chỉ so sánh tên hay hình dáng hai sản phẩm là chưa đủ."
+    ]
+  ],
+  "intellectual-property/m89859": [
+    [
+      "custom",
+      "Quyền tác giả bảo hộ một ý tưởng hay cách thể hiện cụ thể của ý tưởng đó?",
+      "Về nguyên tắc, quyền tác giả bảo hộ cách thể hiện nguyên gốc đủ điều kiện. Một ý tưởng đơn thuần không được độc quyền bằng quyền tác giả."
+    ]
+  ],
+  "intellectual-property/m89872": [
+    [
+      "custom",
+      "Một dấu hiệu trên bao bì có thể thực hiện chức năng cốt lõi nào của nhãn hiệu?",
+      "Giúp người mua phân biệt nguồn gốc thương mại của hàng hóa hoặc dịch vụ."
+    ]
+  ],
+  "intellectual-property/m89885": [
+    [
+      "custom",
+      "Vì sao một công ty muốn giữ bí mật kinh doanh phải kiểm soát quyền truy cập?",
+      "Biện pháp hợp lý để duy trì tính bí mật là một điều kiện quan trọng cho việc bảo hộ bí mật kinh doanh."
+    ]
+  ],
+  "college-algebra/m51269": [
+    [
+      "custom",
+      "Một chuyến taxi có phí mở cửa và phí cố định cho mỗi kilômét. Thành phần nào biểu diễn độ dốc?",
+      "Phí cho mỗi kilômét là mức tăng chi phí khi quãng đường tăng một đơn vị."
+    ]
+  ],
+  "precalculus/m49299": [
+    [
+      "custom",
+      "Một đầu vào cho hai đầu ra khác nhau có thể biểu diễn một hàm số không?",
+      "Không. Mỗi đầu vào thuộc miền xác định của hàm phải tương ứng đúng một đầu ra."
+    ]
+  ],
+  "precalculus/m49321": [
+    [
+      "custom",
+      "Vì sao các khoảng tăng bằng nhau của x cho các khoảng thay đổi bằng nhau của y trên đường thẳng không đứng?",
+      "Hệ số góc là hằng số nên thay đổi của y bằng hệ số đó nhân với thay đổi của x."
+    ]
+  ],
+  "precalculus/m49356": [
+    [
+      "custom",
+      "Nếu số lượng tăng gấp đôi sau mỗi giờ, đó là tăng tuyến tính hay tăng theo hàm mũ?",
+      "Tăng theo hàm mũ vì mỗi giờ nhân với cùng hệ số 2, thay vì cộng cùng một lượng."
+    ]
+  ],
+  "python-programming/m00010": [
+    [
+      "custom",
+      "Một biểu thức Python có vai trò gì trong câu lệnh x = 2 + 3?",
+      "Biểu thức bên phải được tính ra giá trị 5, sau đó tên x được gắn với giá trị ấy."
+    ]
+  ],
+  "python-programming/m00108": [
+    [
+      "custom",
+      "Vì sao cần hiểu mỗi hàng và mỗi cột đại diện cho gì trước khi phân tích dữ liệu?",
+      "Nếu nhầm đơn vị quan sát hoặc ý nghĩa biến, phép tính có thể đúng về số học nhưng trả lời sai câu hỏi."
+    ]
+  ],
+  "writing/m00199": [
+    [
+      "custom",
+      "Khi viết cùng một thông điệp cho hai nhóm độc giả khác nhau, vì sao cần cân nhắc cách diễn đạt?",
+      "Độc giả có kiến thức nền, mục tiêu và kỳ vọng khác nhau. Người viết cần chọn dẫn chứng và từ ngữ phù hợp với từng nhóm."
+    ]
+  ],
+  "accounting/m67928": [
+    [
+      "custom",
+      "Tại sao xem lợi nhuận vẫn chưa biết doanh nghiệp có đủ tiền trả nợ vào ngày mai?",
+      "Lợi nhuận có thể gồm doanh thu chưa thu tiền. Cần xem tiền hiện có cùng thời điểm tiền vào và ra."
+    ]
+  ],
+  "astronomy/m59802": [
+    [
+      "custom",
+      "Hai kính thiên văn có đường kính thu sáng khác nhau. Kính lớn hơn có ưu thế nào khi nhìn vật mờ?",
+      "Diện tích thu sáng lớn hơn cho phép thu nhiều ánh sáng hơn trong cùng thời gian nếu các điều kiện khác tương đương."
+    ]
+  ],
+  "astronomy/m59956": [
+    [
+      "custom",
+      "Ngân Hà và Hệ Mặt Trời khác nhau về quy mô thế nào?",
+      "Hệ Mặt Trời chỉ là một hệ hành tinh trong Ngân Hà, một thiên hà chứa rất nhiều sao, khí và bụi."
+    ]
+  ],
+  "astronomy/m59969": [
+    [
+      "custom",
+      "Tại sao quan sát thiên hà ở rất xa có thể giúp nghiên cứu quá khứ vũ trụ?",
+      "Ánh sáng mất thời gian để truyền tới ta. Ta quan sát trạng thái thiên hà vào thời điểm ánh sáng đó được phát ra."
+    ]
+  ],
+  "biology/m66719": [
+    [
+      "custom",
+      "Tra ký hiệu C, H và O trên bảng tuần hoàn, ta tìm được ba nguyên tố nào?",
+      "C là cacbon, H là hiđrô, O là oxy. Đây là ba nguyên tố có trong phân tử glucose."
+    ]
+  ],
+  "biology/m66716": [
+    [
+      "custom",
+      "Một hóa thạch có tuổi 200 triệu năm và một hóa thạch có tuổi 50 triệu năm. Hóa thạch nào lâu đời hơn?",
+      "Hóa thạch 200 triệu năm lâu đời hơn. Các mốc tuổi này được tính ngược từ hiện tại."
+    ]
+  ],
+  "biology/m66717": [
+    [
+      "custom",
+      "Một tế bào rộng 20 micromét. Chiều rộng đó bằng bao nhiêu milimét?",
+      "Một milimét bằng 1.000 micromét. Vì thế 20 micromét bằng 0,02 milimét."
+    ]
+  ],
+  "chemistry/m68760": [
+    [
+      "custom",
+      "Khi chuyển nước từ cốc sang bát, điều gì xảy ra với hình dạng và thể tích nếu không đổ mất nước?",
+      "Chất lỏng đổi hình dạng theo vật chứa nhưng thể tích gần như giữ nguyên khi nhiệt độ và áp suất không đổi."
+    ]
+  ],
+  "college-success/m82081": [
+    [
+      "custom",
+      "Muốn hoàn thành một môn nâng cao đúng kỳ, tại sao phải xem trước danh sách môn tiên quyết?",
+      "Có thể cần hoàn tất các môn khác trước khi đăng ký. Lập kế hoạch ngược từ kỳ mong muốn giúp tránh trễ tiến độ."
+    ]
+  ],
+  "college-success/m82099": [
+    [
+      "custom",
+      "Một bước nhỏ nào giúp kiểm tra nghề anh muốn theo đuổi có hợp với mình không?",
+      "Có thể trò chuyện với người đang làm nghề và hỏi về một ngày làm việc điển hình, rồi đối chiếu với sở thích và năng lực của mình."
+    ]
+  ],
+  "contemporary-math/m00032": [
+    [
+      "custom",
+      "Vì sao khi đổi số lượng hàng mua, ta vẫn có thể dùng cùng công thức tính tiền nếu đơn giá cố định?",
+      "Đặt số lượng là một biến. Mỗi giá trị số lượng được nhân với cùng một đơn giá để tính tiền hàng."
+    ]
+  ],
+  "entrepreneurship/m71206": [
+    [
+      "custom",
+      "Trước khi dùng tài liệu hỗ trợ khởi nghiệp để quyết định kinh doanh, cần kiểm tra những gì?",
+      "Kiểm tra tổ chức phát hành, thời điểm cập nhật, thị trường và mức phù hợp với giai đoạn phát triển doanh nghiệp."
+    ]
+  ],
+  "finance-principles/m00029": [
+    [
+      "custom",
+      "Doanh thu kỳ này là 90 triệu đồng và tổng chi phí là 100 triệu đồng. Kết quả kinh doanh thế nào?",
+      "Doanh thu trừ chi phí bằng âm 10 triệu đồng, tức doanh nghiệp lỗ 10 triệu đồng trong kỳ."
+    ]
+  ],
+  "information-systems/m00019": [
+    [
+      "custom",
+      "Một đơn hàng lúc 23 giờ ở nước này có thể được ghi sang ngày hôm sau tại nước khác. Hệ thống toàn cầu cần lưu gì?",
+      "Cần lưu thời điểm cùng thông tin múi giờ hoặc chuẩn hóa theo một mốc chung rồi đổi sang giờ địa phương khi hiển thị."
+    ]
+  ],
+  "intellectual-property/m89856": [
+    [
+      "custom",
+      "Kháng cáo có nhất thiết là xét xử lại toàn bộ vụ án từ đầu không?",
+      "Thông thường tòa phúc thẩm xem xét những sai sót được nêu dựa trên hồ sơ vụ án, theo phạm vi và tiêu chuẩn xem xét áp dụng."
+    ]
+  ],
+  "intellectual-property/m89870": [
+    [
+      "custom",
+      "Gắn giấy phép Creative Commons có đồng nghĩa với từ bỏ mọi quyền tác giả không?",
+      "Không. Tác giả có thể cho phép một số cách sử dụng theo điều kiện cụ thể, chẳng hạn ghi công hoặc chia sẻ cùng giấy phép."
+    ]
+  ],
+  "management/m70721": [
+    [
+      "custom",
+      "Sau khi đặt mục tiêu bán hàng, nhà quản lý làm gì để biết kế hoạch có hiệu quả?",
+      "Đo kết quả thực tế, so với mục tiêu và điều chỉnh hoạt động khi cần. Đây là chức năng kiểm soát."
+    ]
+  ],
+  "management/m70625": [
+    [
+      "custom",
+      "Ngoài cổ đông, quyết định đóng cửa một nhà máy còn ảnh hưởng đến ai?",
+      "Người lao động, nhà cung cấp, khách hàng và cộng đồng địa phương đều có thể chịu tác động."
+    ]
+  ],
+  "management/m70626": [
+    [
+      "custom",
+      "Đạo đức kinh doanh vận dụng các nguyên tắc đạo đức vào loại quyết định nào?",
+      "Vào lựa chọn và hành vi trong hoạt động kinh doanh, chẳng hạn cách đối xử với nhân viên, khách hàng và đối tác."
+    ]
+  ],
+  "management/m70639": [
+    [
+      "custom",
+      "Nhận ra một bất tiện của khách hàng đã đủ để khẳng định có cơ hội kinh doanh chưa?",
+      "Chưa. Cần kiểm tra liệu có người sẵn sàng dùng giải pháp và nguồn lực có đủ để cung cấp nó với chi phí phù hợp hay không."
+    ]
+  ],
+  "management/m70668": [
+    [
+      "custom",
+      "Tuyển một đội ngũ đa dạng đã bảo đảm mọi thành viên đều có tiếng nói chưa?",
+      "Chưa. Còn cần cách phân công và tổ chức trao đổi tạo điều kiện để ý kiến khác biệt được lắng nghe."
+    ]
+  ],
+  "management/m70690": [
+    [
+      "custom",
+      "Một nhóm có nhiều người giỏi vẫn có thể gặp khó khăn khi thiếu điều gì?",
+      "Thiếu mục tiêu chung, vai trò rõ ràng và cơ chế phối hợp có thể dẫn đến làm trùng hoặc bỏ sót việc."
+    ]
+  ],
+  "org-behavior/m73745": [
+    [
+      "custom",
+      "Tại sao không nên suy ra tính cách của một đồng nghiệp chỉ từ quốc tịch?",
+      "Xu hướng văn hóa ở cấp nhóm không quyết định đặc điểm của từng cá nhân. Hãy quan sát hành vi và tìm hiểu hoàn cảnh riêng."
+    ]
+  ],
+  "org-behavior/m70668": [
+    [
+      "custom",
+      "Khi nhóm có nhiều góc nhìn, điều gì giúp biến khác biệt thành lợi thế trong quyết định?",
+      "Tạo cơ hội trao đổi an toàn và dùng tiêu chí rõ ràng để đánh giá các phương án thay vì chỉ nghe người có vị trí cao."
+    ]
+  ],
+  "org-behavior/m70669": [
+    [
+      "custom",
+      "Đa dạng ở nơi làm việc có chỉ bao gồm những khác biệt dễ nhìn thấy không?",
+      "Không. Ngoài đặc điểm dễ quan sát còn có khác biệt về giá trị, kinh nghiệm và cách tư duy."
+    ]
+  ],
+  "org-behavior/m70608": [
+    [
+      "custom",
+      "Vì sao hai quản lý có thể nhìn cùng một hành vi đi muộn mà đưa ra nhận xét khác nhau?",
+      "Mỗi người có thể chú ý đến dữ kiện khác nhau và diễn giải chúng theo kinh nghiệm hoặc kỳ vọng riêng."
+    ]
+  ],
+  "org-behavior/m70610": [
+    [
+      "custom",
+      "Khi nào quyết định nhanh theo trực giác dễ cần thêm bước kiểm tra có chủ đích?",
+      "Khi tình huống mới, có hậu quả lớn hoặc thông tin mâu thuẫn, nên xem lại bằng chứng và so sánh phương án."
+    ]
+  ],
+  "org-behavior/m70611": [
+    [
+      "custom",
+      "Duyệt đơn nghỉ theo quy định và ứng phó với khủng hoảng chưa từng gặp khác nhau thế nào?",
+      "Việc lặp lại có thể dùng quy trình định sẵn. Vấn đề mới thường cần phán đoán và xây dựng giải pháp riêng."
+    ]
+  ],
+  "org-behavior/m70685": [
+    [
+      "custom",
+      "Nhân viên tin rằng cố gắng thêm cũng không giúp hoàn thành nhiệm vụ. Tăng thưởng có chắc đủ không?",
+      "Không. Còn cần xem họ có kỹ năng, thời gian và công cụ để biến nỗ lực thành kết quả hay không."
+    ]
+  ],
+  "org-behavior/m70690": [
+    [
+      "custom",
+      "Khi nào một tập hợp cá nhân thực sự cần làm việc theo nhóm?",
+      "Khi kết quả phụ thuộc vào sự phối hợp và đóng góp bổ sung cho nhau để đạt mục tiêu chung."
+    ]
+  ],
+  "org-behavior/m70693": [
+    [
+      "custom",
+      "Trước khi giao dự án cho một nhóm mới, cần làm rõ trách nhiệm ra sao?",
+      "Xác định kết quả cần đạt, người chịu trách nhiệm từng phần và cách các thành viên phối hợp khi công việc phụ thuộc nhau."
+    ]
+  ],
+  "org-behavior/m70694": [
+    [
+      "custom",
+      "Vì sao thêm thành viên chưa chắc rút ngắn thời gian hoàn thành dự án?",
+      "Nguồn lực tăng nhưng chi phí trao đổi, hướng dẫn và phối hợp cũng có thể tăng."
+    ]
+  ],
+  "org-behavior/m70696": [
+    [
+      "custom",
+      "Một đồng nghiệp im lặng trong cuộc họp đa văn hóa có chắc là đồng ý không?",
+      "Không. Khác biệt ngôn ngữ và cách biểu đạt bất đồng có thể ảnh hưởng đến phản ứng. Nên hỏi lại và cho phép góp ý sau cuộc họp."
+    ]
+  ],
+  "org-behavior/m70697": [
+    [
+      "custom",
+      "Làm thế nào người gửi kiểm tra xem người nhận đã hiểu đúng thông điệp?",
+      "Yêu cầu phản hồi, chẳng hạn nhờ người nhận diễn đạt lại bước tiếp theo bằng lời của họ."
+    ]
+  ],
+  "org-behavior/m70701": [
+    [
+      "custom",
+      "Khi giao một nhiệm vụ phức tạp, vì sao nên kết hợp trao đổi trực tiếp và văn bản?",
+      "Trao đổi giúp hỏi đáp ngay, còn văn bản lưu lại yêu cầu, trách nhiệm và thời hạn để đối chiếu."
+    ]
+  ],
+  "org-behavior/m70675": [
+    [
+      "custom",
+      "Người không nắm chức vụ quản lý có thể thể hiện vai trò lãnh đạo không?",
+      "Có. Họ có thể tạo ảnh hưởng qua chuyên môn và sự tin cậy, giúp tập thể hướng tới mục tiêu chung."
+    ]
+  ],
+  "org-behavior/m70682": [
+    [
+      "custom",
+      "Một đội ngũ chuyên gia đã có quy trình rõ ràng có thể ít cần kiểu chỉ dẫn nào?",
+      "Họ có thể ít cần hướng dẫn chi tiết từng thao tác vì chuyên môn và quy trình đã thực hiện một phần chức năng đó."
+    ]
+  ],
+  "org-behavior/m70684": [
+    [
+      "custom",
+      "Khi công nghệ thay đổi nhanh, vì sao người lãnh đạo cần tạo điều kiện cho nhân viên tiếp tục học?",
+      "Kỹ năng từng phù hợp có thể không còn đủ cho nhiệm vụ mới. Học hỏi giúp nhóm thích ứng và thử cách làm khác."
+    ]
+  ],
+  "org-behavior/m70725": [
+    [
+      "custom",
+      "Quy định mới của chính phủ và văn hóa doanh nghiệp thuộc hai môi trường nào?",
+      "Quy định là yếu tố bên ngoài. Văn hóa tổ chức là yếu tố bên trong."
+    ]
+  ],
+  "org-behavior/m70730": [
+    [
+      "custom",
+      "Khi chuyển sang quy trình mới, vì sao cần hỏi người trực tiếp vận hành?",
+      "Họ có thể phát hiện bước khó thực hiện và nhu cầu đào tạo mà người thiết kế chưa lường trước."
+    ]
+  ],
+  "org-behavior/m70661": [
+    [
+      "custom",
+      "Hoạt động nhân sự có kết thúc sau khi tuyển người không?",
+      "Không. Còn có đào tạo, đánh giá, đãi ngộ và duy trì nhân lực."
+    ]
+  ],
+  "org-behavior/m70665": [
+    [
+      "custom",
+      "Phản hồi nào hữu ích hơn lời nhận xét chung rằng nhân viên cần làm tốt hơn?",
+      "Nêu hành vi quan sát được, tác động của hành vi đó và một bước cải thiện có thể kiểm tra được."
+    ]
+  ],
+  "physics/m42328": [
+    [
+      "custom",
+      "Nếu tăng gấp đôi khoảng cách tới một điện tích điểm, điện thế do nó tạo ra thay đổi thế nào?",
+      "Với mốc điện thế ở vô cực và môi trường không đổi, điện thế bằng một nửa giá trị cũ."
+    ]
+  ],
+  "physics/m42339": [
+    [
+      "custom",
+      "Cùng một điện lượng đi qua tiết diện dây trong thời gian ngắn hơn thì cường độ dòng điện trung bình thay đổi thế nào?",
+      "Cường độ trung bình tăng vì bằng điện lượng đi qua chia cho thời gian."
+    ]
+  ],
+  "physics/m42656": [
+    [
+      "custom",
+      "Mục đích của chiếu xạ thực phẩm là gì?",
+      "Một mục đích là giảm số vi sinh vật có hại trong thực phẩm bằng bức xạ ion hóa được kiểm soát."
+    ]
+  ],
+  "physics/m42691": [
+    [
+      "custom",
+      "Theo giả thuyết siêu dây, đối tượng cơ bản khác hạt điểm ở đâu?",
+      "Mô hình xem đối tượng cơ bản là dây một chiều có các kiểu dao động. Đây là đề xuất lý thuyết, chưa phải kết quả đã được thực nghiệm xác nhận."
+    ]
+  ],
+  "physics/m42709": [
+    [
+      "custom",
+      "Một chữ cái trong công thức có luôn biểu diễn cùng một đại lượng ở mọi chương không?",
+      "Không. Phải đối chiếu định nghĩa ký hiệu và đơn vị trong ngữ cảnh của từng công thức."
+    ]
+  ],
+  "precalculus/m49443": [
+    [
+      "custom",
+      "Dãy 3, 6, 9, 12 có đặc điểm nào của cấp số cộng?",
+      "Hiệu giữa hai số hạng liên tiếp luôn bằng 3. Số hạng tiếp theo là 15."
+    ]
+  ],
+  "precalculus/m50414": [
+    [
+      "custom",
+      "Trên đường tròn đơn vị, vì sao bình phương sin cộng bình phương cos bằng 1?",
+      "Hai tọa độ là cos và sin của góc tương ứng. Tổng bình phương hai tọa độ bằng bình phương bán kính là 1."
+    ]
+  ],
+  "statistics/m50253": [
+    [
+      "custom",
+      "Vì sao nên mô tả cả trung tâm và độ phân tán của một tập số liệu?",
+      "Hai nhóm có cùng trung bình vẫn có thể khác nhau nhiều về mức dao động của từng quan sát."
+    ]
+  ],
+  "statistics/m50260": [
+    [
+      "custom",
+      "Trong phân phối liên tục có mật độ, xác suất tại đúng một giá trị là bao nhiêu?",
+      "Bằng 0. Xác suất trên một khoảng được tính bằng diện tích dưới đường mật độ trên khoảng đó."
+    ]
+  ],
+  "statistics/m50272": [
+    [
+      "custom",
+      "Nếu lặp cách lấy mẫu và lập khoảng tin cậy 95% rất nhiều lần, con số 95% nói lên gì?",
+      "Khi các giả định đúng, về lâu dài khoảng 95% số khoảng dựng theo cách ấy chứa tham số thật."
+    ]
+  ],
+  "statistics/m50279": [
+    [
+      "custom",
+      "Kiểm định chi bình phương về độ phù hợp so sánh hai loại tần số nào?",
+      "Tần số quan sát ở từng nhóm và tần số kỳ vọng theo phân phối giả định."
+    ]
+  ],
+  "statistics/m50280": [
+    [
+      "custom",
+      "Kiểm định chi bình phương về tính độc lập cần dữ liệu dạng nào?",
+      "Số đếm trong bảng chéo của hai biến phân loại, với mỗi ô ứng với một tổ hợp hai loại."
+    ]
+  ],
+  "statistics/m47891": [
+    [
+      "custom",
+      "Cụm “ít nhất năm” có bao gồm đúng năm không?",
+      "Có. Cụm này tương ứng với điều kiện lớn hơn hoặc bằng năm."
+    ]
+  ],
+  "writing/m00197": [
+    [
+      "custom",
+      "Trước khi viết về trải nghiệm cá nhân, chọn chi tiết theo tiêu chí nào?",
+      "Ưu tiên chi tiết giúp người đọc hình dung trải nghiệm và hiểu vì sao nó có ý nghĩa với chủ đề bài viết."
+    ]
+  ],
+  "writing/m00012": [
+    [
+      "custom",
+      "Khi phân tích bài đăng mạng xã hội của người nổi tiếng, ngoài lượt thích cần xem gì?",
+      "Xem đối tượng hướng tới, mục đích thông điệp và cách kết hợp câu chữ, hình ảnh để tác động tới người đọc."
+    ]
+  ],
+  "writing/m00067": [
+    [
+      "custom",
+      "Vì sao nên giữ cả bản nháp lẫn bản sửa trong hồ sơ bài viết?",
+      "So sánh hai bản giúp chỉ ra lựa chọn cụ thể đã thay đổi và đánh giá hiệu quả của việc sửa."
+    ]
+  ],
+  "writing/m00087": [
+    [
+      "custom",
+      "Khi đưa một nhận xét vào hồ sơ bài viết, làm sao giúp người đọc phân biệt bằng chứng và ý kiến?",
+      "Trích dẫn chi tiết quan sát được trước, rồi giải thích rõ cách mình suy ra nhận xét từ chi tiết đó."
+    ]
+  ],
+  "writing/m00097": [
+    [
+      "custom",
+      "Trước khi đồng ý với một lập luận, nên tự đặt câu hỏi gì về bằng chứng?",
+      "Bằng chứng có liên quan, đáng tin và đủ cho kết luận không? Có cách giải thích nào khác phù hợp với dữ kiện không?"
+    ]
+  ],
+  "writing/m00107": [
+    [
+      "custom",
+      "Dùng cách nào để cho thấy khả năng lập luận đã tiến bộ qua hai bài viết?",
+      "Đặt hai đoạn cạnh nhau và chỉ ra cách bài sau kết nối luận điểm với bằng chứng hoặc xử lý phản biện tốt hơn."
+    ]
+  ],
+  "writing/m00155": [
+    [
+      "custom",
+      "Khi chuyển bài viết học thuật cho độc giả phổ thông, nên thay đổi điều gì?",
+      "Giải thích thuật ngữ, đưa ví dụ gần gũi và giữ nguyên ý nghĩa của dữ liệu cùng nguồn dẫn."
+    ]
+  ],
+  "writing/m00009": [
+    [
+      "custom",
+      "Khi thêm hình vào một bài viết đa phương thức, cần kiểm tra hình đóng góp gì?",
+      "Xem hình có làm rõ thông tin, quan hệ hay trình tự nào mà người đọc khó hình dung chỉ qua chữ hay không."
+    ]
+  ],
+  "writing/m00174": [
+    [
+      "custom",
+      "Một biển quảng cáo trên đường dùng hình ảnh để thuyết phục bằng cách nào?",
+      "Hình ảnh có thể gợi cảm xúc và liên kết sản phẩm với một lối sống. Cần tách sự liên tưởng đó khỏi bằng chứng về công dụng."
+    ]
+  ],
+  "writing/m00176": [
+    [
+      "custom",
+      "Muốn tự đánh giá một học kỳ, nên dùng ví dụ nào thay cho câu “tôi tiến bộ nhiều”?",
+      "Chọn một kỹ năng, trích dẫn bài đầu và cuối kỳ rồi chỉ ra thay đổi cụ thể cùng việc còn cần luyện."
+    ]
+  ]
+}
