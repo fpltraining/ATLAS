@@ -6230,7 +6230,15 @@ var ATLAS_CONFIG = {
 
   function studyExample(key, en) {
     var body;
-    if (key === 'college-success/m79860' && en.indexOf('To better understand how one instance')===0) {
+    if (key === 'psychology/m82213' && en.indexOf('Memory is an information processing system')===0) {
+      body=[h('img',{src:'content/illustrations/psy-bananas.webp',alt:'Một phụ nữ nghĩ tới món yến mạch ăn với chuối, ghé quầy sữa rồi chọn chuối ở quầy trái cây.',style:{width:'100%',display:'block',borderRadius:'10px'}}),
+        h('small',{text:'Ví dụ giả định · Ảnh AI do ImageGen tạo · Xem từ trái sang phải.'}),
+        h('b',null,UI.tr('Điều gì ở quầy trái cây gợi cô nhớ lại việc cần làm?', 'What reminds her of her plan at the fruit stand?')),
+        h('details',{},[h('summary',{text:'Xem gợi ý'}),
+          h('p',null,UI.tr('1 · Mã hóa · Cô gắn ý định mua chuối với hình ảnh bát yến mạch sáng mai.', '1 · Encoding · She links buying bananas to a mental picture of tomorrow’s oatmeal.')),
+          h('p',null,UI.tr('2 · Lưu giữ · Ý định ấy vẫn còn trong trí nhớ khi cô chọn sữa.', '2 · Storage · Her plan stays in memory while she picks out milk.')),
+          h('p',null,UI.tr('3 · Truy xuất · Thấy nải chuối, cô nhớ ra mình cần mua chuối.', '3 · Retrieval · Seeing the bunch reminds her to buy bananas.'))])];
+    } else if (key === 'college-success/m79860' && en.indexOf('To better understand how one instance')===0) {
       body=[h('img',{src:'content/illustrations/study-delay.jpg',alt:'Sinh viên làm bài khuya rồi dụi mắt trong lớp sáng hôm sau.',style:{width:'100%',maxHeight:'46vh',objectFit:'contain'}}),
         h('b',{text:'Nếu thức khuya để kịp nộp bài, sáng mai bạn ấy sẽ mất gì?'}),
         h('details',{},[h('summary',{text:'Xem gợi ý'}),h('p',{text:'Bạn ấy mất cả thời gian ngủ lẫn giờ ôn toán. Hãy thử đặt giờ dừng và ghi rõ việc đầu tiên sẽ làm khi quay lại.'})]),
@@ -6366,7 +6374,7 @@ var ATLAS_CONFIG = {
     function slot(tag, attrs, u) { var el = h(tag, attrs); slots.push({ el: el, u: mod.units[u] }); return el; }
     function rawEl(tag, attrs, b) { return h(tag, attrs, rich(b.raw.raw, b.raw.holds)); }
     mod.blocks.forEach(function (b) {
-      if ((key === 'college-success/m79860' || key === 'intro-business/m67704' || key === 'intro-business/m67702' || key === 'intro-business/m67703' || key === 'data-science/m00006' || key === 'data-science/m00005' || key === 'data-science/m00057' || key === 'data-science/m00058') && mod.units[b.u]) {
+      if ((key === 'psychology/m82213' || key === 'college-success/m79860' || key === 'intro-business/m67704' || key === 'intro-business/m67702' || key === 'intro-business/m67703' || key === 'data-science/m00006' || key === 'data-science/m00005' || key === 'data-science/m00057' || key === 'data-science/m00058') && mod.units[b.u]) {
         var aid = studyExample(key, mod.units[b.u].en);
         if (aid && !seenAid[mod.units[b.u].en]) { seenAid[mod.units[b.u].en] = true; cur().appendChild(aid); }
       }
