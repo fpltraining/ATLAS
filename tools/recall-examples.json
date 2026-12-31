@@ -751,7 +751,9 @@
     [
       "custom",
       "Một chuyến taxi có phí mở cửa và phí cố định cho mỗi kilômét. Thành phần nào biểu diễn độ dốc?",
-      "Phí cho mỗi kilômét là mức tăng chi phí khi quãng đường tăng một đơn vị."
+      "Phí cho mỗi kilômét là mức tăng chi phí khi quãng đường tăng một đơn vị.",
+      "core-01-1.jpg",
+      "Đồng hồ tính cước trước ghế khách và con đường dài phía trước xe taxi."
     ]
   ],
   "precalculus/m49299": [
@@ -800,7 +802,9 @@
     [
       "custom",
       "Tại sao xem lợi nhuận vẫn chưa biết doanh nghiệp có đủ tiền trả nợ vào ngày mai?",
-      "Lợi nhuận có thể gồm doanh thu chưa thu tiền. Cần xem tiền hiện có cùng thời điểm tiền vào và ra."
+      "Lợi nhuận có thể gồm doanh thu chưa thu tiền. Cần xem tiền hiện có cùng thời điểm tiền vào và ra.",
+      "core-01-5.jpg",
+      "Chủ cửa hàng cầm hóa đơn bên ngăn kéo tiền mặt trống."
     ]
   ],
   "astronomy/m59802": [
@@ -849,7 +853,9 @@
     [
       "custom",
       "Khi chuyển nước từ cốc sang bát, điều gì xảy ra với hình dạng và thể tích nếu không đổ mất nước?",
-      "Chất lỏng đổi hình dạng theo vật chứa nhưng thể tích gần như giữ nguyên khi nhiệt độ và áp suất không đổi."
+      "Chất lỏng đổi hình dạng theo vật chứa nhưng thể tích gần như giữ nguyên khi nhiệt độ và áp suất không đổi.",
+      "core-01-0.jpg",
+      "Nước chảy từ cốc cao sang bát rộng trên bàn."
     ]
   ],
   "college-success/m82081": [
@@ -884,7 +890,9 @@
     [
       "custom",
       "Doanh thu kỳ này là 90 triệu đồng và tổng chi phí là 100 triệu đồng. Kết quả kinh doanh thế nào?",
-      "Doanh thu trừ chi phí bằng âm 10 triệu đồng, tức doanh nghiệp lỗ 10 triệu đồng trong kỳ."
+      "Doanh thu trừ chi phí bằng âm 10 triệu đồng, tức doanh nghiệp lỗ 10 triệu đồng trong kỳ.",
+      "core-01-2.jpg",
+      "Chồng xu bên trái tượng trưng cho doanh thu, bên phải cho chi phí. Hình không theo tỉ lệ."
     ]
   ],
   "information-systems/m00019": [
@@ -954,7 +962,9 @@
     [
       "custom",
       "Tại sao không nên suy ra tính cách của một đồng nghiệp chỉ từ quốc tịch?",
-      "Xu hướng văn hóa ở cấp nhóm không quyết định đặc điểm của từng cá nhân. Hãy quan sát hành vi và tìm hiểu hoàn cảnh riêng."
+      "Xu hướng văn hóa ở cấp nhóm không quyết định đặc điểm của từng cá nhân. Hãy quan sát hành vi và tìm hiểu hoàn cảnh riêng.",
+      "core-01-4.jpg",
+      "Một đồng nghiệp trình bày mô hình ngôi nhà trong khi ba người khác lắng nghe."
     ]
   ],
   "org-behavior/m70668": [
@@ -1143,7 +1153,9 @@
     [
       "custom",
       "Vì sao nên mô tả cả trung tâm và độ phân tán của một tập số liệu?",
-      "Hai nhóm có cùng trung bình vẫn có thể khác nhau nhiều về mức dao động của từng quan sát."
+      "Hai nhóm có cùng trung bình vẫn có thể khác nhau nhiều về mức dao động của từng quan sát.",
+      "core-01-3.jpg",
+      "Hai hàng bi cùng xoay quanh vị trí giữa bàn. Hàng trên xếp sát nhau, hàng dưới cách xa nhau."
     ]
   ],
   "statistics/m50260": [

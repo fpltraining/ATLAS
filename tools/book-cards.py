@@ -137,11 +137,15 @@ def check(books):
                 assert norm(a.lower()) not in answers and (kind,q.lower()) not in prompts
                 answers.add(norm(a.lower()));prompts.add((kind,q.lower()))
                 if kind=='image':assert '/' not in q and '..' not in q
-                if kind=='custom' and len(card)>3:assert (ROOT/'content/illustrations'/card[3]).is_file()
+                offset=4 if kind=='image' else 3
+                if len(card)>offset:
+                    assert len(card)==offset+2 and card[offset+1].strip()
+                    assert re.fullmatch(r'[A-Za-z0-9_-]+[.](jpg|png|webp)',card[offset])
+                    assert (ROOT/'content/illustrations'/card[offset]).is_file()
                 if vi and kind!='custom':assert a in vi and (kind not in ('qa','section') or q in vi),key
                 stats[kind]+=1
                 stats['vi']+=int(bool(vi) or kind=='custom')
-                stats['with_image']+=int(kind=='image' or (kind=='custom' and len(card)>3))
+                stats['with_image']+=int(kind=='image' or len(card)>3)
     assert len(answers)==TARGET
     print(len(answers),'cards',len(books),'books',sum(map(len,catalog.values())),'modules',dict(stats))
     print('Translated modules without automatic matches:',len(missing),missing[:6])

@@ -29,3 +29,9 @@ Trong mỗi tầng, ưu tiên mục đã đọc, rồi mục và môn của tu�
 Khi bật lộ trình, cả học và ôn dùng chung 60 phút mỗi ngày theo giờ Việt Nam. Khi có thẻ sách, dành 25–35 phút ôn và làm quen thẻ, 15–25 phút đọc và 10 phút tự giải thích, vận dụng, liên hệ và kiểm tra. Ưu tiên các thẻ FSRS đến hạn. Khi ẩn trang, đồng hồ tạm dừng. Thời gian đọc ở trang ngoài không được đo.
 
 Khởi đầu 15 thẻ sách mới. Lưu tối đa 30 kết quả gần nhất. Khi có ít nhất 5 lần ôn lại trong đó, tính tỷ lệ tự chấm Nhớ hoặc Dễ riêng trên lượt ôn lại. Từ 90% cho phép 20 thẻ, từ 80% cho phép 18, từ 70% cho phép 15, từ 50% cho phép 10, thấp hơn cho phép 5. Nếu chưa đủ lượt ôn lại, kết quả chấm lần đầu chỉ có thể làm giảm mức khởi đầu sau ít nhất 5 lần chấm. Giảm thêm theo thời gian trung bình, giờ còn lại và lượng thẻ đến hạn hôm nay và ngày mai. Không dồn chỉ tiêu sang ngày sau.
+
+## Hình thực tế cho 5.000 thẻ cốt lõi
+
+Chạy `python tools/core-visuals.py --limit 6` để tìm thẻ thiếu ảnh. Có thể lọc bằng `--course college-success` hoặc dùng `--originals` để xem hàng chờ rà hình gốc. Xem cả câu hỏi, đáp án và ảnh trước khi duyệt. Không suy diễn ảnh thật từ tên tệp hoặc mô tả. Với ảnh chụp gốc đã kiểm tra đúng bối cảnh, ghi cặp "môn/mục/vị trí" và tên tệp gốc vào tools/core-photos.json. Chỉ ghi khi đã xem ảnh.
+
+Tạo cảnh minh họa thực tế bằng ImageGen, ưu tiên những chi tiết giúp tự suy luận. Đặt tệp nhẹ trong content/illustrations. Với thẻ chữ, thêm tên tệp và mô tả Việt ở trường 4–5. Với thẻ image có sơ đồ hoặc hình chuyên môn, giữ nguyên hình và mô tả gốc (trường 4 để trống nếu thiếu), bổ sung ví dụ đời thường ở trường 5–6. Không đổi mã hoặc thay đổi kiến thức để đạt chỉ tiêu. Kiểm tra thẻ trên app và đồng bộ mẫu custom. Chạy lại công cụ phân tầng, kiểm tra số liệu, giao diện và tài nguyên trên Pages. Chỉ tính hoàn tất sau khi hai hàng chờ đều trống và ảnh hiển thị đúng.

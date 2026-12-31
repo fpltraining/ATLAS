@@ -16,7 +16,7 @@ test('Đủ ba tầng, đúng mã và dấu hình của từng thẻ',()=>{
       const codes=tiers[course][m];
       assert.equal(codes.length,cards.length);
       cards.forEach(([kind,,,img],i)=>{
-        assert.equal(/[ABC]/.test(codes[i]),kind==='image'||!!(kind==='custom'&&img));
+        assert.equal(/[ABC]/.test(codes[i]),kind==='image'||!!img);
         totals[codes[i].toLowerCase()]++;
       });
     }
@@ -42,7 +42,7 @@ test('Ngân hàng 20.000 thẻ khớp mục sách, đường dẫn ảnh và ch�
         assert.ok(q && a && !a.includes('⟦') && ['qa','term','image','section','custom','recap'].includes(kind));
         unique.add(a.trim().toLowerCase());prompts.add(kind+':'+q.toLowerCase());
         if(kind==='image'){assert.doesNotMatch(q,/[/\\]|\.\./);images++;}
-        if(kind==='custom' && img){assert.ok(alt && fs.existsSync(path.join(ROOT,'content/illustrations',img)));images++;}
+        if(kind!=='image' && img){assert.ok(alt && fs.existsSync(path.join(ROOT,'content/illustrations',img)));images++;}
       }
     }
   }

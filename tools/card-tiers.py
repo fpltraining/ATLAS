@@ -27,13 +27,13 @@ for course, counts in catalog.items():
         assert counts[module] == len(cards)
         group = []
         for i, (kind, cue, answer, *extra) in enumerate(cards):
-            visual = kind == 'image' or bool(kind == 'custom' and extra and extra[0])
+            visual = kind == 'image' or bool(extra and extra[0])
             score = dict(custom=100, term=33, image=30, qa=24, section=22, recap=16)[kind]
             content = re.split(r'\(credit|\(source', answer, flags=re.I)[0].strip()
             focus = words(content if kind == 'image' else cue)
             score += 9 * min(2, len(focus & titles[module]))
             score += 5 * bool(re.search(r'\b(is a|refers to|defined as|because|causes|depends on|means|represents)\b', content, re.I))
-            if visual:
+            if kind in ('image', 'custom') and visual:
                 score += 6 * bool(re.search('photo|diagram|chart|graph|cycle', ' '.join(extra), re.I))
                 if len(content) < 42:
                     score -= 16
