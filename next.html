@@ -1429,7 +1429,7 @@ var ATLAS_CONFIG = {
   };
   function normalizeMemory(r, raw) {
     normalizeBookCards(r,raw);
-    if(raw.previewCore===true) r.previewCore=true;
+    r.previewCore=raw.previewCore!==false;
     var recent=arr(raw.recent).slice(-30).filter(function(x){
       return isArr(x) && x.length===3 && [1,2,3,4].indexOf(x[0])>=0 &&
         x[1]===clampInt(x[1],0,180) && (x[2]===0 || x[2]===1);
@@ -1521,7 +1521,7 @@ var ATLAS_CONFIG = {
       schema: ATLAS.STATE_SCHEMA,
       version: ATLAS.STATE_VERSION,
       meta: { createdAt: now, updatedAt: now, migratedFrom: null, onboardedAt: null },
-      road: { active: false, count: 0, step: 0, last: '', notes: {}, memory: {}, clock: null },
+      road: { active: false, count: 0, step: 0, last: '', notes: {}, memory: {}, clock: null, previewCore: true },
       profile: { name: '', minutesPerDay: 30, goal: '', priorities: [], experience: {} },
       plan: { focusAcademy: null, legacyFocus: null, outcome: '', reviewDate: '', evidence: {} },
       settings: { theme: 'auto', textSize: 'normal', reduceMotion: false, lessonLang: 'both', voice: 'system' },
@@ -7001,7 +7001,7 @@ var ATLAS_CONFIG = {
     var hero = [text('div', 'Tuần ' + (p.week+1) + '/52   ·   Buổi ' + (p.day+1) + '/7   ·   ' + t[1], 'caption'),
       text('h2',t[2]),text('div',p.end ? 'Đã hoàn thành 364 buổi' : (p.rest ? 'Đã xong hôm nay' : d[0] + ' · ' + mins[0] + ' phút ôn · ' + (60-mins[0]) + ' phút học')),
       UI.progress(r.count,364,r.count+' trên 364 buổi',{accent:true})];
-    if (!r.active) hero.push(text('div','Học và ôn chung 60 phút. Mỗi buổi tạo một thẻ hình. Trong 20.000 thẻ, ưu tiên 5.000 thẻ cốt lõi. Mỗi ngày học 15–20 thẻ mới nếu đủ giờ và nhớ tốt, giảm khi cần. Anh tự chấm từ Quên đến Dễ để hệ thống hẹn ngày ôn. Khi nhiều thẻ đến hạn, phần ôn tăng từ 15 lên tối đa 35 phút.'),
+    if (!r.active) hero.push(text('div','Học và ôn chung 60 phút. Mỗi buổi tạo một thẻ hình. Trong 20.000 thẻ, ưu tiên 5.000 thẻ cốt lõi. Mặc định anh được học trước thẻ cốt lõi từ cả mục chưa đọc. Mỗi ngày học 15–20 thẻ mới nếu đủ giờ và nhớ tốt, giảm khi cần. Anh tự chấm từ Quên đến Dễ để hệ thống hẹn ngày ôn. Khi nhiều thẻ đến hạn, phần ôn tăng từ 15 lên tối đa 35 phút.'),
       UI.btn(r.count || r.step ? 'Tiếp tục lộ trình' : 'Bắt đầu lộ trình 60 phút',{onClick:function(){toggle(true);}}),
       UI.btn('Giữ kế hoạch hiện tại',{kind:'ghost',href:'#/'}));
     list.push(UI.card(stack(hero),{cls:'today-hero section'}));

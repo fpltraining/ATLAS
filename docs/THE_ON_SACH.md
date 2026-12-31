@@ -22,7 +22,7 @@ Nguồn văn bản và hình gốc là các giáo trình OpenStax của Rice Uni
 
 Chạy `python tools/card-tiers.py --write` sau khi sửa thẻ và chạy lại không có `--write` để kiểm tra. Khối atlas-book-tiers trong next.html dùng một ký tự cho mỗi vị trí gốc. a, b, c lần lượt là cốt lõi (5.000), quan trọng (8.000), mở rộng (7.000). Chữ hoa đánh dấu thẻ có hình. Phân tầng tự động theo tỷ trọng của môn, ưu tiên ví dụ biên soạn, thuật ngữ, nội dung sát tiêu đề, hình có ngữ cảnh và độ phủ các mục. Đây là gợi ý học, chưa được chuyên gia duyệt từng thẻ. Kiểm tra lại khi rà nội dung và giữ nguyên ID.
 
-Trong mỗi tầng, ưu tiên mục đã đọc, rồi mục và môn của tuần khi bật học trước, ưu tiên hình trong mỗi nhóm. Học trước chỉ mở thêm tầng cốt lõi và không đánh dấu đã đọc. Tắt tính năng sẽ ẩn các thẻ thuộc mục chưa đọc nhưng giữ lịch. Tiến độ đếm số thẻ đã chấm ít nhất một lần. Mục tiêu một năm là gặp trung bình khoảng 14 thẻ cốt lõi mỗi ngày.
+Trong mỗi tầng, ưu tiên mục đã đọc, rồi mục và môn của tuần khi bật học trước, ưu tiên hình trong mỗi nhóm. Học trước được bật mặc định cả khi nâng cấp. App ghi nhớ lựa chọn tắt từ phiên bản này. Học trước chỉ mở thêm tầng cốt lõi và không đánh dấu đã đọc. Tắt tính năng sẽ ẩn các thẻ thuộc mục chưa đọc nhưng giữ lịch. Tiến độ đếm số thẻ đã chấm ít nhất một lần. Mục tiêu một năm là gặp trung bình khoảng 14 thẻ cốt lõi mỗi ngày.
 
 ## Hạn mức học
 

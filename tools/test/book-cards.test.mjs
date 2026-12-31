@@ -57,6 +57,7 @@ function user(){
 }
 test('Thẻ sách chỉ mở theo mục đã đọc, không mất lịch khi bỏ đánh dấu rồi đọc lại',()=>{
   const s=user(), queue=()=>A.bookQueue(s,catalog,NOW);
+  s.road.previewCore=false;
   assert.equal(queue().total,0);
   A.markBookRead(s,'college-success','m79860',true,NOW);
   const id=queue().item.id;
@@ -74,6 +75,7 @@ test('Thẻ sách chỉ mở theo mục đã đọc, không mất lịch khi b�
 });
 test('Giảm còn 5 khi thường xuyên quên, ưu tiên thẻ đến hạn và chặn chấm khi hết giờ',()=>{
   const s=user();
+  s.road.previewCore=false;
   A.markBookRead(s,'intro-business','m67703',true,NOW);
   for(let j=0;j<5;j++){
     const item=A.bookQueue(s,catalog,NOW).item;
@@ -102,7 +104,6 @@ test('Khối lượng ôn chung với lộ trình, không dồn thẻ sách mớ
 });
 test('Học trước đúng bài, không đánh dấu đọc, chấm 15 rồi tăng lên 20 sau khi nhớ tốt',()=>{
   const s=user();
-  s.road.previewCore=true;
   A.bookTopics=['college-success/m79860'];
   try {
     const queue=t=>A.bookQueue(s,catalog,t);
@@ -131,7 +132,6 @@ test('Học trước đúng bài, không đánh dấu đọc, chấm 15 rồi t�
 });
 test('Điều chỉnh theo lượt ôn thật, nhịp làm bài và thời gian còn lại',()=>{
   const s=user(), q=()=>A.bookQueue(s,catalog,NOW);
-  s.road.previewCore=true;
   for(const [good,goal] of [[10,20],[8,18],[7,15],[6,10],[4,5]]){
     s.road.recent=Array.from({length:10},(_,i)=>[i<good?3:1,30,1]);
     assert.equal(q().goal,goal);
@@ -158,4 +158,16 @@ test('Ưu tiên tầng trước, hình trong tầng trước, không đổi vị
       assert.ok(A.bookGrade(s,mock,id,3,NOW));
     }
   } finally {A.bookTiers=old;}
+});
+
+test('Mặc định học trước khi nâng cấp, giữ lựa chọn tắt sau khi tải lại',()=>{
+  const s=user();
+  assert.equal(s.road.previewCore,true);
+  delete s.road.previewCore;
+  const upgraded=A.normalizeState(s,NOW).state;
+  assert.equal(A.bookQueue(upgraded,catalog,NOW).total,5000);
+  upgraded.road.previewCore=false;
+  const restored=A.normalizeState(upgraded,NOW).state;
+  assert.equal(restored.road.previewCore,false);
+  assert.equal(A.bookQueue(restored,catalog,NOW).total,0);
 });
