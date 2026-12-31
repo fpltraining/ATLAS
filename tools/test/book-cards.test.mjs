@@ -171,3 +171,24 @@ test('Mặc định học trước khi nâng cấp, giữ lựa chọn tắt sau
   assert.equal(restored.road.previewCore,false);
   assert.equal(A.bookQueue(restored,catalog,NOW).total,0);
 });
+test('600 thẻ tháng đầu đều cốt lõi, ưu tiên khi học trước và nhường thẻ đến hạn',()=>{
+  const ids=JSON.parse(blocks.html.split('id="atlas-month" type="application/json">')[1].split('</script>')[0]);
+  assert.equal(ids.length,600);
+  assert.equal(new Set(ids).size,600);
+  for(const id of ids){
+    const [course,m,i]=id.split('/');
+    assert.match(tiers[course][m][i],/^[Aa]$/);
+  }
+  const s=user();
+  A.monthCards=Object.fromEntries(ids.map(id=>[id,true]));
+  try{
+    A.markBookRead(s,'intro-business','m67630',true,NOW);
+    const q=()=>A.bookQueue(s,catalog,NOW);
+    assert.ok(A.monthCards[q().item.id]);
+    s.road.previewCore=false;
+    const read=q().item.id;
+    assert.ok(A.bookGrade(s,catalog,read,1,NOW));
+    s.road.previewCore=true;
+    assert.equal(A.bookQueue(s,catalog,NOW+day).item.id,read);
+  }finally{delete A.monthCards;}
+});

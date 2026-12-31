@@ -35,3 +35,8 @@ Khởi đầu 15 thẻ sách mới. Lưu tối đa 30 kết quả gần nhất. 
 Chạy `python tools/core-visuals.py --limit 6` để tìm thẻ thiếu ảnh. Có thể lọc bằng `--course college-success` hoặc dùng `--originals` để xem hàng chờ rà hình gốc. Xem cả câu hỏi, đáp án và ảnh trước khi duyệt. Không suy diễn ảnh thật từ tên tệp hoặc mô tả. Với ảnh chụp gốc đã kiểm tra đúng bối cảnh, ghi cặp "môn/mục/vị trí" và tên tệp gốc vào tools/core-photos.json. Chỉ ghi khi đã xem ảnh.
 
 Tạo cảnh minh họa thực tế bằng ImageGen, ưu tiên những chi tiết giúp tự suy luận. Đặt tệp nhẹ trong content/illustrations. Với thẻ chữ, thêm tên tệp và mô tả Việt ở trường 4–5. Với thẻ image có sơ đồ hoặc hình chuyên môn, giữ nguyên hình và mô tả gốc (trường 4 để trống nếu thiếu), bổ sung ví dụ đời thường ở trường 5–6. Không đổi mã hoặc thay đổi kiến thức để đạt chỉ tiêu. Kiểm tra thẻ trên app và đồng bộ mẫu custom. Chạy lại công cụ phân tầng, kiểm tra số liệu, giao diện và tài nguyên trên Pages. Chỉ tính hoàn tất sau khi hai hàng chờ đều trống và ảnh hiển thị đúng.
+
+### Ưu tiên tháng đầu
+
+Danh sách atlas-month trong next.html giữ cố định 600 mã cốt lõi của bốn môn đầu (105 Kỹ năng học tập, 189 Tâm lý học, 132 Triết học, 174 Toán đương đại). Khi bật học trước, thẻ mới trong nhóm này được ưu tiên đến khi hết, kể cả sau 30 ngày. Lịch ôn, giới hạn 60 phút và chế độ chỉ ôn mục đã đọc vẫn giữ nguyên. Hai hàng chờ core-visuals.py ưu tiên nhóm này. Duyệt theo mã, tránh lặp lại ảnh đã xem. Chạy kiểm thử để phát hiện nếu thay đổi phân tầng làm mất mã trong nhóm.
+Sau khi xem hình gốc cần thêm ví dụ đời thực, ghi mã thẻ và tên ảnh gốc vào tools/core-supplements.json để chuyển sang hàng chờ tạo cảnh, tránh rà lặp. Thẻ tự rời hàng chờ sau khi bổ sung ảnh.
