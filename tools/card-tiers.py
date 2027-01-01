@@ -8,6 +8,11 @@ from collections import Counter
 root = Path(__file__).resolve().parents[1]
 folder = root / 'content/recall'
 catalog = json.loads((folder / 'catalog.json').read_text())
+html = root / 'next.html'
+old = html.read_text()
+# Keep the curated first-month list in the core tier as captions and answers evolve.
+month = set(json.loads(old.split('id="atlas-month" type="application/json">')[1].split('</script>')[0]))
+assert len(month) == 600
 scores = {}
 index = {}
 images = Counter()
@@ -57,14 +62,17 @@ def quotas(target):
 assert sum(map(len, scores.values())) == 20000
 core, main = quotas(5000), quotas(13000)
 for course, rows in scores.items():
+    rows = sorted(rows, key=lambda row: f'{course}/{row[2]}/{-row[1]}' not in month)
     for rank, (_, slot, module, visual) in enumerate(rows):
         tier = 'a' if rank < core[course] else 'b' if rank < main[course] else 'c'
         images[tier] += int(visual)
         index[course][module][-slot] = tier.upper() if visual else tier
     index[course] = {m: ''.join(chars) for m, chars in index[course].items()}
 
-html = root / 'next.html'
-old = html.read_text()
+for uid in month:
+    course, module, slot = uid.split('/')
+    assert index[course][module][int(slot)].lower() == 'a', uid
+
 tag = '<script id="atlas-book-tiers" type="application/json">'
 data = json.dumps(index, separators=(',', ':')).replace('},"', '},\n"')
 block = tag + '\n' + data + '\n</script>\n'
